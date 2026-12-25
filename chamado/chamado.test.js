@@ -161,6 +161,12 @@ test('a abertura vem primeiro para quem chega de fora, sempre, e nunca para rob�
   for (const x of [{ veio: de('pt/porta/') }, { veio: de('pt/voz/abertura/') }, { hash: '#doar' }, { hash: '#inicio' }, { estado: { casa: true } }, { estado: { casa: true }, veio: 'https://google.com/' }, { onde: '/casa/', veio: de('') }, { ua: 'Mozilla/5.0 (compatible; Googlebot/2.1)' }]) { const r = corre(x); assert.equal(r.foi, null, JSON.stringify(x)); assert.equal(r.estado.casa, true); }
   assert.equal(corre({ indo: true }).foi, null); assert.equal(corre({ hash: '#inicio' }).endereco, '/casa/pt/', 'o endereço que a pessoa copia sai limpo'); assert.deepEqual(corre({ hash: '#doar', estado: { outro: 1 } }).estado, { outro: 1, casa: true });
   assert.equal(corre({ hash: '#inicio', cheio: true }).foi, null);
+  const ouvidos = []; let saiu = null; new Function('document', 'location', 'addEventListener', 'MutationObserver', 'setTimeout', 'clearTimeout', fs.readFileSync(path.join(raiz, 'chamado/abriu.js'), 'utf8'))({ body: { classList: { contains: () => false } }, querySelector: () => ({ href: '/casa/pt/' }), querySelectorAll: () => [], addEventListener() {} }, { hash: '#primeira', replace: u => { saiu = u; } }, (g, f) => ouvidos.push([g, f]), class { observe() {} }, () => 0, () => {});
+  for (const [g, f] of ouvidos) if (g === 'click') f({ target: { closest: s => s === '#pular' }, preventDefault() {}, stopImmediatePropagation() {} }); assert.equal(saiu, null, 'Pular tirou da abertura quem chegou de fora, em vez de levar à escolha');
+});
+test('a imagem de quem compartilha existe e diz o tamanho certo', () => {
+  const medida = f => { const b = fs.readFileSync(path.join(raiz, f)); for (let i = 2; b[i] === 0xff; i += 2 + b.readUInt16BE(i + 2)) if (b[i + 1] >= 0xc0 && b[i + 1] <= 0xc3) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)].join('x'); };
+  for (const l of LINGUAS) for (const p of ['', 'doar/', 'voz/abertura/']) { const html = feitas[`${l.pasta}${p}index.html`], de = n => html.match(new RegExp(`og:image${n}" content="([^"]+)"`))?.[1], img = de(''); if (img) assert.equal(`${de(':width')}x${de(':height')}`, medida(img.split('/openpol/').at(-1)), `${l.sigla} ${p}`); }
 });
 test('dentro da casa, todo link para a principal diz que é de dentro, e a abertura oferece os dois caminhos lado a lado', () => {
   for (const l of LINGUAS) { const principal = `/${l.pasta}`;
