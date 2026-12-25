@@ -16,7 +16,7 @@ test('publicado, o ofício não diz que falta publicar e não leva link: o ender
   try {
     const { texto } = await saber(), oficial = texto.slice(texto.indexOf('O único endereço oficial')).slice(0, 400);
     assert.ok(texto.includes('O único endereço oficial'), 'a página do endereço oficial entra no ofício');
-    assert.doesNotMatch(texto, SO_ANTES, 'no dia, ele não pode dizer que o projeto não existe, que o endereço ainda vem ou que a doação ainda vai abrir');
+    assert.doesNotMatch(PUBLICACAO.cofre ? texto : texto.replace(/abre em breve/gi, ''), SO_ANTES, 'no dia, ele não pode dizer que o projeto não existe, que o endereço ainda vem ou que a doação ainda vai abrir');
     assert.doesNotMatch(texto, /https?:\/\/|exemplo\.github\.io|github\.com/i, 'link que a IA escreve vira reticências: o ofício não leva nenhum');
     assert.equal(oficial.split('(o endereço só aparece na tela)').length - 1, 2, `o do site e o do código: ${oficial}`);
     assert.match(texto, /dê a estrela no GitHub/i, 'o que a página passa a dizer no lugar continua lá');

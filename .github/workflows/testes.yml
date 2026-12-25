@@ -1,7 +1,7 @@
 name: Testes
 on:
   push:
-    branches: [main]
+    branches: [main, 'pacote-**'] # a branch of ours is tested first, and the very same commit then goes to main
   pull_request:
 permissions:
   contents: read
