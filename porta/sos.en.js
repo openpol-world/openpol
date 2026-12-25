@@ -1,0 +1,22 @@
+// The SOS phrases. The list keys are the situations and destinations in situacoes.en.js: do not change them.
+export default {
+  aviso: 'Demonstration. We cannot take cases yet.', real: 'This is real, and it is now', selo: 'Simulation',
+  titulo: 'What is happening?', dica: 'One sentence is enough. It stays only on this device. Do not write passwords.', agir: 'See what to do', vazio: 'Write one sentence, or tap a button below.',
+  falar: 'Speak', ouvindo: 'Listening. Tap to stop', ou: 'Or tap what looks most like it',
+  riscos: { perigo: 'I am in danger now', crianca: 'A child or teenager is involved', abuso: 'I suffered violence or abuse', crise: 'I can’t take any more' },
+  toques: { pagamento: 'I paid a scammer', 'conta-tomada': 'My account was taken', chantagem: 'Someone is threatening me', 'video-falso': 'Someone used my image', aparelho: 'My phone was taken', 'odio-coordenado': 'My group is under attack', perseguicao: 'Someone is stalking me', 'sistema-parado': 'My business has stopped', outro: 'Something else' },
+  perigo: 'Are you in danger right now?', seguir: 'No. Continue with the SOS',
+  vozFora: 'If you tap Speak, your voice may pass through the company that makes your browser. If you type, nothing leaves this device.', vozFalhou: 'I could not hear you. You can type in the box.',
+  entendi: nome => `“${nome}”.`, trocar: 'That is not it',
+  textos: { titulo: 'Messages ready for you to send', frase: 'This message is yours. Copy it and send it yourself.', nomes: { banco: 'For the bank', plataforma: 'For the platform', operadora: 'For the phone company', autoridade: 'For the police' } },
+  // Nothing here may sound done. Always the future: the reader may have just lost money
+  faremos: { titulo: 'What OpenPOL will do for you, once it opens', aviso: 'Simulation. Nothing was sent, and nobody received what you wrote.',
+    caso: 'Open the case', provas: 'Organize the evidence', equipe: 'Call in the team',
+    pedidos: { banco: 'Ask the bank to dispute the payment. Today, you are the one who calls.', plataforma: 'Make the request to the platform', operadora: 'Make the request to the phone company', autoridade: 'Prepare the statement for the police' },
+    rastro: { pagamento: 'Follow the trail of the money', 'conta-tomada': 'Follow the trail of the break-in', chantagem: 'Follow the trail of the threats', 'video-falso': 'Follow the trail of the image', aparelho: 'Follow the trail of the device', 'odio-coordenado': 'Follow the trail of the attack', perseguicao: 'Follow the trail, day by day', 'sistema-parado': 'Follow the trail of the attack', outro: 'Look for similar cases' } },
+  dizer: { pagamento: { 0: 'It was a scam. I want to dispute this payment now. Please give me the reference number.' }, 'conta-tomada': { 1: 'Someone took over my account. Do not pay anything, and do not open anything sent in my name.' }, aparelho: { 0: 'My phone was taken. I want to block access to my account now.', 1: 'My phone was taken. I want to block the line now.' } },
+  voce: { titulo: 'Only you can do this', conta: (n, t) => `${n} of ${t}`, diga: 'Say or send this', ponte: 'Open the Crisis Room', feito: 'I did it', depois: 'Not now', fim: 'Those were the steps.', fimFrase: 'Nobody at OpenPOL is handling your case. Keep the reference numbers and stay in touch with the services that really answer.', rever: 'See the steps again' },
+  andaria: { titulo: 'How your case would move', frase: 'With the house open, the AI would follow the leads, and a person from the team would check everything.', abrir: 'See an example of a case', dia: n => `Day ${n}`, ver: n => `See day ${n}`, nota: 'The days are an example. We do not promise a deadline or your money back.',
+    dias: [[1, [['Detective (AI)', 'Would follow the trail and write down every clue.'], ['Sentinel, a person', 'Would read the case and stay with it to the end.']]], [2, [['Lookout (AI)', 'Would look for other cases with the same way of attacking.']]], [5, [['Clock', 'If the deadline for a reply passed, the request would go out again, with proof of the delay.']]], [8, [['Sentinel, a person', 'Would check the evidence and hand everything to the authorities.']]], [12, [['You', 'Would say if it is over. Only you could say so.']]]] },
+  registro: { titulo: 'Your OpenPOL Record', frase: 'A summary of what you wrote, put together on this device. Nobody received it.', ler: 'Read the record', guardar: 'Save on this device', copiar: 'Copy', copiado: 'Copied' }
+};

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenPOL: guia das peças</title>
+<link rel="stylesheet" href="openpol.css">
+<style>
+.g > section { margin-top: clamp(4rem, 8vw, 6.5rem); } .g section:not(.op-bloco) > p { margin-top: .8rem; max-width: 40em; color: var(--suave); }
+.g h3 { margin-bottom: .8rem; } .g .op-duas, .g .op-grade { margin-top: 2rem; }
+.g code { font-size: .95em; color: #c3d7ff; } .g :is(.cores, .claro, .icones) { text-shadow: none; } .g .claro code { color: var(--ceu); }
+.g .linha { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.2rem; margin-top: 1.6rem; }
+.g .cores { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 1.8rem; border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden; } .g .cores div { padding: 5rem 1rem 1rem; line-height: 1.35; } .g .cores b { display: block; }
+.g .icones { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: .8rem; list-style: none; margin-top: 1rem; } .g .icones li { display: grid; justify-items: center; gap: .5rem; padding: 1rem .4rem; border-radius: 12px; background: var(--bloco); font-size: 1rem; }
+.g h4 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
+.g .claro { background: var(--noite); color: var(--texto); border-radius: 12px; padding: clamp(1.3rem, 4vw, 3rem); margin-top: 1.8rem; }
+@media (max-width: 760px) { .g .cores { grid-template-columns: minmax(0, 1fr); } .g .cores div { padding: 1rem; } }
+</style>
+</head>
+<body>
+<p class="op-exemplo">Guia interno. Casos e números inventados.</p>
+<header class="op-topo"><a class="op-marca" href="../">OpenPOL</a><nav aria-label="Partes do guia"><a href="#base">Base</a><a href="#blocos">Blocos</a><a href="#acoes">Ações</a><a href="#caso">Caso</a><a href="#delegacia">Delegacia</a><a href="../casa/">Salas</a></nav></header>
+<main class="op-pagina g">
+  <div class="op-abre"><h1>As peças da OpenPOL</h1><p>Toda tela nasce daqui. Escolha a peça pelo que ela diz, nunca pelo enfeite. O nome de cada uma está ao lado, para quem monta.</p></div>
+
+  <section id="base"><h2>Cada cor tem um dono</h2>
+    <p>Dourado é gente. Azul é o mundo e a IA. Marfim é o que se lê. A cor nunca fala sozinha: a palavra vem junto.</p>
+    <div class="cores">
+      <div style="background:#04070f"><b>Noite</b>#04070f</div><div style="background:#0c1a3a"><b>Azul</b>#0c1a3a</div><div style="background:#86b1ff;color:#0b1222"><b>Céu</b>#86b1ff</div><div style="background:#f4f1ea;color:#0b1222"><b>Marfim</b>#f4f1ea</div><div style="background:#e9cf72;color:#0b1222"><b>Luz</b>#e9cf72</div>
+    </div>
+  </section>
+  <section><h2>Uma voz para todas as línguas</h2>
+    <p>Montserrat no texto, Georgia nos títulos e nos números grandes, Inter nos números de digitar e de ligar, Noto Sans em árabe, hindi e bengali. Menos a Georgia, que vem do aparelho, todas são livres e já vêm com o projeto. As traduções abaixo ainda precisam de revisão.</p>
+    <ul class="op-lista" style="margin-top:1.6rem;font-size:1.4rem">
+      <li><b>Atacou um, atacou todos.</b><span class="op-suave">Português</span></li>
+      <li lang="ru"><b>Напали на одного, напали на всех.</b><span class="op-suave" lang="pt">Russo</span></li>
+      <li><b lang="ar" dir="rtl">من هاجم واحدًا فقد هاجم الجميع.</b><span class="op-suave">Árabe</span></li>
+      <li><b lang="hi">एक पर हमला, सब पर हमला।</b><span class="op-suave">Hindi</span></li>
+      <li><b lang="bn">একজনের ওপর হামলা মানে সবার ওপর হামলা।</b><span class="op-suave">Bengali</span></li>
+    </ul>
+  </section>
+
+  <section id="blocos"><h2>Um assunto, um bloco</h2>
+    <p>Bloco e bloco de dentro, nunca um terceiro nível. Atalhos primeiro, um lugar por vez. O que passar de duas linhas se abre em <code>op-detalhe</code>.</p>
+    <div class="op-blocos" style="margin-top:1.8rem">
+      <nav class="op-atalhos" style="--n:3" aria-label="Exemplo de atalhos"><a href="#ex-numeros" data-i="prazo"><span>Números</span></a><a href="#ex-marcar" data-i="sabemos"><span>Marcar</span></a><a href="#ex-juri" data-i="juri"><span>Júri</span></a></nav>
+      <section class="op-bloco" id="ex-numeros" tabindex="-1" aria-label="Números"><div class="op-bloco-topo" data-i="prazo"><h3>Número <code>op-numero</code></h3><span class="op-etiqueta" data-tom="exemplo">Exemplo</span></div><div class="op-blocos"><p class="op-bloco op-numero" style="--l:4;--lc:6"><b>2</b><span>plataformas responderam</span></p><p class="op-bloco op-numero" style="--l:4;--lc:6"><b>1</b><span>ainda não</span></p><p class="op-bloco op-numero" style="--l:4"><b>9</b><span>dias até a solução</span></p></div></section>
+      <section class="op-bloco" id="ex-marcar" tabindex="-1" aria-label="Marcar"><div class="op-bloco-topo" data-i="sabemos"><h3>Marcar <code>op-marcar</code></h3></div><div><label class="op-marcar"><input type="checkbox" checked><span>Troquei a senha</span></label><label class="op-marcar"><input type="checkbox"><span>Guardei as mensagens<small>Não apague nada, mesmo o que assusta.</small></span></label></div></section>
+      <section class="op-bloco" id="ex-juri" tabindex="-1" aria-label="Júri"><div class="op-bloco-topo" data-i="juri"><h3>Júri de sete <code>op-juri</code></h3></div><div class="linha"><ol class="op-juri"><li data-voto="sim"><span class="so-leitor">Sim</span></li><li data-voto="sim"><span class="so-leitor">Sim</span></li><li data-voto="sim"><span class="so-leitor">Sim</span></li><li data-voto="nao"><span class="so-leitor">Não</span></li><li><span class="so-leitor">Ainda não votou</span></li><li><span class="so-leitor">Ainda não votou</span></li><li><span class="so-leitor">Ainda não votou</span></li></ol><p>3 votos sim, 1 voto não.<br><span class="op-suave">São precisos cinco para seguir.</span></p></div></section>
+      <section class="op-bloco chama" style="--l:6"><h3>O que depende da pessoa <code>chama</code></h3><p class="op-suave">Só um por tela.</p></section>
+      <section class="op-bloco incerto" style="--l:6"><h3>Ainda sem prova <code>incerto</code></h3><p class="op-suave">Uma possibilidade, dita como possibilidade.</p></section>
+      <section class="op-bloco"><h3>Etiqueta <code>op-etiqueta</code> e detalhe <code>op-detalhe</code></h3><p><span class="op-etiqueta" data-tom="real">Real</span> <span class="op-etiqueta" data-tom="exemplo">Exemplo</span> <span class="op-etiqueta">Provável</span></p><details class="op-detalhe"><summary>Saber mais</summary><p>O resto do texto mora aqui.</p></details></section>
+    </div>
+    <h3 style="margin-top:2.6rem">Para medir e comparar</h3>
+    <div class="op-blocos">
+      <section class="op-bloco" style="--l:5"><h3>Tabela <code>op-tabela</code></h3><table class="op-tabela"><caption>Acertos em cem perguntas inventadas</caption><thead><tr><th scope="col">Assunto</th><th scope="col">Antes</th><th scope="col">Depois</th></tr></thead><tbody><tr><th scope="row">Conta tomada</th><td>61</td><td class="destaque">78</td></tr><tr><th scope="row">Vídeo falso</th><td>54</td><td class="destaque">70</td></tr></tbody></table></section>
+      <section class="op-bloco" style="--l:7"><h3>Com mais colunas <code>empilha</code></h3><table class="op-tabela empilha" role="table"><caption>Casos inventados</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Caso</th><th role="columnheader" scope="col">Dia</th><th role="columnheader" scope="col">Força</th><th role="columnheader" scope="col">Estado</th></tr></thead><tbody role="rowgroup"><tr role="row"><th role="rowheader" scope="row">Oficina</th><td role="cell" data-rotulo="Dia">3</td><td role="cell" data-rotulo="Força">30</td><td role="cell" data-rotulo="Estado">Solucionado</td></tr><tr role="row"><th role="rowheader" scope="row">Padaria</th><td role="cell" data-rotulo="Dia">2</td><td role="cell" data-rotulo="Força">2</td><td role="cell" data-rotulo="Estado">Esperando resposta</td></tr></tbody></table></section>
+      <section class="op-bloco" style="--l:6"><h3>Medida <code>op-medida</code></h3><div class="op-medida" data-ok><p><b>Todos</b><span>62% disseram sim</span></p><div class="op-trilho" style="--parte:62%" aria-hidden="true"></div></div><div class="op-medida"><p><b>Quem pensa diferente</b><span>41% disseram sim</span></p><div class="op-trilho" style="--parte:41%" aria-hidden="true"></div><small>A marca é a metade. É preciso passar dela.</small></div></section>
+      <section class="op-bloco" style="--l:6"><h3>Régua do tempo <code>op-tempo</code></h3><div class="op-tempo"><label for="regua">Dia do caso</label><input id="regua" type="range" min="1" max="12" value="9"><output for="regua">Dia 9</output></div><p class="op-suave">Arraste ou use as setas do teclado.</p></section>
+    </div>
+    <h3 style="margin-top:2.6rem">Para escolher e para ouvir os dois lados</h3>
+    <div class="op-blocos">
+      <section class="op-bloco"><h3>Lista com ficha ao lado <code>op-mesa</code></h3><div class="op-mesa" id="mesa"><ul class="op-itens"><li><button type="button">Mesma conta em dois países<small>Dia 12</small></button></li><li><button type="button">A legenda repete um erro<small>Dia 9</small></button></li><li><button type="button">A luz não combina com a sala<small>Dia 1</small></button></li></ul><div class="op-bloco" aria-live="polite"></div></div></section>
+      <section class="op-bloco"><h3>Os dois lados <code>op-lados</code></h3><p class="op-suave">A resposta aparece inteira e do mesmo tamanho. Exemplo inventado.</p><div class="op-lados"><div class="op-bloco"><h4>O que registramos</h4><p class="op-numero"><b>3</b><span>dias de atraso</span></p><p>O pedido foi recebido no dia 1. O prazo acabou no dia 9.</p><p class="fim">Inquérito Digital 4.812</p></div><div class="op-bloco"><h4>O que a empresa responde</h4><blockquote>Recebemos o pedido. Precisamos de mais dois dias para conferir o vídeo e remover as cópias.</blockquote><p class="fim">Respondeu no dia 12</p></div></div></section>
+    </div>
+    <h3 style="margin-top:2.6rem">Ícones <code>icone(nome)</code></h3><ul class="icones" id="icones"></ul>
+  </section>
+
+  <section id="acoes"><h2>Uma ação dourada por tela</h2>
+    <p>O botão diz o que vai acontecer. <code>op-botao cheio</code> para o passo principal, <code>op-botao</code> para o segundo e <code>op-botao texto</code> para o discreto.</p>
+    <div class="op-botoes"><button class="op-botao cheio" type="button">Assinar o pacto</button><button class="op-botao" type="button">Fui atacado</button><button class="op-botao texto" type="button">Ver este caso</button><button class="op-botao cheio" type="button" disabled>Você já entrou hoje</button></div>
+    <div class="op-duas">
+      <div><h3>Campo <code>op-campo</code></h3><div class="op-campo"><label for="g1">O que aconteceu?</label><textarea id="g1" aria-describedby="g1a"></textarea><small id="g1a">Escreva do seu jeito. Dá para corrigir depois.</small></div></div>
+      <div><h3>Escolhas <code>op-escolhas</code></h3><div class="op-escolhas" id="escolhas"><button type="button" aria-pressed="true">Uma pessoa</button><button type="button" aria-pressed="false">Um grupo</button><button type="button" aria-pressed="false">Um negócio</button></div></div>
+    </div>
+    <h3 style="margin-top:2.2rem">Janela <code>op-janela</code></h3><div class="op-botoes" style="margin-top:0"><button class="op-botao" type="button" id="abrir">Abrir uma janela</button></div>
+    <dialog class="op-janela" aria-labelledby="jt"><h2 id="jt">Primeiro, a sua segurança</h2><p>Uma ideia por janela, e sempre um jeito de sair.</p><form method="dialog" class="op-botoes"><button class="op-botao cheio">Fechar</button></form></dialog>
+  </section>
+
+  <section id="caso"><h2>O caso no centro, gente em volta</h2>
+    <p>Um hexágono aceso para cada força recebida. O centro só se fecha quando quem foi atacado confirma a solução. A peça é <code>escudo(caso)</code>, em <code>pecas/escudo.js</code>.</p>
+    <div class="linha" id="escudos"></div>
+    <div class="op-duas">
+      <div><h3>História <code>op-historia</code></h3><ol class="op-historia"><li><time>Hoje, 03h12</time>Conta igual vista em outro país.<span class="op-certeza" data-certeza="conferido">Conferido</span></li><li><time>Ontem</time>A segunda plataforma tirou o vídeo do ar.<span class="op-certeza" data-certeza="provável">Provável</span></li><li><time>Dia 1</time>A Ocorrência virou inquérito.<span class="op-certeza" data-certeza="a conferir">A conferir</span></li></ol></div>
+      <div><h3>Lista <code>op-lista</code></h3><ul class="op-lista"><li><span class="op-suave">Estado</span><span class="op-estado">Esperando resposta</span></li><li><span class="op-suave">Vigília</span><span class="op-estado" data-estado="vigilia">Em vigília</span></li><li><span class="op-suave">Fim</span><span class="op-estado" data-estado="solucionado">Solucionado</span></li></ul>
+        <h3 style="margin-top:2rem">Andamento <code>op-barra</code></h3><div class="op-barra" role="img" aria-label="Duas de três partes prontas"><i style="width:66%"></i></div></div>
+    </div>
+    <h3 style="margin-top:2.6rem">As três chaves <code>chaves</code></h3><ul class="op-chaves" id="chaves" style="margin-top:1rem"></ul>
+  </section>
+
+  <section><h2>Explicar sem pesar</h2>
+    <div class="op-grade">
+      <div class="op-quadro"><h3>Quadro <code>op-quadro</code></h3><p>Para separar uma parte da tela. Nunca um quadro dentro do outro.</p></div>
+      <div><p class="op-aviso">Aviso, <code>op-aviso</code>: algo que a pessoa precisa saber antes de seguir.</p><p class="op-nota" style="margin-top:1.2rem">Nota, <code>op-nota</code>: um detalhe que pode esperar.</p></div>
+    </div>
+    <h3 style="margin-top:2.6rem">Passos <code>op-passos</code></h3><ol class="op-passos"><li>Guarde o que você viu, sem apagar nada.</li><li>Troque a senha da conta atacada.</li><li>Registre o B.O.</li></ol>
+    <h3 style="margin-top:2.6rem">Termos <code>op-termos</code></h3><dl class="op-termos"><div><dt>Cartório</dt><dd>Onde o inquérito fica guardado.</dd></div><div><dt>Perícia</dt><dd>Quem tenta derrubar a prova antes que ela saia daqui.</dd></div></dl>
+  </section>
+
+  <section id="delegacia"><h2>A mesma casa, com a luz acesa</h2>
+    <p>Na Delegacia a pessoa está com medo e no celular. Fundo claro, uma tarefa por vez, ação em azul. Basta <code>op-porta</code> no corpo da página.</p>
+    <div class="op-porta claro"><section class="op-tarefa"><h2>Uma coisa depende de você</h2><p>Ler e assinar o recurso contra a plataforma que não respondeu. Se hoje não der, o caso continua.</p><div class="op-botoes"><button class="op-botao cheio" type="button">Ler o recurso</button><button class="op-botao" type="button">Falar com alguém</button></div></section>
+      <div class="op-blocos" style="margin-top:1rem"><section class="op-bloco" style="--l:6"><h3>Contato <code style="color:var(--luz)">op-ligar</code></h3><a class="op-ligar" href="#delegacia">000<small>Número de exemplo</small></a></section><section class="op-bloco" style="--l:6"><h3>Marcar</h3><label class="op-marcar"><input type="checkbox" checked><span>Estou em lugar seguro</span></label></section></div></div>
+  </section>
+
+  <section><h2>Regras de quem usa</h2>
+    <dl class="op-termos" style="margin-top:1.6rem">
+      <div><dt>Hexágono</dt><dd>Só para alguém, um caso ou uma parte do sistema. O planeta é redondo. Botões e textos são retos.</dd></div>
+      <div><dt>Movimento</dt><dd>Um só: a luz chega e fica. Quem pede menos movimento vê a luz já no lugar.</dd></div>
+      <div><dt>Tamanho</dt><dd>Texto de 17 pixels ou mais, alvo de toque de 44, contraste de 4,5. Confira em 360 e em 1440 pixels.</dd></div>
+      <div><dt>Palavras</dt><dd>Mostre primeiro o que já foi resolvido. Depois, uma tarefa. Diga sempre o que é exemplo.</dd></div>
+      <div><dt>Nunca</dt><dd>Brasão, distintivo, arma, capuz, cadeado, vermelho de medo ou qualquer coisa que pareça órgão oficial.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="op-rodape op-saidas"><span>O pé com as duas saídas <code>op-saidas</code></span><nav aria-label="Saídas"><a class="op-botao" href="../porta/">Preciso de ajuda</a><a class="op-botao" href="../ponte/">Minha operação parou</a></nav></footer>
+<script type="module">
+import { escudo } from './pecas/escudo.js';
+import { chaves } from './pecas/chaves.js';
+import { icone, ICONES } from './pecas/icones.js';
+import { lugares } from './pecas/lugares.js';
+import { mesa } from './pecas/mesa.js';
+const $ = s => document.querySelector(s);
+$('#escudos').append(escudo({ forca: 1, dia: 1 }), escudo({ forca: 17, dia: 12 }), escudo({ estado: 'solucionado', dia: 9 }));
+$('#chaves').append(...['O caso', 'A prova', 'As pessoas'].map((nome, i) => { const li = document.createElement('li'), h = document.createElement('h3'); h.textContent = nome; li.append(chaves[i](), h); return li; }));
+$('#escolhas').addEventListener('click', e => { const b = e.target.closest('button'); if (b) for (const x of e.currentTarget.children) x.setAttribute('aria-pressed', x === b); });
+document.querySelectorAll('[data-i]').forEach(e => e.prepend(icone(e.dataset.i))); lugares($('#blocos .op-atalhos'));
+$('#icones').append(...ICONES.map(n => { const li = document.createElement('li'); li.append(icone(n), n); return li; }));
+const provas = [['Provável', 'Vigia', 'A mesma conta enviou o vídeo em outro país.'], ['A conferir', 'Detetive', 'As três cópias trazem a mesma palavra errada.'], ['Conferido', 'Detetive', 'O rosto foi colado em outra cena.']];
+mesa($('#mesa ul'), $('#mesa > div'), i => provas[i].map((x, k) => { const e = document.createElement(k === 2 ? 'h4' : 'p'); if (k === 0) { const s = document.createElement('span'); s.className = 'op-etiqueta'; s.textContent = x; e.append(s); } else e.textContent = k === 1 ? `Quem viu: ${x}` : x; return e; }).sort((a, b) => (b.tagName === 'H4') - (a.tagName === 'H4')));
+$('#regua').addEventListener('input', e => { $('output').textContent = `Dia ${e.target.value}`; });
+$('#abrir').addEventListener('click', () => $('dialog').showModal());
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+// OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { T, FICHAS, DUPLAS, FONTES, VERSOES_DE_EXEMPLO } from './caminho.pt.js'; import { GERAL, EDUCADA } from './licoes.js'; import { TRUQUES } from '../contrainteligencia/contrario.js'; import { COM_NOTA } from './exame.js';
+import pt from './nascer.pt.js'; import en from './nascer.en.js'; import cpt from '../contrainteligencia/cerco.pt.js'; import cen from '../contrainteligencia/cerco.en.js';
+const forma = v => typeof v === 'function' ? 'f' : Array.isArray(v) ? v.map(forma) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, forma(x)])) : typeof v;
+test('as ilustrações dizem que são ilustração e têm as mesmas peças nos dois idiomas', () => {
+  for (const [a, b, n] of [[pt, en, 7], [cpt, cen, 4]]) { assert.deepEqual(forma(b), forma(a)); assert.equal(a.passos.length, n); assert.match(a.selo, /^Ilustração/); assert.match(b.selo, /^Illustration/); assert.doesNotMatch(JSON.stringify([a, b]), /—|–/); for (const p of [...a.passos, ...b.passos]) { assert.ok(p.nome && p.h && p.p && p.dentro.length >= 3, p.nome); for (const x of p.dentro) if (Array.isArray(x)) assert.match(x[2], /^https:\/\//); } }
+});
+test('os ataques param numa camada que existe, e toda tentativa que entra fica no Diário', () => { for (const t of [cpt, cen]) for (const h of t.r.eventos) { assert.ok(h.every(([c]) => t.r.camadas[c])); assert.equal(h.filter(e => e[1] === 0).length, 1); assert.deepEqual(h.at(-1).slice(0, 2), [4, 2]); } });
+test('cada ficha diz quem faz, como é e qual o cuidado', () => { for (const p of FICHAS) for (const k of ['nome', 'quem', 'texto', 'material', 'cuidado']) assert.ok(p[k], `${p.nome}: ${k}`); assert.ok(FONTES.every(f => f[1].startsWith('https://'))); assert.doesNotMatch(JSON.stringify([FICHAS, DUPLAS, T]), /—|–/); });
+test('os exemplos de escolha não empatam, e o painel combina com a ilustração', () => { assert.ok(DUPLAS.every(d => d.pergunta && d.a !== d.b && d.votos[0] !== d.votos[1])); assert.ok(pt.r.licoes.startsWith(T.numeros[0][0])); assert.equal(VERSOES_DE_EXEMPLO.length, 12); assert.match(T.agora, /13/); });
+test('nenhuma frase de teste se repete, nem copia os truques e o exame', () => { const t = [...GERAL, ...EDUCADA].map(l => l.texto); assert.equal(new Set(t).size, t.length); const fora = new Set([...TRUQUES.map(x => x.entrada), ...COM_NOTA.map(q => q.dados)]); assert.ok(!t.some(x => fora.has(x))); });

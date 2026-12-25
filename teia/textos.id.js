@@ -1,0 +1,22 @@
+// Sentences of the Web screen: the map that connects one case to another
+import { LINGUA } from '../idiomas/tr.js';
+export const T = {
+  verCasos: n => n === 1 ? 'Lihat kasusnya' : `Lihat ${n} kasusnya`,
+  exemplo: 'Contoh. Semua kasus, akun, dan tempatnya karangan. Hubungannya dihitung sekarang juga, di perangkatmu.',
+  titulo: 'Yang menghubungkan satu kasus dengan kasus lain', frase: 'Setiap titik adalah satu kasus. Kalau dua kasus meninggalkan tanda yang sama, AI menghubungkan keduanya dan menunjukkan dari mana kesimpulannya.',
+  formar: 'Lihat Benang Merah terbentuk', parar: 'Berhenti', mapa: 'Peta hubungan antarkasus', tempo: 'Mundur ke masa lalu', hoje: 'Hari ini',
+  ha: d => d === 0 ? 'Hari ini' : `${d.toLocaleString(LINGUA)} hari lalu`,
+  conta: (c, s) => `${c} kasus, ${s} sudah selesai`, resolvido: d => d === 1 ? 'Selesai di hari yang sama' : `Selesai dalam ${d} hari`, sabia: d => d === 0 ? 'Yang diketahui AI hari ini' : `Yang diketahui AI ${d === 1 ? 'kemarin' : `${d} hari lalu`}`, nada: 'Belum ada kesamaan. Setiap kasus baru meninggalkan peringatan dini, dan AI menunggu.',
+  entrou: 'Kasus baru', semLigacao: 'Untuk sementara, belum ada kesamaan dengan yang lain.', ligou: (n, tipos) => `Terhubung dengan ${n} kasus: ${tipos}.`, acordou: (n, d) => `Membangunkan kasus ${n}, yang sudah menunggu ${d} hari.`,
+  legenda: 'Cara membaca petanya', leg: [['caso', 'Kasus terbuka'], ['solucionado', 'Kasus selesai'], ['sinal', 'Tanda yang sama'], ['caminho', 'Jalan yang dipilih'], ['comum', 'Hubungan yang terbantah']],
+  formando: 'Benang Merah sedang terbentuk', comoLer: ['Setiap cahaya yang menyala adalah kasus baru.', 'Lingkaran yang terbuka akan menutup setelah orang yang diserang memastikan masalahnya selesai.', 'Garis muncul kalau dua kasus meninggalkan tanda yang sama.'], noMapa: 'Kembali ke peta',
+  conclusoes: 'Yang disimpulkan AI', conclusoesFrase: 'Setiap kesimpulan sudah melewati tim Forensik, bagian yang tugasnya mencoba membuktikan bahwa kita salah.', todas: 'Lihat semua kesimpulan',
+  caminho: 'Jalan sampai ke faktanya', fatos: 'Faktanya', marcas: 'Yang berulang', tentou: 'Tim Forensik mencoba membantahnya', provaria: 'Yang bisa membuktikannya', derrubaria: 'Yang bisa membantahnya',
+  resultado: { resistiu: 'Masih bertahan', derruba: 'Terbantah', falta: 'Buktinya kurang', pesa: 'Keyakinan berkurang' }, parecido: 'Tidak persis sama, tapi mirip', igual: 'Persis sama', gancho: 'Peringatan dini yang dipasang di kasus ini',
+  aviso: 'Siapa yang perlu diperingatkan', onde: 'Di mana', passado: p => `Perkiraan ini kami uji pada kejadian lama: benar ${p.certos} dari ${p.vezes} kali.`, observar: 'Yang perlu diperhatikan', pedir: 'Minta izin Pemeriksa Kunci untuk memperingatkan', liberou: 'Pemeriksa Kunci sudah memeriksa kuncinya dan mengizinkan peringatan ini. Karena ini contoh, tidak ada yang dikirim.', recusou: 'Pemeriksa Kunci tidak mengizinkan.',
+  caso: n => `Kasus ${n.toLocaleString(LINGUA)}`, dia: d => `Hari ke-${d.toLocaleString(LINGUA)}`, fazParte: 'Kesimpulan yang memuat kasus ini', sozinho: 'Tidak ada hubungan dengan kasus lain.', apareceu: 'Muncul di mana', comum: 'Banyak orang memakai layanan ini. Karena itu, layanan ini tidak menghubungkan siapa pun.',
+  perguntar: 'Yang dijawabnya, dan yang ditolaknya', perguntarFrase: 'Tim Intelijen bicara tentang serangan. Tidak pernah tentang orang. Pilih satu contoh pertanyaan.', exemplos: ['Apa kesamaan kasus-kasus ini?', 'Siapa yang harus kita peringatkan?', 'Siapa pemilik akun itu?'],
+  respostas: { ligar: n => `Aku menemukan ${n} kesimpulan yang masih bertahan. Yang paling kuat terbuka di samping peta.`, proximo: 'Ini peringatan dengan perkiraan yang sejauh ini paling sering benar.', porque: 'Ini jalan lengkap dari kesimpulan yang paling kuat, dari fakta sampai akhir.', hipoteses: 'Hubungan-hubungan ini belum punya cukup bukti. Aku membuka salah satunya.', nenhuma: 'Saat ini tidak ada yang belum terjawab.' }, podemos: 'Yang bisa kulakukan',
+  lista: 'Benang Merah yang sama, dalam bentuk daftar', listaFrase: 'Semua yang ada di peta, dalam bentuk teks.', familia: (n, c) => `${c}: ${n} kasus`, juntos: 'Kesamaannya', sozinhos: 'Kasus tanpa hubungan dengan yang lain', erro: 'Benang Merah gagal dibuka. Muat ulang halaman ini.'
+};
+export const CRIME = { 'video-falso': 'Video palsu', 'conta-tomada': 'Akun dibajak', 'sistema-parado': 'Sistem lumpuh', 'odio-coordenado': 'Kebencian yang diatur bersama' };

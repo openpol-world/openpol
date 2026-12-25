@@ -1,0 +1,77 @@
+// OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
+// The engine of the simulation, without a screen: builds the script of a case and walks through it at the reader's pace. Pauses, skips ahead and stops at once.
+import S from './simulacao.pt.js';
+import N from './negocio.pt.js';
+import G from './graves.pt.js';
+import V from './voz-textos.pt.js';
+import { SIGLA } from '../idiomas/tr.js';
+
+export const GRAVES = G.sigla === SIGLA ? G : null;
+export const VOZ = V.sigla === SIGLA ? V : null;
+export const casoDe = id => S.casos[id] ?? GRAVES?.voce.casos[id] ?? S.casos.outro;
+export const negocioDe = id => N.casos[id] ?? GRAVES?.negocio.casos[id] ?? N.casos.geral;
+export const graveDe = (texto, lado = 'voce') => { const t = liso(texto); return GRAVES?.[lado].le.find(([, r]) => r.test(t))?.[0] ?? null; };
+
+export const liso = t => String(t ?? '').normalize('NFD').replace(/([a-z])[\u0300-\u036f]+/gi, '$1').normalize('NFC').toLowerCase();
+/** Answered the danger question: 'nao' only if the no is clear, 'perigo' if there is any sign of yes, null in doubt. The caller never treats doubt as a no. */
+export const emPerigo = (texto, P = S.emPerigo) => { const t = liso(texto).trim(); return P.nao.test(t) ? 'nao' : P.sim.test(t) ? 'perigo' : null; };
+const RAIZ = liso(S.ia.continuar).split(/\s+/)[0], SEGUE = RAIZ.length > 5 ? RAIZ.slice(0, -2) : RAIZ;
+const EM_FRENTE = /(?<!\p{L})(?:vamos|segue|seguir|seguimos|sigamos|sigue|adelante|dale|go on|go ahead|keep going|on y va|allez|continuez|los|weiter|дальше|поехали|давай\p{L}*|twende\p{L}*|tuendelee|endelea\p{L}*|ayo|lanjut\p{L}*)(?!\p{L})/u;
+export function respostaDe(texto, botoes, fecha = false) {
+  const t = liso(texto), L = botoes.includes('soler') && VOZ; if (L && L.daVoz.test(t)) return L.soLe.test(t) && !L.nega.test(t) ? 'soler' : null;
+  const segue = t.includes(SEGUE), soParar = botoes.includes('continuar'), nao = S.naos.test(t), sim = soParar ? segue || S.sins.test(t) : S.sins.test(t) && !(segue && botoes.includes('sim')) && !(fecha && EM_FRENTE.test(t)); if (sim === nao) return null;
+  return botoes.find(k => (nao ? ['nao', 'depois'] : ['sim', 'pode', 'continuar']).includes(k)) ?? null;
+}
+export const casoDoNegocio = (texto, le = null) => { const t = liso(texto); return (!le && graveDe(texto, 'negocio')) || ((le ?? N.le).find(([, r]) => r.test(t))?.[0] ?? 'geral'); };
+export const EQUIPES = ['plantao', 'detetive', 'pericia', 'cartorio', 'inteligencia', 'guarda'];
+export function roteiro(id, numero = `DEMO-${1000 + Math.floor(Math.random() * 9000)}`) {
+  const c = casoDe(id), G = S.comum, l = [], quando = (dia, hora) => l.push({ t: 'quando', dia, hora }), equipe = (qual, texto) => l.push({ t: 'equipe', qual, texto });
+  quando(1, '14:02'); l.push({ t: 'ia', texto: c.entende }, { t: 'etapa', n: 1 }, { t: 'ocorrencia', numero, titulo: c.titulo, hora: '14:02' }, { t: 'etapa', n: 2 });
+  equipe('plantao', G.plantao); equipe('detetive', c.detetive); equipe('pericia', c.pericia); l.push({ t: 'provas' }); equipe('cartorio', G.cartorio);
+  l.push({ t: 'pergunta', qual: 'mandar', pedidos: c.pedidos.map(([para, texto]) => ({ para, texto })) }, { t: 'etapa', n: 3 });
+  for (const [para, texto] of c.pedidos) l.push({ t: 'pedido', para, texto });
+  if (c.diligencia) l.push({ t: 'diligencia', texto: c.diligencia }); equipe('inteligencia', c.inteligencia); l.push({ t: 'etapa', n: 4 }); let dia = 1, guarda = false;
+  const entraGuarda = () => { if (guarda) return; guarda = true; l.push({ t: 'etapa', n: 5 }); equipe('guarda', c.guarda); l.push({ t: 'gente', n: c.gente }, { t: 'ia', texto: G.todos }); };
+  c.pedidos.forEach(([para, , texto, d, hora], i) => {
+    if (d > dia && i) entraGuarda();
+    if (c.atraso === para) { quando(d, hora.replace(/^\d+/, h => String(Math.max(8, h - 2)).padStart(2, '0'))); l.push({ t: 'atraso', para }); }
+    quando(d, hora); l.push({ t: 'resposta', para, texto }); if (c.vira === i) l.push({ t: 'virada', texto: c.virada }); dia = d;
+  });
+  entraGuarda(); quando(c.dia, '18:00'); l.push({ t: 'ia', texto: c.fim }, { t: 'pergunta', qual: 'acabou' }, { t: 'etapa', n: 6 }, { t: 'ronda', texto: c.ronda }, { t: 'fim', dia: c.dia, equipes: EQUIPES.length, pedidos: c.pedidos.length, gente: c.gente });
+  return l;
+}
+
+export function roteiroNegocio(id, numero = `DEMO-${1000 + Math.floor(Math.random() * 9000)}`) {
+  const c = negocioDe(id), l = [], quando = (dia, hora) => l.push({ t: 'quando', dia, hora }), etapa = n => l.push({ t: 'etapa', n }), equipe = (qual, texto) => l.push({ t: 'equipe', qual, texto });
+  quando(1, '09:10'); l.push({ t: 'ia', texto: c.entende }, { t: 'ocorrencia', numero, titulo: c.titulo, hora: '09:10' }); etapa(1); l.push({ t: 'caem', pecas: c.pecas.map(([q]) => q), texto: c.parou }); equipe('plantao', N.comum.plantao);
+  l.push({ t: 'pergunta', qual: 'emprestar' }); etapa(2); l.push({ t: 'limpo' }); for (const [qual, texto] of c.pecas) l.push({ t: 'empresta', qual, texto });
+  quando(1, c.volta); etapa(3); l.push({ t: 'ia', texto: N.comum.combate }); etapa(4); equipe('detetive', c.detetive); equipe('pericia', c.pericia); l.push({ t: 'provas' }); equipe('cartorio', N.comum.cartorio);
+  l.push({ t: 'pergunta', qual: 'mandar', pedidos: c.pedidos.map(([para, texto]) => ({ para, texto })) });
+  for (const [para, texto] of c.pedidos) l.push({ t: 'pedido', para, texto }); if (c.diligencia) l.push({ t: 'diligencia', texto: c.diligencia }); equipe('inteligencia', c.inteligencia); let guarda = false;
+  c.pedidos.forEach(([para, , texto, d, hora], i) => { if (i && !guarda) { guarda = true; etapa(5); equipe('guarda', c.guarda); l.push({ t: 'gente', n: c.gente }, { t: 'ia', texto: S.comum.todos }); } quando(d, hora); l.push({ t: 'resposta', para, texto }); if (c.vira === i) l.push({ t: 'virada', texto: c.virada }); });
+  quando(c.dia, c.hora); l.push({ t: 'pergunta', qual: 'devolver' }); etapa(6); for (const [qual] of c.pecas) l.push({ t: 'volta', qual }); l.push({ t: 'recolhe' }, { t: 'ia', texto: c.fim }, { t: 'ronda', texto: c.ronda }, { t: 'fim', negocio: true, minutos: c.minutos, pecas: c.pecas.length, dia: c.dia, gente: c.gente });
+  return l;
+}
+export const leitura = (texto = '', porLetra = 42) => Math.min(6500, Math.max(1100, 500 + texto.length * porLetra));
+const DEPOIS = { quando: 500, etapa: 0, ocorrencia: 1900, pedido: 1500, gente: 1500, provas: 300, atraso: 2300, caem: 2600, limpo: 2600, empresta: 2000, volta: 350, recolhe: 2600 };
+
+export function andar({ passos, aoPasso, ritmo = 1, porLetra = 42 }) {
+  const fim = new AbortController(), sinal = fim.signal; let parado = null, soltar = null, pular = null;
+  const espera = async ms => { if (ms > 0 && ritmo > 0 && !sinal.aborted) await new Promise(ok => { const t = setTimeout(ok, ms * ritmo); pular = () => { clearTimeout(t); ok(); }; }); pular = null; while (parado && !sinal.aborted) await parado; };
+  const pronto = (async () => {
+    for (const p of passos) {
+      while (parado && !sinal.aborted) await parado; if (sinal.aborted) return false;
+      await aoPasso(p, sinal); if (sinal.aborted) return false;
+      if (p.t !== 'pergunta' && p.t !== 'fim') await espera(DEPOIS[p.t] ?? leitura(p.texto, porLetra) + (p.t === 'virada' ? 1800 : 0)); if (sinal.aborted) return false;
+    }
+    return true;
+  })();
+  return {
+    pronto, sinal,
+    pausar() { parado ??= new Promise(ok => { soltar = ok; }); pular?.(); },
+    continuar() { const s = soltar; parado = soltar = null; s?.(); },
+    adiantar() { if (!parado) pular?.(); },
+    parar() { fim.abort(); this.continuar(); pular?.(); },
+    get pausado() { return !!parado; }
+  };
+}

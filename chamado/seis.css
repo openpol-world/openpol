@@ -1,0 +1,8 @@
+/* OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md */
+/* The still image weighs 180 KB and only serves those without the program or the graphics card: everyone else skips the download. */
+@media (scripting: enabled) {
+  .op-seis:is(.viva, :not(.parada))::before { background-image: none; }
+  .op-seis:not(.viva, .parada) a::after { background: linear-gradient(160deg, #1a2f6e, #0a1433); } .op-seis:not(.viva, .parada) .ia a::after { background: linear-gradient(135deg, #f0da8d, #c59f49); }
+}
+.op-seis:not(.viva) a.acesa::after { background: linear-gradient(135deg, #f0da8d, #c59f49); }
+html, body { overflow-x: clip; }

@@ -1,0 +1,30 @@
+name: Something is wrong
+description: It broke, it confused you, or it sounds finished and is not.
+labels: ["erro", "status/triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in any language.
+
+        Do not tell a real case here: we delete it.
+
+        If the flaw could hurt someone, use the private form in SECURITY.md instead.
+  - type: input
+    id: onde
+    attributes:
+      label: Where?
+      description: The address of the page or the name of the file.
+    validations:
+      required: true
+  - type: textarea
+    id: oque
+    attributes:
+      label: What happened, and what should have happened?
+      description: A picture of the screen helps. Hide anyone's data.
+    validations:
+      required: true
+  - type: input
+    id: aparelho
+    attributes:
+      label: Device and browser

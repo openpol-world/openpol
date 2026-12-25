@@ -1,0 +1,30 @@
+/* OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md */
+/* The Web with many cases. The pieces come from openpol.css; here only what is specific to this screen. */
+.te-mapa .op-ceu { height: clamp(31rem, 100vh - 22rem, 44rem); }
+.te-mapa .op-ceu canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.te-no { position: absolute; translate: -50% -50%; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.te-no:hover { box-shadow: inset 0 0 0 1px var(--borda); } .te-no[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--luz); }
+.te-nome { position: absolute; translate: -50% 0; padding: .05rem .4rem; border-radius: 4px; background: rgb(4 7 15 / .78); color: var(--suave); font-size: 1rem; line-height: 1.2; white-space: nowrap; pointer-events: none; }
+.te-nome.viva { color: var(--luz); font-weight: 600; } .te-nome.apagada { opacity: 0; } .te-nome.caso { max-width: 13rem; white-space: normal; text-align: center; color: var(--texto); z-index: 2; }
+.te-grupo { position: absolute; translate: -50% -100%; color: var(--texto); font-size: 1.3rem; font-weight: 700; line-height: 1.1; text-align: center; white-space: nowrap; pointer-events: none; text-shadow: 0 0 .5rem var(--noite), 0 0 .2rem var(--noite); transition: opacity .3s; } .te-grupo.apagada { opacity: .55; }
+.te-tempo { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; align-items: center; gap: .3rem 1.2rem; } .te-tempo > * { margin: 0 !important; }
+.te-tempo label { font-weight: 700; font-variant-numeric: tabular-nums; } .te-tempo output { color: var(--suave); }
+.te-tempo input { width: 100%; height: 2.75rem; accent-color: var(--luz); cursor: pointer; }
+.te-novo { grid-column: 1 / -1; min-height: 3.2em; } .te-novo:empty { display: none; } .te-novo b { font-weight: 700; } .te-novo em { font-style: normal; color: var(--luz); font-weight: 600; }
+.te-conclusoes { list-style: none; display: grid; gap: .6rem; } .te-conclusoes button { display: grid; gap: .25rem; width: 100%; padding: .9rem 1rem; border: 1px solid var(--bloco-linha); border-radius: 13px; background: var(--bloco-dentro); color: var(--texto); font: 600 1.125rem/1.35 var(--letra); text-align: start; cursor: pointer; } .te-conclusoes button:hover { border-color: var(--luz); } .te-conclusoes [data-estado=derrubada] { color: var(--suave); }
+.te-ficha h3 + .op-lista, .te-ficha h3 + ul, .te-ficha h3 + p { margin-top: .5rem; } .te-ficha .op-lista > li { display: block; } .te-ficha .op-lista b { display: block; } .te-volta { display: none; } .te-ficha .op-lista small { display: block; color: var(--suave); font-size: 1rem; line-height: 1.4; }
+.te-ficha .op-lista button { padding: .2rem 0; min-height: 2.75rem; border: 0; background: none; color: var(--texto); font: 600 1.0625rem/1.3 var(--letra); text-align: start; text-decoration: underline; text-decoration-color: var(--linha); text-underline-offset: .3em; cursor: pointer; } .te-ficha .op-lista button:hover { text-decoration-color: var(--luz); }
+.te-pontos { padding-inline-start: 1.1rem; } .te-pontos li { margin-top: .35rem; }
+body:has(.te-pagina) { --largura: 90rem; } .te-topo .op-botao, .te-ficha .op-botao { border-radius: 11px; } .te-casos summary { display: flex; align-items: center; min-height: 2.75rem; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--luz); text-underline-offset: .3em; } .te-topo { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1rem 2rem; } .te-topo p { margin-top: .5rem; }
+.te-mesa { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: var(--bloco-vao); align-items: start; } .te-coluna { display: grid; gap: var(--bloco-vao); min-width: 0; } .te-mapa { padding: .5rem; } .te-mapa .op-ceu { margin: 0; } .te-legenda { padding-block: .8rem; }
+.te-ficha { padding: 1.1rem; border: 1px solid var(--bloco-linha); border-radius: var(--bloco-raio); background: var(--bloco); outline: 0; } .te-pilha { display: grid; gap: .75rem; } .te-pilha > * { margin: 0 !important; } .te-ficha h2 { font-size: 1.45rem; line-height: 1.2; } .te-ficha h3 { font-size: 1.1rem; }
+.te-baixo { display: grid; gap: 2.4rem; margin-top: var(--bloco-vao); } .te-baixo h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); } .te-baixo .op-botoes { margin-top: 1rem; } .te-grade { columns: 2 26rem; column-gap: var(--bloco-vao); margin-top: 1.1rem; } .te-grade > .bl { break-inside: avoid; margin-bottom: var(--bloco-vao); }
+.te-pergunta .op-aviso { margin-top: 1.2rem; } .te-pergunta .op-aviso p + p { margin-top: .5rem; }
+.te-lista h4 { margin: 1rem 0 .3rem; font-size: 1.0625rem; }
+@media (min-width: 1081px) { .te-ficha { max-height: calc(100vh - 2rem); overflow: auto; position: sticky; top: 1rem; } }
+@media (max-width: 800px) {
+  .te-mapa .op-ceu { height: 47rem; } .te-tempo { grid-template-columns: auto minmax(0, 1fr); column-gap: .6rem; } .te-tempo label { word-break: keep-all; } .te-tempo input { grid-column: 1 / -1; grid-row: 2; } .te-tempo output { text-align: end; }
+  .te-volta { display: inline-grid; margin-top: 1.5rem; } .te-nome { font-size: .95rem; } .te-grupo { font-size: 1.1rem; } .te-topo { grid-template-columns: minmax(0, 1fr); } .te-topo .op-botao { justify-self: start; }
+}
+
+@media (max-width: 1080px) { .te-mesa { grid-template-columns: minmax(0, 1fr); } }

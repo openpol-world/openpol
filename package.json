@@ -1,0 +1,1 @@
+{ "name": "openpol", "private": true, "type": "module", "scripts": { "start": "node servir.mjs", "test": "node --test" } }

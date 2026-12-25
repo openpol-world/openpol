@@ -1,0 +1,8 @@
+/* OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md */
+/* The Council: layout only. Colors and pieces come from the common design. */
+.cs-passos:empty { display: none; } .cs-passos > li > * + * { margin-top: .35rem; } .cs-passos blockquote { max-width: 46ch; }
+.cs-saiu:empty { display: none; } .cs-saiu > * + * { margin-top: .9rem; }
+.cs-diario :is(th, td) { text-align: start; } .cs-diario th { white-space: nowrap; }
+.op-atalhos[style*='--n:6'] a { padding-inline: .4rem; }
+@media (max-width: 860px) { .op-atalhos[style*='--n:6'] { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; } .op-atalhos[style*='--n:6'] a { min-height: 5.8rem; font-size: 1rem; overflow-wrap: normal; } }
+.op-tabela .destaque { white-space: nowrap; } .op-tabela:not(.empilha) tbody th { overflow-wrap: anywhere; }

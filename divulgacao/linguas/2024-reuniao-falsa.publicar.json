@@ -1,0 +1,86 @@
+{
+  "es": {
+    "publicar": "Hong Kong, 2024. Una persona entró en una reunión por video con el director financiero y sus colegas. Todos eran falsos: la IA copió voces y rostros. Fueron más de 25 millones de dólares, en 15 transferencias.\n\nCómo protegerte: antes de pagar, cuelga y llama a un número que ya tenías.\n\nNadie debería estar solo en un momento así. Si atacan a uno, nos atacan a todos.",
+    "comIA": "Las escenas de este video se hicieron con IA. Las personas que aparecen no existen.",
+    "convite": "Conoce el proyecto y ayuda a construirlo: {endereco}",
+    "cuidado": "Proyecto en construcción. Todavía no atendemos casos. Si estás en peligro, llama al número de emergencia de tu país.",
+    "marcas": "#OpenPOL #InteligenciaArtificial"
+  },
+  "fr": {
+    "publicar": "Hong Kong, 2024. Une personne a rejoint une réunion vidéo avec le directeur financier et des collègues. Aucun n’était réel : l’IA avait copié voix et visages. Plus de 25 millions de dollars américains ont été perdus, en 15 virements.\n\nPour vous protéger : avant de payer, raccrochez et rappelez un numéro que vous aviez déjà.\n\nPersonne ne devrait être seul dans un moment pareil. Qui s’attaque à l’un s’attaque à tous.",
+    "comIA": "Les scènes de cette vidéo ont été faites avec l’IA. Les personnes qu’on y voit n’existent pas.",
+    "convite": "Découvrez le projet et aidez à le construire : {endereco}",
+    "cuidado": "Projet en construction. Nous ne prenons pas encore de cas. Si vous êtes en danger, appelez le numéro d’urgence de votre pays.",
+    "marcas": "#OpenPOL #IntelligenceArtificielle"
+  },
+  "de": {
+    "publicar": "Hongkong, 2024. Eine Person ging in eine Videokonferenz mit dem Finanzchef und dem Team. Alle waren gefälscht: KI hatte Stimmen und Gesichter kopiert. Mehr als 25 Millionen US-Dollar gingen verloren, in 15 Überweisungen.\n\nSo schützt du dich: Bevor du zahlst, leg auf und ruf eine Nummer an, die du schon hattest.\n\nIn so einem Moment sollte niemand allein sein. Wer einen angreift, greift uns alle an.",
+    "comIA": "Die Szenen in diesem Video sind mit KI gemacht. Die Menschen darin gibt es nicht.",
+    "convite": "Schau dir das Projekt an und bau mit: {endereco}",
+    "cuidado": "Projekt im Aufbau. Wir nehmen noch keine Fälle an. Wenn du in Gefahr bist, ruf den Notruf deines Landes an.",
+    "marcas": "#OpenPOL #KünstlicheIntelligenz"
+  },
+  "ru": {
+    "publicar": "Гонконг, 2024. Человек подключился к видеовстрече с финансовым директором и коллегами. Все они были подделкой: ИИ скопировал голоса и лица. Потеряно больше 25 миллионов долларов США за 15 переводов.\n\nКак защититься: перед оплатой положите трубку и перезвоните по номеру, который у вас уже был.\n\nНикто не должен оставаться один в такой момент. Кто напал на одного, тот напал на всех.",
+    "comIA": "Сцены в этом видео созданы ИИ. Людей, которых вы видите, не существует.",
+    "convite": "Узнайте о проекте и помогите его построить: {endereco}",
+    "cuidado": "Проект ещё строится. Обращения мы пока не принимаем. Если вы в опасности, звоните в экстренную службу своей страны.",
+    "marcas": "#OpenPOL #ИскусственныйИнтеллект"
+  },
+  "zh": {
+    "publicar": "香港，2024年。有一位员工参加了视频会议，里面有财务总监和同事。他们全是假的：声音和脸都是AI复制的。超过2500万美元，分15次转了出去。\n\n怎样保护自己：付款之前，先挂断，再拨打你早就有的号码。\n\n这种时候，谁都不该独自面对。伤一人，就是伤众人。",
+    "comIA": "这个视频的画面由AI生成。里面的人并不存在。",
+    "convite": "来了解这个项目，一起把它造出来：{endereco}",
+    "cuidado": "项目还在建设中。我们现在还不能处理案子。如果你有危险，请拨打当地的紧急电话。",
+    "marcas": "#OpenPOL #人工智能"
+  },
+  "ja": {
+    "publicar": "香港、2024年。ある社員が、ビデオ会議に入りました。財務責任者と同僚もいました。全員、にせものでした。声も顔も、AIがまねたものでした。2500万米ドル以上が、15回に分けて送金されました。\n\n身を守るには：払う前に、一度通話を切る。前から知っている番号に、かけ直す。\n\nそんなとき、誰も一人きりにしてはいけません。一人への攻撃は、みんなへの攻撃。",
+    "comIA": "この動画の場面は、AIで作りました。出てくる人は、実在しません。",
+    "convite": "プロジェクトを見て、一緒に作ってください：{endereco}",
+    "cuidado": "作っている途中のプロジェクトです。まだ相談は受け付けていません。身の危険があるときは、今いる国の緊急番号に電話してください。",
+    "marcas": "#OpenPOL #人工知能"
+  },
+  "hi": {
+    "publicar": "हांगकांग, 2024। एक व्यक्ति वीडियो मीटिंग में शामिल हुआ। वहाँ वित्त प्रमुख और साथी कर्मचारी थे। वे सब नकली थे: AI ने आवाज़ों और चेहरों की नकल की थी। 25 मिलियन से ज़्यादा अमेरिकी डॉलर चले गए, 15 ट्रांसफ़र में।\n\nखुद को कैसे बचाएँ: पैसे देने से पहले फ़ोन काटिए, और उस नंबर पर कॉल कीजिए जो आपके पास पहले से था।\n\nऐसे वक्त में किसी को अकेला नहीं होना चाहिए। एक पर हमला, हम सब पर हमला।",
+    "comIA": "इस वीडियो के दृश्य AI से बनाए गए हैं। इसमें दिखने वाले लोग असल में नहीं हैं।",
+    "convite": "प्रोजेक्ट को जानिए और इसे बनाने में साथ दीजिए: {endereco}",
+    "cuidado": "प्रोजेक्ट अभी बन रहा है। हमने अभी केस लेना शुरू नहीं किया है। अगर आप खतरे में हैं, तो अपने देश के इमरजेंसी नंबर पर कॉल कीजिए।",
+    "marcas": "#OpenPOL #ArtificialIntelligence"
+  },
+  "bn": {
+    "publicar": "হংকং, 2024। একজন একটা ভিডিও মিটিংয়ে ঢুকলেন। সেখানে ছিলেন অর্থ বিভাগের প্রধান আর সহকর্মীরা। তাঁরা সবাই নকল: এআই গলা আর মুখ নকল করেছিল। 25 মিলিয়নের বেশি মার্কিন ডলার চলে গেল, 15টি ট্রান্সফারে।\n\nনিজেকে কীভাবে বাঁচাবেন: টাকা দেওয়ার আগে ফোন কেটে দিন। তারপর যে নম্বর আগে থেকেই আপনার কাছে ছিল, সেটায় ফোন করুন।\n\nএমন সময়ে কারও একা থাকা উচিত নয়। একজনের ওপর হামলা মানেই সবার ওপর হামলা।",
+    "comIA": "এই ভিডিওর দৃশ্যগুলো এআই দিয়ে বানানো। এতে যাঁদের দেখা যায়, তাঁরা বাস্তবে নেই।",
+    "convite": "প্রজেক্টটা দেখুন, আর বানাতে সাহায্য করুন: {endereco}",
+    "cuidado": "প্রজেক্টটা এখনো তৈরি হচ্ছে। আমরা এখনো কেস নিই না। বিপদে থাকলে আপনার দেশের জরুরি নম্বরে ফোন করুন।",
+    "marcas": "#OpenPOL #ArtificialIntelligence"
+  },
+  "ur": {
+    "publicar": "ہانگ کانگ، 2024۔ ایک شخص ویڈیو میٹنگ میں شامل ہوا۔ وہاں مالیاتی سربراہ اور ساتھی تھے۔ وہ سب نقلی تھے: اے آئی نے آوازیں اور چہرے نقل کیے تھے۔ 25 ملین سے زیادہ امریکی ڈالر چلے گئے، 15 ٹرانسفر میں۔\n\nخود کو کیسے بچائیں: پیسے دینے سے پہلے کال کاٹیں، اور اس نمبر پر کال کریں جو آپ کے پاس پہلے سے تھا۔\n\nایسے وقت میں کسی کو اکیلا نہیں ہونا چاہیے۔ ایک پر حملہ، ہم سب پر حملہ۔",
+    "comIA": "اس ویڈیو کے مناظر اے آئی سے بنے ہیں۔ اس میں نظر آنے والے لوگ حقیقت میں نہیں ہیں۔",
+    "convite": "پروجیکٹ دیکھیں اور اسے بنانے میں مدد کریں: {endereco}",
+    "cuidado": "پروجیکٹ ابھی بن رہا ہے۔ ہم ابھی کیس نہیں لیتے۔ اگر آپ خطرے میں ہیں تو اپنے ملک کے ایمرجنسی نمبر پر کال کریں۔",
+    "marcas": "#OpenPOL #ArtificialIntelligence"
+  },
+  "ar": {
+    "publicar": "هونغ كونغ، 2024. انضم شخص إلى اجتماع بالفيديو مع المدير المالي وزملاء العمل. كلهم كانوا مزيفين: أصوات ووجوه قلدها الذكاء الاصطناعي. ضاع أكثر من 25 مليون دولار أمريكي، في 15 تحويلا.\n\nللحماية: قبل الدفع، يجب إنهاء المكالمة، ثم الاتصال برقم كان لديك من قبل.\n\nلا ينبغي لأحد أن يكون وحده في لحظة كهذه. من هاجم واحدا هاجم الجميع.",
+    "comIA": "مشاهد هذا الفيديو من صنع الذكاء الاصطناعي. لا وجود للأشخاص الظاهرين فيه.",
+    "convite": "للتعرف على المشروع والمساعدة في بنائه: {endereco}",
+    "cuidado": "المشروع قيد البناء. لا نستقبل القضايا بعد. عند الخطر، يجب الاتصال برقم الطوارئ في بلدك.",
+    "marcas": "#OpenPOL #الذكاء_الاصطناعي"
+  },
+  "id": {
+    "publicar": "Hong Kong, 2024. Seseorang masuk ke rapat video bersama direktur keuangan dan rekan-rekan kerja. Mereka semua palsu: suara dan wajah ditiru AI. Lebih dari 25 juta dolar AS hilang, dalam 15 kali transfer.\n\nCara melindungi diri: sebelum bayar, tutup telepon, lalu hubungi nomor yang sudah lama kamu punya.\n\nTak seorang pun seharusnya sendirian di saat seperti itu. Satu diserang, kita semua diserang.",
+    "comIA": "Adegan dalam video ini dibuat dengan AI. Orang-orang di dalamnya tidak benar-benar ada.",
+    "convite": "Kenali proyeknya dan bantu membangunnya: {endereco}",
+    "cuidado": "Proyek ini masih dibangun. Kami belum bisa menangani kasus. Kalau kamu dalam bahaya, telepon nomor darurat di negaramu.",
+    "marcas": "#OpenPOL #KecerdasanBuatan"
+  },
+  "sw": {
+    "publicar": "Hong Kong, 2024. Mtu mmoja aliingia kwenye mkutano wa video na mkuu wa fedha na wafanyakazi wenzake. Wote walikuwa bandia: AI iliiga sauti na nyuso. Zaidi ya dola milioni 25 za Marekani zilipotea, kwa miamala 15.\n\nJinsi ya kujilinda: kabla ya kulipa, kata simu, kisha piga namba uliyokuwa nayo tangu zamani.\n\nHakuna mtu anayepaswa kuwa peke yake wakati kama huo. Akishambuliwa mmoja, tumeshambuliwa sote.",
+    "comIA": "Picha za video hii zimetengenezwa na AI. Watu wanaoonekana ndani yake si watu wa kweli.",
+    "convite": "Ujue mradi huu na usaidie kuujenga: {endereco}",
+    "cuidado": "Mradi bado unajengwa. Bado hatupokei kesi. Ukiwa hatarini, piga namba ya dharura ya nchi yako.",
+    "marcas": "#OpenPOL #AkiliMnemba"
+  }
+}

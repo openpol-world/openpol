@@ -1,0 +1,24 @@
+/* OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md */
+/* The guided path and one-tap requests. Color and font come from design/openpol.css; the rest from porta/comum.css and porta/porta.css. */
+.ag-passo { max-width: 46rem; margin-inline: auto; width: 100%; box-sizing: border-box; } .ag-passo > * + * { margin-top: 1rem; } .ag-passo h1 { font-size: clamp(1.75rem, 6.2vw, 2.6rem); line-height: 1.12; text-wrap: balance; overflow-wrap: break-word; } .ag-passo > p { font-size: 1.15rem; line-height: 1.45; } .ag-passo > .op-nota { font-size: 1rem; }
+/* The contacts at the top must always be there: small, but with a full tap target. */
+.ag-topo { width: 100%; max-width: 46rem; margin: .9rem auto; } .ag-topo-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .4rem; }
+.ag-contato { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 0 .5rem; min-height: 2.75rem; box-sizing: border-box; padding: .25rem .6rem; border: 1px solid var(--borda); border-radius: 8px; color: var(--texto); text-decoration: none; line-height: 1.15; font-size: .9375rem; } .ag-contato b { color: var(--luz); font-size: 1.0625rem; white-space: nowrap; } .ag-contato:hover { border-color: var(--luz); }
+.ag-topo summary { min-height: 2.75rem; }
+.ag-frases { font-size: 1.15rem; line-height: 1.45; } .ag-regra.ag-regra { padding: .9rem 1rem; border: 2px solid var(--luz); border-radius: 10px; font-size: 1.25rem; font-weight: 700; line-height: 1.35; }
+.op-bloco h2.ag-olho { font-size: 1.15rem; } .ag-lista { display: grid; gap: .5rem; border: 0; padding: 0; margin-inline: 0; margin-bottom: 0; min-width: 0; } .ag-lista .op-marcar { margin: 0; }
+.ag-lugares { grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.4rem), 1fr)); gap: .6rem; } .ag-lugares button { padding: .7rem .75rem; min-width: 0; }
+.ag-papel { padding: 1rem; border-radius: 12px; background: var(--pelicula); } .ag-papel .sc-papel { line-height: 1.5; } .ag-onde { font-weight: 600; } .ag-saber { padding: 1rem; border: 1px solid var(--linha); border-radius: 12px; } .ag-saber ul { margin-top: .5rem; }
+.op-bloco .sc-dizer { padding: .9rem 1rem; border-inline-start: 4px solid var(--luz); background: var(--pelicula); } .sc-dizer p { margin-top: .3rem; font-size: 1.2rem; line-height: 1.4; }
+.ag-sei { padding: .8rem 1rem; border-radius: 10px; background: var(--pelicula); } .ag-sei ul { list-style: none; padding: 0; margin: .4rem 0 0; display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; } .ag-sei li { overflow-wrap: anywhere; }
+.ag-pedidos { display: grid; gap: .9rem; max-width: 46rem; margin: 1rem auto; } .ag-pedido > summary { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; min-height: 2.75rem; cursor: pointer; list-style: none; } .ag-pedido > summary::-webkit-details-marker { display: none; } .ag-pedido > summary h2 { font-size: 1.45rem; margin: 0; } .ag-pedido > summary:focus-visible { outline: 3px solid var(--luz); outline-offset: 4px; border-radius: 6px; }
+.ag-pedido[open] { border-color: var(--luz); } .ag-num { display: grid; place-items: center; width: 2.1rem; height: 2.4rem; clip-path: var(--hex); background: var(--dentro); color: var(--texto); font-weight: 700; } .ag-pedido[open] .ag-num { background: var(--ouro); color: var(--sobre-ouro); }
+.ag-pedido .cheio, .ag-passo > .op-botoes > .cheio { min-height: 3.5rem; font-size: 1.15rem; } .ag-pedido > .op-botoes > * { flex: 1 1 100%; } .ag-outros { display: flex; flex-wrap: wrap; gap: .6rem; } .ag-outros > * { flex: 1 1 9rem; } .op-bloco .ag-dito { margin-top: .6rem; color: var(--luz); font-weight: 600; } .ag-dito:empty { display: none; }
+.ag-pais { max-width: 46rem; margin: 0 auto 1rem; } .ag-pedidos ~ .op-bloco { max-width: 46rem; margin-inline: auto; box-sizing: border-box; }
+.ag-casa { list-style: none; padding: 0; display: grid; gap: .8rem; } .ag-vai { display: grid; grid-template-columns: minmax(5.5rem, max-content) minmax(0, 1fr); gap: .35rem .9rem; margin: .9rem 0 0; } .ag-vai dt { font-weight: 700; } .ag-vai dd { margin: 0; }
+.ag-passo .op-botoes { flex-wrap: wrap; } .ag-passo .op-botao { white-space: normal; }
+.sc-urgentes:has(+ .ag-passo) { max-width: 46rem; margin: .9rem auto; }
+.ag-contato b, .ag-contato span { min-width: 0; overflow-wrap: anywhere; } .ag-contato > b:only-child { white-space: normal; }
+.op-exemplo:has(+ .op-bloco.ag-passo), .op-exemplo:has(+ .ag-topo) { margin-bottom: .9rem; }
+/* What the adult does first, in a single list */
+.ag-primeiro.ag-primeiro { margin-top: .8rem; gap: .9rem; } .ag-primeiro p { margin-top: .15rem; line-height: 1.45; } .ag-primeiro .ag-dito { margin-top: .4rem; padding: .6rem .8rem; border-inline-start: 4px solid var(--luz); background: var(--pelicula); font-size: 1.15rem; } .ag-dito small { font-size: 1rem; }

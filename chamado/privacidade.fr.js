@@ -1,0 +1,24 @@
+// The Privacy page, in Arabic. Each sentence says only what the code does.
+export default {
+  lang: 'fr', titulo: 'Confidentialité', descricao: 'Ce qui reste chez vous, ce qui passe par d’autres entreprises et ce qui est public.',
+  h: 'Confidentialité', p: 'Nous n’avons pas besoin de savoir qui vous êtes.',
+  escreve: { h: 'Ce que vous écrivez', p: 'Cela reste sur votre appareil. Cela n’en sort que si vous le copiez, le téléchargez ou l’envoyez. Si vous effacez les données du navigateur, cela disparaît.' },
+  contar: { h: 'Ce que nous comptons', p: 'La page, le pays, la langue, le type d’appareil, le site d’où vous venez et les boutons touchés. Nous gardons seulement les totaux. Pas de cookie, et nous ne gardons pas votre adresse internet.', nao: 'Les pages du SOS, du Commissariat d’OpenPOL et de la protection de l’enfant n’envoient rien. Si votre navigateur demande qu’on ne vous suive pas, votre visite n’est pas comptée.' },
+  outras: {
+    h: 'Ce qui passe par d’autres entreprises',
+    site: 'Le site est hébergé par GitHub, qui enregistre et garde l’adresse internet des personnes qui le visitent, pour des raisons de sécurité.',
+    contagem: 'Le comptage passe par Cloudflare. Cette entreprise voit votre adresse internet pour recevoir le message, et nous ne la gardons pas.',
+    voz: 'Si vous parlez au lieu d’écrire, votre voix peut passer par l’entreprise qui fait votre navigateur.',
+    clipe: 'Le clip du film vient de YouTube, et seulement après que vous l’avez touché.',
+    outra: 'Choisir une autre cryptomonnaie ouvre un cadre de NOWPayments, en anglais. Ce service saura que vous avez visité cette page. Le don passe d’abord par le compte d’OpenPOL chez NOWPayments. Ce que vous pouvez vérifier dans le registre public, c’est son arrivée dans le coffre.'
+  },
+  publico: { h: 'Ce qui est public', lista: ['Un don au coffre reste pour toujours dans le registre public du bitcoin. Votre nom n’y apparaît pas, mais le portefeuille d’où il vient, oui.', 'Ce que vous écrivez sur GitHub, comme une mission ou une idée, tout le monde peut le voir.'] },
+  comIA: {
+    escreve: 'Cela reste sur votre appareil. Cela n’en sort que si vous le copiez, le téléchargez, l’envoyez ou si vous parlez avec notre IA. Si vous effacez les données du navigateur, cela disparaît.',
+    pais: 'Si l’horloge et la langue de votre appareil ne suffisent pas pour connaître votre pays, notre serveur voit de quel pays vient la requête, pour afficher les bons numéros de téléphone. Nous ne gardons pas cette information.',
+    ia: { h: 'Notre IA', lista: ['Les numéros d’urgence et la page de protection de l’enfant n’envoient rien de ce que vous écrivez ou touchez.', 'Le Commissariat d’OpenPOL envoie à l’IA seulement ce que vous lui dites, avec le pays et la langue, quand vous envoyez un message ou parlez. C’est réservé aux personnes de 18 ans ou plus. Si vous êtes plus jeune, la page de protection de l’enfant se trouve dans le SOS.'], neocop: 'Neo (NeoCOP) est réservé aux personnes de 18 ans ou plus. OpenPOL est en train de naître et ne prend pas encore de vrais cas.\nNeoCOP n’écoute que lorsque le micro est allumé. Si vous parlez, votre voix peut passer par l’entreprise qui fait votre navigateur, qui la transforme en texte. Ne donnez ni nom, ni numéro de pièce d’identité, ni mot de passe.\nCe que vous dites à NeoCOP ne sort de votre appareil que lorsque vous lui écrivez ou lui parlez. Ce que vous lui dites va chez Anthropic, avec la langue, la page et les onglets de ce site qui sont ouverts, et le texte du site que vous sélectionnez. Ce que vous écrivez au Commissariat d’OpenPOL, dans la Cellule de crise ou sur la page Conversation, le chat écrit avec l’IA, ne part pas avec ces informations.\nQuand vous parlez avec NeoCOP, et en direct au Commissariat d’OpenPOL, ElevenLabs transforme la réponse en voix. Cette entreprise reçoit seulement le texte de la réponse, et le garde. Ce texte peut répéter quelque chose que vous avez dit.\nSur votre appareil, la conversation avec NeoCOP reste seulement dans cet onglet du navigateur. Elle s’efface après 30 minutes sans utilisation, ou quand vous entrez au Commissariat d’OpenPOL, ou quand vous touchez « Terminer la conversation ».\nSi vous demandez à quoi sert tout ceci, NeoCOP peut ouvrir un clip de YouTube, qui démarre tout seul. À ce moment-là, YouTube sait que vous êtes ici.' },
+    outras: 'Ce que vous dites à notre IA passe par Cloudflare et va chez Anthropic, qui peut le garder jusqu’à 30 jours, et pendant des années dans certains cas. Elle ne s’en sert pas pour entraîner l’IA.',
+    nao: 'Le Commissariat d’OpenPOL, la page Contacts officiels et la page de protection de l’enfant n’entrent pas dans le comptage. Si votre navigateur demande qu’on ne vous suive pas, votre visite n’est pas comptée.'
+  },
+  muda: { h: 'Si quelque chose change', p: 'Le changement apparaît ici et reste enregistré dans le code, à la vue de tous.' }
+};

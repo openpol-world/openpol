@@ -1,0 +1,11 @@
+// How to recognize the real house, in Spanish. Addresses come from chamado/publicacao.js; never type one by hand here.
+export default {
+  titulo: 'Cómo saber que es la verdadera OpenPOL', descricao: 'La dirección oficial, lo que nunca hacemos y qué hacer si alguien habla en nuestro nombre.', h: 'Cómo saber que es la verdadera OpenPOL', p: 'Alguien puede usar nuestro nombre para engañarte. Compruébalo aquí.',
+  endereco: { h: 'La única dirección oficial', site: 'El sitio', codigo: 'El código', falta: 'Todavía no se ha publicado. El día en que se publique, la dirección aparecerá aquí.', nota: 'Cualquiera puede copiar esta página. Lee la dirección en la parte de arriba del navegador, letra por letra.' },
+  nunca: { h: 'Lo que nunca hacemos', lista: ['Nunca cobramos. Ni por ayudar, ni por recuperar dinero o una cuenta.', 'Nunca te llamamos. Y nunca contactamos a nadie para ofrecer ayuda o pedir dinero.', 'Nunca pedimos contraseñas, códigos ni documentos de identidad.', 'NeoCOP, nuestra IA, nunca llama a nadie, nunca pide dinero y nunca pide contraseñas. Si una voz igual a la suya hace algo de esto, es una estafa.'] },
+  casos: { h: 'Hoy no atendemos casos', p: 'Si alguien dice que lleva tu caso en nombre de OpenPOL, es una estafa.' },
+  doar: { h: 'Donaciones', p: 'Ahora no aceptamos. Si alguien te muestra una dirección para donar en nuestro nombre, es una estafa.', aberto: 'Dona solo desde la página Donar. La dirección que aparece ahí es igual a esta. Compruébala antes de enviar, porque un envío equivocado no se recupera.', liga: ['doar/', 'Abrir la página Donar'] },
+  // Only a profile the community controls goes here: [['Network name', 'https://…']]. Empty means none is official.
+  redes: { h: 'Redes sociales', p: 'No tenemos cuenta en ninguna red social. Si aparece una con nuestro nombre, no es nuestra.', cheia: 'Solo estas son oficiales. Cualquier otra no es nuestra.', lista: [] },
+  golpe: { h: '¿Alguien te habló en nuestro nombre?', lista: ['No pagues y no mandes códigos, contraseñas ni documentos de identidad.', 'Si ya pagaste, llama ahora a tu banco, al número que está en tu tarjeta o en la aplicación del banco.', 'Guarda los mensajes y el número. Sirven como prueba.'], liga: ['contatos/', 'Ver los contactos oficiales'] }
+};

@@ -1,0 +1,35 @@
+name: I want this mission
+description: Choose one mission and say you want it.
+title: "[mission] "
+labels: ["tarefa", "status/triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **One mission is enough to begin.** The list is in TASKS.md. You can write in any language.
+
+        Under attack right now? OpenPOL cannot take cases yet, and everything here is public. Do not tell a real case here, or anyone's data: we delete it.
+  - type: textarea
+    id: plano
+    attributes:
+      label: How will you start?
+      description: One sentence is enough. If you do not use Git, you can deliver the work right here.
+    validations:
+      required: true
+  - type: input
+    id: tempo
+    attributes:
+      label: When do you think it will be ready?
+      description: It is not a promise. It is so that no one waits without knowing.
+  - type: input
+    id: trouxe
+    attributes:
+      label: Did someone bring you? Write their nickname.
+      description: Only if you want to. It is their GitHub account.
+  - type: checkboxes
+    id: pacto
+    attributes:
+      label: The pact
+      options:
+        - label: I attack no one, and nothing I send talks about a real person.
+          required: true

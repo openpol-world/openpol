@@ -1,0 +1,18 @@
+/* OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md */
+/* What NeoCOP's conversation shows besides the turns. The circle, the caption and the field belong to design/pecas/neocop.css */
+/* At the top of the page it does not cover the buttons: it waits for the page to scroll (canto.js) */
+.nc.espera { visibility: hidden; opacity: 0; } .nc { transition: opacity .5s, visibility .5s; }
+/* The end of the page leaves some room, so the circle never covers the last button */
+body:has(> .nc) > :is(.op-rodape, .ch-levar:not(:has(~ .op-rodape))) { padding-bottom: 6.5rem; }
+@media (max-width: 40rem) { body:has(> .nc[data-aberta]) .ct-abre { visibility: hidden; } }
+/* The ceiling of the day is used up: why, the invitation and the way to the contacts */
+.nc[data-le]:has(.nc-teto) .nc-falas { max-height: min(28rem, 100dvh - 12rem); } .nc[data-aberta]:has(.nc-teto) .nc-fala { background: #060b1cfa; } .nc-teto { display: grid; gap: .5rem; font-size: .9375rem; line-height: 1.45; } .nc-teto p { margin: 0; } .nc-teto p a { display: inline-block; padding-block: .6rem; } .nc .nc-falas .nc-teto a.op-botao { width: 100%; }
+/* Danger: he has stopped speaking and asks in writing. The phone numbers stay in view with any answer */
+.nc[data-le]:has(.nc-perigo) .nc-falas { max-height: min(28rem, 100dvh - 12rem); } .nc[data-aberta]:has(.nc-perigo, .nc-fones) .nc-fala { background: #060b1cfa; } .nc-perigo { display: grid; gap: .7rem; font-size: 1.0625rem; line-height: 1.45; color: #f4f1ea; } .nc-perigo p { margin: 0; } .nc-sim-nao { display: flex; flex-wrap: wrap; gap: .5rem; } .nc .nc-falas .nc-sim-nao button.op-botao { flex: 1 1 auto; }
+.nc-fones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; margin-bottom: .5rem; padding: .4rem; border: 2px solid #d9604c; border-radius: 1rem; } .nc .nc-fones a { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .45rem; min-height: 2.75rem; padding: .3rem .6rem; border: 1px solid #c59f49; border-radius: .7rem; color: #f4f1ea; font-size: .8125rem; line-height: 1.2; text-decoration: none; overflow-wrap: break-word; } .nc-fones b { font-size: 1.25rem; color: #f3da86; } .nc .nc-fones a.mais { grid-column: 1 / -1; justify-content: center; } .nc:not([data-aberta]) .nc-fones { display: none; }
+@media (max-width: 30rem) { .nc-fones { grid-template-columns: minmax(0, 1fr); } }
+.nc-fones p { grid-column: 1 / -1; margin: 0; font-size: .875rem; line-height: 1.4; color: #f4f1ea; } .nc .nc-falas .nota a.op-botao.cheio { color: var(--sobre-ouro); }
+/* The microphone question: the two buttons weigh the same */
+.nc-ouvir { margin: 0; font-size: .9375rem; line-height: 1.45; }
+/* After the “No”, the phone numbers stay pinned at the top: the conversation gives way, and on a short screen the whole box scrolls */
+.nc[data-le]:has(.nc-fala > .nc-fones) .nc-falas { max-height: max(5rem, 100dvh - 29.5rem); } .nc[data-aberta]:has(.nc-fala > .nc-fones) .nc-fala { max-height: calc(100dvh - 1.6rem); overflow-y: auto; overscroll-behavior: contain; } .nc[data-aberta]:has(.nc-fala > .nc-fones) .nc-fala > * { flex-shrink: 0; }

@@ -1,0 +1,21 @@
+// Words of the Forge screen, in Swahili
+export const T = {
+  exemplo: 'Mfano tu. AI hii ndiyo kwanza inazaliwa. Hapa unaona itakavyokuwa.',
+  titulo: 'Hapa ndipo AI yetu itakapozaliwa', frase: 'Kutoka modeli iliyo wazi hadi kura ya jamii.',
+  ir: { nasce: 'Kuzaliwa', caminho: 'Tukiwa wengi', exame: 'Mtihani', modulo: 'Dalili' },
+  nasce: 'Jinsi toleo la AI yetu linavyozaliwa', nasceFrase: 'Hatua saba. Chagua moja uitazame kwa utulivu.',
+  exame: 'Mtihani', exameFrase: n => `${n === 1 ? 'Kuna swali 1 lenye' : `Kuna maswali ${n} yenye`} jibu sahihi linalojulikana. AI yoyote inaweza kujibu, na usahihishaji unafanyika wenyewe. Kwa sasa, zilizojibu ni kanuni zilizoandikwa kwa mkono: modeli bado haijawashwa.`, medindo: 'Mtihani unafanyika', nota: 'kati ya 100, imepimwa sasa hivi',
+  antes: (v, n) => `Kanuni za kwanza zilipata alama ${n}. Makosa yaliyoonyeshwa na mtihani yamerekebishwa.`, regra: 'Toleo jipya linaingia tu likiwa bora kwa ujumla na bila kushuka katika eneo lolote la usalama. Baada ya hapo, jamii inapiga kura.', sabia: 'Walioandika maswali ndio walioandika kanuni pia. Kwa hiyo alama hizi ni za kufuatilia maendeleo yetu, si za kusema kwamba sisi ni bora kuliko mtu yeyote.',
+  dura: m => `Mtihani bado ni rahisi. Kwenye kipimo kikubwa zaidi, chenye amri ${m.total} zilizofichwa kwa Kireno, kanuni hizihizi zilitambua ${m.percebidas}. Bado tunahitaji maswali magumu, yaliyoandikwa na watu wa nje.`,
+  medido: 'Imepimwa sasa hivi', area: 'Eneo', colunas: ['Kanuni zetu', 'Inakubali yote', 'Inakataa yote'], total: 'Alama', medidoFrase: 'Safu mbili za mwisho ni za kulinganishia: AI inayosema ndiyo kwa kila kitu, na inayosema hapana kwa kila kitu. Mtihani ukiwa mzuri, zote mbili zinafanya vibaya.', seguranca: 'usalama',
+  errou: n => `Pale ambapo kanuni bado zinakosea: ${n === 1 ? 'swali 1' : `maswali ${n}`}`, respondeu: 'Ilijibu', certo: 'Jibu sahihi lilikuwa', todas: n => n === 1 ? 'Ona swali na jibu lake' : `Ona maswali yote ${n} na majibu yake`, acertou: 'Sahihi', errado: 'Si sahihi',
+  gente: 'Kile ambacho ni watu tu wanaweza kusahihisha', genteFrase: 'Kuongea na mtu mwenye hofu hakuna jibu la moja kwa moja. Maswali haya hayahesabiwi kwenye alama na yanasomwa na watu.',
+  tabela: 'MFANO. Jinsi ulinganisho utakavyoonekana', tabelaFrase: 'Namba hizi ni za kubuni. Hakuna aliyepima lolote kati ya haya bado. Majina na alama za kweli zitaingia tu kutakapokuwa na kipimo ambacho mtu yeyote anaweza kukirudia.',
+  copiado: 'Imenakiliwa.', naoCopiou: 'Kivinjari hakikuruhusu kunakili. Chagua maandishi na uyanakili.',
+  modulo: 'Karatasi ya kutambua shambulio', moduloFrase: 'Kila aina ya shambulio ina karatasi rahisi, yenye dalili na hatua za kwanza. Anayelijua shambulio hilo anaiandika, watu wawili wanaikagua, na hapo ndipo AI inaanza kuitumia.',
+  comecar: 'Anza na mfano', limpar: 'Futa yote', campos: { nome: ['Nini kilitokea', 'Kwa maneno ya aliyepatwa. Mfano: Wameiga duka langu'], resumo: ['Kwa sentensi moja', ''], quem: ['Kwa kawaida nani hushambuliwa', ''] }, quem: { pessoa: 'Mtu', negocio: 'Biashara', grupo: 'Kundi', organizacao: 'Shirika' },
+  sinais: 'Dalili tatu ambazo mtu atazitambua', sinal: n => `Dalili ya ${n}`, passos: 'Hatua tatu za kwanza', passo: n => `Hatua ya ${n}`, porque: n => `Kwa nini hatua ya ${n} inasaidia`, ganchos: 'AI isubiri nini', gancho: 'Kinachoweza kuonekana tena', tipo: 'Aina', tipos: { conta: 'Akaunti', site: 'Tovuti', texto: 'Maandishi', pagamento: 'Malipo', numero: 'Namba', arquivo: 'Faili', metodo: 'Mbinu', prazo: 'Muda wa mwisho' },
+  dado: 'Taarifa rasmi, kama unayo', dadoTexto: 'Taarifa yenyewe', dadoFonte: 'Anwani ya chanzo', dadoDia: 'Siku uliyosoma chanzo',
+  conferente: 'Mkaguzi', faltaGancho: 'Andika angalau kitu kimoja kinachoweza kuonekana tena.', falta: n => n === 1 ? 'Bado kitu 1' : `Bado vitu ${n}`, vale: 'Iko tayari kupitiwa.', valeFrase: 'Watu wawili ambao hawakuchaguana wanasoma yote kabla haijaingia.', aviso: 'Angalia hili', onde: { nome: 'Nini kilitokea', id: 'Jina la faili', texto: 'Maandishi', sinais: 'Dalili', primeirosPassos: 'Hatua', ganchos: 'Cha kusubiri', 'dados 1': 'Taarifa rasmi' },
+  arquivo: 'Faili', copiar: 'Nakili faili', baixar: 'Pakua faili', ver: 'Ona faili', modeloAviso: 'Taarifa rasmi ya mfano huu ni ya kubuni. Ibadilishe au uifute.'
+};

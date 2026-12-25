@@ -1,0 +1,25 @@
+// OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { Nucleo, sortear } from './nucleo.js'; import { CASOS, MEMBROS } from './exemplos.js';
+const novo = () => { const n = new Nucleo({ hoje: () => 'd1' }); structuredClone(CASOS).forEach(c => n.abrir(c)); return n; };
+const base = { caso: 'caso-4812', prova: ['f1'], contraditorio: { resistiu: true } };
+test('o Porteiro recusa o que não existe, inclusive nomes herdados', () => { for (const tipo of ['invadir', 'toString', '__proto__', undefined]) assert.equal(novo().pedir({ ...base, tipo }).liberada, false); });
+test('risco médio só sai assinado', () => { const n = novo(); assert.equal(n.pedir({ ...base, tipo: 'recurso' }).liberada, false); assert.equal(n.pedir({ ...base, tipo: 'recurso', assinada: true }).liberada, true); });
+test('sem fato conferido ou sem Contraditório não sai', () => { const n = novo(); assert.equal(n.pedir({ ...base, tipo: 'recurso', assinada: true, prova: ['f3'] }).liberada, false); assert.equal(n.pedir({ ...base, tipo: 'recurso', assinada: true, contraditorio: { resistiu: false } }).liberada, false); });
+test('risco alto pede sete sorteados e cinco votos', () => { const n = novo(), j = (s, t = 7) => Array.from({ length: t }, (_, i) => ({ membro: 'm' + i, sorteado: true, voto: i < s ? 'sim' : 'não' })); const p = juri => n.pedir({ ...base, tipo: 'dossieColetivo', juri }).liberada; assert.equal(p(j(5)), true); assert.equal(p(j(4)), false); assert.equal(p(j(5, 6)), false); assert.equal(p(Array(7).fill({ membro: 'm', sorteado: true, voto: 'sim' })), false); });
+test('um fato novo acorda só o caso que ele toca', () => { const n = novo(), a = n.fatoNovo({ sinais: [{ tipo: 'pagamento', valor: ' EXEMPLO-0042 ' }], texto: 'reapareceu' }); assert.deepEqual(a.map(c => c.numero), [3120]); assert.equal(n.caso('caso-3120').estado, 'acao'); assert.equal(n.fatoNovo({ sinais: [{ tipo: 'pagamento', valor: 'outro' }], texto: 'x' }).length, 0); });
+test('menor de idade não trabalha em casos, mas pode pedir ajuda', () => { const n = novo(), [s] = MEMBROS; assert.throws(() => n.darForca({ ...s, menor: true }, 'caso-4812'), /não trabalha em casos, mas pode pedir ajuda/); assert.equal(n.parcela(s), 1); assert.equal(n.abrir({ titulo: 'Um pedido de ajuda', menor: true }).estado, 'acao', 'quem pede ajuda é atendido, com qualquer idade'); });
+test('cada pessoa entra em um caso por dia, e também no mais esquecido', () => { const n = novo(), [s, , , aprendiz] = MEMBROS; const { esquecido } = n.darForca(s, 'caso-4812'); assert.equal(esquecido.numero, 3120); assert.throws(() => n.darForca(s, 'caso-4990')); assert.throws(() => n.darForca(aprendiz, 'caso-4990')); });
+test('só quem foi atacado confirma a solução', () => { const n = novo(); assert.throws(() => n.solucionar('caso-4812', 'OpenPOL')); assert.equal(n.solucionar('caso-4812', 'quem foi atacado').estado, 'solucionado'); });
+test('uma pessoa freia: a IA não age sozinha, e o que já protegia continua', () => {
+  const n = novo(), [s] = MEMBROS; n.frear('balanca', 'ensaio'); assert.equal(n.modo, 'seguro'); assert.equal(n.parado, false); assert.throws(() => n.frear('voz', 'de novo'), /já foi puxado/);
+  assert.throws(() => n.darForca(s, 'caso-4812'), /modo seguro/); assert.match(n.pedir({ ...base, tipo: 'orientar' }).falta.join(), /modo seguro/); assert.equal(n.pedir({ ...base, tipo: 'relogioPublico' }).liberada, false);
+  assert.equal(n.pedir({ ...base, tipo: 'contarPrazo' }).liberada, true); assert.equal(n.pedir({ ...base, tipo: 'recurso', assinada: true }).liberada, true); assert.equal(n.pedir({ ...base, tipo: 'orientar', assinada: true }).liberada, true);
+  assert.deepEqual(n.fatoNovo({ sinais: [{ tipo: 'pagamento', valor: 'exemplo-0042' }], texto: 'reapareceu' }).map(c => c.numero), [3120]);
+});
+test('parar de vez ou religar pede três ofícios diferentes', () => {
+  const n = novo(), dois = ['voz', 'voz', 'farol'], tres = ['voz', 'farol', 'rastro']; assert.throws(() => n.parar(dois, 'x'), /três ofícios/); assert.throws(() => n.parar(['voz', 'farol', 'toString'], 'x'), /três ofícios/); n.frear('voz', 'ensaio'); assert.throws(() => n.religar(dois), /três ofícios/);
+  n.parar(tres, 'ensaio'); assert.ok(n.parado); assert.throws(() => n.pedir({ ...base, tipo: 'contarPrazo' }), /freio/); assert.throws(() => n.fatoNovo({ texto: 'x' }), /freio/); assert.throws(() => n.frear('voz', 'x'), /já foi puxado/); n.religar(tres); assert.equal(n.modo, 'livre'); assert.equal(n.pedir({ ...base, tipo: 'orientar' }).liberada, true);
+});
+test('o Diário mostra onde foi mexido', async () => { const n = novo(); await n.diario.anotar({ quem: 'a', oque: 'b' }); assert.equal((await n.diario.conferir()).inteiro, true); const f = n.diario.ler().map(l => ({ ...l })); f[1].oque = 'outra coisa'; assert.deepEqual(await n.diario.conferir(f), { inteiro: false, linha: 2 }); });
+test('o sorteio não repete ninguém', () => { const s = sortear(Array.from({ length: 50 }, (_, i) => i), 7); assert.equal(new Set(s).size, 7); assert.throws(() => sortear([1], 2)); });

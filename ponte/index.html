@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<!-- connect-src and form-action are closed: the Crisis Room cannot send anything. Inline style is only for the emergency page preview. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>OpenPOL: Gabinete de Crise</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../design/openpol.css">
+<link rel="stylesheet" href="../porta/comum.css">
+<link rel="stylesheet" href="ponte.css">
+</head>
+<body class="po-calma">
+<header class="op-topo"><a class="op-marca" href="#inicio">OpenPOL</a><nav id="menu" aria-label="Gabinete de Crise"></nav></header>
+<div id="faixa" class="op-exemplo" hidden></div>
+<main id="tela" class="op-pagina po-estreita"><div class="op-bloco sc-espera"><h1>Atacaram o seu negócio?</h1><p>Isto é uma demonstração. A OpenPOL ainda não atende casos. Com vidas em risco ou em perigo, ligue para a emergência do lugar onde você está. No Brasil, 192 ou 190. Tire da rede os aparelhos atingidos e não apague nada. Ligue para o seu banco. Esta página precisa de JavaScript para o resto.</p></div></main>
+<script type="module" src="app.js"></script>
+<script type="module" src="../chamado/convite.js" data-frente="ponte"></script>
+</body>
+</html>

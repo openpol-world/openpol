@@ -1,0 +1,71 @@
+# Answers right away whoever arrives. It is a robot, and it says so. No AI, no outside service, and it runs none of the visitor's code.
+name: Reception
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  discussion:
+    types: [created]
+  discussion_comment:
+    types: [created]
+  pull_request_target:
+    types: [opened]
+permissions: {}
+concurrency:
+  group: reception-${{ github.event.issue.number || github.event.discussion.number || github.event.pull_request.number }}-${{ github.actor }}
+jobs:
+  answer:
+    # Never answers robots or the people of the house.
+    if: >-
+      github.event.sender.type != 'Bot' &&
+      !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'),
+        (github.event.comment || github.event.issue || github.event.discussion || github.event.pull_request).author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      issues: write
+      pull-requests: write
+      discussions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      EVENT: ${{ github.event_name }}
+      WHO: ${{ github.event.sender.login }}
+      NUMBER: ${{ github.event.issue.number || github.event.discussion.number || github.event.pull_request.number }}
+      DISCUSSION: ${{ github.event.discussion.node_id }}
+      SITE: https://openpol-world.github.io/openpol/
+    steps:
+      - name: Answer once per person in each conversation
+        shell: bash
+        run: |
+          mark="<!-- reception:$WHO -->"
+          case "$EVENT" in
+            discussion*)
+              seen=$(gh api graphql --paginate -f id="$DISCUSSION" -f query='query($id:ID!,$endCursor:String){node(id:$id){... on Discussion{comments(first:100,after:$endCursor){nodes{body} pageInfo{hasNextPage endCursor}}}}}' --jq '.data.node.comments.nodes[].body') ;;
+            *) seen=$(gh api --paginate "repos/$REPO/issues/$NUMBER/comments?per_page=100" --jq '.[].body') ;;
+          esac
+          if grep -qF -- "$mark" <<<"$seen"; then echo "Already greeted."; exit 0; fi
+          if [ "$EVENT" = pull_request_target ]; then
+            en="Your change arrived. The tests run once someone here allows them, and a person will read it."
+            pt="A sua mudança chegou. Os testes rodam depois que alguém da casa liberar, e uma pessoa vai ler."
+          else
+            en="Your message arrived, and a person will read it. If you came for a mission, you can start now: you do not need to wait for us."
+            pt="A sua mensagem chegou, e uma pessoa vai ler. Se veio por uma missão, pode começar agora: não precisa esperar por nós."
+          fi
+          body="$mark
+          Hello, @$WHO, and thank you for coming. $en
+
+          **Under attack right now?** OpenPOL cannot take cases yet, and everything here is public. See the [official contacts]($SITE""contatos/) and please delete any personal data you posted.
+
+          ---
+
+          Olá! $pt
+
+          **Está sendo atacado agora?** A OpenPOL ainda não atende, e tudo aqui é público. Veja os [contatos oficiais]($SITE""pt/contatos/) e apague qualquer dado pessoal que tenha escrito.
+
+          <sub>This is an automatic answer. Write in any language. · Esta é uma resposta automática. Escreva na sua língua.</sub>"
+          case "$EVENT" in
+            discussion*) gh api graphql -f id="$DISCUSSION" -f body="$body" -f query='mutation($id:ID!,$body:String!){addDiscussionComment(input:{discussionId:$id,body:$body}){comment{url}}}' --jq '.data.addDiscussionComment.comment.url' ;;
+            *) gh api "repos/$REPO/issues/$NUMBER/comments" -f body="$body" --jq .html_url ;;
+          esac

@@ -1,0 +1,26 @@
+/* OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md */
+/* The four doors: the names at the top, and a single sheet with every line in sight. The same piece appears open on the main page. */
+.ch-nomes { display: none; }
+#menu.ch-folha { flex: none; } #menu.ch-folha:not(:popover-open) { display: none; }
+#menu.ch-folha:popover-open { position: fixed; inset: var(--alto, 0) 0 auto; display: block; width: 100%; max-height: calc(100dvh - var(--alto, 0px)); margin: 0; padding: .55rem var(--beira) 1.2rem; overflow: auto; border-bottom: 1px solid var(--linha); background: var(--fundo); box-shadow: 0 2rem 4rem rgb(0 0 0 / .6); }
+#menu.ch-folha::backdrop { top: var(--alto, 0); background: rgb(4 7 15 / .6); } #menu.ch-folha[style*='--alto'] { padding-top: .8rem; } #menu.ch-folha[style*='--alto'] > .ch-menu:not(:focus-visible) { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); } /* the button at the top, in view, already closes; on the keyboard, this one appears when it receives focus */
+#menu.ch-folha .op-bloco { animation: none; opacity: 1; translate: none; } /* in the menu, everything appears at once */
+/* The column of the name that was tapped stays lit; the others dim a little, and come back with the mouse or the keyboard on them */
+#menu.ch-folha section { transition: opacity .2s; } #menu.ch-folha [data-escolhida] { border-color: var(--luz); } #menu.ch-folha [data-escolhida] h2 { color: var(--luz); } #menu.ch-folha[data-escolheu] section:not([data-escolhida], :hover, :focus-within) { opacity: .6; }
+#menu.ch-folha > .ch-menu { display: block; margin: 0 0 .4rem auto; }
+.ch-portas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.ch-portas > section { padding: 1.3rem 1.3rem 1rem; } .ch-portas h2 { display: flex; align-items: center; gap: .7rem; margin: 0 0 .6rem; font-size: 1.45rem; line-height: 1.15; } .ch-portas h2 svg { flex: none; width: 1.9rem; height: 1.9rem; }
+.ch-portas ul { display: grid; margin: 0; padding: 0; list-style: none; } .ch-portas li { margin: 0; } .ch-portas li::before { content: none; }
+.ch-portas ul a, .op-topo #menu .ch-portas a { display: flex; align-items: center; justify-content: flex-start; min-height: 2.9rem; padding: .7rem 0; border-top: 1px solid var(--linha); color: var(--texto); font-size: 1.0625rem; font-weight: 500; line-height: 1.25; text-align: start; text-decoration: none; }
+.ch-portas ul a:hover, .op-topo #menu .ch-portas [aria-current] { background: none; color: var(--luz); }
+.ch-ajuda h2 { color: var(--atencao); }
+#portas:not(.op-bloco) { margin-block: 2rem clamp(4rem, 9vw, 7rem); scroll-margin-top: 2rem; } #portas:focus { outline: 0; }
+@media (min-width: 1241px) {
+  .ch-nomes { display: flex; gap: .3rem; margin-inline-start: auto; } .ch-nomes button { min-height: 2.75rem; padding: .3rem .8rem; border: 0; border-radius: 10px; background: none; color: var(--suave); font: 500 1.0625rem/1.2 var(--letra); cursor: pointer; } .ch-nomes button:hover { color: var(--texto); background: var(--dentro); } .ch-nomes button[data-escolhida] { color: var(--luz); background: var(--dentro); }
+  /* on a wide screen the sheet comes down under the top bar: the symbol, the names and SOS stay in view */
+  #menu.ch-folha:popover-open { top: var(--alto, 5.8rem); max-height: calc(100dvh - var(--alto, 5.8rem)); border-top: 1px solid var(--linha); padding-top: 1.4rem; } #menu.ch-folha > .ch-menu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #menu.ch-folha:popover-open { padding-inline: max(var(--beira), (100vw - var(--largura)) / 2); padding-bottom: 1.6rem; }
+}
+@media (max-width: 1000px) { .ch-portas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .op-topo #menu .ch-portas { grid-template-columns: minmax(0, 1fr); gap: .6rem; } .op-topo #menu .ch-portas > section { padding: .7rem .9rem .3rem; } .op-topo #menu .ch-portas h2 { margin-bottom: .3rem; font-size: 1.2rem; } .op-topo #menu .ch-portas ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .9rem; } .op-topo #menu .ch-portas li:only-child { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .ch-portas { grid-template-columns: minmax(0, 1fr); } }

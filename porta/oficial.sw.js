@@ -1,0 +1,11 @@
+// How to recognize the real house, in Swahili. Addresses come from chamado/publicacao.js; never type one by hand here.
+export default {
+  titulo: 'Jinsi ya kujua kama ni OpenPOL ya kweli', descricao: 'Anwani rasmi, mambo tusiyoyafanya kamwe, na la kufanya mtu akizungumza kwa jina letu.', h: 'Jinsi ya kujua kama ni OpenPOL ya kweli', p: 'Mtu anaweza kutumia jina letu ili kukutapeli. Kagua hapa.',
+  endereco: { h: 'Anwani rasmi ni hii tu', site: 'Tovuti', codigo: 'Msimbo', falta: 'Bado haijachapishwa. Siku itakapochapishwa, anwani itaonekana hapa.', nota: 'Mtu yeyote anaweza kunakili ukurasa huu. Soma anwani iliyo juu kwenye kivinjari chako, herufi kwa herufi.' },
+  nunca: { h: 'Mambo tusiyoyafanya kamwe', lista: ['Hatutozi pesa kamwe. Si kwa kukusaidia, wala kwa kurudisha pesa au akaunti.', 'Kamwe hatukupigii simu. Wala hatumtafuti mtu yeyote ili kumwambia kwamba tutamsaidia au kumwomba pesa.', 'Kamwe hatuombi nywila, namba ya siri, namba za uthibitisho wala kitambulisho.', 'NeoCOP, AI yetu, kamwe hampigii mtu yeyote simu, haombi pesa wala haombi nywila. Sauti inayofanana kabisa na yake ikifanya hivyo, huo ni utapeli.'] },
+  casos: { h: 'Kwa sasa hatupokei kesi', p: 'Mtu akisema anashughulikia kesi yako kwa jina la OpenPOL, huo ni utapeli.' },
+  doar: { h: 'Michango ya pesa', p: 'Kwa sasa hatupokei. Yeyote atakayekuonyesha namba, akaunti au anwani ya kutuma pesa kwa jina letu ni tapeli.', aberto: 'Changia kupitia ukurasa wa Changia pekee. Anwani iliyo huko ni sawa na hii. Ihakiki kabla ya kutuma, kwa sababu ukikosea, pesa hazirudi.', liga: ['doar/', 'Fungua ukurasa wa Changia'] },
+  // Only a profile the community controls goes here: [['Network name', 'https://…']]. Empty means none is official.
+  redes: { h: 'Mitandao ya kijamii', p: 'Hatuna akaunti kwenye mtandao wowote wa kijamii. Ikitokea moja yenye jina letu, si yetu.', cheia: 'Ni hizi tu zilizo rasmi. Nyingine yoyote si yetu.', lista: [] },
+  golpe: { h: 'Kuna mtu aliyewasiliana nawe kwa jina letu?', lista: ['Usilipe, na usitume namba za uthibitisho, nywila, namba ya siri wala kitambulisho.', 'Kama umeshalipa, piga simu sasa hivi kwa benki yako au huduma yako ya pesa kwa simu, kwa namba iliyo kwenye kadi au kwenye programu yake.', 'Hifadhi ujumbe wote na namba iliyokutafuta. Ni ushahidi.'], liga: ['contatos/', 'Ona namba na huduma rasmi'] }
+};

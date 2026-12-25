@@ -1,0 +1,11 @@
+export default {
+  pergunta: 'To be turned into text, your voice goes through our server to ElevenLabs, the company that handles our AI’s voice. We do not keep the sound, but they may. Is that all right?',
+  nota: 'Your voice goes to ElevenLabs to be turned into text. We do not keep the sound.',
+  aviso: 'When you speak, live or in recorded audio, ElevenLabs turns your voice into text. In a live talk, it also makes the voice of NeoCOP. It keeps the text of the answer, which may repeat something you told us, and it may keep your voice.',
+  voz: 'If you speak instead of writing, your voice may go through ElevenLabs or the company that makes your browser, to be turned into text. We do not keep the sound, but ElevenLabs may.',
+  escuta: 'NeoCOP listens only while the microphone is on. If you speak, your voice goes through our server to ElevenLabs, which turns it into text. We do not keep the sound, but ElevenLabs may. If this service fails, your browser listens instead, and your voice may go through the company that makes it. Do not say names, ID numbers or passwords.',
+  resposta: 'When you talk to NeoCOP, and in a live talk at the Station, ElevenLabs turns the answer into voice. To do that, it receives the text of the answer, and keeps it. That text may repeat something you said.',
+  aberto: 'With the microphone on, it stays open while the AI speaks, so you can interrupt. During that time, nothing leaves the device until the microphone picks up a voice or another loud sound. Then that sound goes to ElevenLabs, along with up to 2 seconds of the sound just before it, even if it is noise or someone else’s voice. You can turn off the microphone whenever you want.',
+  crianca: 'Before sending what you write to our AI, the page looks for clear signs that the case is about a child. If it finds any, the message does not leave the device. The page may miss these signs, and then the message goes to our AI. By voice it is different: the sound goes to ElevenLabs before we know what it says, and we cannot erase it there. If we notice at that point, we erase the sound and the text from the page, show the phone numbers for help and turn off the microphone.',
+  dados: 'If you speak to our AI, your voice goes to ElevenLabs to be turned into text. We do not keep the sound, but ElevenLabs may.'
+};

@@ -1,0 +1,56 @@
+// The areas of the house and their real tasks, in French. Same ids, sizes and audiences as frentes.pt.js.
+export const TAMANHOS = { minutos: 'Quelques minutes', hora: 'Une heure', dia: 'Une journée', semana: 'Une semaine ou plus' };
+export const FRENTES = [
+  { id: 'forja', icone: 'forja', nome: 'Forge', pasta: 'forja', faz: 'Entraîne, examine et attaque notre propre IA.', roda: 'Le chemin d’une version de l’IA, en sept étapes, et un examen qui se corrige tout seul.', falta: 'Brancher le premier modèle ouvert et mesurer combien de réponses justes il donne.', tarefas: [
+    ['fo1', 'Écrire dix leçons inventées', 'hora', ['todos', 'ia', 'cuidado', 'maquina'], 'Deux personnes les ont lues, et aucune leçon ne parle de quelqu’un de réel.'],
+    ['fo2', 'Créer dix nouvelles questions pour l’examen', 'dia', ['ia', 'direito', 'cuidado'], 'Les questions viennent de quelqu’un qui n’a pas écrit les règles, et la note est mesurée à nouveau.'],
+    ['fo3', 'Brancher un modèle ouvert et mesurer sa note', 'semana', ['ia', 'maquina', 'dev'], 'L’examen tourne avec le modèle, et tout le monde peut le refaire.']] },
+  { id: 'nucleo', icone: 'caso', nome: 'Noyau', pasta: 'conselho/#diario', faz: 'C’est le moteur : les cas, les trois clés et le Registre.', roda: 'Les clés, le Registre avec ses sceaux, le tirage au sort vérifiable et le frein, avec des tests.', falta: 'Une vraie identité, et un fonctionnement entre beaucoup d’appareils, sans serveur central.', tarefas: [
+    ['nu1', 'Amener le Portier à laisser passer ce qu’il devrait bloquer', 'hora', ['dev', 'seguranca'], 'Un test montre la faille, même sans la réparer.'],
+    ['nu4', 'Lancer les tests sur votre machine et envoyer le résultat', 'hora', ['maquina', 'dev'], 'Le résultat, avec le système et la version.'],
+    ['nu2', 'Une signature vérifiée par le Portier lui-même', 'semana', ['dev', 'seguranca'], 'Une demande dont la signature a été changée est refusée.'],
+    ['nu3', 'Le même Registre sur beaucoup d’appareils', 'semana', ['dev', 'maquina'], 'Trois appareils racontent la même histoire, et si l’un d’eux ment, cela se voit.']] },
+  { id: 'delegacia', icone: 'delegacia', nome: 'Commissariat', pasta: 'porta', faz: 'Reçoit les personnes attaquées, les protège et ouvre le dossier.', roda: 'Le chemin des premiers mots jusqu’au Document OpenPOL, seulement sur l’appareil de la personne.', falta: 'Des gens formés pour accueillir, et les contacts officiels des pays qui manquent.', tarefas: [
+    ['de1', 'Les contacts officiels de votre pays', 'minutos', ['idiomas', 'direito', 'todos'], 'Chaque contact a une source qui a été lue, et la date.'],
+    ['de4', 'Revoir cinq phrases pour les personnes qui ont peur en arrivant', 'hora', ['cuidado'], 'Chaque phrase changée est accompagnée du motif.'],
+    ['de2', 'Revoir les phrases pour les personnes en détresse', 'dia', ['cuidado'], 'Chaque phrase changée est accompagnée du motif.'],
+    ['de3', 'Utiliser le Commissariat seulement avec un lecteur d’écran', 'dia', ['design', 'dev'], 'Une liste de ce qui a bloqué, étape par étape.']] },
+  { id: 'ponte', icone: 'ponte', nome: 'Cellule de crise', pasta: 'ponte', faz: 'Permet à toute activité attaquée de continuer, sur notre infrastructure, pendant que nous combattons l’attaque.', roda: 'Les premiers gestes pour chaque type d’activité, et la page de secours.', falta: 'Un serveur sain pour héberger les sites et les systèmes tombés.', tarefas: [
+    ['po1', 'Les premiers gestes dans votre activité', 'hora', ['todos', 'atacado', 'voz'], 'Quelqu’un de la même activité les a lus et s’en servirait.'],
+    ['po2', 'La page de secours dans une autre langue', 'hora', ['idiomas'], 'Une autre personne qui parle la langue l’a vérifiée.'],
+    ['po4', 'Revoir les premiers gestes pour une clinique dont le système est en panne', 'hora', ['cuidado'], 'Chaque correction est accompagnée du motif, et quelqu’un qui travaille dans la santé l’a lue.'],
+    ['po3', 'Un serveur sain pour héberger les sites et les systèmes tombés', 'semana', ['maquina', 'dev'], 'Un plan avec le coût, les limites et la personne qui en répond.']] },
+  { id: 'central', icone: 'vigia', nome: 'Salle de veille', pasta: 'central', faz: 'Là où les gens se relaient pour veiller et viennent aider sur les cas.', roda: 'Le tour de garde, le jury tiré au sort et le rapport, avec des cas inventés.', falta: 'Fonctionner avec deux vraies personnes en même temps.', tarefas: [
+    ['ce1', 'Écrire un cas inventé', 'hora', ['todos', 'voz', 'atacado'], 'Il a un début, des preuves et une solution, et rien ne désigne quelqu’un de réel.'],
+    ['ce2', 'Un point de départ public pour tirer le jury au sort', 'dia', ['dev'], 'Tout le monde peut refaire le tirage et arriver au même résultat.'],
+    ['ce3', 'Le tour de garde avec deux vraies personnes', 'semana', ['dev'], 'Deux appareils voient les mêmes personnes sur le même cas.']] },
+  { id: 'teia', icone: 'teia', nome: 'Service de renseignement', pasta: 'teia', faz: 'Relie une attaque à une autre et prévient avant la suivante.', roda: 'La carte des liens, avec le chemin de chaque conclusion.', falta: 'Relier de vrais cas sans révéler les données de personne.', tarefas: [
+    ['te1', 'Un nouveau signe d’une arnaque que vous connaissez', 'hora', ['todos', 'atacado', 'seguranca'], 'Le signe apparaît dans un cas inventé et n’apparaît pas dans un texte honnête.'],
+    ['te2', 'Dix mille cas sur la carte, sans que rien ne se bloque', 'dia', ['dev', 'design'], 'La carte reste légère sur un téléphone ordinaire.'],
+    ['te3', 'Relier deux cas sans montrer les données', 'semana', ['ia', 'seguranca', 'dev'], 'Deux côtés découvrent le lien sans se révéler la valeur l’un à l’autre.']] },
+  { id: 'guarda', icone: 'guarda', nome: 'Contre-espionnage', pasta: 'contrainteligencia', faz: 'Protège la maison elle-même des infiltrés, des pièges et des imposteurs.', roda: 'Quatre attaques dessinées, couche par couche, et les limites de la garde.', falta: 'Bloquer les pièges qui passent encore. La liste est visible par tous.', tarefas: [
+    ['gu1', 'Écrire une attaque de test qui passe', 'hora', ['seguranca', 'todos'], 'Le texte entre dans la liste des tests, avec votre nom.'],
+    ['gu2', 'Bloquer un des pièges qui passent encore', 'dia', ['seguranca', 'dev'], 'Le piège est arrêté, et aucun texte honnête ne se met à l’être aussi.'],
+    ['gu3', 'Mesurer combien de textes honnêtes sont bloqués', 'dia', ['ia', 'seguranca'], 'Un nombre, et la liste des textes pour que tout le monde puisse refaire la mesure.'],
+    ['gu4', 'Dessiner la cellule sécurisée de la salle Cellules', 'semana', ['seguranca', 'dev'], 'Seulement le dessin, sans aucun fichier suspect. Il respecte trois limites : une machine à part et sans internet, ouverte par deux personnes ; ne jamais entrer dans la machine de qui que ce soit ; ne jamais garder d’image de violences sexuelles sur un enfant.']] },
+  { id: 'academia', icone: 'academia', nome: 'École', pasta: 'academia', faz: 'Forme les personnes qui dirigeront l’IA. Personne n’achète sa place.', roda: 'Les six étapes, du choix du métier au Serment.', falta: 'De vrais mentors et de nouveaux cas pour l’Épreuve.', tarefas: [
+    ['ac1', 'Passer l’Épreuve et raconter où vous avez bloqué', 'hora', ['todos', 'cuidado'], 'Un récit honnête de ce qui n’était pas clair.'],
+    ['ac3', 'Un cours d’une heure sur les arnaques', 'hora', ['cuidado', 'voz'], 'Une autre personne peut donner le même cours avec votre plan, et rien d’autre.'],
+    ['ac2', 'Un nouveau cas pour l’Épreuve', 'dia', ['direito', 'seguranca', 'voz'], 'Il contient un mensonge qu’on découvre en lisant, sans deviner.']] },
+  { id: 'conselho', icone: 'conselho', nome: 'Conseil', pasta: 'conselho', faz: 'Là où l’on décide. Personne ne dirige seul.', roda: 'Le vote, les comptes, le frein, la Police des polices et les règles que personne ne change.', falta: 'Les dix personnes que la communauté va élire et tirer au sort. Les sièges sont vides.', tarefas: [
+    ['co1', 'Trouver comment tricher avec le plan des clés', 'hora', ['direito', 'seguranca', 'doar'], 'Une faille décrite, avec la façon de la fermer.'],
+    ['co5', 'Dire quelles informations manquent dans les comptes de la maison, ouverts à tous', 'hora', ['doar', 'direito'], 'Une liste de ce qu’un comptable demanderait, avec le motif de chaque point.'],
+    ['co6', 'Lire les règles de la maison et marquer ce qui ne tient pas debout', 'hora', ['direito'], 'Chaque point faible est accompagné du motif, avec des mots simples.'],
+    ['co2', 'La forme juridique dans votre pays', 'dia', ['direito'], 'Le chemin pour exister, avec le coût, les délais et les risques.'],
+    ['co3', 'Une urne pour des gens éloignés les uns des autres', 'semana', ['dev', 'seguranca'], 'Avant l’élection du Conseil, chaque personne vérifie son propre vote, et personne ne voit celui des autres.'],
+    ['co4', 'Le guide des trois clés du coffre', 'dia', ['doar', 'direito', 'seguranca'], 'Quelqu’un qui n’a jamais eu de portefeuille bitcoin crée sa clé, la garde et la récupère, sans rien perdre et sans en parler à personne.']] },
+  { id: 'voz', icone: 'voz', nome: 'Voix', pasta: 'voz/abertura', faz: 'Porte l’appel dans le monde entier, dans toutes les langues.', roda: 'Le film d’ouverture et les présentations pour chaque public.', falta: 'Des traducteurs, de courtes vidéos et quelqu’un dans chaque pays.', tarefas: [
+    ['vo1', 'Traduire la première page', 'hora', ['idiomas'], 'Une autre personne qui parle la langue l’a vérifiée.'],
+    ['vo2', 'En parler à quelqu’un et noter ce qui n’était pas clair', 'hora', ['voz', 'todos', 'doar'], 'La phrase qui a semé le doute, et une meilleure proposition.'],
+    ['vo3', 'Une vidéo de quinze secondes', 'dia', ['voz', 'design'], 'Quelqu’un qui n’a jamais entendu parler de nous comprend sans le son.']] },
+  { id: 'design', icone: 'juri', nome: 'Design', pasta: 'design/guia.html', faz: 'Veille à ce que tout soit clair, beau et calme.', roda: 'Un guide avec toutes les pièces en usage.', falta: 'Des tests sur de vrais appareils et avec des personnes qui ne voient pas.', tarefas: [
+    ['ds1', 'Ouvrir la maison sur votre téléphone et dire ce qui a cassé', 'hora', ['design', 'todos'], 'Une photo de l’écran et le modèle du téléphone.'],
+    ['ds4', 'Choisir un écran confus et en dessiner un meilleur', 'hora', ['design'], 'L’avant et l’après, côte à côte, avec le motif de chaque changement.'],
+    ['ds2', 'Une police de caractères libre pour le chinois, le japonais et le coréen', 'dia', ['design', 'idiomas'], 'Les caractères sont libres, légers et vont bien avec la maison.'],
+    ['ds3', 'Un écran qui apaise', 'dia', ['design', 'cuidado'], 'Cinq personnes trouvent l’étape suivante sans aide.']] }
+];

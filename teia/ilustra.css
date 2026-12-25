@@ -1,0 +1,22 @@
+/* OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md */
+/* The moving illustration: the stage, the line of speech and the steps. Uses the colors of openpol.css. Prefix il. */
+.il { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.3rem 1.9rem; align-items: center; }
+.il-palco { position: relative; aspect-ratio: 640 / 420; border: 1px solid var(--bloco-linha); border-radius: 14px; background: radial-gradient(58% 62% at 50% 48%, rgb(31 85 191 / .3), transparent), rgb(4 7 15 / .72); overflow: hidden; }
+.il-palco canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.il-lado { display: grid; gap: 1.1rem; align-content: center; }
+.il-fala { display: grid; } .il-fala > div { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .35s, visibility 0s .35s; } .il-fala > [data-agora] { visibility: visible; opacity: 1; transition: opacity .45s .12s; }
+.il-conta { color: var(--luz); font-size: 1rem; font-weight: 600; } .il-fala h3 { margin-top: .35rem; font-size: clamp(1.45rem, 2.3vw, 1.95rem); line-height: 1.12; } .il-fala h3 + p { margin-top: .7rem; font-size: 1.15rem; line-height: 1.45; color: var(--texto); }
+.il-fala details { margin-top: .9rem; border-top: 1px solid var(--linha); } .il-fala summary { min-height: 44px; display: flex; align-items: center; gap: .5rem; color: var(--luz); font-weight: 600; cursor: pointer; } .il-fala summary::before { content: ''; width: .5rem; height: .5rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .2s; } .il-fala details[open] summary::before { transform: rotate(45deg); } .il-fala summary::-webkit-details-marker { display: none; }
+.il-fala details ul { display: grid; gap: .45rem; padding-inline-start: 1.1rem; color: var(--suave); font-size: 1rem; line-height: 1.4; } .il-fala details a { display: inline-block; padding: .7rem .1rem; margin-block: -.7rem; color: var(--texto); }
+.il-toca { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; } .il-toca .op-botao { margin: 0; } .il-selo { color: var(--suave); font-size: 1rem; }
+.il-caixa { min-height: 34rem; }
+.il-passos { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding: 0; list-style: none; } .il-passos li { position: relative; }
+.il-passos li:not(:last-child)::before, .il-passos li:not(:last-child)::after { content: ''; position: absolute; top: 1.5rem; inset-inline-start: calc(50% + 1.5rem); height: 2px; width: calc(100% - 3rem); background: var(--linha); transform-origin: left; } .il-passos li:not(:last-child)::after { background: var(--luz); transform: scaleX(0); } .il-passos li[data-feito]::after { transform: none; } .il-passos li:has([aria-pressed=true])::after { transform: scaleX(var(--vai, 0)); }
+.il-passos button { display: grid; justify-items: center; align-content: start; gap: .5rem; width: 100%; min-height: 44px; padding: .2rem .2rem .3rem; border: 0; background: none; color: var(--suave); font: 600 1rem/1.2 var(--letra); text-align: center; cursor: pointer; }
+.il-passos b { position: relative; z-index: 1; display: grid; place-items: center; width: 2.5rem; height: 2.8rem; clip-path: var(--hex); background: #22335f; color: var(--texto); font-size: 1.05rem; } .il-passos [data-feito] b { background: #57502f; color: var(--luz); } .il-passos button:hover { color: var(--texto); } .il-passos [aria-pressed=true] { color: var(--texto); } .il-passos [aria-pressed=true] b { background: var(--ouro); color: var(--sobre-ouro); }
+@media (max-width: 860px) {
+  .il { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .il-passos { order: 2; } .il-lado { order: 3; }
+  .il-passos span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .il-passos { margin-inline: clamp(-1.6rem, calc((100% - var(--n) * 2.75rem) / 2), 0px); } .il-passos b { width: 2.3rem; height: 2.6rem; } .il-passos button { padding-inline: 0; } .il-passos li:not(:last-child)::before, .il-passos li:not(:last-child)::after { inset-inline-start: calc(50% + 1.35rem); width: calc(100% - 2.7rem); top: 1.45rem; }
+}
+@media (max-width: 560px) { .il-palco { aspect-ratio: 344 / 336; } }
+@media (prefers-reduced-motion: reduce) { .il-fala > div { transition: none; } }

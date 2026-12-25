@@ -1,0 +1,10 @@
+// How to recognize the real house. Addresses come from chamado/publicacao.js; never type one by hand here.
+export default {
+  titulo: 'How to know it is really OpenPOL', descricao: 'The official address, what we never do, and what to do if someone speaks in our name.', h: 'How to know it is really OpenPOL', p: 'Someone may use our name to trick you. Check here.',
+  endereco: { h: 'The only official address', site: 'The site', codigo: 'The code', falta: 'Not published yet. When it is, the address will appear here.', nota: 'Anyone can copy this page. Read the address at the top of your browser, letter by letter.' },
+  nunca: { h: 'What we never do', lista: ['We never charge. Not to help you, and not to get money or an account back.', 'We never call you. And we never contact anyone to offer help or ask for money.', 'We never ask for a password, a code or an ID.', 'NeoCOP, our AI, never calls anyone, never asks for money and never asks for a password. If a voice just like his does any of this, it is a scam.'] },
+  casos: { h: 'We do not take cases today', p: 'If someone says they are handling your case for OpenPOL, it is a scam.' },
+  doar: { h: 'Donations', p: 'We are not accepting them now. Anyone showing a donation address in our name is running a scam.', aberto: 'Give only from the Give page. The address there is the same as this one. Check it before you send anything, because money sent by mistake does not come back.', liga: ['doar/', 'Open the Give page'] },
+  redes: { h: 'Social media', p: 'We have no account on any social network. If one appears with our name, it is not ours.', cheia: 'Only these are official. Any other account is not ours.', lista: [] },
+  golpe: { h: 'Did someone contact you in our name?', lista: ['Do not pay, and do not send a code, a password or an ID.', 'If you already paid, call your bank now, on the number on your card or in its app.', 'Keep the messages and the number. They are evidence.'], liga: ['contatos/', 'See the official contacts'] }
+};

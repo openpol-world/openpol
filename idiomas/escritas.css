@@ -1,0 +1,19 @@
+/* OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md */
+/* Arabic, Urdu, Hindi, Bengali, Chinese and Japanese: what changes in how the text is drawn. Only pages in those languages load this file. */
+@font-face { font-family: 'OpenPOL Arabe'; src: url('../design/letras/NotoSansArabic.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: 'OpenPOL Hindi'; src: url('../design/letras/NotoSansDevanagari.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CFF, U+A8E0-A8FF; }
+@font-face { font-family: 'OpenPOL Bengali'; src: url('../design/letras/NotoSansBengali.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0980-09FF; }
+:root:has(body[data-cena]) { --letra: 'Sofia Sans', 'OpenPOL Arabe', 'OpenPOL Hindi', 'OpenPOL Bengali', system-ui, sans-serif; }
+:is(:lang(ar), :lang(ur), :lang(hi), :lang(bn), :lang(zh), :lang(ja)) { letter-spacing: 0 !important; }
+:is(h1, h2, h3, h4, .op-dia, .ch-frase, .ch-celular strong, #voz p):is(:lang(ar), :lang(ur), :lang(hi), :lang(bn)) { line-height: 1.32 !important; }
+:is(h1, h2, h3, h4, .op-dia, .ch-frase, .ch-celular strong, #voz p):is(:lang(zh), :lang(ja)) { line-height: 1.18 !important; }
+:root:lang(zh) { --titulo: Georgia, 'Songti SC', 'Noto Serif SC', 'Noto Serif CJK SC', 'Microsoft YaHei', system-ui, sans-serif; }
+:root:lang(ja) { --titulo: Georgia, 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', 'Noto Serif CJK JP', serif; }
+:lang(ja) { word-break: normal; line-break: strict; overflow-wrap: anywhere; }
+:is(h1, h2, h3, h4, button, .op-botao):lang(ja) { word-break: auto-phrase; }
+/* Right to left. The name, the motto, the phone numbers and the codes stay as they are. */
+[dir=rtl] :is([lang=en], .op-marca, .op-ligar, code, [inputmode=tel]) { direction: ltr; unicode-bidi: isolate; }
+[dir=rtl] :is(.ch-historia > canvas, .ch-fundo) { scale: -1 1; }
+[dir=rtl] .op-trilho::after { translate: 50% 0; } [dir=rtl] .il-passos li::after { transform-origin: right !important; }
+[dir=rtl] body[data-cena] { direction: ltr; } [dir=rtl] body[data-cena] :is(h1, h2, #voz p, #entrada p, #escolha div, #escolha p, #caso header, #conta, #incansavel, #passos, #pacto p, #cancao, #credito, footer > span, #telao p, button, #linguas) { direction: rtl; } [dir=rtl] body[data-cena] [lang=en] { direction: ltr; }
+[dir=rtl] #passos li:not(.vem) { transform: translateX(14px); }

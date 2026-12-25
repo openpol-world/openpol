@@ -1,0 +1,8 @@
+/* OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md */
+/* The soul of NeoCOP: the bust and the phrase at the top, and each part of the soul in its own block. */
+.ch-alma .op-abre { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); align-items: center; gap: .6rem 2rem; }
+.ch-alma .op-abre > * { grid-column: 1; } .ch-alma .op-abre img { grid-column: 2; grid-row: 1 / span 3; width: 100%; height: auto; border-radius: 50%; background: #02040a; }
+.ch-alma .op-bloco { --l: 6; } .ch-alma .op-blocos > :last-child:nth-child(odd) { --l: 12; } .ch-alma .op-bloco h2 { font-size: 1.6rem; line-height: 1.2; } .ch-alma .op-bloco p { margin-top: .6rem; font-size: 1.15rem; line-height: 1.5; }
+.ch-alma .ch-fim { margin: 3rem auto; max-width: 24ch; text-align: center; text-wrap: balance; font: italic 400 clamp(1.7rem, 4.4vw, 2.8rem)/1.2 var(--titulo); }
+.ch-alma .op-bloco li { margin-top: .3rem; } .ch-alma .op-bloco li a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+@media (max-width: 44rem) { .ch-alma .op-abre { grid-template-columns: minmax(0, 1fr); } .ch-alma .op-abre img { grid-column: 1; grid-row: 1; width: min(13rem, 60%); } }

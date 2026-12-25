@@ -1,0 +1,79 @@
+name: Show a video
+description: Yours, or one whose author said it can be shown.
+title: "[video] "
+labels: ["video", "status/triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in any language.
+
+        After two people check it, it joins the community's video list. **Everything here is public.**
+
+        Do not send a video that shows a real attack on someone, or anyone's private data: we delete it. Never send images of child abuse, not even to report them: use the official channel of your country.
+  - type: input
+    id: endereco
+    attributes:
+      label: Address of the video
+      description: Where anyone can watch it without an account, if possible.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: lingua
+    attributes:
+      label: Language of the video
+    validations:
+      required: true
+  - type: input
+    id: autoria
+    attributes:
+      label: Who made it?
+      description: The name to show on the page. Leave it empty to show no name. A nickname is fine.
+  - type: dropdown
+    id: licenca
+    attributes:
+      label: Free license
+      description: It lets others copy and show the video. The first is the simplest.
+      options:
+        - CC BY 4.0
+        - CC BY-SA 4.0
+        - CC0 1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: atacado
+    attributes:
+      label: Does it show someone who was attacked?
+      description: If yes, we do not show it, even with the face covered.
+      options:
+        - No
+        - Yes
+        - I am not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: pessoa
+    attributes:
+      label: Does it use a real person's voice or face, even if copied by AI?
+      options:
+        - No
+        - Yes, mine
+        - Yes, with that person's permission
+        - Yes, without permission
+    validations:
+      required: true
+  - type: textarea
+    id: fatos
+    attributes:
+      label: Where do the facts come from?
+      description: Links to the sources. If it is invented, write "invented".
+    validations:
+      required: true
+  - type: checkboxes
+    id: posso
+    attributes:
+      label: Permission
+      options:
+        - label: I made this video, or its author wrote next to it that it can be copied and shown.
+          required: true

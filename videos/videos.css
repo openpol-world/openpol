@@ -1,0 +1,20 @@
+/* OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md */
+/* The videos page. The pieces are the house's; here only its own: the card with the cover beside the buttons, and the "+" */
+#tela > section { margin-top: 3rem; } #tela > section:first-of-type { margin-top: 1.6rem; } #tela > section > h2 + .op-suave { margin-top: .6rem; } #tela > .op-nota { margin-top: 2.4rem; max-width: 62ch; }
+.vd-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1rem; margin-top: 1.2rem; align-items: start; }
+.vd-ficha { display: grid; grid-template-columns: 8.4rem minmax(0, 1fr); gap: .9rem 1rem; padding: .9rem; scroll-margin-top: 1rem; } .vd-ficha > * { margin: 0 !important; }
+.vd-capa { position: relative; display: block; border-radius: 10px; overflow: hidden; align-self: start; background: var(--noite); } .vd-capa img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
+.vd-capa:focus-visible { outline-offset: 2px; border-radius: 10px; }
+.vd-toca { position: absolute; left: 50%; top: 87%; width: 2.7rem; translate: -50% -50%; } .vd-toca path:first-child { fill: rgb(4 7 15 / .72); stroke: var(--luz); stroke-width: 2.5; } .vd-toca path + path { fill: var(--luz); }
+.vd-lado { display: flex; flex-direction: column; gap: .35rem; min-width: 0; } .vd-lado h3 { font-size: 1.2rem; line-height: 1.2; }
+.vd-botoes { display: grid; gap: .5rem; margin-top: auto; padding-top: .5rem; } .vd-botoes .op-botao { min-height: 2.75rem; padding: .45rem .7rem; font-size: 1rem; } .vd-botoes small { font-size: .875rem; font-weight: 600; } .vd-botoes a.op-botao { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .5rem; align-content: center; }
+.vd-diz:empty { display: none; }
+.vd-texto { grid-column: 1 / -1; } .vd-texto summary { display: flex; align-items: center; min-height: 2.75rem; cursor: pointer; font-weight: 600; } .vd-texto summary::before { content: '+'; width: 1.4rem; color: var(--luz); font-weight: 700; } .vd-texto[open] summary::before { content: '−'; } .vd-texto p { white-space: pre-line; overflow-wrap: anywhere; font-size: 1rem; line-height: 1.5; color: var(--suave); }
+.vd-palco { grid-column: 1 / -1; display: grid; gap: .6rem; } .vd-palco video { display: block; width: 100%; max-height: min(82vh, 46rem); aspect-ratio: 9 / 16; border-radius: 10px; background: #000; object-fit: contain; } .vd-ficha.tocando .vd-lado { grid-column: 1 / -1; }
+.vd-dica ol, .vd-dois ol { padding-inline-start: 1.3rem; } .vd-dica li + li, .vd-dois li + li, .vd-regras li + li { margin-top: .4rem; } .vd-regras { padding-inline-start: 1.2rem; }
+.vd-ir { display: inline-flex; align-items: center; gap: .7rem; width: fit-content; min-height: 3rem; font-weight: 600; font-size: 1.125rem; } .vd-mais { flex: none; width: 2.6rem; } .vd-mais path { fill: none; stroke: var(--luz); stroke-width: 3; stroke-linecap: round; } .vd-mais path + path { stroke-width: 5; }
+#mostre { margin-top: 1.4rem; scroll-margin-top: 1rem; } .vd-abre { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1rem; align-items: center; } .vd-abre .vd-mais { width: 3.6rem; } .vd-abre p { margin-top: .4rem; }
+.vd-dois { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .8rem; align-items: start; } .vd-dois blockquote { margin: .7rem 0 0; padding: .8rem 1rem; border: 1px solid var(--borda); border-radius: 10px; background: var(--noite); overflow-wrap: anywhere; }
+.vd-lingua .vd-grade { margin-bottom: 1rem; }
+.vd-lingua > summary > span { font-family: system-ui, sans-serif; } .vd-lingua:not([open]) > :not(summary) { display: none; }
+.vd-lingua .vd-texto summary { text-decoration: none; } #comunidade > .op-nota { margin-top: 1.4rem; max-width: 62ch; }

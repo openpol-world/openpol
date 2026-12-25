@@ -1,0 +1,22 @@
+// Texts of the Web screen: the map of what connects one case to another
+import { LINGUA } from '../idiomas/tr.js';
+export const T = {
+  verCasos: n => n === 1 ? 'Ona kesi' : `Ona kesi zote ${n}`,
+  exemplo: 'Mfano tu. Kesi, akaunti na mahali vyote ni vya kubuni. Miunganisho inahesabiwa sasa hivi, kwenye kifaa chako.',
+  titulo: 'Kinachounganisha kesi moja na nyingine', frase: 'Kila nukta ni kesi. Kesi mbili zikiacha alama ileile, AI inaziunganisha na kuonyesha imefikaje hapo.',
+  formar: 'Ona Vidokezo vikiungana', parar: 'Simamisha', mapa: 'Ramani ya miunganisho kati ya kesi', tempo: 'Rudi nyuma kwa wakati', hoje: 'Leo',
+  ha: d => d === 0 ? 'Leo' : d === 1 ? 'Siku 1 iliyopita' : `Siku ${d.toLocaleString(LINGUA)} zilizopita`,
+  conta: (c, s) => `Kesi ${c}, ${s === 1 ? 'iliyotatuliwa' : 'zilizotatuliwa'} ${s}`, resolvido: d => d === 1 ? 'Ilitatuliwa siku hiyohiyo' : `Ilitatuliwa kwa siku ${d}`, sabia: d => d === 0 ? 'AI inachojua leo' : `AI ilichojua ${d === 1 ? 'jana' : `siku ${d} zilizopita`}`, nada: 'Bado hakuna kinachofanana. Kila kesi mpya inaweka tahadhari, na AI inasubiri.',
+  entrou: 'Kesi mpya', semLigacao: 'Kwa sasa, hakuna kinachofanana na nyingine.', ligou: (n, tipos) => `Imeunganishwa na kesi nyingine ${n}: ${tipos}.`, acordou: (n, d) => `Imeiamsha kesi ${n}, ${String(d) === '1' ? 'iliyosubiri kwa siku 1' : `iliyokuwa ikisubiri kwa siku ${d}`}.`,
+  legenda: 'Jinsi ya kusoma ramani', leg: [['caso', 'Kesi iliyo wazi'], ['solucionado', 'Kesi iliyotatuliwa'], ['sinal', 'Alama ya pamoja'], ['caminho', 'Njia iliyochaguliwa'], ['comum', 'Uhusiano uliokanushwa']],
+  formando: 'Vidokezo vinaungana', comoLer: ['Kila taa inayowaka ni kesi mpya.', 'Duara lililo wazi linajifunga aliyeshambuliwa akithibitisha suluhisho.', 'Mstari unatokea kesi mbili zikiacha alama ileile.'], noMapa: 'Rudi kwenye ramani',
+  conclusoes: 'Hitimisho la AI', conclusoesFrase: 'Kila hitimisho limepitia Uchunguzi wa Kisayansi, sehemu inayojaribu kuthibitisha kwamba tumekosea.', todas: 'Ona mahitimisho yote',
+  caminho: 'Njia hadi kwenye mambo ya hakika', fatos: 'Mambo ya hakika', marcas: 'Kinachojirudia', tentou: 'Uchunguzi wa Kisayansi ulijaribu kulikanusha', provaria: 'Kitakacholithibitisha', derrubaria: 'Kitakacholikanusha',
+  resultado: { resistiu: 'Bado limesimama', derruba: 'Limekanushwa', falta: 'Ushahidi hautoshi', pesa: 'Uhakika umepungua' }, parecido: 'Si sawa kabisa, lakini inafanana', igual: 'Sawa kabisa', gancho: 'Tahadhari iliyowekwa kwenye kesi',
+  aviso: 'Anayehitaji kuonywa', onde: 'Wapi', passado: p => `Tulijaribu makisio haya kwa mambo yaliyopita: yalikuwa sahihi mara ${p.certos} kati ya ${p.vezes}.`, observar: 'Cha kuangalia', pedir: 'Omba Bawabu aruhusu onyo litumwe', liberou: 'Bawabu amekagua funguo na ameruhusu onyo hili. Kwa kuwa huu ni mfano, hakuna kilichotumwa.', recusou: 'Bawabu hakuruhusu.',
+  caso: n => `Kesi ${n.toLocaleString(LINGUA)}`, dia: d => `Siku ya ${d.toLocaleString(LINGUA)}`, fazParte: 'Imo kwenye mahitimisho haya', sozinho: 'Haina uhusiano na kesi nyingine.', apareceu: 'Ilionekana wapi', comum: 'Watu wengi wanatumia huduma hii. Ndiyo maana haimuunganishi mtu yeyote.',
+  perguntar: 'Inachojibu, na inachokataa', perguntarFrase: 'Timu ya Vidokezo inazungumzia mashambulizi. Kamwe haizungumzii watu. Chagua swali la mfano.', exemplos: ['Kesi hizi zinafanana katika nini?', 'Tumwonye nani?', 'Mwenye akaunti hii ni nani?'],
+  respostas: { ligar: n => n === 1 ? 'Nimepata hitimisho 1 ambalo bado limesimama. Limefunguliwa kando ya ramani.' : `Nimepata mahitimisho ${n} ambayo bado yamesimama. Lenye nguvu zaidi limefunguliwa kando ya ramani.`, proximo: 'Hili ni onyo lenye makisio ambayo hadi sasa yamekuwa sahihi mara nyingi zaidi.', porque: 'Hii ni njia yote ya hitimisho lenye nguvu zaidi, kuanzia jambo la hakika hadi mwisho.', hipoteses: 'Miunganisho hii bado haina ushahidi wa kutosha. Nimefungua mmoja wao.', nenhuma: 'Kwa sasa hakuna lililobaki kuwa swali.' }, podemos: 'Ninachoweza kufanya',
+  lista: 'Vidokezo hivyohivyo, kwa orodha', listaFrase: 'Yote yaliyo kwenye ramani, kwa maandishi.', familia: (n, c) => `${c}: kesi ${n}`, juntos: 'Kinachofanana', sozinhos: 'Kesi zisizo na uhusiano na nyingine', erro: 'Vidokezo havikufunguka. Pakia ukurasa upya.'
+};
+export const CRIME = { 'video-falso': 'Video bandia', 'conta-tomada': 'Wizi wa akaunti', 'sistema-parado': 'Mfumo uliosimama', 'odio-coordenado': 'Chuki iliyopangwa pamoja' };

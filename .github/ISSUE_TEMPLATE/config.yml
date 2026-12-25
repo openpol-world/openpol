@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Under attack right now?
+    url: "https://openpol-world.github.io/openpol/contatos/"
+    about: "OpenPOL cannot take cases yet, and everything here is public. Do not tell a real case here: we delete it. Here are the official contacts of 119 countries."
+  - name: A flaw that could hurt someone
+    url: "https://github.com/openpol-world/openpol/security/advisories/new"
+    about: Tell us in private.

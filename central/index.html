@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>O Turno · OpenPOL</title>
+<link rel="icon" href="../design/icone.svg" type="image/svg+xml"><link rel="stylesheet" href="../design/openpol.css"><link rel="stylesheet" href="ordem.css">
+</head>
+<body class="od-central">
+<canvas id="mundo" aria-hidden="true"></canvas>
+<div id="topo"></div>
+<main id="palco" class="op-pagina"></main>
+<noscript><p class="op-pagina">Esta página precisa de JavaScript.</p></noscript>
+<script type="module" src="central.js"></script>
+<script type="module" src="../chamado/convite.js" data-frente="central"></script>
+</body>
+</html>

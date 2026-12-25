@@ -1,0 +1,47 @@
+/* OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md */
+/* The projection of NeoCOP: the beam comes out of the top of the circle and opens a screen of light. The program is in projecao.js and sets the measures in --x, --y, --l, --a, --fx and --fy */
+.pj { position: fixed; z-index: -2; inset: 0; background: rgb(4 8 22 / .66); backdrop-filter: blur(14px) saturate(1.3); cursor: pointer; opacity: 0; transition: opacity .7s ease-out; } .pj.acesa { opacity: 1; }
+/* One face of light for each side of the frame that it can see. Outline and colour come from the program */
+.pj-feixe, .pj-feixe i, .pj-feixe i::before { position: absolute; inset: 0; } .pj-feixe i[hidden] { display: none; } .pj-feixe { opacity: 0; mix-blend-mode: screen; transition: opacity .5s ease; }
+/* The dust rising in the light. Each layer moves a whole number of drawings: the loop does not show */
+.pj-feixe i::before { content: ''; opacity: .55; background: radial-gradient(circle, rgb(255 240 210 / .9) 0 1px, transparent 1.5px) 0 0 / 90px 110px, radial-gradient(circle, rgb(255 240 210 / .6) 0 .8px, transparent 1.3px) 0 0 / 57px 73px; animation: pj-po 21s linear infinite; }
+.acesa .pj-feixe { opacity: 1; animation: pj-oscila 3.4s steps(1) infinite; }
+.pj-boca { position: absolute; left: var(--fx); top: var(--fy); width: calc(var(--boca) * 7.5); height: calc(var(--boca) * 1.25); border-radius: 50%; background: radial-gradient(ellipse, rgb(255 240 205 / .95), rgb(233 207 114 / .35) 45%, transparent 70%); opacity: 0; translate: -50% -50%; transition: opacity 1s; } .acesa .pj-boca { opacity: 1; animation: pj-pulsa 1.8s ease-in-out infinite; }
+/* The screen is born small and lying at the mouth of the beam, and rises. If someone closes it, it goes out where it is. When the scene ends, it goes back down to him */
+.pj-tela { position: absolute; left: var(--x); top: var(--y); width: var(--l); height: var(--a); border-radius: 6px; overflow: hidden; background: linear-gradient(135deg, rgb(245 239 226 / .1), rgb(233 207 114 / .04) 45%, rgb(245 239 226 / .07)); box-shadow: 0 0 0 1px rgb(233 207 114 / .6), 0 0 50px rgb(233 207 114 / .35), 0 0 120px rgb(233 207 114 / .18), inset 0 0 50px rgb(233 207 114 / .22);
+  transform: perspective(900px) translate(calc(var(--fx) - var(--x) - var(--l) / 2), calc(var(--fy) - var(--y) - var(--a))) scale(.08) rotateX(40deg); transform-origin: 50% 100%; opacity: 0; filter: blur(8px); }
+.saindo { transition-duration: .3s; } .saindo .pj-tela { transition: opacity .3s ease-out, filter .3s ease-out, transform 0s .4s; }
+.voltando { opacity: 1; animation: pj-escuro 1.3s ease-in both; } .voltando .pj-feixe { opacity: 1; transition: none; animation: pj-some 1.3s cubic-bezier(.7, 0, 1, .6) both; } .voltando .pj-tela { opacity: 0; transition: transform 1.15s cubic-bezier(.6, 0, .5, 1), opacity .3s ease-in .8s, filter .9s ease-in .2s; } .voltando .pj-boca { opacity: 1; } .voltando .pj-fecha { visibility: hidden; }
+@keyframes pj-escuro { 0%, 45% { background-color: rgb(4 8 22 / .66); backdrop-filter: blur(14px) saturate(1.3); } 100% { background-color: transparent; backdrop-filter: blur(0) saturate(1); } } @keyframes pj-some { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+/* The light has arrived: his ring opens for an instant */
+.nc[data-recebe] .nc-rosto { animation: pj-recebe 1.1s ease-out; } @keyframes pj-recebe { 0% { box-shadow: 0 0 0 1px rgb(233 207 114 / .4), 0 0 calc(var(--lado-nc) * .3) rgb(233 207 114 / .5); } 28% { box-shadow: 0 0 0 3px rgb(255 236 190 / .9), 0 0 calc(var(--lado-nc) * .7) rgb(255 226 160 / .95); filter: brightness(1.2); } }
+.acesa .pj-tela { transform: perspective(900px); opacity: 1; filter: none; transition: transform 1.4s cubic-bezier(.16, 1, .3, 1), opacity .9s ease, filter 1.2s ease; animation: pj-acende .7s steps(1), pj-flutua 11s ease-in-out 1.4s infinite; }
+.pj canvas { display: block; width: 100%; height: 100%; }
+/* The fine lines, the band that comes down and the shine of the glass */
+.pj-tela::before { content: ''; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgb(255 255 255 / .16), rgb(255 255 255 / .04) 22%, transparent 38% 70%, rgb(255 255 255 / .06)), radial-gradient(ellipse at 50% 120%, rgb(255 230 170 / .25), transparent 60%), repeating-linear-gradient(0deg, rgb(233 207 114 / .14) 0 1px, transparent 1px 4px); box-shadow: inset 0 1px rgb(255 255 255 / .28), inset 0 -1px rgb(233 207 114 / .25); animation: pj-linhas 7s linear infinite; }
+.pj-tela::after { content: ''; position: absolute; z-index: 2; inset: -20% 0 auto; height: 16%; pointer-events: none; background: linear-gradient(transparent, rgb(255 236 190 / .25), transparent); animation: pj-desce 3.4s linear infinite; }
+.pj-fecha { position: absolute; z-index: 3; left: calc(var(--x) + var(--l) - 2.75rem); top: calc(var(--y) - 3.3rem); width: 2.75rem; height: 2.75rem; padding: 0; border: 1px solid rgb(233 207 114 / .5); border-radius: 50%; background: rgb(6 11 28 / .88); color: #f4f1ea; cursor: pointer; } .pj .pj-fecha::before { content: ''; position: absolute; inset: .85rem; width: auto; height: auto; mask: none; background: currentColor; clip-path: polygon(0 12%, 12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%, 100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%); } .pj-fecha:focus-visible { outline: 3px solid #f4f1ea; outline-offset: 3px; }
+.nc .pj .pj-fecha { position: absolute; border-color: rgb(233 207 114 / .5); background: rgb(6 11 28 / .88); }
+.nc .pj .pj-repete { left: auto; right: calc(100% - var(--x) - var(--l) + 3.4rem); display: flex; align-items: center; width: auto; padding: 0 1.1rem; border-radius: 1.4rem; font: 600 1rem/1 var(--letra); white-space: nowrap; } .nc .pj .pj-repete::before { content: none; }
+@keyframes pj-po { to { background-position: 0 -330px, -57px -219px; } }
+@keyframes pj-oscila { 0%, 13%, 58%, 100% { opacity: 1; } 12% { opacity: .86; } 57% { opacity: .92; } }
+@keyframes pj-pulsa { 50% { scale: 1.18 1; filter: brightness(1.35); } }
+@keyframes pj-acende { 0% { filter: brightness(2.1); } 7% { filter: brightness(.64); } 15% { filter: brightness(1.55); } 24% { filter: brightness(.92); } 38%, 100% { filter: none; } }
+@keyframes pj-flutua { 26% { translate: -13px -5px; rotate: -.46deg; } 51% { translate: 1px -8px; rotate: .02deg; } 76% { translate: 13px -5px; rotate: .46deg; } }
+@keyframes pj-linhas { to { background-position: 0 0, 0 0, 0 160px; } }
+@keyframes pj-desce { from { top: -20%; } to { top: 110%; } }
+/* Whoever asks for less motion sees the screen already open, with the scene still */
+@media (prefers-reduced-motion: reduce) { .pj, .pj *, .pj ::before, .pj ::after, .nc[data-recebe] .nc-rosto { animation: none !important; transition: none !important; } .pj-tela::after { display: none; } }
+/* The screen with something to read or tap stays still, without floating */
+.pj .pj-tela.firme { display: flex; flex-direction: column; animation: pj-acende .7s steps(1); cursor: auto; } .pj-tela.firme canvas { flex: 1 1 0; min-height: 5.5rem; height: 0; }
+.pj-papel { position: relative; z-index: 3; flex: 0 1 auto; max-height: calc(100% - 5.5rem); overflow-y: auto; overscroll-behavior: contain; padding: .2rem 1.3rem 1.2rem; background: rgb(6 11 28 / .9); color: #f4f1ea; font: 400 1.0625rem/1.45 var(--letra); text-align: start; scrollbar-width: thin; scrollbar-color: #7c88a8 transparent; }
+.pj-papel > * { margin: 0 0 .7rem; } .pj-papel h2 { padding-top: .7rem; color: #e7c878; font: 400 1.6rem/1.2 var(--titulo); text-wrap: balance; } .pj-papel ol { margin: 0 0 .8rem; padding-inline-start: 1.4rem; } .pj-papel li { margin-bottom: .45rem; } .pj-papel p > a { display: inline-block; padding: .55rem 0; color: #f3da86; }
+.pj-papel summary { display: flex; align-items: center; min-height: 2.75rem; color: #f3da86; font-weight: 600; cursor: pointer; } .pj-papel :is(a, summary):focus-visible { outline: 3px solid #f4f1ea; outline-offset: 2px; } .pj-papel .op-botao { text-decoration: none; }
+/* The clip. YouTube accepts nothing on top of the player: here the screen loses the lines, the band and the inner glow, and the light stays only around it */
+.pj .pj-tela.limpa { padding: 8px 8px 0; overflow: visible; border-radius: 10px; background: #0a1226; box-shadow: 0 0 0 1px rgb(233 207 114 / .6), 0 0 50px rgb(233 207 114 / .35), 0 0 120px rgb(233 207 114 / .18); } .pj-tela.limpa::before, .pj-tela.limpa::after { content: none; }
+.pj-clipe { display: flex; flex-direction: column; width: 100%; height: 100%; } .pj-video { flex: 1; min-height: 200px; background: #000; } .pj-video iframe { display: block; width: 100%; height: 100%; border: 0; } .pj-clipe p { display: flex; align-items: center; min-height: 44px; margin: 0; padding-inline: .4rem; color: #f4f1ea; font: 400 1rem/1.3 var(--letra); }
+/* Short screen: the close button moves down inside the edge, on the line of the caption */
+.pj.baixa .pj-fecha { left: auto; right: .5rem; top: .5rem; } [dir=rtl] .pj.baixa .pj-fecha { right: .5rem; }
+/* Phone lying down: the caption makes room for the scene, and moves off whatever is read or tapped */
+.nc:has(.pj.deitada) .nc-fala { max-width: calc(100vw - 25rem); } .nc:has(.pj.deitada .firme) .nc-fala { visibility: hidden; } [dir=rtl] .pj.deitada .pj-fecha { right: auto; left: .5rem; }
+@media (max-width: 40rem) { .pj .pj-tela.firme canvas { min-height: 4rem; } .pj-papel { max-height: calc(100% - 4rem); } }

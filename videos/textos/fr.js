@@ -1,0 +1,20 @@
+// Videos page sentences, in French. For another language, copy this file as <code>.js and change only the sentences.
+export default {
+  lang: 'fr',
+  titulo: 'Vidéos', descricao: 'Regardez, téléchargez et publiez les vidéos d’OpenPOL. Vous en avez fait une ? Montrez-la ici.',
+  h: 'Faites passer l’idée', p: 'Choisissez une vidéo, téléchargez-la et publiez-la où vous voulez. L’usage est libre : pas besoin de demander.',
+  irMostrar: 'Vous avez fait une vidéo ? Montrez-la ici',
+  assistir: 'Regarder', fecharVideo: 'Fermer la vidéo', ver: 'Voir l’image', baixar: 'Télécharger', copiar: 'Copier le texte', compartilhar: 'Partager',
+  lerTexto: 'Lire le texte', segundos: n => `${n} secondes`, megas: n => `${n} Mo`, comIA: 'Scènes faites avec l’IA',
+  copiado: 'Texte copié. Collez-le dans votre publication.', naoCopiou: 'La copie n’a pas marché. Le texte est ouvert juste en dessous.', buscando: n => `Chargement ${n} %`, escolher: 'Choisir l’application', falhou: 'Impossible de charger le fichier. Essayez « Télécharger ».', linkCopiado: 'Lien de la vidéo copié.', naoTocou: 'La vidéo ne s’est pas ouverte. Essayez « Télécharger ».',
+  nossos: 'Vidéos', imagens: 'Images', imagensP: 'Une phrase sur chacune, à la taille d’un écran de téléphone.', outras: 'Dans d’autres langues',
+  dica: ['Comment publier', ['Touchez « Copier le texte ».', 'Touchez « Partager » et choisissez l’application. Ou téléchargez le fichier complet, de meilleure qualité.', 'Collez le texte. Si l’application le demande, indiquez que la vidéo a été faite avec l’IA.'], 'Sur iPhone, pour la garder dans Photos : « Partager », puis « Enregistrer la vidéo ».'],
+  licenca: 'Partagez nos vidéos telles quelles, en disant qu’elles viennent d’OpenPOL : licence CC BY-ND 4.0. Vous pouvez aussi les traduire fidèlement et y mettre des sous-titres.',
+  comunidade: { h: 'Faites par la communauté', vazio: 'Il n’y en a pas encore. La première peut être la vôtre.', de: n => `Vidéo faite par ${n}`, semNome: 'La personne qui l’a faite a préféré ne pas donner son nom', assistir: onde => `Regarder sur ${onde}`, sai: 'La vidéo s’ouvre en dehors d’OpenPOL. Le site qui l’héberge saura que vous l’avez visité.',
+    tirar: 'Vous apparaissez dans une vidéo de cette page et vous ne le voulez pas ? Prévenez-nous en privé, et nous la retirons sans attendre la fin de la vérification.', tirarBotao: 'Prévenir en privé' },
+  mostre: { h: 'Vous avez fait une vidéo ? Montrez-la ici.', p: 'Envoyez votre vidéo. Elle peut devenir un contenu que les membres pourront partager. Elle apparaît sur cette page après vérification par deux personnes, avec votre nom, si vous voulez.',
+    antes: 'Avant de l’envoyer', regras: ['Ne montrez pas une personne qui a été attaquée, même si son visage est caché.', 'La voix ou le visage d’une personne réelle, seulement avec son autorisation.', 'Dites d’où viennent les faits. Si c’est inventé, dites-le à l’écran.', 'N’expliquez pas comment attaquer, n’accusez personne nommément, ne demandez pas d’argent, ne vous faites pas passer pour OpenPOL.', 'Écrivez la licence libre à côté de la vidéo, là où vous l’avez publiée.'],
+    com: ['J’ai un compte GitHub', 'Il y a huit questions courtes. Ce que vous y écrivez est public.', 'Ouvrir le formulaire'],
+    sem: ['Je n’ai pas de compte GitHub', ['Publiez la vidéo sur votre réseau social, visible par tout le monde.', 'Mettez cette phrase dans la légende. Elle dit que la vidéo est à vous et qu’on peut la montrer :'], '#OpenPOL. C’est moi qui ai fait cette vidéo. On peut la copier et la montrer, avec mon nom : licence CC BY 4.0.', 'Copier la phrase', 'Phrase copiée. Collez-la dans la légende de votre vidéo.', 'Quelqu’un de la communauté cherche le mot-clé #OpenPOL et apporte le lien ici. Cela peut prendre du temps, et personne n’est prévenu automatiquement. Si vous connaissez quelqu’un qui a un compte GitHub, envoyez-lui le lien de la vidéo et demandez-lui de l’apporter ici.'],
+    fechado: 'Le formulaire ouvrira le jour où le projet sera publié.' }
+};

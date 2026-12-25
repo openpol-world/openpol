@@ -1,0 +1,43 @@
+name: I am going to give, and I want it to count as hours
+description: Open this before you send.
+title: "[member] "
+labels: ["membro", "status/triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in any language.
+
+        **This ties your nickname to this gift, in public, forever.** In some countries this can put you at risk: think of your safety first. To give without tying your nickname to it, close this page and just give.
+
+        First send this notice. Then send the bitcoin, with an amount that ends in your four digits. Every 8 dollars count as one hour, at the price of that day. One gift counts for one person only. This notice expires in 48 hours. **Keep only one open:** a new one cancels this one, so do not open another after you send.
+
+        If another open notice already has your four digits, yours will be refused: draw again on the Give page before you send. Twelve hours, of gifts and work added up, give one vote, for a year.
+
+        Copy the address only from the Give page. One that arrives in a comment here is a scam.
+  - type: input
+    id: final
+    attributes:
+      label: Your four digits
+      description: The Give page draws them for you.
+    validations:
+      required: true
+  - type: input
+    id: horas
+    attributes:
+      label: How many hours?
+      description: One hour is 8 dollars. If you are giving less, write 0.
+    validations:
+      required: true
+  - type: input
+    id: trouxe
+    attributes:
+      label: Did someone bring you? Write their nickname.
+      description: Only if you want to. It is their GitHub account.
+  - type: checkboxes
+    id: publico
+    attributes:
+      label: In public
+      options:
+        - label: I know this stays public, and I have not written my real name or anyone else's.
+          required: true

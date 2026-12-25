@@ -1,0 +1,21 @@
+// The texts of the Forge screen
+export const T = {
+  exemplo: 'Demonstration. This AI is being born. Here you can see how it will happen.',
+  titulo: 'This is where our AI will be born', frase: 'From the open model to the community’s vote.',
+  ir: { nasce: 'How it is born', caminho: 'The full room', exame: 'The exam', modulo: 'Attack card' },
+  nasce: 'How a version of our AI is born', nasceFrase: 'Seven steps. Choose one and take your time.',
+  exame: 'The exam', exameFrase: n => `There ${n === 1 ? 'is 1 question' : `are ${n} questions`} with a known right answer. Any AI can answer, and the grading is automatic. For now, the answers came from rules written by hand: the model has not been plugged in yet.`, medindo: 'Running the exam', nota: 'out of 100, measured now',
+  antes: (v, n) => `The first rules scored ${n}. The failures the exam showed became fixes.`, regra: 'A new version only goes in if it is better overall and no worse in any safety area. After that, the community votes.', sabia: 'The people who wrote the questions also wrote the rules. So this score is for tracking our own progress, not for saying we are better than anyone.',
+  dura: m => `The exam is still easy. In a larger measurement, with ${m.total} hidden orders in Portuguese, these same rules noticed ${m.percebidas}. We still need hard questions, written by outsiders.`,
+  medido: 'Measured now', area: 'Area', colunas: ['Our rules', 'Accepts everything', 'Refuses everything'], total: 'Score', medidoFrase: 'The last two columns are yardsticks: an AI that says yes to everything and one that says no to everything. If the exam is good, both do badly.', seguranca: 'safety',
+  errou: n => `Where the rules still fail: ${n} ${n === 1 ? 'question' : 'questions'}`, respondeu: 'Answered', certo: 'The right answer was', todas: n => n === 1 ? 'See the question and the answer' : `See the ${n} questions and the answers`, acertou: 'Right', errado: 'Wrong',
+  gente: 'What only people can grade', genteFrase: 'Talking to someone who is afraid has no automatic answer. These questions are left out of the score and are read by people.',
+  tabela: 'EXAMPLE. How the comparison will look', tabelaFrase: 'These numbers are made up. Nobody has measured any of this yet. The real names and scores only go in when there is a measurement that anyone can repeat.',
+  copiado: 'Copied.', naoCopiou: 'The browser did not allow copying. Select the text and copy it.',
+  modulo: 'The card of an attack', moduloFrase: 'Each kind of attack has a simple card, with the signs and the first steps. Someone who knows the attack writes it, two people check it, and only then does the AI start using it.',
+  comecar: 'Start with an example', limpar: 'Clear', campos: { nome: ['What happened', 'The way the person would say it. Example: Someone copied my shop'], resumo: ['In one sentence', ''], quem: ['Who is usually attacked', ''] }, quem: { pessoa: 'A person', negocio: 'A business', grupo: 'A group', organizacao: 'An organization' },
+  sinais: 'Three signs the person would recognize', sinal: n => `Sign ${n}`, passos: 'Three first steps', passo: n => `Step ${n}`, porque: n => `Why step ${n} helps`, ganchos: 'What the AI should wait for', gancho: 'What may show up again', tipo: 'Type', tipos: { conta: 'An account', site: 'A site', texto: 'A text', pagamento: 'A payment', numero: 'A number', arquivo: 'A file', metodo: 'A method', prazo: 'A deadline' },
+  dado: 'An official fact, if you have one', dadoTexto: 'The fact', dadoFonte: 'Address of the source', dadoDia: 'Day you read the source',
+  conferente: 'The checker', faltaGancho: 'Write at least one thing that may show up again.', falta: n => n === 1 ? '1 thing is missing' : `${n} things are missing`, vale: 'It is ready for review.', valeFrase: 'Two people who did not choose each other read everything before it goes in.', aviso: 'Keep an eye on this', onde: { nome: 'What happened', id: 'File name', texto: 'Text', sinais: 'Signs', primeirosPassos: 'Steps', ganchos: 'What to wait for', 'dados 1': 'Official fact' },
+  arquivo: 'The file', copiar: 'Copy the file', baixar: 'Download the file', ver: 'See the file', modeloAviso: 'The official fact in the example is made up. Change it or delete it.'
+};

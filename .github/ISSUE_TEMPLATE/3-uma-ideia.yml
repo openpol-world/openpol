@@ -1,0 +1,47 @@
+name: An idea or a new mission
+description: Something that is missing.
+labels: ["ideia", "status/triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in any language.
+
+        Do not tell a real case here: we delete it.
+  - type: dropdown
+    id: frente
+    attributes:
+      label: Front
+      options:
+        - Station
+        - Crisis Room
+        - Watch
+        - Intelligence
+        - Counterintelligence
+        - Forge
+        - Core
+        - Academy
+        - Council
+        - Voice
+        - Design
+        - I don't know
+    validations:
+      required: true
+  - type: textarea
+    id: ideia
+    attributes:
+      label: What is missing, and who does it help?
+    validations:
+      required: true
+  - type: textarea
+    id: pronto
+    attributes:
+      label: How will we know it is done?
+      description: Something anyone can check.
+  - type: checkboxes
+    id: defesa
+    attributes:
+      label: Defense only
+      options:
+        - label: This idea does not attack, expose or watch anyone.
+          required: true

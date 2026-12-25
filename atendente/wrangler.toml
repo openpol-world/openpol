@@ -1,0 +1,45 @@
+# The conversation server. No account or key in this file: the key is typed into the Cloudflare dashboard by whoever looks after the house.
+name = "openpol-atendente"
+main = "servidor.js"
+compatibility_date = "2026-12-01"
+send_metrics = false
+
+# The words that open and close it live in the dashboard, and a new deployment does not touch them.
+# `ABERTO` = sim opens; anything else closes. `MODELO`, `RESERVA` and `OUTRA_CASA` are optional: see README.md.
+keep_vars = true
+
+[secrets]
+required = ["ANTHROPIC_API_KEY"]
+
+# Nothing that passes through here is logged.
+[observability]
+enabled = false
+
+[observability.logs]
+enabled = false
+invocation_logs = false
+
+[observability.traces]
+enabled = false
+
+# The daily cap and the pace of the whole house live in a D1 database, with the binding CONTA. In the dashboard: Bindings, Add binding, D1 database.
+# Whoever deploys with this file creates the database first and puts its name and number here:
+# [[d1_databases]]
+# binding = "CONTA"
+# database_name = "chat"
+# database_id = "the number Cloudflare gives you"
+
+# Rate limits per minute in each Cloudflare location, per person and for the whole house. They exist only in this file, not in the dashboard.
+[[ratelimits]]
+name = "RITMO_PESSOA"
+namespace_id = "2701"
+[ratelimits.simple]
+limit = 40
+period = 60
+
+[[ratelimits]]
+name = "RITMO_CASA"
+namespace_id = "2702"
+[ratelimits.simple]
+limit = 120
+period = 60

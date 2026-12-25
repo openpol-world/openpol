@@ -1,0 +1,24 @@
+// The Privacy page, in Arabic. Each sentence says only what the code does.
+export default {
+  lang: 'de', titulo: 'Datenschutz', descricao: 'Was bei dir bleibt, was über andere Firmen läuft und was öffentlich ist.',
+  h: 'Datenschutz', p: 'Wir müssen nicht wissen, wer du bist.',
+  escreve: { h: 'Was du schreibst', p: 'Das bleibt auf deinem Gerät. Es geht nur raus, wenn du es kopierst, herunterlädst oder verschickst. Wenn du die Browserdaten löschst, ist es weg.' },
+  contar: { h: 'Was wir zählen', p: 'Die Seite, das Land, die Sprache, die Art des Geräts, die Website, von der du kommst, und die Knöpfe, die du antippst. Wir speichern nur die Summen. Ohne Cookies, und deine Internetadresse speichern wir nicht.', nao: 'Die Seiten von SOS, der Polizeiwache von OpenPOL und zum Schutz von Kindern senden nichts. Wenn dein Browser darum bittet, dich nicht zu verfolgen, wird dein Besuch nicht gezählt.' },
+  outras: {
+    h: 'Was über andere Firmen läuft',
+    site: 'Die Website liegt bei GitHub. GitHub erfasst und speichert aus Sicherheitsgründen die Internetadresse aller, die sie besuchen.',
+    contagem: 'Die Zählung läuft über Cloudflare. Cloudflare sieht deine Internetadresse, um die Nachricht zu empfangen. Wir selbst speichern diese Adresse nicht.',
+    voz: 'Wenn du sprichst, statt zu schreiben, kann deine Stimme über die Firma laufen, von der dein Browser kommt.',
+    clipe: 'Das Musikvideo im Film kommt von YouTube, und erst, wenn du es antippst.',
+    outra: 'Bei einer anderen Kryptowährung öffnet sich ein Fenster von NOWPayments, auf Englisch. Die Firma erfährt dann, dass du hier warst. Die Spende läuft zuerst über das Konto von OpenPOL bei NOWPayments. Was du im öffentlichen Register nachprüfen kannst, ist die Ankunft im Tresor.'
+  },
+  publico: { h: 'Was öffentlich ist', lista: ['Eine Spende an den Tresor bleibt für immer im öffentlichen Bitcoin-Register. Dein Name steht dort nicht, die Wallet, von der sie kam, aber schon.', 'Was du auf GitHub schreibst, zum Beispiel eine Mission oder eine Idee, können alle sehen.'] },
+  comIA: {
+    escreve: 'Das bleibt auf deinem Gerät. Es geht nur raus, wenn du es kopierst, herunterlädst, verschickst oder mit unserer KI sprichst. Wenn du die Browserdaten löschst, ist es weg.',
+    pais: 'Wenn Uhr und Sprache deines Geräts nicht reichen, um dein Land zu erkennen, sieht unser Server, aus welchem Land die Anfrage kam, um die richtigen Telefonnummern zu zeigen. Wir speichern das nicht.',
+    ia: { h: 'Unsere KI', lista: ['Die Notrufnummern und die Seite zum Schutz von Kindern senden nichts von dem, was du schreibst oder antippst.', 'Die Polizeiwache von OpenPOL sendet der KI nur, was du ihr sagst, zusammen mit Land und Sprache, wenn du eine Nachricht abschickst oder sprichst. Das Gespräch mit der KI ist für Menschen ab 18 Jahren. Wenn du jünger bist, findest du die Seite zum Schutz von Kindern im SOS.'], neocop: 'Neo (NeoCOP) ist für Menschen ab 18 Jahren. OpenPOL entsteht gerade erst und nimmt noch keine Fälle an.\nNeoCOP hört nur zu, solange das Mikrofon an ist. Wenn du sprichst, kann deine Stimme über die Firma laufen, von der dein Browser kommt. Sie macht daraus Text. Nenne keine Namen, keine Ausweisnummern und keine Passwörter.\nWas du NeoCOP sagst, verlässt dein Gerät nur, wenn du ihm schreibst oder mit ihm sprichst. Was du ihm sagst, geht an Anthropic. Mitgeschickt werden die Sprache, die Seite und die Tabs dieser Website, die gerade offen sind, und der Text der Website, den du markierst. Was du in der Polizeiwache von OpenPOL, im Krisenstab oder auf der Seite „Gespräch“, dem schriftlichen Chat mit der KI, schreibst, geht nicht mit.\nBei NeoCOP und beim Live-Gespräch in der Polizeiwache von OpenPOL wandelt ElevenLabs die Antwort in Sprache um. Die Firma bekommt nur den Text der Antwort und speichert ihn. Dieser Text kann etwas wiederholen, das du gesagt hast.\nAuf deinem Gerät bleibt das Gespräch mit NeoCOP nur in diesem Browser-Tab. Es wird nach 30 Minuten ohne Nutzung gelöscht, oder wenn du die Polizeiwache von OpenPOL öffnest, oder wenn du auf „Gespräch beenden“ tippst.\nWenn du fragst, wofür das alles da ist, kann NeoCOP ein Musikvideo von YouTube öffnen, das von selbst startet. In diesem Moment erfährt YouTube, dass du hier bist.' },
+    outras: 'Was du unserer KI sagst, läuft über Cloudflare und geht an Anthropic. Dort kann es bis zu 30 Tage gespeichert werden, in manchen Fällen jahrelang. Anthropic nutzt es nicht, um KI zu trainieren.',
+    nao: 'Die Polizeiwache von OpenPOL, die Seite „Kontakte“ und die Seite zum Schutz von Kindern werden nicht mitgezählt. Wenn dein Browser darum bittet, dich nicht zu verfolgen, wird dein Besuch nicht gezählt.'
+  },
+  muda: { h: 'Wenn sich etwas ändert', p: 'Die Änderung steht dann hier und wird im Code festgehalten, für alle sichtbar.' }
+};
