@@ -164,6 +164,10 @@ test('a abertura vem primeiro para quem chega de fora, sempre, e nunca para rob�
   const ouvidos = []; let saiu = null; new Function('document', 'location', 'addEventListener', 'MutationObserver', 'setTimeout', 'clearTimeout', fs.readFileSync(path.join(raiz, 'chamado/abriu.js'), 'utf8'))({ body: { classList: { contains: () => false } }, querySelector: () => ({ href: '/casa/pt/' }), querySelectorAll: () => [], addEventListener() {} }, { hash: '#primeira', replace: u => { saiu = u; } }, (g, f) => ouvidos.push([g, f]), class { observe() {} }, () => 0, () => {});
   for (const [g, f] of ouvidos) if (g === 'click') f({ target: { closest: s => s === '#pular' }, preventDefault() {}, stopImmediatePropagation() {} }); assert.equal(saiu, null, 'Pular tirou da abertura quem chegou de fora, em vez de levar à escolha');
 });
+test('a imagem de quem compartilha existe e diz o tamanho certo', () => {
+  const medida = f => { const b = fs.readFileSync(path.join(raiz, f)); for (let i = 2; b[i] === 0xff; i += 2 + b.readUInt16BE(i + 2)) if (b[i + 1] >= 0xc0 && b[i + 1] <= 0xc3) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)].join('x'); };
+  for (const l of LINGUAS) for (const p of ['', 'doar/', 'voz/abertura/']) { const html = feitas[`${l.pasta}${p}index.html`], de = n => html.match(new RegExp(`og:image${n}" content="([^"]+)"`))?.[1], img = de(''); if (img) assert.equal(`${de(':width')}x${de(':height')}`, medida(img.split('/openpol/').at(-1)), `${l.sigla} ${p}`); }
+});
 test('dentro da casa, todo link para a principal diz que é de dentro, e a abertura oferece os dois caminhos lado a lado', () => {
   for (const l of LINGUAS) { const principal = `/${l.pasta}`;
     for (const p of [...ENDERECOS, ...SALAS.map(s => `${s}/`)].filter(Boolean)) for (const [, u] of feitas[`${l.pasta}${p}index.html`].matchAll(/<a [^>]*href="([^"]*)"/g)) if (!/^[a-z]+:/.test(u)) { const r = new URL(u.replace(/&amp;/g, '&'), `https://x.example/${l.pasta}${p}`); if (r.pathname === principal) assert.ok(r.hash, `${l.sigla} ${p}: ${u}`); }
