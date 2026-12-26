@@ -2,9 +2,10 @@
 // The body of the two press pages: the main one and the interview. chamado/gerar.mjs adds the frame, the menu and the footer.
 // Everything is already written: whoever has no JavaScript reads and downloads the same way. The program (chamado/imprensa.js) only turns on the copy buttons.
 const e = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-/** The parts of the page, in the order of the index. The addresses are the same in both languages */
+/** The parts of the page, in the order of the index. The addresses are the same in every language */
 export const PARTES = ['palavras', 'real', 'fatos', 'casa', 'historias', 'frases', 'dificeis', 'glossario', 'comunicado', 'kit'];
-/** What the kit may bring, in imprensa/kit/. {l} is the language of the page. Only what exists in the folder shows */
+/** What the kit may bring, in imprensa/kit/. {l} is the language of the kit, which exists in Portuguese and in English: the other languages show the English one and say so. Only what exists in the folder shows */
+export const linguaDoKit = lang => /^pt/.test(lang) ? 'pt' : 'en';
 export const KIT = { tudo: 'openpol-kit-imprensa.zip', imagens: { simbolo: ['simbolo.svg', 'simbolo.png'], 'simbolo-escuro': ['simbolo-fundo-escuro.svg', 'simbolo-fundo-escuro.png'], neocop: ['neocop.png'], capa: ['capa-{l}.png'], ...Object.fromEntries(['inicio', 'delegacia', 'denuncia', 'neocop', 'contatos', 'plano'].map(t => [`tela-${t}`, [`tela-${t}-{l}.png`]])) }, textos: { comunicado: { pt: 'comunicado-pt.txt', en: 'press-release-en.txt' }, entrevista: { pt: 'entrevista-pt.txt', en: 'interview-en.txt' } } };
 
 const copiar = (nome, alvo, mais = '') => `<button class="op-botao im-copiar" type="button" data-copia="${alvo}"${mais ? ` data-mais="${e(mais)}"` : ''} hidden>${e(nome)}</button>`;
@@ -15,7 +16,7 @@ const fala = x => ` data-copiado="${e(x.copiado)}" data-mao="${e(x.naMao)}"`;
  * noProjeto: an address inside the code, or null before publication. outra: the name of the page in the language of the frame, when the body is in English
  */
 export function imprensa(x, { liga, arquivo, tamanho, publicacao, noProjeto, correio, outra = '' }) {
-  const sigla = x.lang.slice(0, 2), kit = f => { const nome = f.replace('{l}', sigla), n = tamanho(nome); return n === null ? null : { nome, n }; };
+  const sigla = linguaDoKit(x.lang), [abre, fecha] = x.aspas, kit = f => { const nome = f.replace('{l}', sigla), n = tamanho(nome); return n === null ? null : { nome, n }; };
   const peso = n => n < 1e6 ? `${Math.max(1, Math.round(n / 1e3))} KB` : `${(n / 1e6).toLocaleString(x.lang, { maximumFractionDigits: 1 })} MB`, tipo = f => f.split('.').at(-1).toUpperCase();
   const baixa = (k, nome) => `<a href="${e(arquivo(k.nome))}" download>${nome ? `${e(nome)} ` : ''}<small>${tipo(k.nome)}, ${peso(k.n)}</small></a>`;
   const tudo = kit(KIT.tudo), permissao = noProjeto(`/blob/main/LICENSES.md#${sigla === 'pt' ? 'para-a-imprensa' : 'for-the-press'}`), imagens = Object.entries(KIT.imagens).map(([id, fs]) => [id, fs.map(kit).filter(Boolean)]).filter(([, fs]) => fs.length), textos = Object.entries(KIT.textos).map(([id, f]) => [id, kit(f[sigla])]).filter(([, k]) => k), temKit = Boolean(tudo || imagens.length);
@@ -29,7 +30,7 @@ export function imprensa(x, { liga, arquivo, tamanho, publicacao, noProjeto, cor
     fatos: () => pares(x.fatos.lista, 'im-fatos'),
     casa: () => x.casa.lista.map(([h, estado, p]) => `<div class="im-sala"><h3>${e(h)}</h3><p class="op-etiqueta">${e(estado)}</p><p>${e(p)}</p></div>`).join(''),
     historias: () => `<ol class="im-historias">${x.historias.lista.map(s => `<li><h3>${e(s.h)}</h3><p>${e(s.p)}</p>${s.cuidado ? `<p class="op-nota"><b>${e(x.historias.cuidado)}:</b> ${e(s.cuidado)}</p>` : ''}${s.liga && numeros ? `<p><a href="${e(numeros)}">${e(s.liga)}</a></p>` : ''}</li>`).join('')}</ol>`,
-    frases: () => `<p class="op-suave">${e(x.frases.como)}: “${e(x.frases.atribui)}”. ${e(x.frases.p)}</p><ul class="im-frases">${x.frases.lista.map((f, i) => `<li><blockquote id="frase-${i + 1}">“${e(f)}”</blockquote>${copiar(x.copiar, `frase-${i + 1}`, x.frases.atribui)}</li>`).join('')}</ul><div class="op-botoes"><a class="op-botao" href="${liga('imprensa/entrevista/')}">${e(x.frases.ler)}</a></div>`,
+    frases: () => `<p class="op-suave">${e(x.frases.como)}: ${abre}${e(x.frases.atribui)}${fecha}. ${e(x.frases.p)}</p><ul class="im-frases">${x.frases.lista.map((f, i) => `<li><blockquote id="frase-${i + 1}">${abre}${e(f)}${fecha}</blockquote>${copiar(x.copiar, `frase-${i + 1}`, x.frases.atribui)}</li>`).join('')}</ul><div class="op-botoes"><a class="op-botao" href="${liga('imprensa/entrevista/')}">${e(x.frases.ler)}</a></div>`,
     dificeis: () => x.dificeis.lista.map(([q, r]) => `<div class="im-trecho"><h3>${e(q)}</h3><p>${e(r)}</p></div>`).join(''),
     glossario: () => pares(x.glossario.lista, 'im-glossario'),
     comunicado: () => `${copiar(c.copiar, 'texto-comunicado')}<div class="op-bloco im-comunicado"><div id="texto-comunicado"><h3>${e(c.titulo)}</h3><p class="im-sub">${e(c.sub)}</p>${c.texto.map((p, i) => `<p>${i ? '' : `<b>${e(c.dia)}</b> `}${e(p)}</p>`).join('')}<p><b>${e(c.sobre[0])}:</b> ${e(c.sobre[1])}</p><p class="im-onde">${onde.map(([n, u]) => `<span><b>${e(n)}:</b> ${u}</span>`).join(' ')}</p></div></div>`,

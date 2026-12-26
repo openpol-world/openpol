@@ -17,7 +17,7 @@ test('ele sobe para não cobrir um número, e só quando cobriria', () => {
   for (const l of [[num(660)], [num(700), num(560)], [num(620), num(700), num(480)]]) { const s = desvio(ele, l); assert.ok(s > 0); for (const q of l) assert.ok(q.top >= ele.pe - s || q.bottom <= ele.topo - s, JSON.stringify(q)); }
   assert.equal(desvio({ ...ele, topo: 100 }, [num(660)]), 0);
 });
-test('as 14 línguas têm as mesmas frases, e o nome diz que ele é uma IA da OpenPOL', async () => {
+test('as 14 línguas têm as mesmas frases, e o nome diz que ele é a voz da OpenPOL e que é uma IA, sempre', async () => {
   const linguas = fs.readdirSync(import.meta.dirname).filter(f => /^neocop\.[a-z]{2}\.js$/.test(f)); assert.equal(linguas.length, 14);
-  for (const f of linguas) { const t = (await import(`./${f}`)).default; assert.deepEqual(Object.keys(t).sort(), Object.keys(textos).sort(), f); assert.match(t.nome, /^NeoCOP.*OpenPOL/, f); assert.match(t.nome, /AI|IA|KI|ИИ|ذكاء|এআই|اے آئی/, f); for (const k of ['privacidade', 'semSom', 'escuto', 'semOuvido']) assert.ok(t[k].trim(), `${f} ${k}`); }
+  for (const f of linguas) { const t = (await import(`./${f}`)).default; assert.deepEqual(Object.keys(t).sort(), Object.keys(textos).sort(), f); assert.match(t.nome, /^NeoCOP.*OpenPOL/, f); assert.match(t.nome, /AI|IA|KI|ИИ|ذكاء|এআই|اے آئی/, f); assert.match(t.nome, /voz|voice|voix|Stimme|голос|声|आवाज़|কণ্ঠ|آواز|صوت|suara|sauti/, f); for (const k of ['privacidade', 'semSom', 'escuto', 'semOuvido']) assert.ok(t[k].trim(), `${f} ${k}`); }
 });

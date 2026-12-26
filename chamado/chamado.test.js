@@ -38,7 +38,8 @@ for (const s of siglas) test(`${s}: tarefas, públicos e cenas completos`, async
   assert.equal(T.plano.etapas.length, 7); assert.ok(T.plano.etapas.slice(3).every(e => e.centro <= 0), 'da entrega em diante, quem começou fica sem chave'); assert.doesNotMatch(JSON.stringify([T, P.PUBLICOS, P.TELA, F]), /—/, 'sem travessão');
 });
 const forma = v => typeof v === 'function' ? 'f' : Array.isArray(v) ? v.map(forma) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, forma(x)])) : typeof v;
-const fixos = (v, onde = '') => typeof v === 'string' ? /^[a-z0-9_./#-]+$/.test(v) ? [[onde, v]] : [] : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => fixos(x, `${onde}.${k}`)) : [];
+/** Everything that is not a sentence: address, icon, code. No translation touches it. A number with a full stop ("14.") is a sentence: each language closes in its own way. */
+const fixos = (v, onde = '') => typeof v === 'string' ? /^(?!\d+\.$)[a-z0-9_./#-]+$/.test(v) ? [[onde, v]] : [] : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => fixos(x, `${onde}.${k}`)) : [];
 /** The same question to both versions: what goes into the sentence in Portuguese also goes into the other */
 const usa = (f, n) => { const args = Array.from({ length: Math.max(f.length, n) }, (_, i) => 700 + i); for (const quais of [args, args.map(String)]) try { const s = JSON.stringify(f(...quais)); return args.filter(a => s.replace(/[.,\s]/g, '').includes(String(a))); } catch { /* the sentence expected a word, not a number */ } return null; };
 /** The Report account changes order with the language ("Nina, cashier on the lane" or "from the lane, the cashier Nina"). What cannot be missing is each piece that gives the person away */

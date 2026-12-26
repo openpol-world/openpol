@@ -1,13 +1,13 @@
 // The press page. The text came from those who started it, on 26 December 2026: no word changes here without their yes.
 // The numbers the house can count (countries, languages) come from the code, so none goes stale. {email}, {site} and {codigo} come from chamado/publicacao.js.
-// It only exists in Portuguese and in English. The other languages show the English one, and the link says so (chamado/portas.js).
+// A language that does not have its own yet shows the English one, and the link says so (chamado/portas.js). The kit exists in Portuguese and in English.
 import { PAISES_NA_LISTA } from '../modulos/quantos.js'; import { IDIOMAS } from '../idiomas/lista.js';
 export default {
   titulo: 'Imprensa', descricao: 'Fatos, comunicado, entrevista e imagens da OpenPOL, para contar esta história, a favor ou contra.',
   h: 'Imprensa', lide: 'Tudo o que você precisa para contar esta história, a favor ou contra.', p: 'Pode copiar, citar e usar as imagens sem pedir. Se achar um erro nosso, conte também.',
   botoes: { escrever: 'Escrever para nós', kit: 'Baixar o kit', real: 'O que é real e o que não é' }, assunto: 'Imprensa',
   contato: { h: 'Contato', p: ['É o nosso único e-mail. Diga o veículo e o prazo.', 'Respondemos por escrito; não damos entrevista com nome, rosto ou voz.'] },
-  indice: 'Nesta página', copiar: 'Copiar', copiarEmail: 'Copiar o e-mail', copiado: 'Copiado.', naMao: 'O texto está marcado. Copie com o teclado ou com o menu do celular.',
+  indice: 'Nesta página', copiar: 'Copiar', copiarEmail: 'Copiar o e-mail', copiado: 'Copiado.', naMao: 'O texto está marcado. Copie com o teclado ou com o menu do celular.', aspas: ['“', '”'],
   palavras: { h: 'Em poucas palavras', lista: [
     ['Uma frase', 'A OpenPOL é um projeto aberto para construir uma inteligência artificial que pertença a todos, começando por proteger quem é atacado na internet.'],
     ['Um parágrafo', 'A OpenPOL é um projeto aberto e mundial para construir uma inteligência artificial que pertença a todos. O primeiro trabalho dela será ajudar pessoas, pequenos negócios e grupos atacados na internet. Foi aberta ao público em 25 de dezembro de 2026 por cinco pessoas de três continentes, que escolheram não assinar. O código e as regras são públicos. O projeto está em construção e ainda não atende casos.']

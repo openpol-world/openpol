@@ -1,5 +1,5 @@
 // The interview with the founders, in full and as it was approved on 26 December 2026. Not one word changes here without the yes of those who started it.
-// It only exists in Portuguese and in English. The other languages show the English one, and the link says so (chamado/portas.js).
+// It exists in the 14 languages. One that is missing shows the English one, and the link says so (chamado/portas.js).
 export default {
   titulo: 'Entrevista com os fundadores', descricao: 'Catorze perguntas aos fundadores da OpenPOL, respondidas por escrito, sobre o começo, o dinheiro, o anonimato e o que ainda não existe.',
   h: 'Entrevista com os fundadores', p: 'Respondida por escrito por quem começou a OpenPOL, em dezembro de 2026. Pode copiar e citar sem pedir.',

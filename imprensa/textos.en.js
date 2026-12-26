@@ -6,7 +6,7 @@ export default {
   h: 'Press', lide: 'Everything you need to tell this story, for or against us.', p: 'Copy, quote and use the images without asking. If you find a mistake of ours, report that too.',
   botoes: { escrever: 'Write to us', kit: 'Download the press kit', real: 'What is real and what is not' }, assunto: 'Press',
   contato: { h: 'Contact', p: ['It is our only email address. Tell us your outlet and your deadline.', 'We answer in writing; we do not give interviews with a name, a face or a voice.'] },
-  indice: 'On this page', copiar: 'Copy', copiarEmail: 'Copy the email', copiado: 'Copied.', naMao: 'The text is selected. Copy it with the keyboard or the phone’s menu.',
+  indice: 'On this page', copiar: 'Copy', copiarEmail: 'Copy the email', copiado: 'Copied.', naMao: 'The text is selected. Copy it with the keyboard or the phone’s menu.', aspas: ['“', '”'],
   palavras: { h: 'In a few words', lista: [
     ['One sentence', 'OpenPOL is an open project to build an artificial intelligence that belongs to everyone, starting with protecting people who are attacked online.'],
     ['One paragraph', 'OpenPOL is an open, worldwide project to build an artificial intelligence that belongs to everyone. Its first job will be to help people, small businesses and groups attacked online. It opened to the public on December 25, 2026, started by five people from three continents who chose not to sign their names. The code and the rules are public. The project is under construction and does not take cases yet.']
