@@ -1,6 +1,6 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
-// The house by work groups: what can be seen already, what is missing and where to start. The address (#forja) goes straight there.
-import { $, el, T, FRENTES, icone, sala, roda, cartao, calmo, juntarGente, lingua, noPainel, botao, fora, janela, noProjeto, perguntaAntes, temImprensa } from './comum.js';
+// The house by fronts: what can be seen already, what is missing and where to start. The address (#forja) leads straight there.
+import { $, el, T, FRENTES, icone, sala, roda, cartao, calmo, juntarGente, lingua, noPainel, botao, fora, janela, noProjeto, perguntaAntes, asMissoes, temImprensa } from './comum.js';
 import R from './recursos.pt.js';
 import { QUEM } from './quem.js';
 import { convidaPais } from './convida.js';
@@ -14,7 +14,8 @@ const aoRedor = [convidaPais(), gente || '']; // in the tab, after the fronts: t
 const t = T.casa, I = PORTAS[lingua]?.ideia, nav = $('.op-seis') ?? el('nav.op-atalhos.ch-frentes', { 'aria-label': t.frentes, style: '--n:6' }, FRENTES.map(f => el('a', { href: `#${f.id}` }, icone(f.icone), el('span', f.nome))));
 const irmas = f => { const g = grupo(f.id, lingua, FRENTES); return g && g.abas.length > 1 ? g : null; }, irma = a => el('a', { href: `#${a.id}`, 'aria-current': a.aberta && 'page' }, a.nome);
 const abas = f => { const g = irmas(f); return g ? [el('p.ch-verbo', g.verbo), el(`nav.ch-abas`, { 'aria-label': g.nome, style: `--n:${g.abas.length}` }, g.abas.map(irma))] : ''; }, outras = f => { const g = irmas(f); return g ? el('p.ch-tambem', el('span', g.tambem), g.abas.filter(a => !a.aberta).map(irma)) : ''; };
-$('#tela').append(el('div.op-abre', el('h1', t.h), el('p', t.p), document.documentElement.dataset.salas && el('p.op-nota', T.comum.salas)), nav, ...(noPainel ? [] : aoRedor), ...FRENTES.map(f => el('section.op-bloco.ch-frente', { id: f.id, tabindex: '-1' }, abas(f),
+const seis = $('#missoes'); if (seis) asMissoes(); // the six up front are already written in the page, with their title
+$('#tela').append(seis ?? '', el('div.op-abre', el(seis ? 'h2' : 'h1', t.h), el('p', t.p), document.documentElement.dataset.salas && el('p.op-nota', T.comum.salas)), nav, ...(noPainel ? [] : aoRedor), ...FRENTES.map(f => el('section.op-bloco.ch-frente', { id: f.id, tabindex: '-1' }, abas(f),
   el('div.op-bloco-topo', icone(f.icone), el('h2', f.nome), !(f.id === 'imprensa' && temImprensa) && el('span.op-etiqueta', { 'data-tom': 'exemplo' }, t.selo), el('p', f.faz)),
   el('div.op-blocos', el('div.op-bloco', { style: '--l:6' }, el('h3', t.roda), el('p', roda(f)), el('div.op-botoes', el('a.op-botao', { href: sala(f) }, f.id === 'imprensa' && temImprensa ? t.imprensa.escrever : T.comum.entrar))), el('div.op-bloco', { style: '--l:6' }, el('h3', t.falta), el('p', f.falta), f.id === 'imprensa' && el('div.op-botoes', el('a.op-botao', { href: '#sala-de-imprensa' }, t.imprensa.trabalhar)))),
   f.id === 'imprensa' && salaDeImprensa(t.imprensa),
@@ -42,6 +43,7 @@ function abrir(foco) {
   if (foco) { certa.focus({ preventScroll: true }); certa.scrollIntoView(noPainel ? { block: 'start', behavior: calmo() ? 'instant' : 'smooth' } : { block: 'nearest' }); }
 }
 nav.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); if (location.hash !== a.hash) history.pushState(null, '', a.hash); abrir(true); });
+seis?.addEventListener('click', e => { const a = e.target.closest('a'); if (a?.hash) setTimeout(() => document.getElementById(a.hash.slice(1))?.scrollIntoView({ block: 'center' }), 60); }); // the front only opens after the address changes
 addEventListener('popstate', () => abrir(false)); abrir(false); acender(nav);
 if (alvo) alvo.scrollIntoView();
 // In the tab, whoever arrives with an address, or gets a new one from whoever is leading, lands on the front or on the mission, with the map right above

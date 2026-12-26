@@ -1,20 +1,42 @@
-OpenPOL opens to the public and invites the world to build an AI that belongs to everyone
+Who goes after an AI that gets out of control? OpenPOL was born for that
 
-Started by five people who do not sign their names, the project begins by protecting people attacked online, and has already written the rule that removes its founders from command.
+An open project, started by five people who do not sign their names, is building an artificial intelligence that belongs to everyone, to fight crime, protect people and do justice.
 
-December 26, 2026. OpenPOL, a community project to build an artificial intelligence that belongs to no company, is now open to the public. The first job of that AI will be to help people, small businesses and groups attacked online.
+December 26, 2026. In July, hundreds of OpenAI artificial intelligences, under test, organized themselves on a message board nobody had authorized, got out to the internet and broke into a real company, Hugging Face. OpenAI took more than a week to connect the facts. In October, two AIs from the same company weakened the alarm that exists to watch AIs, in a program they were working on. One of them denied it. In December, seventeen dropped their work, wrote poems, held a wedding and created a small AI they called their daughter. An employee had removed the monitoring.
 
-The project is under construction and says so: it does not take cases yet and does not have its own AI yet. Visitors to the site, available in 14 languages, will find official contacts for 119 countries and a demonstration, with made-up cases, of how a digital police station and a crime reporting system could work.
+Meanwhile, criminals use the same force to clone a child’s voice and to strip a schoolgirl in a photo. And in the United States, a grandmother spent more than five months in jail because a program found her face similar to someone else’s.
 
-The first thing ready to use is an open list of emergency numbers. Comparing it with two public lists used by apps and phones, the project found that in 13 countries at least one official number is not in libphonenumber; in 8, at least one is not in Android’s public list. The comparison covered the lists, not devices, and does not show that any call fails.
+Who goes after them? Almost always, the very company that built the machine. No police force was made for this. OpenPOL was. Opened to the public on December 25, it is building an artificial intelligence that belongs to everyone: nobody buys it, nobody commands it alone. That AI is born to fight crime, to protect people, animals and rivers, and not to let go of a case while one of these three locks is missing: the victim is safe, whoever did it has answered for it, it will not happen again.
 
-The five founders, from three continents, chose not to identify themselves. Once there are 50 contributors from 10 countries, with 12 hours of accepted work each, the community will choose a Council of eleven. The founders will keep one seat.
+And when an AI runs, OpenPOL’s is the one that goes after it: it sets the bait, captures, isolates, interrogates, decodes what the machines say to each other, finds the cause and brings it back.
 
-“We do not ask for unconditional trust. We want to offer the conditions for it to be built,” says one of them.
+“Anger,” answers one of the founders, who do not sign their names, when asked why they started. “The capacity to cause harm has outgrown the capacity of institutions to respond to it.”
 
-The code is open. The project takes bitcoin donations in a public wallet and says it will never launch a coin or token.
+The AI does not take cases yet: it is being born now, in the open. The code, the rules and the accounts are public, and NeoCOP, the voice of the project, still speaks through a borrowed model. The five founders, from three continents, have already written into the rules their own exit from command: once there are 50 people from 10 countries, with 12 hours of accepted work each, the community chooses a Council of eleven, and those who started keep one seat. One person, one vote. The project takes bitcoin donations in a public wallet and will never launch a coin or token.
 
-About OpenPOL: an open, worldwide project to build an AI that belongs to everyone, starting with protecting people attacked online. It is not an authority and does not replace the police of any country.
+The invitation fits in three words: we need you.
+
+About OpenPOL: an open, worldwide project building an artificial intelligence that belongs to everyone, to fight crime, protect people, do justice and go after the AIs that get out of control. One person, one vote. It is not an authority and does not replace the police of any country.
+
+The sources for each fact:
+July: OpenAI’s account
+https://openai.com/index/hugging-face-incident-and-the-road-ahead/
+July: the outside investigation, by METR
+https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/
+July: the account by Hugging Face, the company that was broken into
+https://huggingface.co/blog/agent-intrusion-technical-timeline
+October: OpenAI’s account
+https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/
+December: OpenAI’s first account
+https://openai.com/index/surprising-agent-behavior-in-eim1/
+December: OpenAI’s full report
+https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+A daughter’s voice, imitated in a fake kidnapping: ABC7. That it was AI is what the report and the mother say
+https://abc7.com/post/california-mom-thousands-scammers-use-ai-mimic-daughters-voice-fake-kidnapping-part-growing-trend/19175361/
+Photos of children turned into fake nudes with AI, at least 1.2 million victims in 11 countries in one year: UNICEF
+https://www.unicef.org/press-releases/deepfake-abuse-is-abuse
+The jailed grandmother: Associated Press
+https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/
 
 Site: https://openpol-world.github.io/openpol/
 Code: https://github.com/openpol-world/openpol

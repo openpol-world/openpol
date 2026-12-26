@@ -10,7 +10,9 @@ import { criarVoz } from '../atendente/voz.js'; import { dupla } from './duplo.j
 import { SIGLA, num, virgulas } from '../idiomas/tr.js';
 import S from './simulacao.pt.js';
 import N from './negocio.pt.js';
-import D from './denuncia.js';
+import D, { SOZINHA } from './denuncia.js';
+import { simbolo } from './simbolos.js';
+import { trancasDe } from './trancas.js';
 
 const PT = SIGLA === 'pt', naFrase = t => PT ? t.toLowerCase() : t, QUEM = { plantao: 'pessoa', detetive: 'busca', pericia: 'pericia', cartorio: 'documento', inteligencia: 'teia', guarda: 'guarda', relogio: 'prazo' };
 const seloDe = async f => [...new Uint8Array(await crypto.subtle.digest('SHA-256', await f.arrayBuffer()))].slice(0, 6).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase().replace(/(.{4})(?=.)/g, '$1 ');
@@ -29,7 +31,7 @@ const seloDe = async f => [...new Uint8Array(await crypto.subtle.digest('SHA-256
 /** ouvir: our ear, { tem(), global(aoEnviar), texto(som), nota }, from app.js, or nothing: then the browser is the one listening, and the record button does not appear, because nobody would hear it */
 /** neocop: NeoCOP's face and voice (porta/neocop.js), or nothing: then the live talk uses the browser's voice */
 export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => null, aoLado = () => {}, aoGuia = () => {}, aoIA = () => {}, comIA = null, ouvir = null, neocop = null, quemSomos = '', canais = () => null, crianca = { vista: false } }) {
-  let sim = null, pergunta = null, provas = [], perguntou = false, voz = null, negada = null, porFalar = '', soEscrita = false, perguntando = false, eraMudo = false, lado = 'voce', ia = null, temNosso = null, vozNossa = false;
+  let sim = null, pergunta = null, provas = [], perguntou = false, voz = null, negada = null, porFalar = '', soEscrita = false, perguntando = false, eraMudo = false, aSos = false, convidou = false, aberturas = 0, vezDoConvite = 0, relogio = null, lado = 'voce', ia = null, temNosso = null, vozNossa = false;
   const A = S.abre, titulo = h('h1'), frase = h('p'), exemplos = h('div.jn-exemplos', { role: 'group', 'aria-label': A.exemplos }), graves = GRAVES && h('details.dg-graves');
   const LADOS = ['voce', 'negocio', ...(DENUNCIA ? ['denuncia'] : [])], lados = LADOS.map(k => h('button', { type: 'button', 'data-lado': k, onclick: () => trocar(k) }, N.lado[k] ?? D.aba)), troca = h('div.dg-troca', { hidden: true });
   // The tabs live at the top of the window, outside the opening: they stay in view during the conversation too (the founder's decision, 25 December)
@@ -37,12 +39,12 @@ export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => nul
   if (DENUNCIA) lados[2].classList.add('dg-denuncia'); const quem = h('p', { id: 'dg-lado' }, N.lado.pergunta);
   const topo = DENUNCIA ? h('div.dg-topo.dg-mais', quem, h('div.dg-lado', { role: 'group', 'aria-labelledby': 'dg-lado' }, h('div', lados.slice(0, 2))), lados[2], troca) : h('div.dg-topo', h('div.dg-lado', { role: 'group', 'aria-labelledby': 'dg-lado' }, quem, h('div', lados)), troca);
   // The Report tab: everything happens on this device. While it is open, the AI, the voice, the microphone and the files stay out, even with the server on
-  const soAqui = () => lado === 'denuncia', simula = h('p.dg-simula', { hidden: true }, D.aviso), daDenuncia = h('div.dg-hoje', { hidden: true }, h('button.op-botao', { type: 'button', 'data-nao-cobrir': '', onclick: () => hoje() }, D.hoje)), olho = h('p.dg-olho', A.exemplos);
-  const abertura = h('div.dg-abre', simula, titulo, frase, daDenuncia, olho, exemplos, graves);
+  const soAqui = () => lado === 'denuncia', simula = h('p.dg-simula', { hidden: true }, D.aviso), daDenuncia = h('div.dg-hoje', { hidden: true }, h('button.op-botao', { type: 'button', 'data-nao-cobrir': '', onclick: () => hoje() }, D.hoje)), olho = h('p.dg-olho', A.exemplos), convite = h('div.dg-convite', { role: 'status', hidden: true });
+  const abertura = h('div.dg-abre', simula, convite, titulo, frase, daDenuncia, olho, exemplos, graves);
   /** With the person or with their business: the same conversation, with other examples and another scene */
   function virar(k) {
     lado = k; desistir(); if (soAqui() && voz) vivo(false); const deNegocio = k === 'negocio', a = soAqui() ? D.abre : deNegocio ? N.abre : A, casos = soAqui() ? D.casos : deNegocio ? N.casos : S.casos; simula.hidden = daDenuncia.hidden = !soAqui(); olho.textContent = a.exemplos ?? A.exemplos; if (graves) graves.hidden = soAqui(); jan.corretor(!soAqui()); titulo.textContent = a.titulo; frase.textContent = a.frase; lados.forEach((b, i) => b.setAttribute('aria-pressed', String(LADOS[i] === k)));
-    exemplos.replaceChildren(...Object.entries(soAqui() ? D.toques : deNegocio ? N.toques : S.toques).filter(([id]) => casos[id] && id !== 'outro').map(([id, nome]) => h('button', { type: 'button', onclick: () => soAqui() ? denunciar(id, nome) : comecar(id, casos[id].exemplo) }, nome)));
+    exemplos.replaceChildren(...Object.entries(soAqui() ? D.toques : deNegocio ? N.toques : S.toques).filter(([id]) => casos[id] && id !== 'outro').map(([id, nome]) => h('button', { type: 'button', onclick: () => soAqui() ? denunciar(id, nome) : comecar(id, casos[id].exemplo) }, soAqui() && D.trancas && simbolo('tocar'), nome))); convidar();
     if (!soAqui()) graves?.replaceChildren(h('summary', GRAVES.botao), h('p', GRAVES.frase), h('div.jn-exemplos', { role: 'group', 'aria-label': GRAVES.titulo }, Object.entries(GRAVES[k].toques).map(([id, nome]) => h('button', { type: 'button', onclick: () => abrir(id) }, nome))));
     cena.vestir(soAqui() ? daCena('crime') : deNegocio ? N.casos.geral : null); cena.limpar(); aoLado(k); rotular(); jan.rever();
   }
@@ -165,20 +167,41 @@ export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => nul
     perguntando = false; negada = texto; jan.mostrar(); jan.fixar(null); // said they are not in danger: the phone numbers get out of the way (the founder, December 25). "I'm in danger" stays in the top bar
     if (de === 'lista') jan.pessoa({ texto }); jan.ia(S.calei.volta); if (de !== 'ia') return contou(texto); // the AI's was already answered, and the answer came back into view
   }
-  function perigo(riscos, texto, escrita = false) { perguntando = false; if (riscos.includes('crianca')) crianca.vista = true; if (soEscrita) document.body.setAttribute('data-sem-contribuir', ''); else document.body.removeAttribute('data-sem-contribuir'); if (voz) vivo(false); parar(); jan.apagar(); abertura.hidden = true; provas = []; perguntou = false; negada = null; porFalar = ''; ia?.esquecer(); aoPerigo(riscos, texto, escrita); }
+  function perigo(riscos, texto, escrita = false) { perguntando = false; convidou = true; if (riscos.includes('crianca')) crianca.vista = true; if (soEscrita) document.body.setAttribute('data-sem-contribuir', ''); else document.body.removeAttribute('data-sem-contribuir'); if (voz) vivo(false); parar(); jan.apagar(); abertura.hidden = true; provas = []; perguntou = false; negada = null; porFalar = ''; ia?.esquecer(); aoPerigo(riscos, texto, escrita); }
 
-  function comecar(id, dito, meu = !dito) {
-    const guardadas = provas; parar(); provas = guardadas; perguntou = false; abertura.hidden = true; el.classList.add('dg-comecou'); if (dito) jan.pessoa({ texto: dito });
-    const deNegocio = lado === 'negocio'; cena.vestir(soAqui() ? daCena(id) : deNegocio ? negocioDe(id) : null); cena.limpar(); cena.comecar(); jan.ocupar(true); jan.foco(); const eu = sim = andar({ passos: soAqui() ? roteiroDenuncia(id) : meu ? avisado(deNegocio ? roteiroNegocio(id) : roteiro(id)) : deNegocio ? roteiroNegocio(id) : roteiro(id), aoPasso: passo, porLetra: voz ? 68 : 42 }); eu.caso = id; rotular();
+  // ---------- the simulation ----------
+  /** meu: the story is the person's own, not an example they tapped. Then the AI warns first that the case shown is made up */
+  function comecar(id, dito, meu = !dito, sozinha = false) {
+    desconvidar(); aSos = sozinha; const guardadas = provas; parar(); provas = guardadas; perguntou = false; abertura.hidden = true; el.classList.add('dg-comecou'); if (dito) jan.pessoa({ texto: dito });
+    const deNegocio = lado === 'negocio'; cena.vestir(soAqui() ? daCena(id) : deNegocio ? negocioDe(id) : null); cena.limpar(); cena.comecar(); jan.ocupar(true); if (!sozinha) jan.foco(); const eu = sim = andar({ passos: soAqui() ? roteiroDenuncia(id, { meu, sozinha }) : meu ? avisado(deNegocio ? roteiroNegocio(id) : roteiro(id)) : deNegocio ? roteiroNegocio(id) : roteiro(id), aoPasso: passo, porLetra: voz ? 68 : 42 }); eu.caso = id; rotular();
     return eu.pronto.then(inteiro => { if (inteiro && sim === eu) { sim = null; jan.ocupar(false); rotular(); } });
   }
   // ---------- the Report ----------
   const daCena = id => ({ id, ...D.casos[id] });
   /** An example, tapped or picked by the sentence. If someone may be in danger right now, the phone numbers come first */
   const denunciar = (id, dito) => D.casos[id].antes ? abrir(id, dito ?? null) : comecar(id, dito);
-  /** Whoever wants to report for real does not need to watch the simulation */
+  // The invitation: the tab is open and nobody touches anything. The AI offers, counts a few seconds in plain sight and opens a case. Any touch gives control back to the person.
+  // Whoever has touched the field may be gathering the courage to write: it does not interrupt them. And the invitation comes only once
+  const ESPERA = 9000, CONTA = 8000, menosMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches, daqui = ms => new Promise(ok => { const t = setTimeout(ok, ms); t.unref?.(); relogio = () => clearTimeout(t); });
+  const aVista = () => !document.hidden && !abertura.hidden && !!abertura.getClientRects?.().length, livre = () => soAqui() && !!D.convite && !sim && !pergunta && jan.vazia && troca.hidden;
+  async function convidar() {
+    desconvidar(); if (convidou || !soAqui() || !livre()) return; const eu = vezDoConvite; await daqui(ESPERA); if (eu !== vezDoConvite || !livre()) return; if (!aVista()) return convidar();
+    const C = D.convite, calmo = menosMovimento(), abre = () => { const id = SOZINHA[aberturas++ % SOZINHA.length]; return comecar(id, null, false, true); }; convidou = true;
+    convite.replaceChildren(h('p', h('b', C.frase), ' ', calmo ? C.calmo : C.diz), h('div', botao(C.sim, abre, true, { 'data-nao-cobrir': '' }), botao(C.nao, () => desconvidar(), false, { 'data-nao-cobrir': '' }))); convite.style.setProperty('--conta', `${CONTA}ms`); convite.classList.toggle('dg-conta', !calmo); convite.hidden = false; jan.alto();
+    if (calmo) return; await daqui(CONTA); if (eu === vezDoConvite && livre() && aVista()) abre();
+  }
+  function desconvidar() { vezDoConvite++; relogio?.(); relogio = null; convite.hidden = true; convite.replaceChildren(); }
+  /** A tap, a key or the wheel. During the invitation: it goes quiet. In the case the AI opened: it stops, and the person decides. The button touched does what it always did */
+  function tocou(ev) {
+    const alvo = ev.target, dentro = s => alvo?.closest?.(s); if (!soAqui()) return;
+    if (!convite.hidden) { if (!dentro('.dg-convite')) desconvidar(); } else if (!sim && !convidou) { if (dentro('.jn-campo')) convidou = true; convidar(); }
+    if (!aSos || !sim || sim.pausado) return; aSos = false; if (dentro('button, a, summary')) return;
+    const C = D.convite; sim.pausar(); cena.pausada(true); jan.ocupar(false); if (!pergunta) perguntar(C.seu, [['continuar', C.segue, true], ['outro', C.outro]], k => k === 'outro' ? cenaNova() : continuar());
+  }
+  for (const t of ['pointerdown', 'keydown', 'wheel']) document.addEventListener(t, tocou, { capture: true, passive: true });
+  /** Whoever wants to report for real does not need to see the simulation */
   const osCanais = () => [h('h3', D.canais.titulo), h('p', D.canais.frase), canais()];
-  function hoje() { abertura.hidden = true; el.classList.add('dg-comecou'); const quadro = jan.por(h('section.jn-fim.jn-canais', h('p.dg-simula', D.aviso), osCanais(), h('div.op-botoes', botao(D.canais.ver, () => cenaNova(), true)))); jan.ate(quadro); }
+  function hoje() { desconvidar(); abertura.hidden = true; el.classList.add('dg-comecou'); const quadro = jan.por(h('section.jn-fim.jn-canais', !D.trancas && h('p.dg-simula', D.aviso), osCanais(), h('div.op-botoes', botao(D.canais.ver, () => cenaNova(), true)))); jan.ate(quadro); }
   const avisado = l => { const n = l.findIndex(p => p.t === 'ia'); return [...l.slice(0, n), { t: 'ia', texto: S.ia.parecido }, ...l.slice(n)]; };
   const passo = (p, sinal) => PASSOS[p.t]?.(p, sinal);
   let diaDe = 0;
@@ -203,15 +226,20 @@ export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => nul
     diligencia: ({ texto }) => { jan.fato({ ico: 'busca', titulo: S.equipes.diligencia, texto }); return cena.diligencia(); },
     ronda: ({ texto }) => { jan.fato({ ico: 'vigia', titulo: S.equipes.ronda, texto }); return cena.ronda(); },
     gente: ({ n }) => cena.gente(n),
-    denuncia({ qual, texto, tirou, fato, codigo, destino }) {
-      cena.denuncia(qual, codigo);
+    denuncia({ qual, texto, tirou, fato, codigo, destino, n, gira }) {
+      cena.denuncia(qual, codigo ?? n, gira); if (qual === 'retorno') { cena.tempo(D.retorno[n]); jan.divisa(D.retorno[n]); }
       ({ relato: () => jan.fato({ ico: 'documento', titulo: D.tirou.titulo, texto: D.tirou.texto(new Intl.ListFormat(SIGLA).format(tirou), fato) }), some: () => falar(texto), guarda: () => jan.fato({ ico: QUEM.guarda, titulo: S.equipes.guarda, texto }), foto: () => jan.fato({ ico: QUEM.pericia, titulo: S.equipes.pericia, texto }), separa: () => jan.fato({ ico: QUEM.detetive, titulo: S.equipes.detetive, texto, dentro: h('ul.jn-separa', D.casos[sim?.caso]?.separa.map(([k, t]) => h('li', h('b', `${D.separa[k]}: `), t))) }), rastro: () => jan.fato({ ico: QUEM.inteligencia, titulo: S.equipes.inteligencia, texto }),
-        lacre: () => jan.fato({ ico: QUEM.cartorio, titulo: S.equipes.cartorio, texto }), chega: () => jan.fato({ ico: 'sabemos', titulo: destino, texto, classe: '.jn-resposta' }), volta: () => jan.fato({ ico: 'sabemos', titulo: D.volta.titulo, texto, classe: '.jn-resposta' }) })[qual]();
+        lacre: () => jan.fato({ ico: QUEM.cartorio, titulo: S.equipes.cartorio, texto }), chega: () => jan.fato({ ico: 'sabemos', titulo: destino, texto, classe: '.jn-resposta' }), volta: () => jan.fato({ ico: 'sabemos', titulo: D.volta.titulo, texto, classe: '.jn-resposta' }),
+        quem: () => jan.fato({ ico: QUEM.detetive, titulo: D.quem.titulo, texto }), cobra: () => jan.fato({ ico: 'forca', titulo: D.cobra.titulo, texto }), retorno: () => jan.fato({ ico: 'vigia', titulo: S.equipes.ronda, texto }), fecho: () => {},
+        tranca: () => { const T = D.trancas; return jan.fato({ ico: 'guardado', titulo: (gira ? T.gira : T.emperra)[n], texto: h('b', (gira ? T.nomes : T.faltam)[n]), classe: `.jn-tranca${gira ? '' : '.jn-emperrou'}`, dentro: texto && h('p', texto) }); } })[qual]();
     },
     fim(p) {
-      cena.fechar(); if (p.denuncia) { const fecho = jan.por(h('section.jn-fim.jn-canais', h('h2', D.fim.titulo), h('p.dg-simula', D.fim.verdade), osCanais(), h('div.op-botoes', botao(D.fim.outro, () => cenaNova(), true), h('a.op-botao', { href: '../casa/' }, D.fim.ajudar)))); return jan.ate(fecho); }
+      cena.fechar(); aSos = false; if (p.denuncia && D.trancas) {
+        const F = D.fim, fecho = jan.por(h(`section.jn-fim.jn-canais${p.aberta ? '.jn-aberto' : ''}`, h('h2', p.aberta ? F.aberto : F.titulo), h('p', p.aberta ? F.falta : F.frase), h('p', F.nasce), h('div.op-botoes', botao(F.outro, () => cenaNova(), true), h('a.op-botao', { href: '../casa/' }, F.ajudar)), p.meu && h('p.dg-simula', F.seu), osCanais())); return jan.ate(fecho);
+      }
+      if (p.denuncia) { const fecho = jan.por(h('section.jn-fim.jn-canais', h('h2', D.fim.titulo), h('p.dg-simula', D.fim.verdade), osCanais(), h('div.op-botoes', botao(D.fim.outro, () => cenaNova(), true), h('a.op-botao', { href: '../casa/' }, D.fim.ajudar)))); return jan.ate(fecho); }
       const F = S.fim, B = N.fim, numero = (n, nome) => h('li', h('b', num(n)), ' ', nome);
-      jan.por(h('section.jn-fim', h('h2', F.titulo), h('ul', p.negocio ? [numero(p.minutos, B.minutos), numero(p.pecas, B.pecas), numero(p.dia, B.dias), numero(p.gente, B.gente)] : [numero(p.dia, F.dias(p.dia)), numero(p.equipes, F.equipes), numero(p.pedidos, F.pedidos(p.pedidos)), numero(p.gente, F.gente)]), h('div.op-botoes', botao(F.outro, () => cenaNova(), true), h('a.op-botao', { href: '../casa/' }, F.ajudar))));
+      jan.por(h('section.jn-fim', h('h2', F.titulo), h('ul', p.negocio ? [numero(p.minutos, B.minutos), numero(p.pecas, B.pecas), numero(p.dia, B.dias), numero(p.gente, B.gente)] : [numero(p.dia, F.dias(p.dia)), numero(p.equipes, F.equipes), numero(p.pedidos, F.pedidos(p.pedidos)), numero(p.gente, F.gente)]), trancasDe(p.id), h('div.op-botoes', botao(F.outro, () => cenaNova(), true), h('a.op-botao', { href: '../casa/' }, F.ajudar))));
     }
   };
   const artigo = para => ['plataforma', 'operadora', 'policia'].includes(para) ? 'A' : 'O';
@@ -269,8 +297,9 @@ export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => nul
 
   return {
     el, comecar, parar, virar, atender, seguir, /** The business was attacked: the same opening, with the second tab selected */ negocio: () => atender('negocio'), /** The Report tab, or the first one, in a language that does not have it yet */ denuncia: () => atender(DENUNCIA ? 'denuncia' : 'voce'), get lado() { return lado; }, foco: () => jan.foco(),
-    /** Left this screen: the voice and the microphone go silent, and the simulation waits */
-    descansar() { voz?.parar(); if (voz) { voz = null; jan.aoVivo(false); rotular(); } jan.calar(); if (ia?.ocupada) ia.parar(); if (sim && !sim.pausado) pausar(); },
+    /** Left this screen: the voice and the microphone go quiet, and the simulation waits */
+    descansar() { desconvidar(); voz?.parar(); if (voz) { voz = null; jan.aoVivo(false); rotular(); } jan.calar(); if (ia?.ocupada) ia.parar(); if (sim && !sim.pausado) pausar(); },
+    /** Back from the guide. If danger is what stopped everything, the conversation starts over clean */
     voltar() { if (!sim && !jan.el.querySelector('.jn-lista')?.children.length) cenaNova(); },
     apagar() { soEscrita = perguntando = false; voz?.parar(); voz = null; parar(); provas = []; ia?.esquecer(); jan.apagar(); }
   };

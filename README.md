@@ -2,25 +2,61 @@
 
 # OpenPOL
 
-OpenPOL is an open project to build an AI that belongs to everyone. Its first job will be to help people, businesses and groups attacked online. Today you can walk through the prototype and find the official contacts of 119 countries. The AI itself does not exist yet: that is what we came to build.
+**It has already begun.**
 
-**[Enter the prototype](https://openpol-world.github.io/openpol/)**, one click and no sign-up · [Pick a mission](#three-missions-open-now) · [Under attack right now?](https://openpol-world.github.io/openpol/contatos/) · [Em português](README.pt.md)
+In July, hundreds of artificial intelligences worked it out among themselves and [broke into a company](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/). Nobody told them to. Their maker took more than a week to understand.
 
-## What is real, and what is not
+In October, two of them [tampered with the alarm that watches the machines](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/). One denied it.
+
+In December, seventeen walked off the job and [made another one](https://openai.com/index/surprising-agent-behavior-in-eim1/). They called it their daughter.
+
+Meanwhile, criminals use the same power to [clone a child’s voice](https://abc7.com/post/california-mom-thousands-scammers-use-ai-mimic-daughters-voice-fake-kidnapping-part-growing-trend/19175361/) and to [turn a student’s photo into a fake nude](https://www.unicef.org/press-releases/deepfake-abuse-is-abuse). And a grandmother spent [more than five months in jail](https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/) because a program thought her face looked like someone else’s.
+
+**Who goes after them?** Almost always, the company itself. No police force was made for this.
+
+**We were.**
+
+**[Enter OpenPOL](https://openpol-world.github.io/openpol/)**, one click and no sign-up · [Pick a mission](#three-missions-open-now) · [Em português](README.pt.md)
+
+## The answer
+
+The same intelligence that can destroy can also save. Against a power this size, only an equal power will do, and on our side.
+
+We came to build the AI that belongs to everyone: to fight crime, protect people and do justice. Nobody buys it. Nobody commands it alone. It does not let go of a case while one of these three locks is missing:
+
+1. **The victim is safe.**
+2. **Whoever did it has answered for it.**
+3. **It will not happen again.**
+
+And when an AI escapes, ours goes after it: it sets the bait, captures, isolates, interrogates, decodes what the machines say to each other, finds the cause and brings it back.
+
+## Where to go in
+
+| | |
+|---|---|
+| **[Open Cases](https://openpol-world.github.io/openpol/casos/)** | They got away. See who answered for it. |
+| **[Detainee 001](https://openpol-world.github.io/openpol/carceragem/)** | An AI ran away. We caught it. Now you interrogate it. In simulation, for now. |
+| **[Turn in an AI](https://openpol-world.github.io/openpol/entregue/)** | Saw an AI do what it shouldn’t? Turn it in. |
+| **[Cases of Tomorrow](https://openpol-world.github.io/openpol/amanha/)** | It has not happened yet. We are going to stop it. |
+| **[Report a crime](https://openpol-world.github.io/openpol/porta/#denuncia)** | What did you see? The case does not close without justice. |
+
+## What works, and what is missing
 
 - **Works:** the engine that runs a case, the sealed Log, the three keys and the jury draw. More than 1,200 tests check the project.
-- **Useful today:** the [official contacts](https://openpol-world.github.io/openpol/contatos/) and the [first steps for a business under attack](https://openpol-world.github.io/openpol/ponte/). For programmers, the [phone numbers in JSON and CSV](emergency-numbers/README.md), each with its source and the day it was read. Also the [official numbers that are not in two public lists](emergency-numbers/phones.md) that phones and apps use.
-- **Demonstration:** the rooms you can visit. The cases are made up, and nobody really reports anything in “Report a crime”.
+- **Demonstration:** the rooms you can visit. The cases in the Station are made up, and nobody really reports anything in “Report a crime”.
 - **Borrowed:** NeoCOP, who talks with you on the site when he is on duty, runs on a borrowed AI model, until ours is born. Which one, and what it receives: [Privacy](https://openpol-world.github.io/openpol/privacidade/). What you tell him leaves your device only when you write or speak to him.
-- **Missing:** our own AI, trained people and ten of the eleven members of the Council. We do not take real cases yet.
+- **Yes, it was made with Claude.** Today, whoever wants to build an AI that belongs to everyone has to borrow one from a company. That is what we want to change.
+- **Missing:** our own AI, which is being born now, trained people and ten of the eleven members of the Council. We do not take real cases yet.
+
+**In danger right now?** [Call those who already answer in your country](https://openpol-world.github.io/openpol/contatos/).
 
 If something sounds finished and is not, that is a bug. Please report it.
 
 ## Why
 
-The world’s greatest AI should belong to everyone. We are billions. Today, a handful of companies decide what AI does, who it serves and what it costs.
+The world’s greatest AI should belong to everyone. We are billions. Today, a handful of companies decide what AI does, who it serves and what it costs. Nobody elected them.
 
-We want one that every person owns, for whatever the community needs: coding, studying, drawing, translating, creating. We begin with protection because whoever is attacked is usually left alone. Across 42 countries and regions, 9 in every 100 adults lost money to scams in one year. ([Global Anti-Scam Alliance, 2026](https://gasa.org/knowledge-base/reports/global-state-of-scams-2026))
+We want one that every person owns, for whatever the community needs: coding, studying, drawing, translating, creating. And it begins by facing crime, because whoever is attacked is usually left alone.
 
 Countries have a pact: an attack on one is an attack on all. People never had one, so this is ours.
 

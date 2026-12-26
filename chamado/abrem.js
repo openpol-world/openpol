@@ -1,9 +1,14 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
-/** The pages that bring the panel along: they know how to open sheets over themselves, and NeoCOP reads them. */
-export const ABREM = ['para', 'plano', 'doar', 'casa', 'anonimos', 'perguntas', 'oficial', 'cargos', 'privacidade', 'manifesto', 'videos', 'ia', 'alma', 'imprensa', 'imprensa/entrevista'];
-/** These also open as a sheet of the stack, knowing nothing about it: the page underneath dresses them (painel.js). */
-export const TAMBEM = ['contatos', 'ponte', 'central', 'academia', 'conselho', 'teia', 'contrainteligencia', 'forja', 'design/guia.html', 'press'];
-/** The only ones that take the whole screen. The Station (with SOS) and the conversation room have the Quick exit, which must erase the entire page. The film is the film. And Home is the floor: everything opens over it. */
+/** How many Open Cases there are. A new case in casos/casos.json raises this number, and the test there demands it */
+export const CASOS = 13;
+/** The pages that carry the panel: they can open sheets over themselves, and NeoCOP reads them. */
+export const ABREM = ['para', 'plano', 'doar', 'casa', 'anonimos', 'perguntas', 'oficial', 'cargos', 'privacidade', 'manifesto', 'videos', 'ia', 'alma', 'imprensa', 'imprensa/entrevista', 'casos', 'entregue', 'amanha', ...Array.from({ length: CASOS }, (_, i) => `casos/${String(i + 1).padStart(3, '0')}`)];
+/** These also open as a sheet in the stack, without knowing anything: the page beneath dresses them (painel.js). */
+export const TAMBEM = ['contatos', 'carceragem', 'carceragem/laboratorio', 'carceragem/cela-01', 'ponte', 'central', 'academia', 'conselho', 'teia', 'contrainteligencia', 'forja', 'design/guia.html', 'press'];
+/** Pages that are born only in a language that already has their text. In the others there is no half page: NeoCOP leads to the English one, and the language menu, to the Home page. Translated it? Add the code here, and the test checks. */
+const SO_EM = [[/^(casos|entregue|amanha)(\/|$)/, ['pt', 'en']], [/^carceragem(\/|$)/, ['pt', 'en']]];
+export const existeEm = (pagina, lingua) => SO_EM.every(([quais, linguas]) => !quais.test(pagina) || linguas.includes(lingua));
+/** The only ones that take the whole screen. The Station (with SOS) and the conversation room have Leave quickly, which must wipe the entire page. The film is the film. And Home is the floor: everything opens over it. */
 export const INTEIRAS = ['porta', 'conversar', 'voz/abertura', ''];
 /** The name of the page that lives at this address, as in the lists above. null: it is not a page of ours, or it is in another language. `lingua` and `site`: the paths of the language's folder and of the site. */
 export function paginaDe(caminho, lingua, site = lingua) {

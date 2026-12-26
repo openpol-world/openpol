@@ -9,7 +9,7 @@ export default {
     site: 'Tovuti hii iko kwenye GitHub. Kwa ajili ya usalama, GitHub inarekodi na kuhifadhi anwani ya intaneti ya kila anayeitembelea.',
     contagem: 'Hesabu inapitia Cloudflare. Kampuni hiyo inaona anwani yako ya intaneti ili kupokea ujumbe, na sisi hatuihifadhi.',
     voz: 'Ukiongea badala ya kuandika, sauti yako inaweza kupitia kampuni inayotengeneza kivinjari.',
-    clipe: 'Video ya muziki iliyo kwenye filamu inatoka YouTube, na ni baada tu ya wewe kuibonyeza.',
+    clipe: 'Video ya muziki iliyo kwenye filamu inatoka YouTube, na ni baada tu ya wewe kubonyeza “Anza” au kitufe cha video.',
     outra: 'Ukichagua sarafu nyingine, fremu ya NOWPayments itafunguka, kwa Kiingereza. NOWPayments itajua kwamba ulikuwa hapa. Mchango unapitia kwanza kwenye akaunti ya OpenPOL iliyoko NOWPayments. Unachoweza kukagua kwenye rekodi ya wazi ni kufika kwake kwenye sefu.'
   },
   publico: { h: 'Kinachoonekana na wote', lista: ['Mchango kwa sefu unabaki milele kwenye rekodi ya wazi ya bitcoin. Jina lako halionekani, lakini pochi ulikotoka inaonekana.', 'Unachoandika kwenye GitHub, kama kazi maalumu au wazo, mtu yeyote anaweza kukiona.'] },

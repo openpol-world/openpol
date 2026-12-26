@@ -29,22 +29,26 @@ export function criarCena({ aoPausar, aoAdiantar }) {
     <g class="ce-no ce-voce"><circle class="ce-halo" r="${L.eu * 1.8}" fill="url(#op-brilho)"/><path class="ce-hex" d="${hexagono(0, 0, L.eu)}"/><path class="ce-gente" transform="scale(${L.eu / 32})" d="M0-13a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13ZM-12 15c0-8 5-12 12-12s12 4 12 12Z"/>${L.nomes ? `<text y="46">${C.voce}</text>` : ''}</g><g class="ce-voos"></g></svg>`; };
   const abrirLugar = ([a, b]) => { const l = acha('.ce-luzes')?.children ?? []; LUZES.forEach(([x, y], i) => { if (Math.abs(x - a) < 46 && y > b - L.r - 9 && y < b + L.r + 23) l[i]?.classList.add('some'); }); };
   const acha = s => svg.querySelector(s), acende = (s, c = 'aceso') => acha(s)?.classList.add(c);
-  const dia = h('b'), hora = h('span'), gente = h('p.ce-gente-n'), etapa = h('p.ce-etapa'), trilho = h('div.ce-trilho', { 'aria-hidden': 'true' }, C.etapas.map(() => h('i')));
+  const dia = h('b'), hora = h('span'), gente = h('p.ce-gente-n'), etapa = h('p.ce-etapa'), trilho = h('div.ce-trilho', { 'aria-hidden': 'true' }), etapas = () => (denuncia ? Q : negocio ? N : C).etapas;
   const pausa = h('button.jn-redondo.ce-pausa', { type: 'button', 'aria-label': C.pausar, title: C.pausar, onclick: () => aoPausar() }, simbolo('pausa')), pula = h('button.jn-redondo', { type: 'button', 'aria-label': C.adiantar, title: C.adiantar, onclick: () => aoAdiantar() }, simbolo('adiantar'));
   const comandos = h('div.ce-comandos', pausa, pula), el = h('div.ce', svg, h('div.ce-alto', h('p.ce-quando', dia, hora), gente), h('div.ce-baixo', h('div.ce-anda', etapa, trilho), comandos));
   let destinos = new Map(), conta = 0, contando = 0;
   const vai = (de, para, classe) => { const v = acha('.ce-voos'); if (!v || calmo() || !v.animate) return Promise.resolve(); const g = document.createElementNS('http://www.w3.org/2000/svg', 'path'); g.setAttribute('d', hexagono(0, 0, 5.5)); g.setAttribute('class', `ce-voo ${classe}`); v.append(g); const a = ([x, y]) => `translate(${x}px, ${y}px)`; return g.animate([{ transform: a(de), opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .85 }, { transform: a(para), opacity: 0 }], { duration: 950, easing: 'cubic-bezier(.45, 0, .2, 1)' }).finished.catch(() => {}).then(() => g.remove()); };
+  /** From the hunt for whoever did it to the last lock, the scene goes dark. Day comes back only when the case closes: what ends open ends in the dark */
+  const noite = sim => el.classList.toggle('ce-noite', sim);
   const mostrarGente = n => { gente.textContent = n ? C.gente(n) : ''; };
   const cena = {
     el,
-    limpar() { destinos = new Map(); cancelAnimationFrame(contando); conta = 0; pintar(); el.dataset.estado = 'antes'; dia.textContent = hora.textContent = ''; mostrarGente(0); etapa.textContent = ''; [...trilho.children].forEach(i => { i.className = ''; }); comandos.hidden = true; cena.pausada(false); },
+    limpar() { noite(false); destinos = new Map(); cancelAnimationFrame(contando); conta = 0; pintar(); el.dataset.estado = 'antes'; dia.textContent = hora.textContent = ''; mostrarGente(0); etapa.textContent = ''; trilho.replaceChildren(...etapas().map(() => h('i'))); comandos.hidden = true; cena.pausada(false); },
     /** Which drawing: null is the person; a business case changes the whole scene */
     vestir(caso) { denuncia = caso?.relato ? caso : null; negocio = denuncia ? null : caso; el.classList.toggle('ce-do-negocio', !!negocio); el.classList.toggle('ce-da-denuncia', !!denuncia); },
-    /** One step of the Report (cena-denuncia.js) */
-    denuncia(passo, ...a) { mundo?.[passo](...a); },
+    /** One step of Report (cena-denuncia.js) */
+    denuncia(passo, ...a) { mundo?.[passo](...a); if (passo === 'quem') noite(true); if (passo === 'fecho' && denuncia?.aberta === undefined) noite(false); },
     comecar() { el.dataset.estado = 'andando'; comandos.hidden = false; acende('.ce-ataque'); acende('.ce-fio'); if (!negocio && !denuncia) abrirLugar(L.ataque); cena.etapa(0); },
     quando(d, hh) { dia.textContent = C.dia(d); hora.textContent = hh; },
-    etapa(n) { etapa.textContent = (denuncia ? Q : negocio ? N : C).etapas[n]; [...trilho.children].forEach((i, k) => { i.className = k < n ? 'foi' : k === n ? 'agora' : ''; }); },
+    /** The return: 30 days, 90 days, one year */
+    tempo(texto) { dia.textContent = texto; hora.textContent = ''; },
+    etapa(n) { etapa.textContent = etapas()[n]; [...trilho.children].forEach((i, k) => { i.className = k < n ? 'foi' : k === n ? 'agora' : ''; }); },
     equipe(id) { acende(`.ce-e-${id}`); acende(`.ce-l-${id}`); },
     pedido(para) {
       if (!destinos.has(para)) { const p = L.fora[destinos.size % L.fora.length], [a, b] = L.centro ?? [0, 0]; destinos.set(para, p); if (!negocio) abrirLugar(p); acha('.ce-rotas')?.insertAdjacentHTML('beforeend', `<path class="ce-rota ce-r-${para}" d="M${a} ${b}L${p[0]} ${p[1]}"/>`); acha('.ce-fora')?.insertAdjacentHTML('beforeend', no(`ce-destino ce-d-${para}`, p, (!negocio || L.nomes) && S.destinos[para], '<path class="ce-traco ce-espera" d="M-5 0h.1M0 0h.1M5 0h.1"/><path class="ce-traco ce-ok" d="M-7 0l5 5L7-6"/>', L.rf ?? L.r)); }
@@ -65,7 +69,7 @@ export function criarCena({ aoPausar, aoAdiantar }) {
       const de = conta, t0 = performance.now(), dura = calmo() ? 1 : 1800, luzes = [...acha('.ce-luzes')?.children ?? []]; conta = n;
       const passo = t => { const p = Math.min(1, Math.max(0, (t - t0) / dura)); mostrarGente(Math.round(de + (n - de) * p)); luzes.forEach((l, i) => l.classList.toggle('aceso', i < luzes.length * p)); if (p < 1) contando = requestAnimationFrame(passo); }; passo(t0 + (calmo() ? 1 : 0));
     },
-    fechar() { el.dataset.estado = 'resolvido'; comandos.hidden = true; acha('.ce-fio')?.classList.add('cortado'); acende('.ce-ataque', 'preso'); cena.etapa(C.etapas.length - 1); trilho.lastChild.className = 'foi'; },
+    fechar() { el.dataset.estado = 'resolvido'; comandos.hidden = true; acha('.ce-fio')?.classList.add('cortado'); acende('.ce-ataque', 'preso'); cena.etapa(etapas().length - 1); trilho.lastChild.className = 'foi'; },
     pausada(sim) { const nome = sim ? C.continuar : C.pausar; pausa.setAttribute('aria-label', nome); pausa.title = nome; pausa.replaceChildren(simbolo(sim ? 'tocar' : 'pausa')); el.classList.toggle('ce-parada', sim); mundo?.pausada(sim); pula.disabled = sim; }
   };
   cena.limpar(); matchMedia('(max-width: 60rem)').addEventListener?.('change', () => { if (el.dataset.estado === 'antes') pintar(); }); return cena;

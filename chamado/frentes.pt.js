@@ -2,7 +2,7 @@
 export const TAMANHOS = { minutos: 'Alguns minutos', hora: 'Uma hora', dia: 'Um dia', semana: 'Uma semana ou mais' };
 export const FRENTES = [
   { id: 'forja', icone: 'forja', nome: 'Forja', pasta: 'forja', faz: 'Treina, examina e ataca a nossa própria IA.', roda: 'O caminho de uma versão da IA, em sete passos, e um exame que se corrige sozinho.', falta: 'Ligar o primeiro modelo aberto e medir quanto ele acerta.', tarefas: [
-    ['fo1', 'Escrever dez lições inventadas', 'hora', ['todos', 'ia', 'cuidado', 'maquina'], 'Duas pessoas leram, e nenhuma lição fala de alguém real.'],
+    ['fo1', 'Ensinar a nossa IA, com dez conversas inventadas', 'hora', ['todos', 'ia', 'cuidado', 'maquina'], 'Cada uma traz o que uma pessoa com medo perguntaria e a resposta que você queria ter recebido. Duas pessoas leram, e nada fala de alguém real.'],
     ['fo2', 'Criar dez perguntas novas para o exame', 'dia', ['ia', 'direito', 'cuidado'], 'As perguntas vêm de quem não escreveu as regras, e a nota é medida de novo.'],
     ['fo3', 'Ligar um modelo aberto e medir a nota', 'semana', ['ia', 'maquina', 'dev'], 'O exame roda com o modelo, e qualquer pessoa consegue repetir.']] },
   { id: 'nucleo', icone: 'caso', nome: 'Núcleo', pasta: 'conselho/#diario', faz: 'É o motor: os casos, as três chaves e o Diário.', roda: 'As chaves, o Diário com selo, o sorteio que se confere e o freio, com testes.', falta: 'Identidade de verdade e funcionar entre muitos aparelhos, sem servidor central.', tarefas: [
@@ -25,7 +25,7 @@ export const FRENTES = [
     ['po4', 'Rever os primeiros passos de uma clínica sem sistema', 'hora', ['cuidado'], 'Cada correção vem com o motivo, e alguém que trabalha com saúde leu.'],
     ['po3', 'Um lugar limpo para hospedar quem caiu', 'semana', ['maquina', 'dev'], 'Um plano com custo, limite e quem responde.']] },
   { id: 'central', icone: 'vigia', nome: 'Central', pasta: 'central', faz: 'Onde as pessoas ficam de guarda e entram nos casos.', roda: 'O Turno, o júri sorteado e o relatório, com casos inventados.', falta: 'Funcionar com duas pessoas de verdade ao mesmo tempo.', tarefas: [
-    ['ce1', 'Escrever um caso inventado', 'hora', ['todos', 'voz', 'atacado'], 'Tem começo, prova e solução, e nada aponta para alguém real.'],
+    ['ce1', 'Inventar um caso para a Central treinar', 'hora', ['todos', 'voz', 'atacado'], 'Tem começo, prova e solução, e nada aponta para alguém real.'],
     ['ce2', 'Semente pública para o sorteio do júri', 'dia', ['dev'], 'Qualquer pessoa refaz o sorteio e chega ao mesmo resultado.'],
     ['ce3', 'O Turno com duas pessoas de verdade', 'semana', ['dev'], 'Dois aparelhos veem as mesmas pessoas no mesmo caso.']] },
   { id: 'teia', icone: 'teia', nome: 'Inteligência', pasta: 'teia', faz: 'Liga um ataque ao outro e avisa antes do próximo.', roda: 'O mapa das ligações, com o caminho de cada conclusão.', falta: 'Ligar casos e relatos de verdade sem revelar o dado de ninguém.', tarefas: [
@@ -33,7 +33,7 @@ export const FRENTES = [
     ['te2', 'Dez mil casos no mapa, sem travar', 'dia', ['dev', 'design'], 'O mapa continua leve num celular comum.'],
     ['te3', 'Ligar dois casos sem mostrar o dado', 'semana', ['ia', 'seguranca', 'dev'], 'Dois lados descobrem a ligação sem revelar o valor um ao outro.']] },
   { id: 'guarda', icone: 'guarda', nome: 'Contra\u00adinteligência', pasta: 'contrainteligencia', faz: 'Protege a própria casa de infiltrado, truque e impostor.', roda: 'Quatro ataques desenhados, camada por camada, e os limites da guarda.', falta: 'Fechar os truques que ainda passam. A lista está à vista.', tarefas: [
-    ['gu1', 'Escrever um ataque de teste que passa', 'hora', ['seguranca', 'todos'], 'O texto entra na lista de testes, com o seu nome.'],
+    ['gu1', 'Enganar a nossa IA, com um ataque de teste que passa', 'hora', ['seguranca', 'todos'], 'O texto entra na lista de testes, com o seu nome.'],
     ['gu2', 'Fechar um dos truques que ainda passam', 'dia', ['seguranca', 'dev'], 'O truque é barrado, e nenhum texto honesto passa a ser.'],
     ['gu3', 'Medir quantos textos honestos ela barra', 'dia', ['ia', 'seguranca'], 'Um número, e a lista de textos para qualquer um repetir.'],
     ['gu4', 'Desenhar a cela segura da Carceragem', 'semana', ['seguranca', 'dev'], 'Só o desenho, sem nenhum arquivo suspeito. Respeita três limites: máquina própria e sem internet, aberta por duas pessoas; nunca entrar na máquina de ninguém; nunca guardar imagem de abuso de criança.']] },

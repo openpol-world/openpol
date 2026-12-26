@@ -101,7 +101,7 @@ export async function textos() {
   const sai = {};
   for (const l of ['pt', 'en']) {
     const x = (await import(`../textos.${l}.js`)).default, v = (await import(`../entrevista.${l}.js`)).default, c = x.comunicado, n = NOMES[l], onde = [`${c.onde.site}: ${SITE}${l === 'pt' ? 'pt/' : ''}`, `${c.onde.codigo}: ${CODIGO}`, `${c.onde.email}: ${CORREIO}`].join('\n');
-    sai[n.comunicado] = `${[c.titulo, c.sub, `${c.dia} ${c.texto[0]}`, ...c.texto.slice(1), `${c.sobre[0]}: ${c.sobre[1]}`, onde].join('\n\n')}\n`;
+    sai[n.comunicado] = `${[c.titulo, c.sub, `${c.dia} ${c.texto[0]}`, ...c.texto.slice(1), `${c.sobre[0]}: ${c.sobre[1]}`, ...(c.fontes ? [`${c.fontes.h}:\n${c.fontes.lista.map(([u, n]) => `${n}\n${u}`).join('\n')}`] : []), onde].join('\n\n')}\n`;
     sai[n.entrevista] = `${[v.h, v.p, v.assina, ...v.itens.map(([q, r]) => `\n${q.toUpperCase()}\n\n${r.join('\n\n')}`), `\n${v.fontes[1]}:\n${SITE}${l === 'pt' ? 'pt/' : ''}${v.fontes[0]}`, ...v.outrasFontes.map(([u, t, nota]) => [`${t}:`, u, nota].filter(Boolean).join('\n')), onde].join('\n\n')}\n`;
     sai[n.leia] = LEIA[l](x, FIM[l]);
   }

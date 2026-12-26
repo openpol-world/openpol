@@ -39,3 +39,4 @@ test('Expandir só existe quando a página tem mais do que cabe na aba, e quem d
   assert.match(s, /d\.scrollHeight - d\.clientHeight > 8/); assert.match(s, /p\.cresce\.hidden = estado !== 'inteiro' && !sobra\(p\)/); assert.match(s, /ResizeObserver\(medir\)/);
   assert.match(s, /if \(aberta\(\)\.cresce\.hidden\) return false;/, 'a mão do NeoCOP não expande o que já cabe'); assert.match(m, /feito, sai: false, \.\.\.\(!feito/);
 });
+test('na língua que ainda não tem a página nova, o NeoCOP leva à de inglês', () => { const es = { aqui: 'https://x.example/openpol/es/', base: './', painel: true }, r = rumo('casos', es); assert.equal(r.url.href, 'https://x.example/openpol/casos/'); assert.equal(r.como, 'sai'); assert.equal(rumo('casos', { ...es, socorro: true }), null); });

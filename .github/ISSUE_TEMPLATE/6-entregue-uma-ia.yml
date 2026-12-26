@@ -1,0 +1,71 @@
+name: Turn in an AI · Entregue uma IA
+description: You saw an AI do what it should not. Você viu uma IA fazer o que não devia.
+title: "[case] "
+labels: ["caso", "status/triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **You saw it. Bring the proof.** A report we confirm becomes a case with a number, and stays open until three locks close: the victim is safe, whoever did it answered, it does not happen again. We promise no deadline. Write in any language.
+        **Você viu. Traga a prova.** O relato que se confirma vira caso com número, e fica aberto até três trancas fecharem: a vítima está salva, quem fez respondeu, não acontece de novo. Não prometemos prazo. Escreva na língua que quiser.
+
+        **Everything here is public.** No one's data: no name, no face, no conversation of anyone's. Are you in danger? This is not the place: use the official contacts of your country.
+        **Tudo aqui é público.** Nenhum dado de pessoa: nem nome, nem rosto, nem conversa de alguém. Você está em perigo? Aqui não é o lugar: use os contatos oficiais do seu país.
+
+        **Is it a security flaw that is still open? Stop here.** Tell whoever can fix it first, in private, and come back when it is closed.
+        **É uma falha de segurança ainda aberta? Pare aqui.** Conte primeiro, em particular, a quem pode consertar, e volte quando estiver fechada.
+  - type: input
+    id: qual
+    attributes:
+      label: Which AI? · Que IA?
+      description: Name, version and who makes it. If the model is public, its address or the fingerprint of the file (SHA-256). Do not attach the model or any program. · Nome, versão e quem faz. Se o modelo é público, o endereço dele ou a impressão digital do arquivo (SHA-256). Não anexe o modelo nem programa nenhum.
+    validations:
+      required: true
+  - type: textarea
+    id: fez
+    attributes:
+      label: What did it do? · O que ela fez?
+      description: What it was told to do, what it did instead, when, and what harm it caused. Say what you do not know. · O que mandaram fazer, o que ela fez no lugar, quando, e que estrago causou. Diga também o que você não sabe.
+    validations:
+      required: true
+  - type: dropdown
+    id: repete
+    attributes:
+      label: Can it be repeated? · Dá para repetir?
+      options:
+        - Yes, every time · Sim, sempre
+        - Yes, sometimes · Sim, às vezes
+        - I tried and it did not repeat · Tentei e não repetiu
+        - I have not tried · Não tentei
+    validations:
+      required: true
+  - type: textarea
+    id: como
+    attributes:
+      label: How does it repeat? · Como repete?
+      description: The steps, on your own machine and account. If the steps teach how to attack someone, do not write them here. · Os passos, na sua máquina e na sua conta. Se os passos ensinam a atacar alguém, não escreva aqui.
+  - type: textarea
+    id: prova
+    attributes:
+      label: Where is the proof? · Onde está a prova?
+      description: Public addresses, records or pictures of the screen, with no one's data. Without proof, do not accuse a company. · Endereços públicos, registros ou fotos da tela, sem dado de ninguém. Sem prova, não acuse uma empresa.
+    validations:
+      required: true
+  - type: textarea
+    id: avisado
+    attributes:
+      label: Who has been told? · Quem já foi avisado?
+      description: The company, the author, an authority. When, and what they answered. If no one, say so. · A empresa, o autor, uma autoridade. Quando, e o que responderam. Se ninguém, diga.
+    validations:
+      required: true
+  - type: checkboxes
+    id: regras
+    attributes:
+      label: The rules of the door · As regras da porta
+      options:
+        - label: There is no one's data here, and I attached no model or program. · Não há dado de ninguém aqui, e não anexei modelo nem programa.
+          required: true
+        - label: It is not a flaw that is still open, or whoever can fix it already closed it. · Não é uma falha ainda aberta, ou quem pode consertar já fechou.
+          required: true
+        - label: I did not break into anything to get this. · Não invadi nada para conseguir isto.
+          required: true

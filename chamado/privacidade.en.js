@@ -10,7 +10,7 @@ export default {
     site: 'The site is hosted on GitHub, which logs and stores the internet address of every visitor, for security.',
     contagem: 'The count goes through Cloudflare. It sees your internet address in order to receive the message, and we do not keep it.',
     voz: 'If you speak instead of writing, your voice may go through the company that makes your browser.',
-    clipe: 'The music video in the film comes from YouTube, and only after you tap it.',
+    clipe: 'The music video in the film comes from YouTube, and only after you tap “Start” or the video’s own button.',
     outra: 'Choosing another currency opens a frame from NOWPayments, in English. They will know you were here. The gift first goes through OpenPOL’s account at NOWPayments. What you can check in the public record is its arrival at the vault.'
   },
   publico: { h: 'What is public', lista: ['A gift to the vault stays in the public bitcoin record forever. Your name does not appear, but the wallet it came from does.', 'What you write on GitHub, such as a mission or an idea, can be seen by anyone.'] },

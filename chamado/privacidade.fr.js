@@ -9,7 +9,7 @@ export default {
     site: 'Le site est hébergé par GitHub, qui enregistre et garde l’adresse internet des personnes qui le visitent, pour des raisons de sécurité.',
     contagem: 'Le comptage passe par Cloudflare. Cette entreprise voit votre adresse internet pour recevoir le message, et nous ne la gardons pas.',
     voz: 'Si vous parlez au lieu d’écrire, votre voix peut passer par l’entreprise qui fait votre navigateur.',
-    clipe: 'Le clip du film vient de YouTube, et seulement après que vous l’avez touché.',
+    clipe: 'Le clip du film vient de YouTube, et seulement après que vous avez touché « Commencer » ou le bouton du clip.',
     outra: 'Choisir une autre cryptomonnaie ouvre un cadre de NOWPayments, en anglais. Ce service saura que vous avez visité cette page. Le don passe d’abord par le compte d’OpenPOL chez NOWPayments. Ce que vous pouvez vérifier dans le registre public, c’est son arrivée dans le coffre.'
   },
   publico: { h: 'Ce qui est public', lista: ['Un don au coffre reste pour toujours dans le registre public du bitcoin. Votre nom n’y apparaît pas, mais le portefeuille d’où il vient, oui.', 'Ce que vous écrivez sur GitHub, comme une mission ou une idée, tout le monde peut le voir.'] },

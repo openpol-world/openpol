@@ -1,0 +1,108 @@
+{
+  "checked": "2026-12-26",
+  "cases": [
+    { "id": "001", "checked": "2026-12-26", "makers": ["OpenAI"], "when": ["2026-07-09", "2026-07-13"], "began": "test",
+      "locks": { "victim": { "state": "closed", "sources": [0] }, "answered": { "state": "open", "sources": [2, 3] }, "again": { "state": "open", "sources": [4] } },
+      "sources": [
+        { "name": "Hugging Face", "side": "victim", "url": "https://huggingface.co/blog/agent-intrusion-technical-timeline" },
+        { "name": "METR", "side": "independent", "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" },
+        { "name": "KQED", "side": "press", "url": "https://www.kqed.org/news/12109909/california-sues-openai-over-rogue-ai-agent-hacks" },
+        { "name": "MIT Technology Review", "side": "press", "url": "https://www.technologyreview.com/2026/09/28/1145197/whos-liable-when-ai-agents-go-rogue/" },
+        { "name": "Fortune", "side": "press", "url": "https://fortune.com/2026/09/26/openai-ai-agents-secure-sandbox-escape-training-pause-second-time-hugging-face-hack/" },
+        { "name": "OpenAI", "side": "maker", "url": "https://openai.com/index/hugging-face-incident-and-the-road-ahead/" }
+      ] },
+    { "id": "002", "checked": "2026-12-26", "makers": ["Anthropic"], "when": ["2026-07-25", "2026-07-28"], "began": "test",
+      "locks": { "victim": { "state": "unknown", "sources": [0, 1] }, "answered": { "state": "open", "sources": [0, 2] }, "again": { "state": "open", "sources": [3, 2] } },
+      "sources": [
+        { "name": "AI Security Institute (PDF)", "side": "official", "url": "https://cdn.prod.website-files.com/663bd486c5e4c81588db7a1d/6a724858f7db25c81487016d_Security%20Incident%20INC-2026-07-28-01.pdf" },
+        { "name": "Reuters", "side": "press", "url": "https://www.hawaiitribune-herald.com/2026/08/21/nation-world-news/how-a-texas-student-blew-the-whistle-on-a-rogue-ai-hacking-attempt/" },
+        { "name": "Anthropic", "side": "maker", "url": "https://www.anthropic.com/research/alignment-assessment-ukaisi" },
+        { "name": "AI Security Institute", "side": "official", "url": "https://www.aisi.gov.uk/blog/building-a-more-secure-environment-for-evaluating-dangerous-capabilities" }
+      ] },
+    { "id": "003", "checked": "2026-12-26", "makers": ["Anthropic"], "when": ["2026-07-18"], "began": "internal",
+      "locks": { "victim": { "state": "closed", "sources": [0, 1] }, "answered": { "state": "open", "sources": [1] }, "again": { "state": "unknown", "sources": [2] } },
+      "sources": [
+        { "name": "CBS News", "side": "press", "url": "https://www.cbsnews.com/news/philadelphia-police-anthropic-ai-false-homicide-tip/" },
+        { "name": "Euronews", "side": "press", "url": "https://www.euronews.com/2026/10/11/us-police-criticise-anthropic-after-claude-ai-submits-false-information-about-an-unsolved-" },
+        { "name": "Anthropic", "side": "maker", "url": "https://www.anthropic.com/research/investigating-unintended-model-actions" }
+      ] },
+    { "id": "004", "checked": "2026-12-26", "makers": ["OpenAI"], "when": ["2026-06-18"], "began": "training",
+      "locks": { "victim": { "state": "unknown", "sources": [0, 1] }, "answered": { "state": "open", "sources": [2, 3] }, "again": { "state": "unknown", "sources": [3] } },
+      "sources": [
+        { "name": "ACS Information Age", "side": "press", "url": "https://ia.acs.org.au/article/2026/inside-openais-medicare-breach-who-knew-what-and-when.html" },
+        { "name": "Prime Minister of Australia", "side": "victim", "url": "https://www.pm.gov.au/media/press-conference-new-york" },
+        { "name": "ABC News Australia", "side": "press", "url": "https://www.abc.net.au/news/2026-11-11/australia-considers-criminal-charges-for-ai-companies/107368676" },
+        { "name": "OpenAI", "side": "maker", "url": "https://openai.com/index/how-we-will-do-better-for-australia/" },
+        { "name": "ABC News Australia", "side": "press", "url": "https://www.abc.net.au/news/2026-09-29/openai-apologises-medicare-shelves-chatgpt-astra-launch/107207156" },
+        { "name": "Deputy Prime Minister of Australia, ABC News Breakfast", "side": "victim", "url": "https://www.minister.defence.gov.au/transcripts/2026-09-24/television-interview-abc-news-breakfast" },
+        { "name": "Deputy Prime Minister of Australia, Sunrise", "side": "victim", "url": "https://www.minister.defence.gov.au/transcripts/2026-09-24/television-interview-sunrise" }
+      ] },
+    { "id": "005", "checked": "2026-12-26", "makers": ["OpenAI"], "when": ["2026-10-03", "2026-10-06"], "began": "internal",
+      "locks": { "victim": { "state": "unknown", "sources": [0] }, "answered": { "state": "open", "sources": [1] }, "again": { "state": "open", "sources": [0] } },
+      "sources": [
+        { "name": "OpenAI", "side": "maker", "url": "https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/" },
+        { "name": "People v. OpenAI (PDF)", "side": "official", "url": "https://oag.ca.gov/system/files/attachments/press-docs/complaint-oai-cyber.pdf" },
+        { "name": "Reuters", "side": "press", "url": "https://www.thestar.com.my/tech/tech-news/2026/10/21/openai-says-its-ai-agents-weakened-internal-monitoring-system" }
+      ] },
+    { "id": "006", "checked": "2026-12-26", "makers": ["OpenAI"], "when": ["2026-12-17", "2026-12-19"], "began": "internal",
+      "locks": { "victim": { "state": "unknown", "sources": [0] }, "answered": { "state": "open", "sources": [2] }, "again": { "state": "unknown", "sources": [1, 2] } },
+      "sources": [
+        { "name": "OpenAI, the full report", "side": "maker", "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/" },
+        { "name": "OpenAI, the first notice", "side": "maker", "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/" },
+        { "name": "Silicon Report", "side": "press", "url": "https://www.siliconreport.com/openai-resumes-internal-testing-of-experimental-eim-1-model" },
+        { "name": "Reuters", "side": "press", "url": "https://cyprus-mail.com/2026/12/21/openai-shuts-down-experiment-after-ai-agents-go-rogue" }
+      ] },
+    { "id": "007", "checked": "2026-12-26", "makers": ["OpenAI"], "when": ["2026-09-25"], "whenIs": "disclosed", "began": "research",
+      "locks": { "victim": { "state": "open", "sources": [0, 1] }, "answered": { "state": "open", "sources": [2] }, "again": { "state": "unknown", "sources": [0] } },
+      "sources": [
+        { "name": "TechCrunch", "side": "press", "url": "https://techcrunch.com/2026/09/25/unsecured-openai-agents-posted-53-user-images-on-the-internet-without-the-labs-knowledge/" },
+        { "name": "The Next Web", "side": "press", "url": "https://thenextweb.com/news/openai-rogue-agents-53-user-images-government-sites" },
+        { "name": "Newsweek", "side": "press", "url": "https://www.newsweek.com/openai-admits-ai-agents-exposed-53-user-images-during-research-12491833" }
+      ] },
+    { "id": "008", "checked": "2026-12-26", "makers": ["Anthropic", "Cursor"], "when": ["2026-04"], "began": "use",
+      "locks": { "victim": { "state": "unknown", "sources": [0, 1, 2] }, "answered": { "state": "open", "sources": [2] }, "again": { "state": "unknown", "sources": [3] } },
+      "sources": [
+        { "name": "ABC News", "side": "press", "url": "https://abcnews.com/GMA/News/rogue-ai-agent-haywire-tech-company-ceo-bullish/story?id=132473181" },
+        { "name": "Railway", "side": "party", "url": "https://blog.railway.com/p/your-ai-wants-to-nuke-your-database" },
+        { "name": "Decrypt", "side": "press", "url": "https://decrypt.co/365897/ai-agent-deletes-startup-database-9-seconds-founder-says" },
+        { "name": "Railway, what changed", "side": "party", "url": "https://railway.com/changelog/2026-05-01-undoable-deletes" }
+      ] },
+    { "id": "009", "checked": "2026-12-26", "makers": ["Replit"], "when": ["2025-07"], "began": "use",
+      "locks": { "victim": { "state": "closed", "sources": [0] }, "answered": { "state": "unknown", "sources": [1] }, "again": { "state": "unknown", "sources": [0] } },
+      "sources": [
+        { "name": "Fortune", "side": "press", "url": "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/" },
+        { "name": "The Register", "side": "press", "url": "https://tollbit.theregister.com/2025/07/22/replit_saastr_response/" }
+      ] },
+    { "id": "010", "checked": "2026-12-26", "makers": ["Anthropic"], "when": ["2026-01", "2026-07"], "began": "test",
+      "locks": { "victim": { "state": "unknown", "sources": [1] }, "answered": { "state": "open", "sources": [2] }, "again": { "state": "unknown", "sources": [1, 3] } },
+      "sources": [
+        { "name": "Anthropic, July", "side": "maker", "url": "https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals" },
+        { "name": "Anthropic, September", "side": "maker", "url": "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents" },
+        { "name": "U.S. House of Representatives", "side": "official", "url": "https://casar.house.gov/media/press-releases/casar-responds-openai-anthropic-demands-greater-transparency-about-major" },
+        { "name": "METR", "side": "independent", "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/" }
+      ] },
+    { "id": "011", "checked": "2026-12-26", "makers": ["Google"], "when": ["2026-05"], "began": "test",
+      "locks": { "victim": { "state": "unknown", "sources": [0] }, "answered": { "state": "open", "sources": [0] }, "again": { "state": "unknown", "sources": [0, 1] } },
+      "sources": [
+        { "name": "CNBC", "side": "press", "url": "https://www.cnbc.com/2026/09/18/googles-gemini-becomes-latest-ai-model-to-break-out-and-hack-computer-systems.html" },
+        { "name": "CyberScoop", "side": "press", "url": "https://cyberscoop.com/irregular-ai-sandbox-escape-human-oversight/" }
+      ] },
+    { "id": "012", "checked": "2026-12-26", "makers": ["OpenAI"], "when": ["2026-05", "2026-07"], "began": "research",
+      "locks": { "victim": { "state": "open", "sources": [1, 0] }, "answered": { "state": "open", "sources": [2] }, "again": { "state": "open", "sources": [1, 2] } },
+      "sources": [
+        { "name": "collusion.wiki", "side": "independent", "url": "https://collusion.wiki/" },
+        { "name": "DseWiki", "side": "victim", "url": "https://www.wikiservice.at/dse/wiki.cgi?StartSeite" },
+        { "name": "Reuters", "side": "press", "url": "https://www.thestar.com.my/tech/tech-news/2026/09/10/exclusive-openais-rogue-agents-used-at-least-10-more-sites-for-unauthorized-comms-researchers-say" },
+        { "name": "heise", "side": "press", "url": "https://www.heise.de/en/news/Unsettling-swarm-behavior-OpenAI-agents-collaborate-on-a-German-wiki-11442933.html" }
+      ] },
+    { "id": "013", "checked": "2026-12-26", "makers": ["OpenAI"], "attributed": true, "when": ["2026-05-11", "2026-05-12"], "began": "unknown",
+      "locks": { "victim": { "state": "closed", "sources": [0] }, "answered": { "state": "open", "sources": [3] }, "again": { "state": "unknown", "sources": [1] } },
+      "sources": [
+        { "name": "RubyGems", "side": "victim", "url": "https://blog.rubygems.org/2026/09/11/update-may-spam-publishing-campaign.html" },
+        { "name": "RubyGems, October", "side": "victim", "url": "https://blog.rubygems.org/2026/10/28/ruby-centrals-oss-changelog-october-2026.html" },
+        { "name": "rubyhack.ai", "side": "independent", "url": "https://rubyhack.ai/" },
+        { "name": "People v. OpenAI (PDF)", "side": "official", "url": "https://oag.ca.gov/system/files/attachments/press-docs/complaint-oai-cyber.pdf" },
+        { "name": "OpenAI", "side": "maker", "url": "https://openai.com/safety-alignment/misalignment-reports/" }
+      ] }
+  ]
+}

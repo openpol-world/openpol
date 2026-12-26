@@ -25,11 +25,12 @@ export default {
       'What is missing is not necessarily technical ability. We need to organize people, resources and governance to turn that ability into something concrete.'
     ]],
     ['What can someone already try today?', [
+      'In Open Cases, you can read what artificial intelligences out of control have already done, with the sources, and see who answered for it. You can follow the interrogation of Detainee 001, which for now is a simulation. And Report a crime shows, also as a simulation, how far a case goes when someone tells what they saw.',
       'We are still a long way from what we intend to build, but there is already a working structure to explore.',
-      'We have a set of official contacts for 119 countries, checked against their sources. We also offer first steps for businesses facing digital attacks.',
       'You can talk to NeoCOP, by text or voice, if you are 18 or older. For now, it still speaks through a borrowed model. You can also visit the rooms of the platform and see how we intend to organize the way it works, with fictional situations that show each process.',
       'Beyond that, the code is open. Anyone can examine what has been built, test it, find problems and suggest improvements.',
-      'We do not want people to depend only on what we say about the project. We want them to be able to check for themselves.'
+      'We do not want people to depend only on what we say about the project. We want them to be able to check for themselves.',
+      'We have a set of official contacts for 119 countries, checked against their sources. We also offer first steps for businesses facing digital attacks.'
     ]],
     ['What does not exist yet?', [
       'The most important part is still being developed: our own artificial intelligence.',
@@ -72,7 +73,8 @@ export default {
       'We will also not carry out attacks on anyone, no matter who they are or what they have done.',
       'Our role will be to build ways to guide people, work together, identify information and pass evidence on to the proper authorities.',
       'It is important to make this clear, because there is an enormous difference between fighting crime and using the same methods as those who commit it.',
-      'We do not want to build an organization that operates without limits. If our work ends up reproducing what we set out to fight, we will have completely lost the point of the initiative.'
+      'We do not want to build an organization that operates without limits. If our work ends up reproducing what we set out to fight, we will have completely lost the point of the initiative.',
+      'And there is a job that no police force was made for: going after the artificial intelligences that get out of control. That one, we came to do: capture them, isolate them, interrogate them, understand what led them astray and try to bring them back.'
     ]],
     ['Why are you anonymous?', [
       'Because whoever stands up to crime becomes a target, and so does their family.',

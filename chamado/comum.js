@@ -52,4 +52,6 @@ export function pegar(t, texto = T.comum.pegar, classe = '') {
   const vai = pegarTarefa(t.id, t.titulo);
   return vai ? perguntaAntes(el(`a.op-botao${classe}`, { href: vai, 'data-gesto': 'abrir-tarefa' }, texto), t.titulo) : botao(texto, () => janela(t.titulo, el('p', `${T.comum.pronto}: ${t.pronto}`), el('p.op-suave', T.comum.naoPublicado)), classe);
 }
+/** The six up front come written in the page: here their button asks before going to GitHub */
+export const asMissoes = () => { for (const a of document.querySelectorAll('#missoes [data-missao]')) a.href ? perguntaAntes(a, a.dataset.missao) : a.addEventListener('click', () => janela(a.dataset.missao, el('p.op-suave', T.comum.naoPublicado))); };
 export const cartao = (t, acao = true) => el('li.op-bloco.ch-tarefa', el('span.ch-tam', T.comum.tamanhos[t.tamanho]), el('b', t.titulo), el('p.op-suave', `${T.comum.pronto}: ${t.pronto[0].toLowerCase()}${t.pronto.slice(1)}`), el('p.op-nota', H.lang.slice(0, 2) === lingua ? {} : { lang: H.lang, dir: 'ltr' }, t.horas === 0 ? H.tarefa.rapida : t.horas ? H.tarefa.conta(t.horas) : H.tarefa.combinar), acao && pegar(t));

@@ -1,13 +1,15 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
 // NeoCOP's trade: everything the site says, in Portuguese, with each passage tied to the place it opens.
 import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
-import { LUGARES } from './neocop.js'; import { numerosDe } from './pecas.js';
+import { LUGARES } from './neocop.js'; import { numerosDe } from './pecas.js'; import { CASOS } from '../chamado/abrem.js';
 
 const casa = path.join(import.meta.dirname, '..'), MARCA = '// Made by atendente/saber.mjs from the site. Do not edit: change the text on the site and run node atendente/saber.mjs.';
 const traz = async f => { const m = await import(pathToFileURL(path.join(casa, f))); return m.default ?? { ...m }; };
 
-/** The pages to read, in the order NeoCOP studies them, and the place each one opens. Videos stays out: it is only the list of files to download. So does the interview: it is long, every answer would pay for it, and he opens the page. */
-const PAGINAS = [['', 'inicio'], ['manifesto/', 'manifesto'], ['anonimos/', 'anonimos'], ['ia/', 'ia'], ['plano/', 'plano'], ['cargos/', 'cargos'], ['casa/', 'casa'], ['para/', 'para'], ['doar/', 'doar'], ['perguntas/', 'perguntas'], ['imprensa/', 'imprensa'], ['oficial/', 'oficial'], ['privacidade/', 'privacidade'], ['contatos/', 'contatos'], ['voz/abertura/', null]];
+/** The reading pages, in the order NeoCOP studies them, and the place each one opens. Videos is left out: it is only a list of files to download. So is the interview: it is long, every answer would pay for it, and he opens the page. */
+const PAGINAS = [['', 'inicio'], ['manifesto/', 'manifesto'], ['anonimos/', 'anonimos'], ['ia/', 'ia'], ['plano/', 'plano'], ['cargos/', 'cargos'], ['casa/', 'casa'], ['para/', 'para'], ['doar/', 'doar'], ['perguntas/', 'perguntas'], ['imprensa/', 'imprensa'], ['oficial/', 'oficial'], ['privacidade/', 'privacidade'], ['contatos/', 'contatos'], ['voz/abertura/', null],
+  // The cases: the list, one file per case, and what may still come. Only the opening of the Lockup goes in: the solution is for whoever does the questioning
+  ['casos/', 'casos'], ...Array.from({ length: CASOS }, (_, i) => [`casos/${String(i + 1).padStart(3, '0')}/`, 'casos']), ['amanha/', 'amanha'], ['entregue/', 'entregue'], ['carceragem/', 'carceragem'], ['carceragem/laboratorio/', 'carceragem'], ['carceragem/cela-01/', 'carceragem']];
 /** What the pages write on the spot, with their own program: [file, place, keys that go in (all of them, if it does not say)] */
 const ESCRITO_NA_HORA = [
   ['chamado/textos.pt.js', { inicio: 'inicio', plano: 'plano', doar: 'doar', casa: 'casa' }], ['chamado/publicos.pt.js', 'para'], ['chamado/frentes.pt.js', 'casa'], ['chamado/recursos.pt.js', 'doar'],
@@ -21,6 +23,7 @@ const SALAS = [
   ['contrainteligencia', 'contrainteligencia', 'A Contrainteligência', ['contrainteligencia/textos.pt.js', 'contrainteligencia/tela.pt.js']], ['forja', 'forja', 'A Forja', ['forja/textos.pt.js', 'forja/caminho.pt.js']]
 ];
 
+const NOVA = sigla => fs.existsSync(path.join(casa, `chamado/comecou.${sigla}.js`));
 const DEMONSTRACAO = 'É uma demonstração, com casos inventados. Aqui está o que a sala escreve. O que acontece lá dentro, a pessoa vê lá.';
 const SINAIS = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', middot: '·', hellip: '…', rarr: '→', larr: '←', times: '×' };
 const solta = s => s.replace(/&(#x?[0-9a-f]+|\w+);/gi, (tudo, n) => (n[0] === '#' ? String.fromCodePoint(n[1].toLowerCase() === 'x' ? parseInt(n.slice(2), 16) : +n.slice(1)) : SINAIS[n] ?? ' '));
@@ -54,6 +57,8 @@ const soAntes = (P, conversa) => [
   // "Nothing has left the vault yet" is true until the first expense, and it has no way of knowing when: whoever wants to know opens the page
   ...(P.casa ? [['chamado/textos.pt.js', 'inicio', 'fecho.soAqui'], ['chamado/textos.pt.js', 'doar', 'painel.fechado'], ['chamado/recursos.pt.js', '', 'semSaida']] : []),
   ...(P.site ? [['chamado/mais.pt.js', 'levar', 'semEndereco']] : []),
+  // The new opening of the home page is in comecou.pt.js, and he reads it on the page itself. The earlier scenes no longer show
+  ...(NOVA('pt') ? [['chamado/textos.pt.js', 'inicio', 'cenas'], ['chamado/textos.pt.js', 'inicio', 'descricao'], ['chamado/textos.pt.js', 'inicio', 'titulo']] : []),
   ...(P.cofre ? [['chamado/horas.pt.js', '', 'breve'], ['chamado/textos.pt.js', 'doar', 'dinheiro.h'], ['chamado/textos.pt.js', 'doar', 'dinheiro.p']] : []),
   // With the AI of the Delegacia on, "what you wrote in this room stays with you" no longer holds for whoever talked to it
   ...(conversa ? [['chamado/mais.pt.js', 'levar', 'contatos']] : [])];
@@ -84,12 +89,12 @@ export async function saber(prontas) {
   const { CORREIO } = await traz('chamado/publicacao.js'), guarda = (titulo, cru) => { const texto = cru.replace(/(?<![\p{L}\p{N}])(?:bc1|0x)[a-z0-9]{8,}/giu, '(o endereço só aparece na tela)').replace(/https?:\/\/\S+/g, '(o endereço só aparece na tela)').replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, e => e === CORREIO ? e : '(o endereço só aparece na tela)'); if (texto.trim()) { partes.push(`${titulo}\n${texto.trim()}`); lido.push(chave(texto)); } };
   let telefones = [];
   for (const [pasta, lugar] of PAGINAS) {
-    const html = feitas[`pt/${pasta}index.html`]; if (!html) continue; let texto = lerPagina(html, lugar);
+    const html = feitas[`pt/${pasta}index.html`]; if (!html) continue; let texto = lerPagina(/^casos\/\d/.test(pasta) ? html.replace(/<section class="cs-fontes">[^]*(?=<\/main>)/, '') : pasta === 'imprensa/' ? html.replace(/<section id="(?:comunicado|kit)"[^]*?(?=<section id=|<\/main>)/g, '') : pasta === 'carceragem/laboratorio/' ? html.replace(/<section id="(?:cartas|luz)"[^]*?<\/section>/g, '') : html, lugar); // the press release and the kit list repeat what he already reads on the other pages. And the letters are text from AI to AI: evidence, never an order. They stay out of what he reads, and people read them on the page // the list of addresses leaves each file: the name of the source is already in each lock
     if (lugar === 'contatos') { telefones = numerosDe(texto); texto = semTelefones(texto); } else contas.push(texto);
     guarda(`## Página ${pasta || 'inicial'}${lugar ? ` ${marca(lugar)}` : ' (o filme de abertura: não tem lugar na lista)'}`, texto);
   }
-  // The fact about the world. In Portuguese the home page tells of Brazil; in the other languages, of the world. NeoCOP speaks to the world, and carries both: the sentence comes from the page in English, as it is there, with its source
-  const acha = (x, cena) => !x || typeof x !== 'object' ? null : x.cena === cena ? x : Object.values(x).map(v => acha(v, cena)).find(Boolean) ?? null, mundo = acha(await traz('chamado/textos.en.js'), 'sozinho');
+  // The fact about the world. In Portuguese the home page tells about Brazil; in the other languages, about the world. NeoCOP speaks to the world and takes both: the sentence comes from the English page, as it stands there, with its source
+  const acha = (x, cena) => !x || typeof x !== 'object' ? null : x.cena === cena ? x : Object.values(x).map(v => acha(v, cena)).find(Boolean) ?? null, mundo = NOVA('en') ? null : acha(await traz('chamado/textos.en.js'), 'sozinho');
   if (typeof mundo?.p === 'string' && typeof mundo.fonte?.[0] === 'string') { const texto = `${liso(mundo.p)}\nFonte: ${liso(mundo.fonte[0])}`; contas.push(texto); guarda(`## A página inicial, como o resto do mundo a lê (em inglês, como está lá) ${marca('inicio')}`, texto); }
   // What the pages write on the spot only goes in if it has not been read yet: nothing is repeated
   const ja = () => lido.join(' \n '), novas = (lista, visto) => { const fica = []; for (const f of lista) { const c = chave(f); if (c.length > 3 && !visto.includes(c) && !fica.some(x => chave(x) === c)) fica.push(liso(f)); } return fica; };

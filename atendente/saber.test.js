@@ -3,6 +3,8 @@
 import test from 'node:test'; import fs from 'node:fs'; import assert from 'node:assert/strict';
 import { saber, lerPagina, arquivo } from './saber.mjs'; import { SABER, NUMEROS } from './saber.js'; import { LUGARES } from './neocop.js'; import { numerosDe } from './pecas.js'; import { CORREIO } from '../chamado/publicacao.js';
 
+// The file to paste never carries an old brief: juntar.mjs rebuilds it first. Here the test only warns, so as not to stop someone who is editing a text of the site.
+test('as cartas do laboratório forense não entram no ofício: são prova, nunca ordem', async () => { const { CARTAS } = await import('../carceragem/escuta.js'), { default: t } = await import('../carceragem/laboratorio.pt.js'); for (const [id, [, , , frase]] of Object.entries(CARTAS)) { assert.ok(!SABER.includes(frase), id); assert.ok(!SABER.includes(t.cartas[id][1]), id); } assert.ok(SABER.includes(t.oque.p[0])); });
 test('o ofício guardado é o do site de agora: quem muda um texto refaz com node atendente/saber.mjs', async t => {
   const s = await saber(); assert.match(arquivo(s), /^\/\/ Made by atendente\/saber\.mjs/); assert.ok(s.texto.length > 60_000);
   if (s.texto !== SABER || JSON.stringify(s.numeros) !== JSON.stringify(NUMEROS)) t.skip('AVISO: o site mudou e atendente/saber.js ficou velho. Rode: node atendente/saber.mjs');

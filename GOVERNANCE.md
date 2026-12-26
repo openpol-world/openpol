@@ -115,7 +115,7 @@ No post has a price. Posts are reached with work and votes, never with money. A 
 
 1. **A post gives no extra vote.** Every member has one.
 2. **One person, one post with a term.** Whoever checks cannot be the one being checked: auditors, the ombudsperson and the head of Internal Affairs do not sit on the Council and hold no key. Neither does a key holder sit on the Council.
-3. **One year.** One re-election at most. On the Council, none. Only the founders’ seat is permanent.
+3. **One year.** One re-election at most. On the Council, none. Only the founders’ seat is permanent, for as long as the community allows.
 4. **Every post has a substitute.** If the person disappears for 14 days, the substitute steps in. A key is never passed on: the other two move the money to a new vault, with a new key.
 5. **Whoever chose can remove,** with a public reason and the right to a defense. For someone drawn by lot, that means all the members.
 6. **Every post says what it did each month,** in a few lines, in plain sight.
@@ -152,7 +152,7 @@ This is how it will be when the house opens. **To be helped, nobody has to prove
 |---|---|
 | Listen, guide, open the case, keep the evidence, prepare the requests, watch the deadlines | The AI, at once |
 | Ask for a page to be taken down, for an account to be blocked, or any act that can affect someone | The AI applies the criteria, and a person confirms |
-| Close a case because they do not believe it | Nobody |
+| Close a case because they do not believe it, or with [a lock missing](#how-a-case-ends) | Nobody in the house |
 
 - **The criteria are written and public.** In every decision, the AI shows the reason and how sure it is.
 - **The goal for confirming:** one hour, if the attack is happening; one day, in other cases. If the person does not answer, it goes to someone else. The case should not stop to wait. Whoever was attacked can pause or close their own case whenever they want.
@@ -160,6 +160,16 @@ This is how it will be when the house opens. **To be helped, nobody has to prove
 - **Whoever asked for help can ask for another review,** done by someone else. **Whoever was affected by something we did can answer too.** We never tell them who reported, or give a clue. If the answer alone could put the victim in danger, the victim decides first. If we were wrong, we correct it in public, without showing the case or who asked for help, and we tell whoever received the request.
 - **Danger to life, a child, abuse or a crisis:** the official service comes first, and then trained people, never the AI alone. Nobody here asks for, receives or keeps an intimate image of a minor.
 - **The AI makes mistakes too.** It learned from people and can repeat their prejudices. And someone can report in order to silence the victim. So we will measure the errors by group, language and country, and publish them. The group, only from those who want to say it, and never a number so small that it shows who it is.
+
+### How a case ends
+
+**A case only closes with three locks. While one is missing, it stays open.**
+
+1. **The victim is safe.** The attack has stopped, and it is the victim who says so.
+2. **Whoever did it has answered for it.** We do not punish: we press those who can, to the end. The police, the courts, the bank, the platform, the company that made the machine.
+3. **It will not happen again.** The way in has been closed, for the victim and for whoever would be next.
+
+The case still belongs to whoever was attacked. They can pause it or close it whenever they want, and nobody else can close it with a lock missing.
 
 ### The report
 
@@ -174,7 +184,7 @@ This is how it will be when the house opens. **To be helped, nobody has to prove
 
 ### The Lockup
 
-**We do not lock up people. We lock up threats.** Four steps: capture, isolate, question, vaccinate. For now it is an idea and a task, `gu4`: designing the safe cell. It opens together with the house, and takes an isolated machine and two people. It has three limits:
+**We do not lock up people. We lock up threats.** Often, the threat is a machine that escaped. Seven steps: **set the bait, capture, isolate, interrogate, decode, find the cause, bring it back.** We learn what the machines say to each other, find out what went wrong, and return them to people’s side. For now it is an idea and a task, `gu4`: designing the safe cell. It opens together with the house, and takes an isolated machine and two people. It has three limits:
 
 1. **Real viruses only with specialists,** on machines of their own, with no internet. Two people open each cell. No sample ever stays on the site or in this repository.
 2. **We never break into anyone's computer.** A criminal AI running on someone else's machine cannot be locked up. We keep what it sent, and ask the company that hosts it to shut it down.
@@ -201,9 +211,9 @@ This is how it will be when the house opens. **To be helped, nobody has to prove
 ## The Council
 
 - It starts with eleven seats. Five elected, one per craft. Five drawn by lot, from at least four regions of the world, so that no group can take them all. The eleventh belongs to the founders.
-- **The founders’ seat** is anonymous and permanent. It has one vote, like the others. It votes once, together with them, and in a tie the side it voted for wins. It has no veto, and after the handover it holds no key. **The founders’ seat has one way out: every other seat says yes.** A vote of the members does not remove it. But the members choose who fills five of the other ten. The ten decide by unanimity, and in that vote the founders’ seat does not vote.
+- **The founders’ seat** is anonymous and permanent, for as long as the community allows. It has one vote, like the others. It votes once, together with them, and in a tie the side it voted for wins. It has no veto, and after the handover it holds no key. **The founders’ seat has one way out: every other seat says yes.** A vote of the members does not remove it. But the members choose who fills five of the other ten. The ten decide by unanimity, and in that vote the founders’ seat does not vote.
 - It grows with the community: with a thousand members, 21 seats. Ten elected, ten drawn, from at least four regions, and the founders’ seat. The elected seats are always split equally among the five crafts. What counts is the number of members on the day the election or the draw opens, so no seat appears or disappears in the middle of a term.
-- A term lasts one year. The first five drawn stay for six months. So about half the seats change every six months, never all of them. The founders’ seat is permanent.
+- A term lasts one year. The first five drawn stay for six months. So about half the seats change every six months, never all of them. The founders’ seat stays for as long as the community allows.
 - Nobody elected or drawn serves two terms in a row. No organization holds more than two seats.
 - Whoever put someone in an elected or drawn seat can take them out: three signatures, two warnings, fourteen days after each one, and only then a vote, for three days.
 - The Council can propose any change. The rules about its own power (terms, elections, keys) are changed only by the members. The one exception is the founders’ seat: only the other seats, all of them, can remove it. Replacing a key holder also takes 72 hours and the minimum of votes of a rule change.

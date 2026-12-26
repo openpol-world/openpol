@@ -101,3 +101,9 @@ test('o que a tela junta sozinha segue a escrita da língua', async () => {
   const antes = globalThis.document; try { for (const [l, c, f, v] of [['pt-BR', '“a”', 'a. b.', 'a, b'], ['de', '„a“', 'a. b.', 'a, b'], ['zh', '“a”', 'a。b。', 'a，b'], ['ja', '「a」', 'a。b。', 'a、b'], ['hi', '“a”', 'a। b।', 'a, b'], ['ar', '«a»', 'a. b.', 'a، b']]) {
     globalThis.document = { documentElement: { lang: l } }; const t = await import(`../idiomas/tr.js?${l}`); assert.deepEqual([t.cita('a'), t.frases('a', 'b'), t.virgulas('a', 'b')], [c, f, v], l); assert.equal(t.frases('a?', null, 'b!'), 'a? b!', l); assert.deepEqual([t.emenda('A IA vai', 'ler'), t.emenda('AI准备', '比较')], ['A IA vai ler', 'AI准备比较']);
   } } finally { if (antes) globalThis.document = antes; else delete globalThis.document; } });
+
+test('todo caso de exemplo que termina mostra as três trancas, com as palavras das regras', async () => {
+  const { TRANCAS, trancasDo } = await import('./trancas.js'), regras = (await import('node:fs')).readFileSync(new URL('../GOVERNANCE.md', import.meta.url), 'utf8'), { SOLUCIONADOS } = await import('../nucleo/exemplos.js'); // the public copy of this paper is in English only
+  for (const [l, x] of Object.entries(TRANCAS)) { if (l !== 'pt' || regras.includes('## Em português')) for (const n of x.nomes) assert.ok(regras.includes(n.replace(/\.$/, '')), `${l}: ${n}`); assert.deepEqual(Object.keys(x.casos), Object.keys(TRANCAS.pt.casos), l); for (const [n, c] of Object.entries(x.casos)) { assert.equal(c.length, 3, n); assert.deepEqual(c.map(y => y[1] === true), TRANCAS.pt.casos[n].map(y => y[1] === true), n); } for (const c of SOLUCIONADOS) assert.equal(trancasDo(c, l).linhas.length, 3); }
+  assert.equal(trancasDo({ numero: 4990, estado: 'espera' }, 'pt-BR'), null); assert.ok(trancasDo({ numero: 4990, estado: 'solucionado' }, 'pt-BR').aberto); assert.equal(trancasDo(SOLUCIONADOS[0], 'es'), null);
+});

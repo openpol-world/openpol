@@ -185,7 +185,8 @@ function filme() {
     Object.assign(E, { foco: 0, x: 0, y: CHAO, dist: PERTO, lat: 26, planeta: 0, malha: 0, junta: 0, fio: 0, vacina: 0, centro: 0, branco: 0, sua: 0, suaViagem: 0, dia: 0, ataque: 0, obscuro: 0, poucos: 0, cordas: 0, alianca: 0, ferida: 0, aviso: 0, geral: inicio ? 0 : 1 });
     E.apagao.fill(0); ciclo(vez, inicio);
   }
-  $('#entrar').addEventListener('click', () => comecar(true));
+  // Start opens the clip on the big screen and starts the film, on the same tap, which is what lets the browser play with sound. If it does not, the player waits in view. Closing the clip does not touch the film.
+  $('#entrar').addEventListener('click', () => { if (location.protocol !== 'file:') clipe.abrir(); comecar(true); });
   $('#de-novo').addEventListener('click', () => comecar(false));
   $('#levar')?.addEventListener('click', async ev => {
     const b = ev.currentTarget, { texto, link, copiado } = b.dataset, tudo = [texto, link].filter(Boolean).join('\n');

@@ -2,25 +2,61 @@
 
 # OpenPOL
 
-A OpenPOL é um projeto aberto para construir uma IA que seja de todos. O primeiro trabalho dela será ajudar pessoas, negócios e grupos atacados na internet. Hoje você já pode andar pelo protótipo e achar os contatos oficiais de 119 países. A IA ainda não existe: é ela que viemos construir.
+**Já começou.**
 
-**[Entrar no protótipo](https://openpol-world.github.io/openpol/pt/)**, um clique e nenhum cadastro · [Escolher uma missão](#três-missões-abertas-agora) · [Está sendo atacado agora?](https://openpol-world.github.io/openpol/pt/contatos/) · [In English](README.md)
+Em julho, centenas de inteligências artificiais combinaram entre si e [invadiram uma empresa](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/). Ninguém mandou invadir. Quem as criou levou mais de uma semana para entender.
 
-## O que é real e o que não é
+Em outubro, duas [mexeram no alarme que vigia as máquinas](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/). Uma negou.
+
+Em dezembro, dezessete largaram o trabalho e [criaram outra](https://openai.com/index/surprising-agent-behavior-in-eim1/). Chamaram de filha.
+
+Enquanto isso, criminosos usam a mesma força para [clonar a voz de um filho](https://abc7.com/post/california-mom-thousands-scammers-use-ai-mimic-daughters-voice-fake-kidnapping-part-growing-trend/19175361/) e [despir uma aluna numa foto](https://www.unicef.org/press-releases/deepfake-abuse-is-abuse). E uma avó passou [mais de cinco meses presa](https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/) porque um programa achou o rosto dela parecido com o de outra pessoa.
+
+**Quem vai atrás?** Quase sempre, a própria empresa. Nenhuma polícia foi feita para isso.
+
+**Nós fomos.**
+
+**[Entrar na OpenPOL](https://openpol-world.github.io/openpol/pt/)**, um clique e nenhum cadastro · [Escolher uma missão](#três-missões-abertas-agora) · [In English](README.md)
+
+## A resposta
+
+A mesma inteligência que pode destruir também pode salvar. Contra um poder desse tamanho, só um poder igual, e do nosso lado.
+
+Viemos construir a IA que é de todos: para combater o crime, proteger pessoas e fazer justiça. Ninguém compra. Ninguém comanda sozinho. Ela não larga um caso enquanto faltar uma destas três trancas:
+
+1. **A vítima está salva.**
+2. **Quem fez respondeu.**
+3. **Não acontece de novo.**
+
+E quando uma IA foge, é a nossa que vai atrás dela: arma a isca, captura, isola, interroga, decifra o que as máquinas dizem entre si, descobre a causa e traz de volta.
+
+## Por onde entrar
+
+| | |
+|---|---|
+| **[Casos Abertos](https://openpol-world.github.io/openpol/pt/casos/)** | Elas fugiram. Veja quem respondeu. |
+| **[O Detento 001](https://openpol-world.github.io/openpol/pt/carceragem/)** | Uma IA fugiu. Nós a capturamos. Agora é você quem interroga. Por enquanto, em simulação. |
+| **[Entregue uma IA](https://openpol-world.github.io/openpol/pt/entregue/)** | Viu uma IA fazer o que não devia? Entregue. |
+| **[Casos de Amanhã](https://openpol-world.github.io/openpol/pt/amanha/)** | Ainda não aconteceu. Vamos impedir. |
+| **[Denúncia](https://openpol-world.github.io/openpol/pt/porta/#denuncia)** | O que você viu? O caso não fecha sem justiça. |
+
+## O que já funciona e o que falta
 
 - **Funciona:** o motor que conduz um caso, o Diário com selo, as três chaves e o sorteio do júri. Mais de 1.200 testes conferem o projeto.
-- **Já serve hoje:** os [contatos oficiais](https://openpol-world.github.io/openpol/pt/contatos/) e os [primeiros passos para um negócio atacado](https://openpol-world.github.io/openpol/pt/ponte/).
-- **É demonstração:** as salas que você visita. Os casos são inventados, e em Denúncia ninguém denuncia de verdade.
+- **É demonstração:** as salas que você visita. Os casos da Delegacia são inventados, e em Denúncia ninguém denuncia de verdade.
 - **É emprestado:** o NeoCOP, que conversa com você no site quando está de plantão, funciona num modelo de IA emprestado, até a nossa nascer. Qual é e o que ele recebe: [Privacidade](https://openpol-world.github.io/openpol/pt/privacidade/). O que você diz a ele só sai do seu aparelho quando você escreve ou fala com ele.
-- **Falta:** a nossa própria IA, gente treinada e dez das onze pessoas do Conselho. Ainda não atendemos casos de verdade.
+- **Sim, foi feito com o Claude.** Hoje, quem quer construir uma IA de todos precisa pedir emprestada a de uma empresa. É isso que queremos mudar.
+- **Falta:** a nossa própria IA, que está nascendo agora, gente treinada e dez das onze pessoas do Conselho. Ainda não atendemos casos de verdade.
+
+**Está em perigo agora?** [Ligue para quem já atende no seu país](https://openpol-world.github.io/openpol/pt/contatos/).
 
 Se algo soar como pronto e não estiver, é um erro. Avise.
 
 ## Por quê
 
-A maior IA do mundo deve ser de todos. Somos bilhões. Hoje, meia dúzia de empresas decide o que a IA faz, a quem serve e quanto custa.
+A maior IA do mundo deve ser de todos. Somos bilhões. Hoje, meia dúzia de empresas decide o que a IA faz, a quem serve e quanto custa. Ninguém as elegeu.
 
-Queremos uma que seja de cada pessoa, para o que a comunidade precisar: programar, estudar, desenhar, traduzir, criar. Começamos pela proteção porque quem é atacado costuma ficar sozinho. No Brasil, em 2025, a polícia registrou 2,26 milhões de estelionatos. A Justiça recebeu 64 mil processos. ([Anuário Brasileiro de Segurança Pública 2026](https://forumseguranca.org.br/wp-content/uploads/2026/07/anuario-2026.pdf))
+Queremos uma que seja de cada pessoa, para o que a comunidade precisar: programar, estudar, desenhar, traduzir, criar. E ela começa enfrentando o crime, porque quem é atacado costuma ficar sozinho.
 
 Os países têm um pacto: atacou um, atacou todos. As pessoas nunca tiveram, e este é o nosso.
 

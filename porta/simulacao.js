@@ -43,7 +43,7 @@ export function roteiro(id, numero = `DEMO-${1000 + Math.floor(Math.random() * 9
     if (c.atraso === para) { quando(d, hora.replace(/^\d+/, h => String(Math.max(8, h - 2)).padStart(2, '0'))); l.push({ t: 'atraso', para }); }
     quando(d, hora); l.push({ t: 'resposta', para, texto }); if (c.vira === i) l.push({ t: 'virada', texto: c.virada }); dia = d;
   });
-  entraGuarda(); quando(c.dia, '18:00'); l.push({ t: 'ia', texto: c.fim }, { t: 'pergunta', qual: 'acabou' }, { t: 'etapa', n: 6 }, { t: 'ronda', texto: c.ronda }, { t: 'fim', dia: c.dia, equipes: EQUIPES.length, pedidos: c.pedidos.length, gente: c.gente });
+  entraGuarda(); quando(c.dia, '18:00'); l.push({ t: 'ia', texto: c.fim }, { t: 'pergunta', qual: 'acabou' }, { t: 'etapa', n: 6 }, { t: 'ronda', texto: c.ronda }, { t: 'fim', id, dia: c.dia, equipes: EQUIPES.length, pedidos: c.pedidos.length, gente: c.gente });
   return l;
 }
 
@@ -55,20 +55,23 @@ export function roteiroNegocio(id, numero = `DEMO-${1000 + Math.floor(Math.rando
   l.push({ t: 'pergunta', qual: 'mandar', pedidos: c.pedidos.map(([para, texto]) => ({ para, texto })) });
   for (const [para, texto] of c.pedidos) l.push({ t: 'pedido', para, texto }); if (c.diligencia) l.push({ t: 'diligencia', texto: c.diligencia }); equipe('inteligencia', c.inteligencia); let guarda = false;
   c.pedidos.forEach(([para, , texto, d, hora], i) => { if (i && !guarda) { guarda = true; etapa(5); equipe('guarda', c.guarda); l.push({ t: 'gente', n: c.gente }, { t: 'ia', texto: S.comum.todos }); } quando(d, hora); l.push({ t: 'resposta', para, texto }); if (c.vira === i) l.push({ t: 'virada', texto: c.virada }); });
-  quando(c.dia, c.hora); l.push({ t: 'pergunta', qual: 'devolver' }); etapa(6); for (const [qual] of c.pecas) l.push({ t: 'volta', qual }); l.push({ t: 'recolhe' }, { t: 'ia', texto: c.fim }, { t: 'ronda', texto: c.ronda }, { t: 'fim', negocio: true, minutos: c.minutos, pecas: c.pecas.length, dia: c.dia, gente: c.gente });
+  quando(c.dia, c.hora); l.push({ t: 'pergunta', qual: 'devolver' }); etapa(6); for (const [qual] of c.pecas) l.push({ t: 'volta', qual }); l.push({ t: 'recolhe' }, { t: 'ia', texto: c.fim }, { t: 'ronda', texto: c.ronda }, { t: 'fim', id, negocio: true, minutos: c.minutos, pecas: c.pecas.length, dia: c.dia, gente: c.gente });
   return l;
 }
-/** The Report: the person loses their face, the fact stays, the drawing appears, and nothing reaches anyone without their yes. codigo is an example, and says so */
-export function roteiroDenuncia(id, codigo = `DEMO-${Array.from({ length: 4 }, () => '23456789ACEFHJKMNPRTUVXY'[Math.floor(Math.random() * 24)]).join('')}`) {
+/** Report: the person loses their face, the fact stays, the drawing appears, and nothing reaches anyone without their yes. Then comes who did it, the holding to account and the return, and the case closes only with the three locks.
+ * meu: the person wrote their own story. sozinha: the AI started it, and the yes belongs to whoever told the example. codigo is an example, and says so */
+export function roteiroDenuncia(id, { meu = false, sozinha = false, codigo = `DEMO-${Array.from({ length: 4 }, () => '23456789ACEFHJKMNPRTUVXY'[Math.floor(Math.random() * 24)]).join('')}` } = {}) {
   const c = D.casos[id] ?? D.casos.crime, tirou = [...new Set(c.relato.filter(Array.isArray).map(p => D.sai[p[1]]))], etapa = n => ({ t: 'etapa', n }), cena = (qual, texto, mais) => ({ t: 'denuncia', qual, texto, ...mais });
-  return [{ t: 'ia', texto: D.ia.intro }, { t: 'quando', dia: 1, hora: '' }, etapa(0), cena('relato', '', { tirou, fato: c.fato }), etapa(1), cena('some', D.ia.some), etapa(2), cena('foto', D.foto.texto), etapa(3), cena('separa', c.detetive), { t: 'ia', texto: D.separa.regra },
-    etapa(4), cena('rastro', c.inteligencia), { t: 'ia', texto: D.ia.voz(relatosDe(c)) }, etapa(5), cena('lacre', D.lacre.texto(codigo), { codigo }), { t: 'pergunta', qual: 'entregar', caso: c }, etapa(6), cena('chega', c.entrega, { destino: c.destino }),
-    { t: 'quando', dia: c.dia, hora: '' }, cena('volta', c.resposta, { codigo }), cena('guarda', D.ia.todos), { t: 'fim', denuncia: true }];
+  const tranca = (n, texto = '') => cena('tranca', texto, { n, gira: c.aberta !== n }), nova = !!c.quem;
+  return [{ t: 'ia', texto: !nova || meu ? D.ia.intro : sozinha ? `${D.toques[id]}. ${D.ia.comeca}` : D.ia.comeca }, { t: 'quando', dia: 1, hora: '' }, etapa(0), cena('relato', '', { tirou, fato: c.fato }), etapa(1), cena('some', D.ia.some), etapa(2), cena('foto', D.foto.texto), etapa(3), cena('separa', c.detetive), { t: 'ia', texto: D.separa.regra },
+    etapa(4), cena('rastro', c.inteligencia), { t: 'ia', texto: D.ia.voz(relatosDe(c)) }, etapa(5), cena('lacre', D.lacre.texto(codigo), { codigo }), sozinha ? { t: 'ia', texto: D.convite.entrega } : { t: 'pergunta', qual: 'entregar', caso: c }, etapa(6), cena('chega', c.entrega, { destino: c.destino }),
+    { t: 'quando', dia: c.dia, hora: '' }, cena('volta', c.resposta, { codigo }), ...(nova ? [tranca(0), { t: 'ia', texto: D.ia.naoPara }, etapa(7), cena('quem', c.quem.texto), cena('guarda', D.ia.todos), { t: 'quando', dia: c.dia + 5, hora: '' }, etapa(8), cena('cobra', c.cobra.texto), { t: 'quando', dia: c.dia + 12, hora: '' }, tranca(1, c.pena),
+      etapa(9), ...c.volta.map((texto, n) => cena('retorno', texto, { n })), tranca(2), cena('fecho', '')] : [cena('guarda', D.ia.todos)]), { t: 'fim', denuncia: true, aberta: c.aberta !== undefined, meu }];
 }
 /** How long to leave for reading: a little per letter, with a floor and a ceiling */
 export const leitura = (texto = '', porLetra = 42) => Math.min(6500, Math.max(1100, 500 + texto.length * porLetra));
-/** How long each step of the Report takes: the whole animation, and never less than it takes to read */
-const DA_DENUNCIA = { relato: 7600, some: 5200, foto: 5200, separa: 5600, rastro: 6200, lacre: 4600, chega: 4200, volta: 5200, guarda: 4600 };
+/** The time of each step of Report: that of the whole animation, and never less than the time to read */
+const DA_DENUNCIA = { relato: 7600, some: 5200, foto: 5200, separa: 5600, rastro: 6200, lacre: 4600, chega: 4200, volta: 5200, guarda: 4600, tranca: 4200, quem: 6400, cobra: 6400, retorno: 4200, fecho: 2600 };
 const DEPOIS = { quando: 500, etapa: 0, ocorrencia: 1900, pedido: 1500, gente: 1500, provas: 300, atraso: 2300, caem: 2600, limpo: 2600, empresta: 2000, volta: 350, recolhe: 2600 };
 
 export function andar({ passos, aoPasso, ritmo = 1, porLetra = 42 }) {

@@ -10,7 +10,7 @@ export default {
     site: 'O site fica no GitHub, que registra e guarda o endereço de internet de quem visita, por segurança.',
     contagem: 'A contagem passa pela Cloudflare. Ela vê o seu endereço de internet para receber o recado, e nós não o guardamos.',
     voz: 'Se você falar em vez de escrever, a sua voz pode passar pela empresa do navegador.',
-    clipe: 'O clipe do filme vem do YouTube, e só depois que você toca.',
+    clipe: 'O clipe do filme vem do YouTube, e só depois que você toca em “Iniciar” ou no botão do clipe.',
     outra: 'Outra moeda abre um quadro da NOWPayments, em inglês. Ela fica sabendo que você esteve aqui. A doação passa antes pela conta da OpenPOL na NOWPayments. O que você confere no registro público é a chegada ao cofre.'
   },
   publico: { h: 'O que é público', lista: ['A doação ao cofre fica no registro público do bitcoin para sempre. O seu nome não aparece, mas a carteira de onde ela saiu, sim.', 'O que você escreve no GitHub, como uma missão ou uma ideia, qualquer pessoa pode ver.'] },

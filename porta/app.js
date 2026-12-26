@@ -15,7 +15,7 @@ import { PALAVRAS } from './frases.pt.js';
 import { Cofre } from './cofre.js';
 import { Inquerito, DEMO } from './inquerito.js';
 import { pedir, agindo, juntarVoz, calarVoz } from './sos.js';
-import DENUNCIA from './denuncia.js';
+import DENUNCIA from './denuncia.js'; import { trancasDe } from './trancas.js'; import { denunciaDe } from './simulacao.js';
 import { abrirCaminho } from './caminho.js';
 import C from './caminho.pt.js';
 import { abrirAcionar } from './acionar.js';
@@ -109,7 +109,11 @@ const conhecido = () => { const id = e.palavras && sugerir(e.palavras); return i
 const segueDaqui = () => e.riscos.length === 1 && e.riscos[0] === 'perigo' && conhecido() ? e.palavras : '';
 /** A sentence the page marked as a child's case never goes to the AI, not even after a touch. Whoever says they are an adult gets the contacts and the steps, which are fixed. */
 const crianca = { vista: false }, aosPassos = () => { const id = e.riscos.length === 1 ? conhecido() : null; e.riscos = []; e.depois = null; return id && !['chantagem', 'video-falso'].includes(id) ? assumir(id) : ir('agora'); };
-const parar = segue => botoes(botao(T.risco.parar, doComeco), botao(segue, async () => { if (NOVA && e.depois === 'inicio' && e.riscos.includes('crianca')) return aosPassos(); const t = e.depois ?? (e.situacao ? 'agindo' : 'sos'), dito = NOVA && t === 'inicio' && segueDaqui(); e.depois = null; await ir(t); if (dito) { e.palavras = ''; casa.seguir(dito); } }));
+/** In Report, whoever told us the courts took their child reads the phone numbers first, because it may be an abduction. Once they say it is not abuse or danger, and that they are an adult, they go on to the story. A sentence with a number may state the age of the person writing, and stays at the contacts. There is no AI there, and nothing leaves the device */
+const daJustica = () => casa?.lado === 'denuncia' && e.palavras && !/\d/.test(e.palavras) && e.riscos.every(r => ['crianca', 'perigo'].includes(r)) && denunciaDe(e.palavras) === 'justica' ? e.palavras : '';
+/** Go back to the start, or go on from where the danger warning interrupted */
+const parar = segue => botoes(botao(T.risco.parar, doComeco), botao(segue, async () => { const conta = NOVA && e.depois === 'inicio' && daJustica(); if (conta) { e.riscos = []; e.palavras = ''; e.depois = null; await ir('inicio'); return casa.seguir(conta); }
+  if (NOVA && e.depois === 'inicio' && e.riscos.includes('crianca')) return aosPassos(); const t = e.depois ?? (e.situacao ? 'agindo' : 'sos'), dito = NOVA && t === 'inicio' && segueDaqui(); e.depois = null; await ir(t); if (dito) { e.palavras = ''; casa.seguir(dito); } }));
 
 /** The official channels for whoever saw a crime, at the Station and in SOS */
 const osCanais = () => paraDenunciar({ ...DENUNCIA.canais, mais: DENUNCIA.mais });
@@ -232,7 +236,7 @@ const TELAS = {
     const historia = h('ol.op-historia', dias.map(({ dia, passos }) => { const hora = passos.at(-1).hora; return h('li', h('time', `${t.dia(dia)}${hora ? `, ${hora}` : ''}`, passos.some(p => p.novo) && h('em.sc-novo', t.novo)), passos.map(p => h('p', p.texto, h('span.op-nota', !inq.ehExemplo && p.quem === FATOS.quemFoiAtacado ? FATOS.voce : p.quem)))); }));
     const fazeres = h('div.op-escolhas.sc-menu', Object.entries(t.menu).filter(([k]) => !inq.ehExemplo || ['acessos', 'falar', ...(c.estado === 'solucionado' ? [] : ['pedido', 'boletim'])].includes(k)).map(([k, n]) => h('button', { type: 'button', onclick: () => ir(k) }, n)));
     const junto = [h('p', !inq.ehExemplo ? t.real : c.estado === 'solucionado' ? t.fechou : t.vigia), (!inq.ehExemplo || c.estado !== 'solucionado') && botoes(!inq.ehExemplo && botao(t.verExemplo, () => verExemplo()), botao(inq.ehExemplo ? t.outroResolvido : t.verResolvido, () => verExemplo(true)))];
-    return [h('section.chama.sc-tarefa', h('h2.sc-olho', d.tipo === 'nada' || !inq.ehExemplo ? t.dependeNada : t.depende), caixa), recado && h('section', aviso(recado, true, { role: 'alert' })), !inq.diarioInteiro && h('section', aviso(t.mexido, true)),
+    return [h('section.chama.sc-tarefa', h('h2.sc-olho', d.tipo === 'nada' || !inq.ehExemplo ? t.dependeNada : t.depende), caixa), inq.ehExemplo && c.estado === 'solucionado' && DENUNCIA.casa && h('section', trancasDe('resolvido')), recado && h('section', aviso(recado, true, { role: 'alert' })), !inq.diarioInteiro && h('section', aviso(t.mexido, true)),
       umPorVez(t.lugares, [['mudou', t.mudou, 'historia', historia], ['fazer', t.mais, 'documento', fazeres], ['junto', inq.ehExemplo ? t.ninguem : t.cuida, 'pessoa', junto]], e.lugar, id => { e.lugar = id; }),
       botoes(inq.ehExemplo ? botao(t.sairExemplo, sairExemplo) : botao(t.trancar, () => trancar()))];
   },

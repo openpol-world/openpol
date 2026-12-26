@@ -12,6 +12,7 @@ import { escudo } from '../design/pecas/escudo.js';
 import { porDia } from '../design/pecas/historia.js';
 import { vistaJuri } from './juri-tela.js';
 import { RELATORIOS, vistaRelatorio } from './relatorio-tela.js';
+import { trancasDo } from './trancas.js';
 const palco = document.querySelector('#palco'), tela = document.querySelector('#mundo'), G = globo(tela);
 let m = await montar(), vez = 0;
 const cega = id => vistaCega(m.nucleo.caso(id)), feitasHoje = () => m.tarefas.filter(t => t.membro === m.eu.id).map(t => t.tarefa);
@@ -100,10 +101,11 @@ function ficha(numero, parte) {
   const VISTA = {
     sabe: () => [grupo(F.fatos, c.fatos.map(f => dentro({ l: 6 }, el('p', {}, f.texto), etiqueta(T.confianca[f.confianca], tons[f.confianca])))), grupo(F.hipoteses, c.hipoteses.map(h => dentro({ l: 6, classe: 'incerto' }, el('p', {}, h.texto), etiqueta(T.hipotese[h.estado], tons[h.estado]))))],
     falta: () => [grupo(F.falta, c.falta.map(f => dentro({ l: 6 }, el('p', {}, f.texto), etiqueta(virgulas(T.oficios[f.oficio], T.minutos(f.minutos)))))), grupo(F.prazos, c.prazos.map(p => dentro({ l: 6 }, el('p', {}, p.quem), etiqueta(F.prazo[p.estado] ?? p.estado, p.estado === 'vence hoje' && 'luz')))),
-      grupo(F.ganchos, c.ganchos.map(g => dentro({ l: 6 }, el('p', {}, T.ganchos[g.tipo] ?? g.tipo), g.posto === m.eu.id ? etiqueta(F.seu, 'luz') : etiqueta(T.dia(g.desde))))), c.falta.length + c.prazos.length + c.ganchos.length === 0 && el('p', { class: 'op-suave' }, F.nadaFalta)],
+      grupo(F.ganchos, c.ganchos.map(g => dentro({ l: 6 }, el('p', {}, T.ganchos[g.tipo] ?? g.tipo), g.posto === m.eu.id ? etiqueta(F.seu, 'luz') : etiqueta(T.dia(g.desde))))), c.falta.length + c.prazos.length + c.ganchos.length === 0 && !X?.aberto && el('p', { class: 'op-suave' }, F.nadaFalta)],
     historia: () => el('ol', { class: 'op-historia' }, porDia(c.passos).map(d => el('li', {}, el('time', {}, T.dia(d.dia)), d.passos.map(p => el('p', {}, p.texto, el('span', { class: 'op-nota' }, p.quem))))))
-  }, ICONE = { sabe: 'sabemos', falta: 'prazo', historia: 'historia' };
+  }, ICONE = { sabe: 'sabemos', falta: 'prazo', historia: 'historia' }, X = trancasDo(c, document.documentElement.lang);
   vista(blocos(el('section', { class: 'op-bloco' }, el('div', { class: 'op-comando' }, escudo(c), el('div', { class: 'op-abre' }, el('p', { class: 'op-nota' }, frases(T.caso(c.numero), T.estados[c.estado])), el('h1', {}, c.titulo), el('p', {}, c.relato), c.forca > 0 && etiqueta(T.forca(c.forca), 'luz')))),
+    X && bloco(X.titulo, { i: 'guardado', sub: X.aberto }, el('ul', { class: 'op-lista od-trancas' }, X.linhas.map(([nome, texto, falta]) => el('li', {}, el('span', {}, el('b', {}, nome), ' ', texto), falta && el('em', {}, X.falta))))),
     atalhos(F.partes, PARTES.map(p => [p, `${base}/${p}`, ICONE[p], F.lugar[p]]), aqui, true), el('section', { class: 'op-bloco', id: 'parte', tabindex: -1, 'aria-label': F.lugar[aqui] }, el('h2', {}, F.lugar[aqui]), VISTA[aqui]()),
     bloco(F.fechado, { i: 'guardado', sub: `${F.cega} ${F.visita}` }, el('div', { class: 'op-botoes' }, ligacao(F.voltar, '#turno', true), RELATORIOS[c.id] && ligacao(T.relatorio.doCaso, `#relatorio/${c.numero}`)))), parte ? { foco: '#parte' } : {});
 }

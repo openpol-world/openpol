@@ -9,7 +9,7 @@ export default {
     site: 'Die Website liegt bei GitHub. GitHub erfasst und speichert aus Sicherheitsgründen die Internetadresse aller, die sie besuchen.',
     contagem: 'Die Zählung läuft über Cloudflare. Cloudflare sieht deine Internetadresse, um die Nachricht zu empfangen. Wir selbst speichern diese Adresse nicht.',
     voz: 'Wenn du sprichst, statt zu schreiben, kann deine Stimme über die Firma laufen, von der dein Browser kommt.',
-    clipe: 'Das Musikvideo im Film kommt von YouTube, und erst, wenn du es antippst.',
+    clipe: 'Das Musikvideo im Film kommt von YouTube, und erst, wenn du auf „Starten“ oder auf den Knopf des Videos tippst.',
     outra: 'Bei einer anderen Kryptowährung öffnet sich ein Fenster von NOWPayments, auf Englisch. Die Firma erfährt dann, dass du hier warst. Die Spende läuft zuerst über das Konto von OpenPOL bei NOWPayments. Was du im öffentlichen Register nachprüfen kannst, ist die Ankunft im Tresor.'
   },
   publico: { h: 'Was öffentlich ist', lista: ['Eine Spende an den Tresor bleibt für immer im öffentlichen Bitcoin-Register. Dein Name steht dort nicht, die Wallet, von der sie kam, aber schon.', 'Was du auf GitHub schreibst, zum Beispiel eine Mission oder eine Idee, können alle sehen.'] },

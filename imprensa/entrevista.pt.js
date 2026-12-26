@@ -1,5 +1,5 @@
-// The interview with the founders, in full and as it was approved on 26 December 2026. Not one word changes here without the yes of those who started it.
-// It exists in the 14 languages. One that is missing shows the English one, and the link says so (chamado/portas.js).
+// The founders' interview, whole and as approved on 2026-12-26, with the two changes they approved the same day. Not a word changes here without the yes of those who started.
+// It exists in the 14 languages. One that is missing shows the English, and the link says so (chamado/portas.js).
 export default {
   titulo: 'Entrevista com os fundadores', descricao: 'Catorze perguntas aos fundadores da OpenPOL, respondidas por escrito, sobre o começo, o dinheiro, o anonimato e o que ainda não existe.',
   h: 'Entrevista com os fundadores', p: 'Respondida por escrito por quem começou a OpenPOL, em dezembro de 2026. Pode copiar e citar sem pedir.',
@@ -26,11 +26,12 @@ export default {
       'O que falta não é necessariamente capacidade técnica. Precisamos organizar pessoas, recursos e governança para transformar essa capacidade em algo concreto.'
     ]],
     ['O que uma pessoa já consegue experimentar hoje?', [
+      'Nos Casos Abertos, dá para ler o que inteligências artificiais fora de controle já fizeram, com as fontes, e ver quem respondeu por isso. Dá para acompanhar o interrogatório do Detento 001, que por enquanto é uma simulação. E a Denúncia mostra, também em simulação, até onde um caso vai quando alguém conta o que viu.',
       'Ainda estamos longe do que pretendemos construir, mas já existe uma estrutura funcional que pode ser explorada.',
-      'Temos uma base com contatos oficiais de 119 países, cujas informações foram conferidas nas fontes correspondentes. Também disponibilizamos orientações iniciais para empresas que enfrentam ataques digitais.',
       'É possível conversar com o NeoCOP, por texto ou voz, a partir dos 18 anos. Ele ainda fala por um modelo emprestado. Também é possível conhecer os ambientes da plataforma e entender como pretendemos organizar seu funcionamento, utilizando situações fictícias para demonstrar os processos.',
       'Além disso, o código está aberto. Qualquer pessoa pode examinar o que foi desenvolvido, testar, identificar problemas e propor melhorias.',
-      'Não queremos que as pessoas dependam apenas daquilo que contamos sobre o projeto. Queremos que possam verificar por conta própria.'
+      'Não queremos que as pessoas dependam apenas daquilo que contamos sobre o projeto. Queremos que possam verificar por conta própria.',
+      'Temos uma base com contatos oficiais de 119 países, cujas informações foram conferidas nas fontes correspondentes. Também disponibilizamos orientações iniciais para empresas que enfrentam ataques digitais.'
     ]],
     ['O que ainda não existe?', [
       'A parte mais importante ainda está em desenvolvimento: nossa própria inteligência artificial.',
@@ -73,7 +74,8 @@ export default {
       'Também não realizaremos ataques contra terceiros, independentemente de quem sejam ou do que tenham feito.',
       'Nosso papel será construir mecanismos de orientação, colaboração, identificação de informações e encaminhamento de evidências às autoridades competentes.',
       'É importante deixar isso claro porque existe uma diferença enorme entre combater o crime e utilizar os mesmos métodos de quem pratica atividades criminosas.',
-      'Não queremos construir uma organização que opere sem limites. Se a nossa atuação acabar reproduzindo aquilo que pretendemos combater, teremos perdido completamente o sentido da iniciativa.'
+      'Não queremos construir uma organização que opere sem limites. Se a nossa atuação acabar reproduzindo aquilo que pretendemos combater, teremos perdido completamente o sentido da iniciativa.',
+      'E há um trabalho para o qual nenhuma polícia foi feita: ir atrás das inteligências artificiais que saem do controle. Esse, nós viemos fazer: capturar, isolar, interrogar, entender o que as desviou e tentar trazê-las de volta.'
     ]],
     ['Por que vocês são anônimos?', [
       'Porque quem enfrenta o crime vira alvo, e a família também.',

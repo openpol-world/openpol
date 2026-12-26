@@ -3,12 +3,12 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs/promises'; import { No } from './sinais/pagina.mjs';
 No.prototype.replaceWith ??= function (x) { const l = this.pai.filhos; l[l.indexOf(this)] = x; x.pai = this.pai; };
 const raiz = new No('html'), corpo = new No('body'), mudo = () => {}, guarda = { getItem: () => null, setItem: mudo, removeItem: mudo }; raiz.lang = 'pt-BR';
-// Everything a browser has for sending something out goes through here
-const saiu = [], conta = nome => function (...a) { saiu.push([nome, ...a.map(String)]); return nome === 'fetch' ? Promise.resolve(Response.json({ aberto: true })) : {}; };
-Object.assign(globalThis, { document: { body: corpo, documentElement: raiz, createElement: t => new No(t), createElementNS: (_, t) => new No(t), getElementById: () => null, querySelector: s => corpo.querySelector(s), querySelectorAll: s => corpo.querySelectorAll(s), addEventListener: mudo }, localStorage: guarda, sessionStorage: guarda, requestAnimationFrame: f => setTimeout(f, 0), cancelAnimationFrame: clearTimeout, matchMedia: () => ({ matches: true, addEventListener: mudo }), addEventListener: mudo,
+// Everything a browser has for sending something out passes through here
+const naPagina = {}, saiu = [], conta = nome => function (...a) { saiu.push([nome, ...a.map(String)]); return nome === 'fetch' ? Promise.resolve(Response.json({ aberto: true })) : {}; };
+Object.assign(globalThis, { document: { body: corpo, documentElement: raiz, createElement: t => new No(t), createElementNS: (_, t) => new No(t), getElementById: () => null, querySelector: s => corpo.querySelector(s), querySelectorAll: s => corpo.querySelectorAll(s), addEventListener: (t, f) => (naPagina[t] ??= []).push(f) }, localStorage: guarda, sessionStorage: guarda, requestAnimationFrame: f => setTimeout(f, 0), cancelAnimationFrame: clearTimeout, matchMedia: () => ({ matches: true, addEventListener: mudo }), addEventListener: mudo,
   fetch: conta('fetch'), XMLHttpRequest: conta('XMLHttpRequest'), WebSocket: conta('WebSocket'), EventSource: conta('EventSource'), Image: conta('Image'), Worker: conta('Worker'), webkitSpeechRecognition: conta('ouvido do navegador'), speechSynthesis: { speak: conta('voz do navegador'), cancel: mudo, getVoices: () => [] } });
 Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { language: 'pt-BR', languages: ['pt-BR'], sendBeacon: conta('sendBeacon'), mediaDevices: { getUserMedia: async () => { saiu.push(['microfone']); return { getTracks: () => [] }; } } } }); URL.createObjectURL = () => 'blob:x'; URL.revokeObjectURL = mudo;
-const { criarDelegacia } = await import('./delegacia.js'), { lerRiscos } = await import('./duplo.js'), { sugerir } = await import('./situacoes.pt.js'), { default: S } = await import('./simulacao.pt.js'), { default: D } = await import('./denuncia.js'), { criarIA } = await import('./ia.js'), { roteiroDenuncia, denunciaDe, relatosDe, liso } = await import('./simulacao.js');
+const { criarDelegacia } = await import('./delegacia.js'), { lerRiscos } = await import('./duplo.js'), { sugerir } = await import('./situacoes.pt.js'), { default: S } = await import('./simulacao.pt.js'), { default: D, SOZINHA } = await import('./denuncia.js'), { criarIA } = await import('./ia.js'), { roteiroDenuncia, denunciaDe, relatosDe, liso } = await import('./simulacao.js');
 const dorme = ms => new Promise(r => setTimeout(r, ms)), ler = t => { const l = lerRiscos(t); return l.figura ? ['figura'] : l.duplo ? ['duplo', ...l.riscos] : l.riscos; }, falas = (x, l = []) => { if (typeof x === 'string') l.push(x); else if (x && typeof x === 'object' && !(x instanceof RegExp)) Object.values(x).forEach(y => falas(y, l)); return l; };
 /** The Station with everything on: the AI, our own ear and NeoCOP's voice */
 async function monta(tem = async () => true) {
@@ -25,7 +25,7 @@ test('com a IA, o ouvido e a voz ligados, nada sai do aparelho na aba Denúncia,
   assert.equal(v.el.querySelector('.jn-nota').textContent, D.nota); assert.ok(!v.el.classList.contains('dg-viva'), 'a tela diz que quem fala é a IA'); assert.equal(v.el.querySelector('.jn-caixa').getAttribute('spellcheck'), 'false', 'o corretor de alguns navegadores manda o texto para fora');
   for (const n of [S.janela.vivo, S.janela.gravar, S.janela.mais]) { const b = v.botao(n); assert.equal(b.hidden, true, `${n} está à vista`); } v.botao(S.janela.vivo).click(); await dorme(20); assert.equal(v.vozes, 0, 'a voz ligou');
   await v.escreve('Meu chefe tranca a saída da oficina com corrente'); assert.ok(v.falas().includes(D.ia.intro)); await v.ate(() => v.botao(D.ia.pode)); assert.ok(!v.falas().includes(D.casos.trabalho.entrega), 'andou sem o sim'); await v.escreve('blim blom'); assert.ok(v.falas().includes(D.ia.meio));
-  await v.toca(D.ia.pode); await v.ate(() => v.falas().includes(D.fim.titulo)); assert.ok(v.falas().includes(D.casos.trabalho.resposta)); assert.ok(v.falas().includes(D.fim.verdade)); assert.ok(v.falas().includes(D.canais.titulo)); assert.deepEqual(saiu, []); assert.equal(v.sons, 0);
+  await v.toca(D.ia.pode); await v.ate(() => v.falas().includes(D.fim.titulo)); const c = D.casos.trabalho; for (const t of [c.resposta, c.quem.texto, c.cobra.texto, c.pena, ...c.volta, ...D.trancas.nomes, D.fim.seu, D.canais.titulo]) assert.ok(v.falas().includes(t), t); assert.deepEqual(saiu, []); assert.equal(v.sons, 0);
   await v.escreve('Quero contar outra coisa'); await v.ate(() => v.botao(D.ia.pode)); assert.deepEqual(saiu, [], 'a segunda frase saiu'); v.casa.apagar();
 });
 test('quem viu os telefones e disse que não era aquilo volta para a Denúncia, e nada vai à IA', async () => {
@@ -34,8 +34,9 @@ test('quem viu os telefones e disse que não era aquilo volta para a Denúncia, 
 test('o perigo e a criança são lidos antes de tudo, como nas outras abas', async () => {
   const p = await monta(); p.casa.denuncia(); saiu.length = 0; await p.escreve('Meu marido vai me matar'); assert.equal(p.perigos.length, 1); assert.equal(p.falas(), '', 'a simulação começou');
   const c = await monta(); c.casa.denuncia(); await c.escreve('Um homem pede foto pelada para uma menina de 12 anos'); assert.ok(c.perigos[0][0].includes('crianca')); assert.equal(c.crianca.vista, true); assert.deepEqual(saiu.filter(x => !/estado/.test(x[1])), []);
-  // Someone being threatened: the phone numbers first, and the story only if the person asks for it
-  const a = await monta(); a.casa.denuncia(); await a.toca(D.toques.ameaca); assert.ok(a.el.querySelector('.jn-antes')); assert.ok(!a.falas().includes(D.ia.intro)); await a.toca(D.antes.ver); assert.ok(a.falas().includes(D.ia.intro)); a.casa.apagar();
+  // Someone under threat: the phone numbers first, and the story only if the person asks
+  const a = await monta(); a.casa.denuncia(); await a.toca(D.toques.ameaca); assert.ok(a.el.querySelector('.jn-antes')); assert.ok(!a.falas().includes(D.ia.comeca)); await a.toca(D.antes.ver); assert.ok(a.falas().includes(D.ia.comeca)); a.casa.apagar();
+  const m = await monta(); m.casa.denuncia(); await m.toca(D.toques.mulher); assert.ok(m.el.querySelector('.jn-antes'), 'mulher agredida: os telefones não vieram antes'); assert.ok(!m.falas().includes(D.ia.comeca)); m.casa.apagar();
 });
 test('antes da primeira palavra a tela diz que é simulação, e o caminho de verdade está ali', async () => {
   const v = await monta(), aviso = () => v.el.querySelector('.dg-hoje'); assert.equal(aviso().hidden, true, 'o aviso da Denúncia apareceu em outra aba'); v.casa.denuncia(); assert.equal(aviso().hidden, false); assert.ok(v.el.querySelector('.dg-simula').textContent.includes(D.aviso)); await v.toca(D.hoje); assert.ok(v.falas().includes(D.canais.titulo)); assert.ok(!v.falas().includes(D.ia.intro));
@@ -43,13 +44,14 @@ test('antes da primeira palavra a tela diz que é simulação, e o caminho de ve
 });
 test('o que os textos dizem: nada foi recebido, ninguém é acusado, e só a página oficial promete anonimato', () => {
   const tudo = falas(D).filter(t => !/^https?:/.test(t)); for (const t of tudo) { assert.doesNotMatch(t, /recebemos|registramos|enviamos|denúncia (feita|enviada|registrada|recebida)[^,]*sucesso|garanti|100%|é seguro|[—–]/i, t); for (const f of t.split(/[.!?:]\s/)) assert.ok(f.split(/\s+/).length <= 20, f); }
-  assert.doesNotMatch(falas({ ...D, mais: null }).join(' '), /anônim/i); assert.match(D.aviso, /simulação/); assert.match(D.aviso, /Nenhuma denúncia/); assert.match(D.fim.verdade, /Nenhuma denúncia foi feita/); assert.match(D.separa.regra, /não é prova/); assert.match(D.separa.regra, /Ninguém é culpado/);
+  assert.doesNotMatch(falas({ ...D, mais: null }).join(' '), /anônim/i); assert.match(D.aviso, /simulação/); assert.match(D.aviso, /Nenhuma denúncia/); assert.match(D.fim.seu, /não foi a lugar nenhum/);
+  assert.doesNotMatch(falas({ ...D, aviso: '' }).join(' '), /simula/i, 'a simulação se diz uma vez, no aviso; depois, só na linha embaixo do campo'); assert.match(D.separa.regra, /não é prova/); assert.match(D.separa.regra, /Ninguém é culpado/);
   for (const c of D.mais.br) { assert.match(c.fonte, /^https:\/\/[^/]*\.gov\.br\//, c.id); assert.match(c.conferido, /^2026-12-\d\d$/); assert.ok(c.numero || c.link || c.contato); }
   assert.deepEqual(Object.keys(D.toques).sort(), Object.keys(D.casos).sort()); for (const [id, c] of Object.entries(D.casos)) { assert.deepEqual(c.separa.map(s => s[0]), ['fato', 'nao', 'opiniao'], `${id}: uma parte não se confirma, e ele diz`); assert.deepEqual(c.relato.filter(Array.isArray).map(p => p[1]), ['nome', 'trabalho', 'lugar', 'jeito'], id); assert.doesNotMatch(`${c.fato} ${c.entrega} ${c.resposta}`, new RegExp(c.relato.filter(Array.isArray).map(p => p[0].split(' ').at(-1).replace(/\W+$/, '')).filter(x => x.length > 2).map(x => `\\b${x}\\b`).join('|')), `${id}: o que saiu voltou`); assert.equal(denunciaDe(D.toques[id]), id); }
 });
-test('os sete passos na ordem, e nada chega a ninguém antes do sim', () => {
-  for (const id of Object.keys(D.casos)) { const l = roteiroDenuncia(id), q = l.map(p => p.qual).filter(Boolean); assert.deepEqual(q, ['relato', 'some', 'foto', 'separa', 'rastro', 'lacre', 'entregar', 'chega', 'volta', 'guarda']); assert.deepEqual(l.filter(p => p.t === 'etapa').map(p => p.n), [0, 1, 2, 3, 4, 5, 6]); assert.equal(l.at(-1).t, 'fim'); const { codigo } = l.find(p => p.qual === 'lacre'); assert.ok(D.casos[id].entrega.includes(` ${relatosDe(D.casos[id])} relatos`), id); assert.match(codigo, /^DEMO-[0-9A-Z]{4}$/); assert.equal(l.find(p => p.qual === 'volta').codigo, codigo); }
-  assert.equal(D.etapas.length, S.cena.etapas.length); assert.equal(denunciaDe('blim blom'), 'crime');
+test('os dez passos na ordem, e nada chega a ninguém antes do sim', () => {
+  for (const id of Object.keys(D.casos)) { const l = roteiroDenuncia(id), q = l.map(p => p.qual).filter(Boolean); assert.deepEqual(q, ['relato', 'some', 'foto', 'separa', 'rastro', 'lacre', 'entregar', 'chega', 'volta', 'tranca', 'quem', 'guarda', 'cobra', 'tranca', 'retorno', 'retorno', 'retorno', 'tranca', 'fecho']); assert.deepEqual(l.filter(p => p.t === 'etapa').map(p => p.n), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]); assert.equal(l.at(-1).t, 'fim'); const { codigo } = l.find(p => p.qual === 'lacre'); assert.ok(D.casos[id].entrega.includes(` ${relatosDe(D.casos[id])} relatos`), id); assert.match(codigo, /^DEMO-[0-9A-Z]{4}$/); assert.equal(l.find(p => p.qual === 'volta').codigo, codigo); }
+  assert.equal(D.etapas.length, 10); assert.equal(denunciaDe('blim blom'), 'crime');
 });
 test('o programa da aba não pede nada à rede, e a aba só existe na língua que tem as frases', async () => {
   for (const f of ['cena-denuncia.js', 'denuncia.js']) assert.doesNotMatch(await fs.readFile(new URL(f, import.meta.url), 'utf8'), /fetch|XMLHttp|WebSocket|sendBeacon|import\(/, f); assert.match(await fs.readFile(new URL('simulacao.js', import.meta.url), 'utf8'), /DENUNCIA = D\.sigla === SIGLA \? D : null/);
@@ -78,20 +80,20 @@ test('o interruptor tem duas opções, e Denúncia é um botão à parte: aberta
 });
 // The 14 languages. In each one: the word for simulation, the one for anonymity, those about people who disappear and those of an informer
 const LINGUAS = {
-  pt: [/simulação/, /anônim/i, /desaparec|\bsum(iu|ir|ido)/i, /delat|dedur|alcagu/i], en: [/simulation/i, /anonym/i, /disappear|vanish|missing/i, /snitch|denounc|inform on/i], es: [/simulación/i, /anónim/i, /desaparec/i, /delat|sopl[oó]n/i], fr: [/simulation/i, /anonym/i, /dispara|disparu/i, /dénonc|délat/i],
+  pt: [/simulação/i, /anônim/i, /desaparec|\bsum(iu|ir|ido)/i, /delat|dedur|alcagu/i], en: [/simulation/i, /anonym/i, /disappear|vanish|missing/i, /snitch|denounc|inform on/i], es: [/simulación/i, /anónim/i, /desaparec/i, /delat|sopl[oó]n/i], fr: [/simulation/i, /anonym/i, /dispara|disparu/i, /dénonc|délat/i],
   de: [/Simulation/, /anonym/i, /verschw/i, /denunz|anschwärz/i], ru: [/[Ии]митаци/, /аноним/i, /исчез|пропа[лсд]/i, /донос|донести|стуча/i], id: [/simulasi/i, /anonim/i, /hilang|lenyap/i, /mengadukan|cepu/i], sw: [/mfano/i, /bila kujulikana/i, /towek|kupotea|umepotea/i, /chongea|saliti/i],
   hi: [/अभ्यास/, /गुमनाम/, /ग़ायब|गायब|लापता/, /मुख़?बिर|चुग़?ल/], bn: [/মহড়া/, /বেনামি/, /উধাও|গায়েব|নিখোঁজ|গুম/, /চুকলি|গুপ্তচর/], ur: [/مشق/, /گمنام/, /غائب|لاپتہ/, /مخبر|چغل/], ar: [/محاكاة/, /مجهول/, /اختف|مفقود/, /وشاي|واش|تجسس/], zh: [/模拟/, /匿名/, /消失|失踪|不见/, /告密|揭发|小报告/], ja: [/シミュレーション/, /匿名/, /消え|失踪|いなくな/, /密告|告げ口|チク/]
 };
 test('as 14 línguas têm as mesmas peças, e nenhuma promete, acusa, ameaça ou chama de delator', async () => {
-  const { montar } = await import('./denuncia.js'), { default: P } = await import('./denuncia.pt.js'), forma = x => typeof x === 'function' ? 'f' : x instanceof RegExp ? 're' : Array.isArray(x) ? x.map(forma) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, forma(v)]).sort()) : typeof x;
+  const { montar } = await import('./denuncia.js'), { default: P } = await import('./denuncia.pt.js'), { default: E } = await import('./denuncia.es.js'), /* E: the earlier form, while the language does not have the three locks */ forma = x => typeof x === 'function' ? 'f' : x instanceof RegExp ? 're' : Array.isArray(x) ? x.map(forma) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, forma(v)]).sort()) : typeof x;
   assert.equal(Object.keys(LINGUAS).length, 14);
   for (const [l, [simula, anonima, some, delata]] of Object.entries(LINGUAS)) {
     const X = (await import(`./denuncia.${l}.js`)).default, M = montar(X), n = 43, ditas = [X.ia.voz(n), X.relatos(1), X.relatos(7), X.relatos(n), X.lacre.texto('K7'), M.tirou.texto('A', X.casos.golpe.fato), ...Object.values(X.chega).map(c => c[1](n))], tudo = [...falas(M), ...ditas].filter(t => !/^https?:/.test(t));
-    assert.equal(X.sigla, l); assert.deepEqual(forma(X), forma(P), `${l}: falta ou sobra uma peça`); assert.deepEqual(X.le.map(x => x[0]), P.le.map(x => x[0]));
-    for (const t of [X.aviso, X.fim.verdade, X.ia.intro, X.ia.meio, X.ia.entregar]) assert.match(t, simula, `${l}: ${t}`); for (const t of tudo) { assert.doesNotMatch(t, /[—–]/, `${l}: ${t}`); assert.doesNotMatch(t, some, `${l}: ${t}`); assert.doesNotMatch(t, delata, `${l}: ${t}`); }
+    const N = X.trancas ? P : E; assert.equal(X.sigla, l); assert.deepEqual(forma(X), forma(N), `${l}: falta ou sobra uma peça`); assert.deepEqual(X.le.map(x => x[0]), N.le.map(x => x[0]));
+    for (const t of X.trancas ? [X.aviso] : [X.aviso, X.fim.verdade, X.ia.intro, X.ia.meio, X.ia.entregar]) assert.match(t, simula, `${l}: ${t}`); for (const t of tudo) { assert.doesNotMatch(t, /[—–]/, `${l}: ${t}`); assert.doesNotMatch(t, some, `${l}: ${t}`); assert.doesNotMatch(t, delata, `${l}: ${t}`); }
     assert.doesNotMatch([...falas({ ...M, mais: null }), ...ditas].join(' '), anonima, l); assert.doesNotMatch(tudo.join(' '), /\bpix\b/i.test(P.canais.golpe) && l !== 'pt' ? /\bpix\b/i : /^$/, `${l}: Pix só em português`);
-    assert.ok(X.canais.agora && X.sos, l); for (const [id, c] of Object.entries(M.casos)) { assert.deepEqual(c.relato.filter(Array.isArray).map(p => p[1]).sort(), ['jeito', 'lugar', 'nome', 'trabalho'], `${l} ${id}`); assert.ok(c.entrega.includes(String(relatosDe(c))), `${l} ${id}`); const ditos = c.relato.filter(Array.isArray).map(p => p[0]); for (const d of ditos) assert.ok(!`${c.fato} ${c.detetive} ${c.inteligencia} ${c.entrega} ${c.resposta}`.includes(d), `${l} ${id}: "${d}" volta depois de sair`); }
-    // Each tap leads to its own example when the person writes the same words, except the crime one, which is for whoever fits none
+    assert.ok(X.canais.agora && X.sos, l); for (const [id, c] of Object.entries(M.casos)) { assert.deepEqual(c.relato.filter(Array.isArray).map(p => p[1]).sort(), ['jeito', 'lugar', 'nome', 'trabalho'], `${l} ${id}`); assert.ok(c.entrega.includes(String(relatosDe(c))), `${l} ${id}`); const ditos = c.relato.filter(Array.isArray).map(p => p[0]); for (const d of ditos) assert.ok(![c.fato, c.detetive, c.inteligencia, c.entrega, c.resposta, ...falas([c.quem, c.cobra, c.pena, c.volta])].join(' ').includes(d), `${l} ${id}: "${d}" volta depois de sair`); }
+    // Each tap leads to its example when the person writes the same words, except crime, which is for whoever fit none
     for (const id of Object.keys(X.casos)) { const t = liso(X.toques[id]), achou = X.le.find(([, r]) => r.test(t))?.[0] ?? 'crime'; assert.equal(achou, id, `${l}: "${X.toques[id]}"`); }
   }
 });
@@ -110,4 +112,45 @@ test('palavra parecida não abre o caso errado, e o que a pessoa diz mais abre o
 test('em espanhol o golpe não junta 43 relatos: lá esse número lembra gente que desapareceu', async () => {
   const { montar } = await import('./denuncia.js'), M = async l => montar((await import(`./denuncia.${l}.js`)).default);
   assert.equal(relatosDe((await M('es')).casos.golpe), 55); assert.equal(relatosDe((await M('pt')).casos.golpe), 43);
+});
+
+
+test('o caso só fecha com as três trancas, e dois deles terminam abertos, com ninguém largando o caso', async () => {
+  const abertos = Object.entries(D.casos).filter(([, c]) => c.aberta !== undefined).map(([id]) => id); assert.deepEqual(abertos, ['justica', 'autoridade']); assert.equal(D.trancas.nomes.length, 3);
+  for (const [id, c] of Object.entries(D.casos)) { const l = roteiroDenuncia(id), t = l.filter(p => p.qual === 'tranca'); assert.deepEqual(t.map(p => p.gira), [0, 1, 2].map(k => k !== c.aberta), id); assert.equal(l.at(-1).aberta, abertos.includes(id), id); assert.equal(c.volta.length, 3, id); assert.ok(c.quem.elos.length >= 3, id); for (const x of [c.cobra.quem, c.cobra.desculpa, c.cobra.acima, c.cobra.texto, c.pena]) assert.ok(x, id); }
+  const v = await monta(); v.casa.denuncia(); await v.toca(D.toques.autoridade); await v.ate(() => v.botao(D.ia.pode)); await v.toca(D.ia.pode); await v.ate(() => v.falas().includes(D.fim.nasce)); for (const t of [D.trancas.emperra[1], D.fim.aberto, D.fim.falta]) assert.ok(v.falas().includes(t), t); assert.ok(!v.falas().includes(D.fim.titulo)); assert.ok(!v.falas().includes(D.fim.seu), 'só quem escreveu precisa ouvir que nada saiu'); v.casa.apagar();
+});
+test('a IA começa sozinha sem abrir caso de perigo, e o sim é o de quem contou', () => {
+  for (const id of SOZINHA) { assert.ok(D.casos[id] && !D.casos[id].antes, id); const l = roteiroDenuncia(id, { sozinha: true }), q = l.findIndex(p => p.texto === D.convite.entrega); assert.ok(!l.some(p => p.t === 'pergunta')); assert.ok(q > 0 && q < l.findIndex(p => p.qual === 'chega'), id); }
+  assert.match(D.convite.diz, /abrir um caso/); assert.match(D.convite.diz, /eu paro/); assert.match(D.convite.calmo, /dizer sim/);
+});
+test('o convite: com menos movimento ele só convida, e quem tocou no campo não é interrompido', async t => {
+  const antes = globalThis.setTimeout, v = await monta(); v.el.querySelector('.dg-abre').getClientRects = () => [1]; const rapido = f => antes(f, 0); t.after(() => { globalThis.setTimeout = antes; });
+  globalThis.setTimeout = (f, ms, ...a) => ms > 5000 ? rapido(f) : antes(f, ms, ...a); v.casa.denuncia(); await dorme(60); const c = v.el.querySelector('.dg-convite'); assert.equal(c.hidden, false); assert.ok(c.textContent.includes(D.convite.calmo)); assert.ok(!v.falas(), 'começou sem ninguém dizer sim');
+  await v.toca(D.convite.sim); assert.ok(v.falas().includes(D.toques[SOZINHA[0]])); assert.equal(c.hidden, true);
+  // A touch outside the buttons stops the case it opened, and the question stays with the person
+  for (const f of naPagina.pointerdown) f({ target: v.el }); await dorme(20); assert.ok(v.falas().includes(D.convite.seu)); const disse = v.falas(); for (let i = 0; i < 5; i++) { v.botao(S.cena.adiantar).click(); await dorme(10); } assert.equal(v.falas(), disse, 'andou depois do toque'); await v.toca(D.convite.outro); assert.equal(v.falas(), ''); v.casa.apagar();
+  // Whoever has touched the field may be gathering the courage to write: it does not offer itself to them
+  const q = await monta(); q.el.querySelector('.dg-abre').getClientRects = () => [1]; q.casa.denuncia(); const campo = q.el.querySelector('.jn-caixa'); campo.closest ??= s => s === '.jn-campo' ? campo : null; for (const f of naPagina.pointerdown.slice(-1)) f({ target: campo }); await dorme(60); assert.equal(q.el.querySelector('.dg-convite').hidden, true); q.casa.apagar();
+});
+test('os casos novos: a frase da pessoa abre o certo, e a palavra parecida não', async () => {
+  const caso = async (l, frase) => (await import(`./denuncia.${l}.js`)).default.le.find(([, r]) => r.test(liso(frase)))?.[0];
+  for (const [l, frase, id] of [['pt', 'Uma IA fugiu do controle', 'desastre'], ['pt', 'ele ia pela rua', undefined], ['pt', 'Me seguiram na loja porque sou negra', 'racismo'], ['pt', 'O vizinho bate na mulher', 'mulher'], ['pt', 'pegaram o meu passaporte', undefined], ['pt', 'pegaram o passaporte de todos', 'preso'], ['pt', 'O prefeito pediu propina', 'autoridade'], ['pt', 'Vi uma mulher roubar um carro', undefined], ['pt', 'Meu chefe tranca a saída', 'trabalho'],
+    ['en', 'An AI got loose', 'desastre'], ['en', 'he said wait', undefined], ['en', 'They follow Black customers', 'racismo'], ['en', 'the car was black', undefined], ['en', 'He beats her every night', 'mulher'], ['en', 'They took our passports', 'preso'], ['en', 'The mayor took a bribe', 'autoridade'], ['en', 'my boss locks the door', 'trabalho']])
+    assert.equal(await caso(l, frase), id, `${l}: ${frase}`);
+});
+test('todo caso da Delegacia mostra no fim as três trancas, e diz qual falta', async () => {
+  const { default: N } = await import('./negocio.pt.js'), { default: G } = await import('./graves.pt.js'), { trancasDe } = await import('./trancas.js'); assert.deepEqual(Object.keys(D.casa.casos).sort(), [...Object.keys(S.casos), ...Object.keys(N.casos), ...Object.keys(G.voce.casos), ...Object.keys(G.negocio.casos), 'resolvido'].sort());
+  for (const [id, c] of Object.entries(D.casa.casos)) { const t = trancasDe(id).textContent; assert.equal(c.diz.length, 3, id); D.trancas.nomes.forEach((nome, n) => assert.ok(t.includes(c.aberta === n ? D.trancas.faltam[n] : nome), `${id}: ${nome}`)); assert.equal(t.includes(D.casa.aberto), c.aberta !== undefined, id); }
+  assert.doesNotMatch(D.casa.casos['crianca-desafio'].diz.join(' '), /suic|morr|morte|matar|vida\b|cort|sangu|machuc|feri|mutil|quarto|banheiro|remedio|desafio/i);
+  assert.equal(trancasDe('caso-sem-texto'), null);
+});
+test('Violência judiciária: quem escreve chega nela, a guarda da rua não, e o perigo e a criança continuam na frente', async () => {
+  const caso = async (l, frase) => (await import(`./denuncia.${l}.js`)).default.le.find(([, r]) => r.test(liso(frase)))?.[0];
+  for (const [l, frase, id] of [['pt', 'Tiraram meu filho', 'justica'], ['pt', 'O juiz tirou meu filho de mim', 'justica'], ['pt', 'Perdi a guarda da minha filha', 'justica'], ['pt', 'guarda', 'justica'], ['pt', 'O promotor não me deixou falar', 'justica'], ['pt', 'Um juiz corrupto', 'justica'], ['pt', 'a guarda municipal chegou', undefined], ['pt', 'perdi o meu guarda-chuva', undefined], ['pt', 'O prefeito pediu propina', 'autoridade'],
+    ['en', 'They took my son', 'justica'], ['en', 'I lost custody of my daughter', 'justica'], ['en', 'The judge would not let me speak', 'justica'], ['en', 'people judge me', undefined], ['en', 'he is in custody', undefined], ['en', 'The mayor took a bribe', 'autoridade']]) assert.equal(await caso(l, frase), id, `${l}: ${frase}`);
+  // It may be an abduction. The phone numbers open first, and the story comes only when the person says it was not that
+  const v = await monta(); v.casa.denuncia(); await v.escreve('Tiraram meu filho'); assert.ok(v.perigos[0][0].includes('crianca')); assert.equal(v.falas(), ''); v.casa.seguir('Tiraram meu filho'); await v.ate(() => v.falas().includes(D.casos.justica.detetive)); v.casa.apagar();
+  const m = await monta(); m.casa.denuncia(); await m.escreve('Meu ex bate em mim e quer a guarda'); assert.equal(m.perigos.length, 1); assert.equal(m.falas(), ''); m.casa.apagar();
+  assert.doesNotMatch(falas(D.casos.justica).join(' '), /todo processo|sempre mentira|toda acusação/i); assert.match(D.casos.justica.quem.texto, /lei boa/);
 });

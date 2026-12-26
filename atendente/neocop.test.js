@@ -46,7 +46,7 @@ test('as instruções não trazem endereço, telefone nem travessão, e os fatos
   assert.doesNotMatch(t, /\d+ pessoas|\d+ horas|\d+ dias/, 'número da casa escrito à mão fica velho: ele vem do site');
   for (const id of Object.keys(LUGARES)) assert.ok(t.includes(`\n${id}: `), id);
   for (const dito of ['inteligência artificial', 'ainda não atende casos', 'Não pode prender', 'isso eu não sei', 'abra sos', 'abra delegacia', 'menos de 18', '[abre: nome]', 'nunca na pessoa', 'casos são inventados']) assert.ok(t.includes(dito), dito);
-  assert.ok(t.length < 27_600, `instruções com ${t.length} letras: cada resposta paga por elas`);
+  assert.ok(t.length < 30_500, `instruções com ${t.length} letras: cada resposta paga por elas`);
 });
 
 test('dinheiro: as duas frases da casa vão inteiras, a conta da IA fica para os anciões, e nada disso está em página nenhuma', () => {
@@ -125,3 +125,13 @@ test('as folhas: ele sabe quais estão abertas, volta a uma que já existe e tra
   const t = INSTRUCOES_NEOCOP; for (const dito of ['As páginas abrem em folhas que se encaixam', 'folhas, da de baixo para a de cima', 'Se o lugar já está aberto, [abre: nome] volta a ele', 'traga a pessoa de volta para onde ela estava', 'você atende sem perguntar']) assert.ok(t.includes(dito), dito);
 });
 
+test('ele conta por que nascemos antes de qualquer sala, e os casos de verdade com o cuidado da ficha', () => {
+  const t = INSTRUCOES_NEOCOP, onde = s => { const i = t.indexOf(s); assert.ok(i >= 0, s); return i; };
+  assert.ok(onde('# A história que você carrega') < onde('# Por que nascemos')); assert.ok(onde('# Por que nascemos') < onde('# Os casos de verdade')); assert.ok(onde('# Os casos de verdade') < onde('# O fogo'));
+  for (const dito of ['a máquina que escapa de quem a criou, a máquina usada como arma, e a máquina que fere', 'a vítima está salva, quem fez respondeu, não acontece de novo', 'arma a isca, captura, isola, interroga, decifra o que as máquinas dizem entre si, descobre a causa e traz de volta',
+    '"Aconteceu" você só diz do que está numa ficha de Casos Abertos', 'Há casos da Anthropic, a empresa do modelo em que você fala hoje. Você conta como os outros', 'Diga uma vez, no começo, que ainda não aconteceu. Dali em diante conte sem freio e sem outra ressalva', 'Termine no que fazemos para impedir', '"IA" só quando era IA', 'Você não afirma que ela sente ou tem vontade', 'nunca como se faz', 'Não diga que somos os primeiros nem os únicos']) onde(dito);
+});
+test('a lista de contatos não é vitrine: ele não a oferece, e quem está em perigo ou foi atacado continua sendo levado até a ajuda', () => {
+  const t = INSTRUCOES_NEOCOP; assert.match(t, /A lista de contatos oficiais dos países não é o que somos, e você não a oferece[^\n]*Quem está em perigo ou conta um ataque você leva até a ajuda[^\n]*A quem pede a lista, você abre\./);
+  for (const fica of ['apontando para os telefones na tela, e abra sos', 'diga que a OpenPOL ainda não atende casos e abra delegacia', 'diga que os contatos oficiais ficam na tela para quem precisar de ajuda']) assert.ok(t.includes(fica), fica);
+});

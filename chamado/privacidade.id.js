@@ -9,7 +9,7 @@ export default {
     site: 'Situs ini ditempatkan di GitHub. Demi keamanan, GitHub mencatat dan menyimpan alamat internet setiap pengunjung.',
     contagem: 'Penghitungan lewat Cloudflare. Perusahaan itu melihat alamat internetmu untuk menerima pesannya, dan kami tidak menyimpan alamat itu.',
     voz: 'Kalau kamu berbicara, bukan menulis, suaramu bisa lewat perusahaan pembuat browser.',
-    clipe: 'Video musik di film itu datang dari YouTube, dan hanya setelah kamu mengetuknya.',
+    clipe: 'Video musik di film itu datang dari YouTube, dan hanya setelah kamu mengetuk “Mulai” atau tombol videonya.',
     outra: 'Kalau kamu memilih mata uang lain, terbuka bingkai NOWPayments, dalam bahasa Inggris. Mereka akan tahu kamu pernah ke sini. Donasinya lewat dulu di akun OpenPOL di NOWPayments. Yang bisa kamu periksa di catatan publik adalah masuknya uang itu ke brankas.'
   },
   publico: { h: 'Yang terbuka untuk umum', lista: ['Donasi ke brankas tercatat selamanya di catatan publik bitcoin. Namamu tidak terlihat, tapi dompet digital asalnya terlihat.', 'Yang kamu tulis di GitHub, seperti misi atau ide, bisa dilihat siapa saja.'] },

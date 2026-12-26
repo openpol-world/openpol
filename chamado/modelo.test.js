@@ -6,7 +6,7 @@ const PAPEIS = [['README.md', 'privacidade/'], ['README.pt.md', 'pt/privacidade/
 test('o papel que promete o nome do modelo leva a uma página que o diz', async () => {
   const feitas = await paginas(['pt', 'en']);
   for (const [f, p] of PAPEIS) {
-    const s = fs.readFileSync(path.join(import.meta.dirname, '..', f), 'utf8'); assert.doesNotMatch(s, /\b(Claude|Anthropic)\b/, `${f}: o nome fica onde a pessoa consente e na Privacidade`);
+    const s = fs.readFileSync(path.join(import.meta.dirname, '..', f), 'utf8'), feito = ['**Sim, foi feito com o Claude.**', '**Yes, it was made with Claude.**']; assert.doesNotMatch(feito.reduce((x, y) => x.replace(y, ''), s), /* the sentence in both READMEs says which AI the project was made with, and only that sentence does */ /\b(Claude|Anthropic)\b/, `${f}: o nome fica onde a pessoa consente e na Privacidade`);
     const diz = /Anthropic/.test(feitas[`${p}index.html`]), solta = (s.match(PROMETE) ?? []).some(x => !x.startsWith('<!--')); assert.equal(diz, Boolean(NEOCOP), p); if (solta) assert.ok(diz, `${f} promete o nome, e ${p} não diz`);
   }
 });

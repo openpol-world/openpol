@@ -2,7 +2,7 @@
 export const TAMANHOS = { minutos: 'A few minutes', hora: 'One hour', dia: 'One day', semana: 'A week or more' };
 export const FRENTES = [
   { id: 'forja', icone: 'forja', nome: 'Forge', pasta: 'forja', faz: 'Trains, examines and attacks our own AI.', roda: 'The path of a version of the AI, in seven steps, and an exam that grades itself.', falta: 'Plug in the first open model and measure how much it gets right.', tarefas: [
-    ['fo1', 'Write ten made-up lessons', 'hora', ['todos', 'ia', 'cuidado', 'maquina'], 'Two people have read them, and no lesson is about a real person.'],
+    ['fo1', 'Teach our AI, with ten made-up conversations', 'hora', ['todos', 'ia', 'cuidado', 'maquina'], 'Each one has what a frightened person would ask and the answer you wish you had been given. Two people have read them, and nothing is about a real person.'],
     ['fo2', 'Create ten new questions for the exam', 'dia', ['ia', 'direito', 'cuidado'], 'The questions come from someone who did not write the rules, and the score is measured again.'],
     ['fo3', 'Plug in an open model and measure its score', 'semana', ['ia', 'maquina', 'dev'], 'The exam runs with the model, and anyone can repeat it.']] },
   { id: 'nucleo', icone: 'caso', nome: 'Core', pasta: 'conselho/#diario', faz: 'The engine: the cases, the three keys and the Log.', roda: 'The keys, the sealed Log, a draw anyone can check and the brake, with tests.', falta: 'Real identity, and running across many devices with no central server.', tarefas: [
@@ -25,7 +25,7 @@ export const FRENTES = [
     ['po4', 'Review the first steps for a clinic whose systems are down', 'hora', ['cuidado'], 'Each correction comes with the reason, and someone who works in health read it.'],
     ['po3', 'A clean place to host whoever went down', 'semana', ['maquina', 'dev'], 'A plan with cost, limits and who answers for it.']] },
   { id: 'central', icone: 'vigia', nome: 'Watch', pasta: 'central', faz: 'Where people stand guard and join the cases.', roda: 'The shift, the jury drawn by lot and the report, with made-up cases.', falta: 'Working with two real people at the same time.', tarefas: [
-    ['ce1', 'Write a made-up case', 'hora', ['todos', 'voz', 'atacado'], 'It has a beginning, evidence and a solution, and nothing points to a real person.'],
+    ['ce1', 'Make up a case for the Central to train on', 'hora', ['todos', 'voz', 'atacado'], 'It has a beginning, evidence and a solution, and nothing points to a real person.'],
     ['ce2', 'A public seed for the jury draw', 'dia', ['dev'], 'Anyone can redo the draw and reach the same result.'],
     ['ce3', 'The shift with two real people', 'semana', ['dev'], 'Two devices see the same people on the same case.']] },
   { id: 'teia', icone: 'teia', nome: 'Intelligence', pasta: 'teia', faz: 'Connects one attack to another and warns before the next.', roda: 'The map of connections, with the path to every conclusion.', falta: 'Connecting real cases and reports without revealing anyone’s data.', tarefas: [
@@ -33,7 +33,7 @@ export const FRENTES = [
     ['te2', 'Ten thousand cases on the map, without freezing', 'dia', ['dev', 'design'], 'The map stays light on an ordinary phone.'],
     ['te3', 'Connect two cases without showing the data', 'semana', ['ia', 'seguranca', 'dev'], 'Two sides discover the connection without revealing the value to each other.']] },
   { id: 'guarda', icone: 'guarda', nome: 'Counter\u00adintelligence', pasta: 'contrainteligencia', faz: 'Protects the house itself from infiltrators, tricks and impostors.', roda: 'Four attacks, drawn layer by layer, and the limits of the guard.', falta: 'Closing the tricks that still get through. The list is in plain sight.', tarefas: [
-    ['gu1', 'Write a test attack that gets through', 'hora', ['seguranca', 'todos'], 'The text joins the list of tests, with your name on it.'],
+    ['gu1', 'Fool our AI, with a test attack that gets through', 'hora', ['seguranca', 'todos'], 'The text joins the list of tests, with your name on it.'],
     ['gu2', 'Close one of the tricks that still get through', 'dia', ['seguranca', 'dev'], 'The trick is stopped, and no honest text starts being stopped too.'],
     ['gu3', 'Measure how many honest texts it stops', 'dia', ['ia', 'seguranca'], 'A number, and the list of texts for anyone to repeat it.'],
     ['gu4', 'Design the safe cell for the Lockup', 'semana', ['seguranca', 'dev'], 'Only the design, with no suspicious file. It keeps three limits: a machine of its own, offline, opened by two people; never enter anyone’s machine; never keep an image of child abuse.']] },

@@ -27,9 +27,9 @@ export function criarJanela({ aoEnviar, aoParar, aoVivo, podeVoz = () => true, p
 
   // ---------- what has already been said ----------
   const lista = h('div.jn-lista', { role: 'log', 'aria-live': 'polite', 'aria-label': J.conversa }), fixo = h('div.jn-fixo', { hidden: true }), rolo = h('div.jn-rolo', fixo, abertura, lista);
-  /** Goes down to the end. If the answers do not fit on the screen, it stops at the start of the question: the first option is the most common, and it cannot be hidden */
-  const descer = () => { const falta = rolo.scrollHeight - rolo.scrollTop - rolo.clientHeight, fim = rolo.scrollHeight - rolo.clientHeight, pergunta = respostas && (respostas.previousElementSibling ?? respostas), comeco = pergunta?.getBoundingClientRect ? rolo.scrollTop + pergunta.getBoundingClientRect().top - rolo.getBoundingClientRect().top - 12 - (fixo.hidden ? 0 : fixo.offsetHeight + 12) : fim; rolo.scrollTo?.({ top: Math.max(0, Math.min(fim, comeco)), behavior: calmo() || falta > rolo.clientHeight ? 'auto' : 'smooth' }); };
-  const entra = e => { lista.append(e); requestAnimationFrame(descer); return e; };
+  /** Goes down to the end. If the answers do not fit on screen, it stops at the start of the question: the first option is the most common, and cannot be hidden */
+  let preso = false; const descer = () => { if (preso) return; const falta = rolo.scrollHeight - rolo.scrollTop - rolo.clientHeight, fim = rolo.scrollHeight - rolo.clientHeight, pergunta = respostas && (respostas.previousElementSibling ?? respostas), comeco = pergunta?.getBoundingClientRect ? rolo.scrollTop + pergunta.getBoundingClientRect().top - rolo.getBoundingClientRect().top - 12 - (fixo.hidden ? 0 : fixo.offsetHeight + 12) : fim; rolo.scrollTo?.({ top: Math.max(0, Math.min(fim, comeco)), behavior: calmo() || falta > rolo.clientHeight ? 'auto' : 'smooth' }); };
+  const entra = e => { preso = false; lista.append(e); requestAnimationFrame(descer); return e; };
   const miniatura = f => tipoDe(f) === 'foto' ? h('img.jn-mini', { src: endereco(f), alt: '' }) : h('span.jn-mini', simbolo(tipoDe(f)));
   const deArquivo = (f, tirar) => h('li.jn-arquivo', miniatura(f), h('span.jn-nome', f.name || J.juntar[tipoDe(f)]), tirar && h('button.jn-tirar', { type: 'button', 'aria-label': J.tirar(f.name), onclick: tirar }, simbolo('fechar')));
   function deAudio({ blob, segundos, ondas }) {
@@ -87,9 +87,9 @@ export function criarJanela({ aoEnviar, aoParar, aoVivo, podeVoz = () => true, p
     fato({ ico, titulo, texto, classe = '', dentro }) { return entra(h(`div.jn-fato${classe}`, icone(ico), h('div', h('b', titulo), texto && h('p', texto), dentro))); },
     divisa(texto) { return entra(h('p.jn-divisa', h('span', texto))); },
     por: entra,
-    /** Scrolls only the conversation to the start of this. The page does not move, and "Quick exit" never leaves the view */
-    ate(e) { setTimeout(() => { if (e.isConnected && e.getBoundingClientRect) rolo.scrollTop += e.getBoundingClientRect().top - rolo.getBoundingClientRect().top - 12; }, 80); },
-    /** Answer buttons. A tap removes the buttons and says which one it was */
+    /** Scrolls only the conversation to the start of this. The page does not move, and "Leave quickly" stays in view */
+    ate(e) { preso = true; /* its start stays in view, even on a slow device */ setTimeout(() => { if (e.isConnected && e.getBoundingClientRect) rolo.scrollTop += e.getBoundingClientRect().top - rolo.getBoundingClientRect().top - 12; }, 80); },
+    /** Answer buttons. The tap removes the buttons and tells which one it was */
     opcoes(l, aoEscolher) { jan.semOpcoes(); respostas = entra(h('div.jn-opcoes', { role: 'group' }, l.map(([k, nome, cheio]) => botao(nome, () => { jan.semOpcoes(); aoEscolher(k, nome); }, cheio, { 'data-nao-cobrir': '' })))); return respostas; },
     /** Whoever answered with the keyboard does not lose their place: the button goes away, and focus returns to the field */
     semOpcoes() { const estava = respostas?.contains?.(document.activeElement); respostas?.remove(); respostas = null; if (estava) jan.foco(); },
@@ -99,8 +99,9 @@ export function criarJanela({ aoEnviar, aoParar, aoVivo, podeVoz = () => true, p
     vestirVoz(fazRosto) { if (voz.rosto) return; voz.rosto = fazRosto({ aoTocar: () => voz.aoTocar?.(), aoParar: () => aoVivo(false) }); bola.replaceWith(voz.rosto.peca); vivo.classList.add('jn-rosto-vivo'); return voz.rosto; },
     estadoDaVoz(e, dito) { voz.rosto?.estado(e === 'parada' ? 'parado' : e); if (e === 'conectando') e = 'pensando'; vivo.dataset.estado = e; estadoVoz.textContent = J.aoVivo[e] ?? ''; const nome = e === 'parada' ? J.aoVivo.voltar : J.aoVivo.calar; bCalar.setAttribute('aria-label', nome); bCalar.title = nome; bCalar.replaceChildren(simbolo(e === 'parada' ? 'microfone' : 'mudo')); if (dito != null) ditado.textContent = dito; },
     foco() { if (matchMedia('(pointer: fine)').matches) caixa.focus({ preventScroll: true }); },
-    calar() { pararAudio(false); menu(false); },
-    /** Whoever is near may look at the screen: what was said goes out of sight, and only comes back if the person says there is no danger */
+    /** Releases the microphone. Called whenever the screen is left */
+    calar() { pararAudio(false); menu(false); }, alto() { rolo.scrollTop = 0; },
+    /** Someone nearby may look at the screen: what was said goes out of sight, and comes back only if the person says there is no danger */
     esconder() { jan.semOpcoes(); escondido.push(...lista.children); lista.replaceChildren(); },
     /** Nothing has been said, written or attached yet */
     get vazia() { return !lista.children.length && !escondido.length && !caixa.value.trim() && !arquivos.length && !gravando; },

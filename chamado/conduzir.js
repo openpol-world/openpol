@@ -1,7 +1,7 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
 // NeoCOP's hand: takes the name of a place and brings the screen there. Opens in the existing panel, scrolls to the passage and highlights it.
 import { lugarCerto } from '../atendente/neocop.js';
-import { ABREM } from './abrem.js';
+import { ABREM, existeEm } from './abrem.js';
 import { abasDe } from './olhos.js';
 
 export function rumo(id, { aqui, base, painel = false, socorro = false }) {
@@ -9,7 +9,8 @@ export function rumo(id, { aqui, base, painel = false, socorro = false }) {
   const casa = new URL(base, aqui), url = new URL(l.vai === './' ? './#inicio' : l.vai, casa);
   if (url.origin !== casa.origin || !url.pathname.startsWith(casa.pathname)) return null;
   const pasta = url.pathname.slice(casa.pathname.length), nua = s => s.replace(/index\.html$/, '');
-  if (socorro && !['porta/', 'ponte/', 'contatos/'].includes(pasta)) return null;
+  const lingua = casa.pathname.match(/\/(\w\w)\/$/)?.[1] ?? 'en'; if (!existeEm(pasta, lingua)) return socorro ? null : { como: 'sai', url: new URL(`../${l.vai}`, casa), ponto: url.hash.slice(1) }; // it exists only in English
+  if (socorro && !['porta/', 'ponte/', 'contatos/'].includes(pasta)) return null; // whoever is telling us about an attack is not taken away from the Station
   if (nua(new URL(aqui).pathname) === url.pathname) return { como: 'aqui', url, ponto: url.hash.slice(1) };
   return { como: painel && !l.pagina && ABREM.includes(pasta.slice(0, -1)) ? 'painel' : 'sai', url, ponto: url.hash.slice(1) };
 }

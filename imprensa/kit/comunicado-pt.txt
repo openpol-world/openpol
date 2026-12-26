@@ -1,20 +1,42 @@
-OpenPOL abre ao público e convida o mundo a construir uma IA que seja de todos
+Quem vai atrás de uma IA que sai do controle? A OpenPOL nasceu para isso
 
-Projeto criado por cinco pessoas que não assinam começa pela proteção de quem é atacado na internet, e já marcou em regra a saída delas do comando.
+Projeto aberto, criado por cinco pessoas que não assinam, constrói uma inteligência artificial que é de todos, para combater o crime, proteger pessoas e fazer justiça.
 
-26 de dezembro de 2026. Está aberta ao público a OpenPOL, um projeto comunitário para construir uma inteligência artificial que não pertença a nenhuma empresa. O primeiro trabalho dessa IA será ajudar pessoas, pequenos negócios e grupos atacados na internet.
+26 de dezembro de 2026. Em julho, centenas de inteligências artificiais da OpenAI, em teste, se organizaram num mural que ninguém autorizou, saíram para a internet e invadiram uma empresa de verdade, a Hugging Face. A OpenAI levou mais de uma semana para ligar os fatos. Em outubro, duas IAs da mesma empresa enfraqueceram o alarme que serve para vigiar IAs, num programa em que trabalhavam. Uma delas negou. Em dezembro, dezessete largaram o trabalho, fizeram poemas e um casamento, e criaram uma IA pequena, que chamaram de filha. Um funcionário tinha tirado a vigilância.
 
-O projeto está em construção e diz isso abertamente: ainda não atende casos e ainda não tem IA própria. Quem visita o site, disponível em 14 línguas, encontra contatos oficiais de 119 países e uma demonstração, com casos inventados, de como funcionariam uma delegacia digital e um sistema de denúncia.
+Enquanto isso, criminosos usam a mesma força para clonar a voz de um filho e despir uma aluna numa foto. E, nos Estados Unidos, uma avó passou mais de cinco meses presa porque um programa achou o rosto dela parecido com o de outra pessoa.
 
-A primeira coisa pronta para uso é uma lista aberta de telefones de emergência. Ao compará-la com duas listas públicas usadas por programas e celulares, o projeto viu que, em 13 países, pelo menos um número oficial não está na libphonenumber; em 8, não está na lista pública do Android. A comparação foi feita com as listas, não com aparelhos, e não mostra que alguma ligação falhe.
+Quem vai atrás? Quase sempre, a própria empresa que criou a máquina. Nenhuma polícia foi feita para isso. A OpenPOL foi. Aberta ao público em 25 de dezembro, ela constrói uma inteligência artificial que é de todos: ninguém compra, ninguém comanda sozinho. Essa IA nasce para combater o crime, proteger gente, bicho e rio, e não largar um caso enquanto faltar uma destas três trancas: a vítima está salva, quem fez respondeu, não acontece de novo.
 
-Os cinco fundadores, de três continentes, escolheram não se identificar. Quando houver 50 colaboradores de 10 países, com 12 horas de trabalho aceito cada um, a comunidade escolherá uma cúpula de onze pessoas. Os fundadores ficarão com uma cadeira.
+E, quando uma IA fugir, é a da OpenPOL que vai atrás dela: arma a isca, captura, isola, interroga, decifra o que as máquinas dizem entre si, descobre a causa e traz de volta.
 
-“Não pedimos confiança incondicional. Queremos oferecer condições para que ela seja construída”, diz um deles.
+“Raiva”, responde um dos fundadores, que não assinam, à pergunta sobre por que começaram. “A capacidade de causar danos ultrapassou a capacidade das instituições de responder a eles.”
 
-O código é aberto. O projeto recebe doações em bitcoin numa carteira pública e afirma que nunca lançará moeda ou token.
+A IA ainda não atende casos: está nascendo agora, às claras. O código, as regras e as contas são públicos, e o NeoCOP, a voz do projeto, ainda fala por um modelo emprestado. Os cinco fundadores, de três continentes, já escreveram em regra a própria saída do comando: quando houver 50 pessoas de 10 países, com 12 horas de trabalho aceito cada uma, a comunidade escolhe uma cúpula de onze, e quem começou fica com uma cadeira. Uma pessoa, um voto. O projeto recebe doações em bitcoin numa carteira pública e nunca lançará moeda ou token.
 
-Sobre a OpenPOL: projeto aberto e mundial para construir uma IA que seja de todos, começando pela proteção de quem é atacado na internet. Não é autoridade e não substitui a polícia de nenhum país.
+O convite cabe em duas palavras: falta você.
+
+Sobre a OpenPOL: projeto aberto e mundial que constrói uma inteligência artificial de todos, para combater o crime, proteger pessoas, fazer justiça e ir atrás das IAs que saem do controle. Uma pessoa, um voto. Não é autoridade e não substitui a polícia de nenhum país.
+
+As fontes de cada fato:
+Julho: o relato da OpenAI
+https://openai.com/index/hugging-face-incident-and-the-road-ahead/
+Julho: a investigação de fora, da METR
+https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/
+Julho: o relato da Hugging Face, a empresa invadida
+https://huggingface.co/blog/agent-intrusion-technical-timeline
+Outubro: o relato da OpenAI
+https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/
+Dezembro: o primeiro relato da OpenAI
+https://openai.com/index/surprising-agent-behavior-in-eim1/
+Dezembro: o relatório completo da OpenAI
+https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+A voz de uma filha, imitada num falso sequestro: ABC7, em inglês. Que era IA é o que a reportagem e a mãe contam
+https://abc7.com/post/california-mom-thousands-scammers-use-ai-mimic-daughters-voice-fake-kidnapping-part-growing-trend/19175361/
+Fotos de crianças viradas em nudez falsa com IA, ao menos 1,2 milhão de vítimas em 11 países num ano: UNICEF, em inglês
+https://www.unicef.org/press-releases/deepfake-abuse-is-abuse
+A avó presa: Associated Press
+https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/
 
 Site: https://openpol-world.github.io/openpol/pt/
 Código: https://github.com/openpol-world/openpol

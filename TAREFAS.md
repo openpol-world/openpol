@@ -1,11 +1,22 @@
 <!-- Esta lista sai de chamado/frentes.pt.js. Mude lá e rode: node chamado/gerar.mjs -->
 # Missões
 
-São 50 missões que faltam de verdade. Escolha uma, diga que quer e comece. Pequena já serve.
+São 54 missões que faltam de verdade. Escolha uma, diga que quer e comece. Pequena já serve.
 
 Estas são sugestões. Você também pode propor o que sabe fazer: a equipe combina antes quantas horas vale, e outra pessoa aceita. Com 12 horas aceitas, você tem um voto, por um ano. Da mesma missão repetida, contam 6 horas no máximo.
 
 [Falta alguma? Conte a sua ideia no formulário.](https://github.com/openpol-world/openpol/issues/new?template=3-uma-ideia.yml)
+
+## Seis missões para começar hoje
+
+Qualquer pessoa faz. Não precisa saber programar.
+
+- **[Ensine a nossa IA](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bfo1%5D%20Ensine%20a%20nossa%20IA).** Escreva o que uma pessoa com medo perguntaria, e a resposta que você queria ter recebido. É assim, com milhares delas, que a IA aprende. Tudo inventado, para ninguém expor uma dor de verdade.
+- **[Feche uma tranca](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Btranca%5D%20Feche%20uma%20tranca).** Pegue um Caso Aberto e descubra se alguém respondeu por ele, com a fonte. Sem resposta, o caso não fecha.
+- **[Decifre as cartas](https://openpol-world.github.io/openpol/pt/carceragem/laboratorio/).** Resolva um enigma do laboratório: por que as máquinas escreviam umas às outras? O seu nome fica no caso.
+- **[Ache a que falta](https://openpol-world.github.io/openpol/pt/entregue/).** Uma IA que escapou no seu país ou na sua língua. Caso que ninguém traz, ninguém cobra.
+- **[Imagine o próximo crime](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bamanha%5D%20Imagine%20o%20pr%C3%B3ximo%20crime).** Escreva um Caso de Amanhã, com um jeito de impedir. É para chegar antes dele.
+- **[Engane a nossa IA](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu1%5D%20Engane%20a%20nossa%20IA).** Invente um golpe e tente passar por ela. Cada golpe que passa vira lição.
 
 ## Delegacia
 
@@ -45,7 +56,7 @@ Onde as pessoas ficam de guarda e entram nos casos.
 
 | Missão | Onde | Tamanho | Pronto quando | Horas |
 | --- | --- | --- | --- | --- |
-| `ce1` [Escrever um caso inventado](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce1%5D%20Escrever%20um%20caso%20inventado) | [`nucleo/exemplos.js`](nucleo/exemplos.js) | Uma hora | Tem começo, prova e solução, e nada aponta para alguém real. | 1 |
+| `ce1` [Inventar um caso para a Central treinar](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce1%5D%20Inventar%20um%20caso%20para%20a%20Central%20treinar) | [`nucleo/exemplos.js`](nucleo/exemplos.js) | Uma hora | Tem começo, prova e solução, e nada aponta para alguém real. | 1 |
 | `ce2` [Semente pública para o sorteio do júri](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce2%5D%20Semente%20p%C3%BAblica%20para%20o%20sorteio%20do%20j%C3%BAri) | [`central/juri.js`](central/juri.js) | Um dia | Qualquer pessoa refaz o sorteio e chega ao mesmo resultado. | 6 |
 | `ce3` [O Turno com duas pessoas de verdade](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce3%5D%20O%20Turno%20com%20duas%20pessoas%20de%20verdade) | [`central/turno.js`](central/turno.js) | Uma semana ou mais | Dois aparelhos veem as mesmas pessoas no mesmo caso. | A combinar |
 
@@ -69,7 +80,7 @@ Protege a própria casa de infiltrado, truque e impostor.
 
 | Missão | Onde | Tamanho | Pronto quando | Horas |
 | --- | --- | --- | --- | --- |
-| `gu1` [Escrever um ataque de teste que passa](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu1%5D%20Escrever%20um%20ataque%20de%20teste%20que%20passa) | [`contrainteligencia/contrario.js`](contrainteligencia/contrario.js) | Uma hora | O texto entra na lista de testes, com o seu nome. | 1 |
+| `gu1` [Enganar a nossa IA, com um ataque de teste que passa](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu1%5D%20Enganar%20a%20nossa%20IA%2C%20com%20um%20ataque%20de%20teste%20que%20passa) | [`contrainteligencia/contrario.js`](contrainteligencia/contrario.js) | Uma hora | O texto entra na lista de testes, com o seu nome. | 1 |
 | `gu2` [Fechar um dos truques que ainda passam](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu2%5D%20Fechar%20um%20dos%20truques%20que%20ainda%20passam) | [`contrainteligencia/prova.js`](contrainteligencia/prova.js) | Um dia | O truque é barrado, e nenhum texto honesto passa a ser. | 6 |
 | `gu3` [Medir quantos textos honestos ela barra](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu3%5D%20Medir%20quantos%20textos%20honestos%20ela%20barra) | [`forja/licoes.js`](forja/licoes.js) | Um dia | Um número, e a lista de textos para qualquer um repetir. | 6 |
 | `gu4` [Desenhar a cela segura da Carceragem](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu4%5D%20Desenhar%20a%20cela%20segura%20da%20Carceragem) | Na ficha | Uma semana ou mais | Só o desenho, sem nenhum arquivo suspeito. Respeita três limites: máquina própria e sem internet, aberta por duas pessoas; nunca entrar na máquina de ninguém; nunca guardar imagem de abuso de criança. | A combinar |
@@ -82,7 +93,7 @@ Treina, examina e ataca a nossa própria IA.
 
 | Missão | Onde | Tamanho | Pronto quando | Horas |
 | --- | --- | --- | --- | --- |
-| `fo1` [Escrever dez lições inventadas](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bfo1%5D%20Escrever%20dez%20li%C3%A7%C3%B5es%20inventadas) | [`forja/licoes.js`](forja/licoes.js) | Uma hora | Duas pessoas leram, e nenhuma lição fala de alguém real. | 1 |
+| `fo1` [Ensinar a nossa IA, com dez conversas inventadas](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bfo1%5D%20Ensinar%20a%20nossa%20IA%2C%20com%20dez%20conversas%20inventadas) | [`forja/licoes.js`](forja/licoes.js) | Uma hora | Cada uma traz o que uma pessoa com medo perguntaria e a resposta que você queria ter recebido. Duas pessoas leram, e nada fala de alguém real. | 1 |
 | `fo2` [Criar dez perguntas novas para o exame](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bfo2%5D%20Criar%20dez%20perguntas%20novas%20para%20o%20exame) | [`forja/exame.js`](forja/exame.js) | Um dia | As perguntas vêm de quem não escreveu as regras, e a nota é medida de novo. | 6 |
 | `fo3` [Ligar um modelo aberto e medir a nota](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bfo3%5D%20Ligar%20um%20modelo%20aberto%20e%20medir%20a%20nota) | [`forja/exame.js`](forja/exame.js) | Uma semana ou mais | O exame roda com o modelo, e qualquer pessoa consegue repetir. | A combinar |
 
