@@ -2,7 +2,7 @@
 export const TAMANHOS = { minutos: 'Unos minutos', hora: 'Una hora', dia: 'Un día', semana: 'Una semana o más' };
 export const FRENTES = [
   { id: 'forja', icone: 'forja', nome: 'Forja', pasta: 'forja', faz: 'Entrena, examina y ataca a nuestra propia IA.', roda: 'El camino de una versión de la IA, en siete pasos, y un examen que se corrige solo.', falta: 'Conectar el primer modelo abierto y medir cuánto acierta.', tarefas: [
-    ['fo1', 'Escribir diez lecciones inventadas', 'hora', ['todos', 'ia', 'cuidado', 'maquina'], 'Las leyeron dos personas, y ninguna lección habla de alguien real.'],
+    ['fo1', 'Enseñar a nuestra IA, con diez conversaciones inventadas', 'hora', ['todos', 'ia', 'cuidado', 'maquina'], 'Cada una trae lo que preguntaría una persona con miedo y la respuesta que te habría gustado recibir. Las leyeron dos personas, y nada habla de alguien real.'],
     ['fo2', 'Crear diez preguntas nuevas para el examen', 'dia', ['ia', 'direito', 'cuidado'], 'Las preguntas vienen de alguien que no escribió las reglas, y la nota se mide de nuevo.'],
     ['fo3', 'Conectar un modelo abierto y medir su nota', 'semana', ['ia', 'maquina', 'dev'], 'El examen funciona con el modelo, y cualquier persona puede repetirlo.']] },
   { id: 'nucleo', icone: 'caso', nome: 'Núcleo', pasta: 'conselho/#diario', faz: 'Es el motor: los casos, las tres llaves y la Bitácora.', roda: 'Las llaves, la Bitácora con sello, el sorteo que cualquiera puede comprobar y el freno, con pruebas.', falta: 'Identidad de verdad, y que funcione entre muchos dispositivos, sin servidor central.', tarefas: [
@@ -25,15 +25,16 @@ export const FRENTES = [
     ['po4', 'Revisar los primeros pasos para una clínica que se quedó sin sistema', 'hora', ['cuidado'], 'Cada corrección viene con el motivo, y alguien que trabaja en salud la leyó.'],
     ['po3', 'Un lugar limpio para alojar a quien se quedó sin sistema', 'semana', ['maquina', 'dev'], 'Un plan con el costo, el límite y quién responde.']] },
   { id: 'central', icone: 'vigia', nome: 'Central', pasta: 'central', faz: 'Donde la gente hace guardia y entra en los casos.', roda: 'El Turno, el jurado elegido por sorteo y el informe, con casos inventados.', falta: 'Que funcione con dos personas de verdad al mismo tiempo.', tarefas: [
-    ['ce1', 'Escribir un caso inventado', 'hora', ['todos', 'voz', 'atacado'], 'Tiene comienzo, pruebas y solución, y nada apunta a alguien real.'],
+    ['ce1', 'Inventar un caso para que la Central entrene', 'hora', ['todos', 'voz', 'atacado'], 'Tiene comienzo, pruebas y solución, y nada apunta a alguien real.'],
     ['ce2', 'Una semilla pública para el sorteo del jurado', 'dia', ['dev'], 'Cualquier persona repite el sorteo y llega al mismo resultado.'],
-    ['ce3', 'El Turno con dos personas de verdad', 'semana', ['dev'], 'Dos dispositivos ven a las mismas personas en el mismo caso.']] },
+    ['ce3', 'El Turno con dos personas de verdad', 'semana', ['dev'], 'Dos dispositivos ven a las mismas personas en el mismo caso.'],
+    ['ce4', 'Construir la aplicación del agente', 'semana', ['dev', 'seguranca', 'design'], 'Con una misión inventada, otra persona toma el celular y no descubre que es de un agente (agente de OpenPOL, no de la policía).']] },
   { id: 'teia', icone: 'teia', nome: 'Inteligencia', pasta: 'teia', faz: 'Relaciona un ataque con otro y avisa antes del próximo.', roda: 'El mapa de las conexiones, con el camino de cada conclusión.', falta: 'Relacionar casos y relatos de verdad sin revelar los datos de nadie.', tarefas: [
     ['te1', 'Una señal nueva de una estafa que conoces', 'hora', ['todos', 'atacado', 'seguranca'], 'La señal aparece en un caso inventado y no aparece en un texto honesto.'],
     ['te2', 'Diez mil casos en el mapa, sin que se trabe', 'dia', ['dev', 'design'], 'El mapa sigue siendo liviano en un celular común.'],
     ['te3', 'Relacionar dos casos sin mostrar los datos', 'semana', ['ia', 'seguranca', 'dev'], 'Dos partes descubren la conexión sin revelarse el dato una a la otra.']] },
   { id: 'guarda', icone: 'guarda', nome: 'Contra\u00adinteligencia', pasta: 'contrainteligencia', faz: 'Protege a la propia casa de infiltrados, trucos e impostores.', roda: 'Cuatro ataques dibujados, capa por capa, y los límites de Contrainteligencia.', falta: 'Cerrar los trucos que todavía pasan. La lista está a la vista.', tarefas: [
-    ['gu1', 'Escribir un ataque de prueba que pase', 'hora', ['seguranca', 'todos'], 'El texto entra en la lista de pruebas, con tu nombre.'],
+    ['gu1', 'Engañar a nuestra IA, con un ataque de prueba que pase', 'hora', ['seguranca', 'todos'], 'El texto entra en la lista de pruebas, con tu nombre.'],
     ['gu2', 'Cerrar uno de los trucos que todavía pasan', 'dia', ['seguranca', 'dev'], 'El truco queda bloqueado, y ningún texto honesto empieza a bloquearse.'],
     ['gu3', 'Medir cuántos textos honestos bloquea', 'dia', ['ia', 'seguranca'], 'Un número, y la lista de textos para que cualquiera lo repita.'],
     ['gu4', 'Diseñar la celda segura del Calabozo', 'semana', ['seguranca', 'dev'], 'Solo el diseño, sin ningún archivo sospechoso. Respeta tres límites: una máquina propia y sin internet, que solo se abre entre dos personas; nunca entrar en la máquina de nadie; nunca guardar imágenes de abuso contra menores de edad.']] },
@@ -48,10 +49,11 @@ export const FRENTES = [
     ['co2', 'La forma legal en tu país', 'dia', ['direito'], 'El camino para existir, con costo, plazo y riesgo.'],
     ['co3', 'Una urna para gente que está lejos', 'semana', ['dev', 'seguranca'], 'Antes de que se elija al Consejo, cada quien comprueba su propio voto, y nadie ve el de los demás.'],
     ['co4', 'La guía de las tres llaves de la caja fuerte', 'dia', ['doar', 'direito', 'seguranca'], 'Alguien que nunca tuvo una billetera de bitcoin crea su llave, la guarda y la recupera, sin perder nada y sin contárselo a nadie.']] },
-  { id: 'voz', icone: 'voz', nome: 'Voz', faz: 'Lleva el llamado al mundo, en todos los idiomas.', roda: 'Un video con su texto, listos para que los publiques en tu idioma, y más en otros idiomas.', falta: 'Traductores, videos cortos y alguien en cada país.', tarefas: [
+  { id: 'voz', icone: 'voz', nome: 'Voz', faz: 'Lleva el llamado al mundo, en todos los idiomas.', roda: 'Un video, imágenes y textos en tu idioma, listos para que los publiques, y más en otros idiomas.', falta: 'Traductores, videos cortos y alguien en cada país.', tarefas: [
     ['vo1', 'Traducir la primera página', 'hora', ['idiomas'], 'La revisó otra persona que habla el idioma.'],
     ['vo2', 'Contárselo a alguien y anotar lo que no quedó claro', 'hora', ['voz', 'todos', 'doar'], 'La frase que confundió y una sugerencia mejor.'],
-    ['vo3', 'Un video de quince segundos', 'dia', ['voz', 'design'], 'Quien nunca oyó hablar de esto lo entiende sin sonido.']] },
+    ['vo3', 'Un video de quince segundos', 'dia', ['voz', 'design'], 'Quien nunca oyó hablar de esto lo entiende sin sonido.'],
+    ['vo4', 'Filma una historia nuestra', 'semana', ['voz', 'design', 'todos'], 'La película está publicada con tu nombre y el crédito del guion, y ya la mostraste en la página de videos.']] },
   { id: 'design', icone: 'juri', nome: 'Diseño', pasta: 'design/guia.html', faz: 'Cuida que todo sea claro, bonito y tranquilo.', roda: 'Una guía con todas las piezas en uso.', falta: 'Probarlo en dispositivos de verdad y con personas que no ven.', tarefas: [
     ['ds1', 'Abrir la casa en tu celular y contar qué se rompió', 'hora', ['design', 'todos'], 'Una foto de la pantalla y el modelo del celular.'],
     ['ds4', 'Elegir una pantalla confusa y dibujar otra mejor', 'hora', ['design'], 'El antes y el después, lado a lado, con el motivo de cada cambio.'],

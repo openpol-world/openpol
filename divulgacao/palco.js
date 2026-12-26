@@ -4,6 +4,7 @@ import { CINEMA, EXEMPLOS, FORMATOS, IMAGENS, PREVIAS, REAIS, VIDEOS, casoDe, co
 import { mp4 } from './mp4.js';
 import { compor, medir } from './som.js';
 import { PUBLICACAO } from '../chamado/publicacao.js';
+import { FRASES, frasesDe, previaDe } from './frases.js';
 const busca = new URLSearchParams(location.search), F = FORMATOS[busca.get('formato') ?? 'em-pe'], SIGLA = busca.get('lingua') ?? 'pt', BASE = (await import(`./textos.${SIGLA}.js`).catch(() => null))?.default ?? { lingua: SIGLA, soCinema: true }, ENSAIO = busca.has('ensaio'), FPS = 30, CLARO = '#f4f1ea', NOITE = '#04070f';
 let T = BASE, vozes = {}, clipes = {};
 const $ = s => document.querySelector(s), folha = $('#folha'), g = folha.getContext('2d'); folha.width = F.l; folha.height = F.a;
@@ -145,16 +146,41 @@ export function imagem(nome) {
   const [cena, t] = IMAGENS[nome]; comecar(); veu = 0; CENAS[cena](); for (let k = 0; k < t * FPS; k++) anda(1 / FPS); fundo(agora * 1000 + 4000);
   const texto = arruma(T.imagens[nome], F.corpo * 1.12), y = F.topo + (F.alto - texto.alto) * .12; for (const m of MAOS) for (const l of texto.linhas) escreve(l, y, 1, 0, m); assina(F.pe, EM_PE ? 470 : 480, 1);
 }
-export function previa(nome) {
+/** The woman at gate 7, with the same points of light as the page of the Agents (the colors are those of casos/luzes.js). (x, y) is her middle, and r, the radius of the drawing */
+async function aMulher(x, y, r) {
+  const [{ AGENTES }, { semear }] = await Promise.all([import('../agentes/desenhos.js'), import('../casos/luzes.js')]), n = 26000, sorte = semear(20261226), P = AGENTES.pano.pontos(n, semear(4271), [-x / r - .1, (F.l - x) / r + .1, -y / r - .1, (F.a - y) / r + .1]);
+  const mistura = (a, b, k) => a.map((v, i) => Math.round(255 * (v + (b[i] - v) * k))), CORES = [[[.98, .7, .32], [1, .92, .72]], [[.4, .62, 1], [.84, .93, 1]], [[1, .3, .22], [1, .66, .56]]];
+  g.fillStyle = '#02040b'; g.fillRect(0, 0, F.l, F.a); g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) { const a = sorte(), luz = P[i * 4 + 2], c = CORES[Math.round(P[i * 4 + 3])], w = (.46 + a ** 4 * .95) * r / 240, px = x + P[i * 4] * r, py = y + P[i * 4 + 1] * r; g.fillStyle = `rgb(${mistura(...c, a * a).join(' ')})`; g.globalAlpha = Math.min(1, luz * (.45 + .55 * a)); g.beginPath(); g.arc(px, py, w, 0, 7); g.fill(); g.globalAlpha *= .1; g.beginPath(); g.arc(px, py, w * 2.8, 0, 7); g.fill(); }
+  g.restore();
+}
+/** The picture with a sentence from a new page: the sentence, the signature and the small line. The original words of the letter run from left to right in every language */
+export async function frase(nome) {
+  const [clara, ouro, pe] = (await frasesDe(SIGLA))[nome], moca = nome === 'agente', M = !moca ? F : EM_PE && F.a > 1500 ? { topo: 850, alto: 470, pe: 1370 } : { topo: 625, alto: 360, pe: 1035 };
+  if (moca) await aMulher(F.l * .44, F.a > 1500 ? 520 : 335, F.a > 1500 ? 300 : 265); else { const [cena, t] = FRASES[nome]; comecar(); veu = 0; CENAS[cena](); for (let k = 0; k < t * FPS; k++) anda(1 / FPS); fundo(agora * 1000 + 4000); }
+  const texto = arruma([clara, ouro], F.corpo * 1.12, M.alto), y = M.topo + (M.alto - texto.alto) * .3; for (const m of MAOS) for (const l of texto.linhas) escreve(l, y, 1, 0, m);
+  let b = M.pe + 470 * 130 / 690; sela(M.pe, 470, 1); if (endereco) escreve(linha(endereco, 0, 38, { ouro: 1 }), b += 56, 1);
+  letra(32, 600); for (const m of MAOS) pe.split(/(?<=”) · /).flatMap(p => reparte(p, F.l - F.x * 2)).forEach((l, i) => escreve({ t: nome === 'vivas' ? `\u2066${l}\u2069` : l, y: i * 46, corpo: 32, peso: 600, cor: '#d9dfea', w: 0 }, b + 62, 1, 0, m));
+}
+/** The link of the Agents: the woman with the cloth on one side, the call on the other */
+async function doPortao(k) {
+  await aMulher(870 * k, 312 * k, 272 * k); const x = F.x; F.x = 285 * k; g.save(); g.translate(-215 * k, 0); sela(44 * k, 250 * k, 1);
+  const [clara, ouro, pe] = await previaDe('agentes', SIGLA), t = arruma([clara, ouro], 104 * k, 330 * k), y = 125 * k + (330 * k - t.alto) / 2; for (const m of MAOS) for (const l of t.linhas) escreve(l, y, 1, 0, m); letra(38 * k, 600); const p = reparte(pe, F.l - F.x * 2); p.forEach((t, i) => escreve({ t, y: (i - (p.length - 1) / 2) * 44 * k, corpo: 38 * k, peso: 600, w: 0 }, 540 * k, 1)); g.restore(); F.x = x;
+}
+/** The link preview of a page, or the cover of the film: only the sentence, large */
+export async function previa(nome) {
+  if (nome === 'agentes') return doPortao(F.l / 1200); const nossa = await previaDe(nome, SIGLA);
   const [cena, t] = PREVIAS[nome], k = F.l / 1200; comecar(); veu = 0; CENAS[cena](); for (let q = 0; q < t * FPS; q++) anda(1 / FPS); fundo(agora * 1000 + 4000);
-  sela(34 * k, 250 * k, 1); const frase = T.previas[nome] ?? T.final, alto = frase[2] ? F.alto * .88 : F.alto, x = arruma(frase, F.corpo, alto), y = F.topo + (alto - x.alto) / 2;
+  sela(34 * k, 250 * k, 1); const frase = nossa ?? T.previas[nome] ?? T.final, alto = frase[2] ? F.alto * .88 : F.alto, x = arruma(frase, F.corpo, alto), y = F.topo + (alto - x.alto) / 2;
   if (frase[2]) { const s = g.createLinearGradient(0, F.a * .62, 0, F.a); s.addColorStop(0, 'rgb(4 7 15 / 0)'); s.addColorStop(.5, 'rgb(4 7 15 / .75)'); g.fillStyle = s; g.fillRect(0, F.a * .62, F.l, F.a * .38); escreve(linha(frase[2], 0, 46 * k), F.a * .88, 1); }
   for (const m of MAOS) for (const l of x.linhas) escreve(l, y, 1, 0, m);
 }
 
 const guarda = async (nome, corpo) => { const r = await fetch(`/guardar/${nome}`, { method: 'POST', body: corpo }); if (!r.ok) throw new Error(`Não guardei ${nome}`); };
 export async function gravarImagem(nome, arquivo) { imagem(nome); const b = await new Promise(ok => folha.toBlob(ok, 'image/jpeg', .92)); await guarda(arquivo, b); return b.size; }
-export async function gravarPrevia(nome, arquivo) { previa(nome); let b; for (let q = .9; q > .5; q -= .06) { b = await new Promise(ok => folha.toBlob(ok, 'image/jpeg', q)); if (b.size < 200e3 * F.l / 1200) break; } await guarda(arquivo, b); return b.size; }
+export async function gravarFrase(nome, arquivo) { await frase(nome); const b = await new Promise(ok => folha.toBlob(ok, 'image/jpeg', .9)); await guarda(arquivo, b); return b.size; }
+export async function gravarPrevia(nome, arquivo) { await previa(nome); let b; for (let q = .9; q > .5; q -= .06) { b = await new Promise(ok => folha.toBlob(ok, 'image/jpeg', q)); if (b.size < 200e3 * F.l / 1200) break; } await guarda(arquivo, b); return b.size; }
+/** Prepares the piece: joins the case, if it is one, and looks for the voice of each scene in voz/<language>/<piece>/<scene>.wav (or .m4a, .mp3) */
 export async function preparar(nome) {
   clipes = {}; if (eCinema(nome)) for (const c of Object.values(CINEMA.clipes).flat()) { const r = await fetch(`cenas/clipes/${casoDe(nome)}/${c}.mp4`).then(r => r.ok ? r : fetch(`cenas/clipes/${c}.mp4`)).catch(() => null); if (!r?.ok) { if (ENSAIO) continue; throw new Error(`Não achei o clipe ${c}. Nada foi gravado.`); } const v = Object.assign(document.createElement('video'), { muted: true, preload: 'auto', src: URL.createObjectURL(await r.blob()) }); await new Promise((ok, nao) => { v.onloadeddata = ok; v.onerror = () => nao(new Error(`Não consegui abrir o clipe ${c}`)); }); clipes[c] = v; }
   const caso = VIDEOS[nome] ? null : (await import(`./casos/${casoDe(nome)}.js`)).default; T = !caso ? BASE : !BASE.soCinema ? comCaso(BASE, caso, SIGLA) : await import(`./linguas/${casoDe(nome)}.js`).then(x => soCinema(x.textos[SIGLA], caso, x.guia)); document.documentElement.lang = T.lingua; vozes = {}; const sons = {};
@@ -207,5 +233,6 @@ export async function gravarProva(nome, arquivo) {
   for await (const _ of filme(nome, true)) { p.drawImage(folha, i % 5 * w, Math.floor(i / 5) * h, w, h); i++; }
   const b = await new Promise(ok => prova.toBlob(ok, 'image/jpeg', .88)); await guarda(arquivo, b); return { bytes: b.size, segundos: lista.at(-1).ini + lista.at(-1).dura };
 }
-window.kit = { paraPagina, capaDe, gravarImagem, gravarPrevia, gravarProva, gravarVideo, conferirCortes, preparar, imagem, filme, F, folha };
-if (busca.has('previa')) previa(busca.get('previa')); else if (busca.has('imagem')) imagem(busca.get('imagem')); else if (busca.has('video')) { await preparar(busca.get('video')); let f = filme(busca.get('video')); const toca = async () => { if ((await f.next()).done) f = filme(busca.get('video')); requestAnimationFrame(toca); }; toca(); }
+window.kit = { paraPagina, capaDe, gravarImagem, gravarFrase, gravarPrevia, gravarProva, gravarVideo, conferirCortes, preparar, imagem, filme, F, folha };
+// Opened by a person, it plays the video asked for or shows the picture
+if (busca.has('previa')) await previa(busca.get('previa')); else if (busca.has('frase')) await frase(busca.get('frase')); else if (busca.has('imagem')) imagem(busca.get('imagem')); else if (busca.has('video')) { await preparar(busca.get('video')); let f = filme(busca.get('video')); const toca = async () => { if ((await f.next()).done) f = filme(busca.get('video')); requestAnimationFrame(toca); }; toca(); }

@@ -1,8 +1,14 @@
 // The presentations, one for each audience, in Simplified Chinese.
 import { PAISES_NA_LISTA } from '../modulos/quantos.js';
 export const TELA = {
-  titulo: '你是谁？', descricao: 'OpenPOL的十三份简短介绍。每一份都让你看到要做些什么，还缺些什么。',
-  passos: ['关系到什么', '动手试试', '还缺什么', '你能走多远', '开始'], voltar: '返回', seguir: '继续', trocar: '换一个身份', de: (n, t) => `第${n}步，共${t}步`, escolha: '你是谁？', escolhaP: '选一个。两分钟，你就能看到要做些什么，还缺些什么。',
+  // The top of the page, in Simplified Chinese: one path for each person, without questioning anybody. The profiles come right below
+  comeco: { h: '我从哪里开始？', p: '选一条路。哪一条都算数。', caminhos: [
+    ['doar/#tempo', 'prazo', '我有一个小时', '看看这一个小时能做什么。'],
+    ['casa/', 'forja', '我想选一个小组', '一共十二个。每个小组都写着还缺什么。'],
+    ['casa/#missoes', 'busca', '我想要一项现成的任务', '一共六项，今天就能开始。不用会编程。']
+  ], perfis: '或者，从你是谁开始' },
+  titulo: '我从哪里开始？', descricao: 'OpenPOL的十三份简短介绍。每一份都让你看到要做些什么，还缺些什么。',
+  passos: ['关系到什么', '动手试试', '还缺什么', '你能走多远', '开始'], voltar: '返回', seguir: '继续', trocar: '换一个身份', de: (n, t) => `第${n}步，共${t}步`, escolha: '你是谁？', escolhaP: '两分钟，你就能看到要做些什么，还缺些什么。',
   viu: ['我想说出我看到的事', '会带你到“举报犯罪”。那里只是演示，没有人真的在那里举报。'],
   real: '真的能用', exemplo: '编出来的例子', desenho: '以后会这样运行', caminhoH: '门，靠你做的事打开', comeceH: '选一个地方开始', comeceP: '一项任务就够。小任务也算数。', cartaz: '把邀请带给一个人', frente: '了解这个小组', tenteAntes: '可以先试一试，也可以直接继续。'
 };

@@ -183,7 +183,7 @@ export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => nul
   // The invitation: the tab is open and nobody touches anything. The AI offers, counts a few seconds in plain sight and opens a case. Any touch gives control back to the person.
   // Whoever has touched the field may be gathering the courage to write: it does not interrupt them. And the invitation comes only once
   const ESPERA = 9000, CONTA = 8000, menosMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches, daqui = ms => new Promise(ok => { const t = setTimeout(ok, ms); t.unref?.(); relogio = () => clearTimeout(t); });
-  const aVista = () => !document.hidden && !abertura.hidden && !!abertura.getClientRects?.().length, livre = () => soAqui() && !!D.convite && !sim && !pergunta && jan.vazia && troca.hidden;
+  const aVista = () => !document.hidden && !abertura.hidden && !!abertura.getClientRects?.().length, livre = () => soAqui() && !sim && !pergunta && jan.vazia && troca.hidden;
   async function convidar() {
     desconvidar(); if (convidou || !soAqui() || !livre()) return; const eu = vezDoConvite; await daqui(ESPERA); if (eu !== vezDoConvite || !livre()) return; if (!aVista()) return convidar();
     const C = D.convite, calmo = menosMovimento(), abre = () => { const id = SOZINHA[aberturas++ % SOZINHA.length]; return comecar(id, null, false, true); }; convidou = true;
@@ -228,16 +228,15 @@ export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => nul
     gente: ({ n }) => cena.gente(n),
     denuncia({ qual, texto, tirou, fato, codigo, destino, n, gira }) {
       cena.denuncia(qual, codigo ?? n, gira); if (qual === 'retorno') { cena.tempo(D.retorno[n]); jan.divisa(D.retorno[n]); }
-      ({ relato: () => jan.fato({ ico: 'documento', titulo: D.tirou.titulo, texto: D.tirou.texto(new Intl.ListFormat(SIGLA).format(tirou), fato) }), some: () => falar(texto), guarda: () => jan.fato({ ico: QUEM.guarda, titulo: S.equipes.guarda, texto }), foto: () => jan.fato({ ico: QUEM.pericia, titulo: S.equipes.pericia, texto }), separa: () => jan.fato({ ico: QUEM.detetive, titulo: S.equipes.detetive, texto, dentro: h('ul.jn-separa', D.casos[sim?.caso]?.separa.map(([k, t]) => h('li', h('b', `${D.separa[k]}: `), t))) }), rastro: () => jan.fato({ ico: QUEM.inteligencia, titulo: S.equipes.inteligencia, texto }),
+      ({ relato: () => jan.fato({ ico: 'documento', titulo: D.tirou.titulo, texto: D.tirou.texto(new Intl.ListFormat(SIGLA).format(tirou), fato) }), some: () => falar(texto), guarda: () => jan.fato({ ico: QUEM.guarda, titulo: S.equipes.guarda, texto }), foto: () => jan.fato({ ico: QUEM.pericia, titulo: S.equipes.pericia, texto }), separa: () => jan.fato({ ico: QUEM.detetive, titulo: S.equipes.detetive, texto, dentro: h('ul.jn-separa', D.casos[sim?.caso]?.separa.map(([k, t]) => h('li', h('b', `${D.separa[k]}: `), t))) }), rastro: () => jan.fato({ ico: QUEM.inteligencia, titulo: S.equipes.inteligencia, texto }), rede: () => jan.fato({ ico: 'pessoa', titulo: n ? D.rede.nome : D.rede.titulo, texto }),
         lacre: () => jan.fato({ ico: QUEM.cartorio, titulo: S.equipes.cartorio, texto }), chega: () => jan.fato({ ico: 'sabemos', titulo: destino, texto, classe: '.jn-resposta' }), volta: () => jan.fato({ ico: 'sabemos', titulo: D.volta.titulo, texto, classe: '.jn-resposta' }),
         quem: () => jan.fato({ ico: QUEM.detetive, titulo: D.quem.titulo, texto }), cobra: () => jan.fato({ ico: 'forca', titulo: D.cobra.titulo, texto }), retorno: () => jan.fato({ ico: 'vigia', titulo: S.equipes.ronda, texto }), fecho: () => {},
         tranca: () => { const T = D.trancas; return jan.fato({ ico: 'guardado', titulo: (gira ? T.gira : T.emperra)[n], texto: h('b', (gira ? T.nomes : T.faltam)[n]), classe: `.jn-tranca${gira ? '' : '.jn-emperrou'}`, dentro: texto && h('p', texto) }); } })[qual]();
     },
     fim(p) {
-      cena.fechar(); aSos = false; if (p.denuncia && D.trancas) {
+      cena.fechar(); aSos = false; if (p.denuncia) {
         const F = D.fim, fecho = jan.por(h(`section.jn-fim.jn-canais${p.aberta ? '.jn-aberto' : ''}`, h('h2', p.aberta ? F.aberto : F.titulo), h('p', p.aberta ? F.falta : F.frase), h('p', F.nasce), h('div.op-botoes', botao(F.outro, () => cenaNova(), true), h('a.op-botao', { href: '../casa/' }, F.ajudar)), p.meu && h('p.dg-simula', F.seu), osCanais())); return jan.ate(fecho);
       }
-      if (p.denuncia) { const fecho = jan.por(h('section.jn-fim.jn-canais', h('h2', D.fim.titulo), h('p.dg-simula', D.fim.verdade), osCanais(), h('div.op-botoes', botao(D.fim.outro, () => cenaNova(), true), h('a.op-botao', { href: '../casa/' }, D.fim.ajudar)))); return jan.ate(fecho); }
       const F = S.fim, B = N.fim, numero = (n, nome) => h('li', h('b', num(n)), ' ', nome);
       jan.por(h('section.jn-fim', h('h2', F.titulo), h('ul', p.negocio ? [numero(p.minutos, B.minutos), numero(p.pecas, B.pecas), numero(p.dia, B.dias), numero(p.gente, B.gente)] : [numero(p.dia, F.dias(p.dia)), numero(p.equipes, F.equipes), numero(p.pedidos, F.pedidos(p.pedidos)), numero(p.gente, F.gente)]), trancasDe(p.id), h('div.op-botoes', botao(F.outro, () => cenaNova(), true), h('a.op-botao', { href: '../casa/' }, F.ajudar))));
     }

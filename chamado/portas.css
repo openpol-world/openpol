@@ -15,15 +15,29 @@
 .ch-portas ul a:hover, .op-topo #menu .ch-portas [aria-current] { background: none; color: var(--luz); }
 .ch-ajuda h2 { color: var(--atencao); }
 #portas:not(.op-bloco) { margin-block: 2rem clamp(4rem, 9vw, 7rem); scroll-margin-top: 2rem; } #portas:focus { outline: 0; }
-@media (min-width: 1241px) {
-  .ch-nomes { display: flex; gap: .3rem; margin-inline-start: auto; } .ch-nomes button { min-height: 2.75rem; padding: .3rem .8rem; border: 0; border-radius: 10px; background: none; color: var(--suave); font: 500 1.0625rem/1.2 var(--letra); cursor: pointer; } .ch-nomes button:hover { color: var(--texto); background: var(--dentro); } .ch-nomes button[data-escolhida] { color: var(--luz); background: var(--dentro); }
-  /* on a wide screen the sheet comes down under the top bar: the symbol, the names and SOS stay in view */
+@media (min-width: 861px) {
+  .ch-nomes { display: flex; gap: .3rem; margin-inline-start: auto; } .ch-nomes :is(a, button) { min-height: 2.75rem; padding: .3rem .8rem; border: 0; border-radius: 10px; background: none; color: var(--suave); font: 500 1.0625rem/1.2 var(--letra); cursor: pointer; } .ch-nomes :is(a, button):hover { color: var(--texto); background: var(--dentro); } .ch-nomes a { display: inline-flex; align-items: center; text-decoration: none; } .ch-nomes :is([data-escolhida], [aria-current]) { color: var(--luz); background: var(--dentro); }
+}
+/* Between the phone and the wide screen the four names do not fit, and Cases is always in sight */
+@media (min-width: 861px) and (max-width: 1240px) { .ch-nomes button { display: none; } }
+@media (min-width: 1241px) { .ch-nomes:lang(id) { gap: 0; } .ch-nomes:lang(id) :is(a, button) { padding-inline: .5rem; }
+  /* on a wide screen the sheet comes down under the top: the symbol, the names and the SOS stay in sight */
   #menu.ch-folha:popover-open { top: var(--alto, 5.8rem); max-height: calc(100dvh - var(--alto, 5.8rem)); border-top: 1px solid var(--linha); padding-top: 1.4rem; } #menu.ch-folha > .ch-menu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #menu.ch-folha:popover-open { padding-inline: max(var(--beira), (100vw - var(--largura)) / 2); padding-bottom: 1.6rem; }
 }
+.ch-portas > section.op-bloco > ul:not([class]) { padding: 0; }
+/* The four blocks walk along the same lines: if one breaks in two, its neighbor follows, and all of them end together */
+@media (min-width: 861px) { .ch-portas { row-gap: 0; } .ch-portas > section { display: grid; grid-row: span 7; grid-template-rows: subgrid; margin-block: 0 1rem; } .ch-portas > section > h2 { align-self: center; } .ch-portas > section > ul { grid-row: span 6; grid-template-rows: subgrid; align-content: stretch; } .ch-portas > section li { display: grid; } }
+@media (min-width: 861px) and (max-width: 1240px) { .ch-portas > section { padding-inline: 1rem; } .ch-portas ul a, .op-topo #menu .ch-portas a { font-size: 1rem; } }
 @media (max-width: 1000px) { .ch-portas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .op-topo #menu .ch-portas { grid-template-columns: minmax(0, 1fr); gap: .6rem; } .op-topo #menu .ch-portas > section { padding: .7rem .9rem .3rem; } .op-topo #menu .ch-portas h2 { margin-bottom: .3rem; font-size: 1.2rem; } .op-topo #menu .ch-portas ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .9rem; } .op-topo #menu .ch-portas li:only-child { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .ch-portas { grid-template-columns: minmax(0, 1fr); } }
+/* A long word does not fit in half a column on a narrow phone */
+@media (max-width: 420px) { .op-topo #menu .ch-portas:is(:lang(sw), :lang(ru), :lang(fr)) ul { grid-template-columns: minmax(0, 1fr); } }
 /* The pieces on show, above the four doors */
-.op-topo #menu .ch-vitrine-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .7rem; margin-bottom: 1rem; } .op-topo #menu .ch-vitrine-menu a { display: flex; align-items: center; justify-content: flex-start; gap: .5rem; min-height: 3.2rem; padding: .5rem .7rem; text-align: start; border: 1px solid var(--luz); border-radius: var(--raio); color: var(--texto); font-size: 1.125rem; font-weight: 650; line-height: 1.2; text-decoration: none; } .op-topo #menu .ch-vitrine-menu a:hover, .op-topo #menu .ch-vitrine-menu [aria-current] { background: var(--dentro); color: var(--luz); } .ch-vitrine-menu svg { flex: none; width: 1.6rem; height: 1.6rem; }
-@media (max-width: 860px) { .op-topo #menu .ch-vitrine-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-bottom: .6rem; } .op-topo #menu .ch-vitrine-menu a { padding-inline: .7rem; font-size: 1.0625rem; } }
+.op-topo #menu .ch-vitrine-menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin-bottom: 1rem; } .op-topo #menu .ch-vitrine-menu a { display: flex; align-items: center; justify-content: flex-start; gap: .5rem; min-height: 3.2rem; padding: .5rem .7rem; text-align: start; border: 1px solid var(--luz); border-radius: var(--raio); color: var(--texto); font-size: 1.125rem; font-weight: 650; line-height: 1.2; text-decoration: none; } .op-topo #menu .ch-vitrine-menu a:hover, .op-topo #menu .ch-vitrine-menu [aria-current] { background: var(--dentro); color: var(--luz); } .ch-vitrine-menu svg { flex: none; width: 1.6rem; height: 1.6rem; }
+@media (max-width: 860px) { .op-topo #menu .ch-vitrine-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-bottom: .6rem; } .op-topo #menu .ch-vitrine-menu a { gap: .35rem; padding-inline: .5rem; font-size: 1rem; hyphens: auto; overflow-wrap: anywhere; } .ch-vitrine-menu svg { width: 1.4rem; height: 1.4rem; } }
+@media (max-width: 480px) { .ch-vitrine-menu:lang(ru) :is(svg, .op-icone) { display: none; } }
+@media (max-width: 340px) { .ch-vitrine-menu :is(svg, .op-icone) { display: none; } }
+/* Seven pieces: the first takes two cells, and the grid closes with no hole on a computer (four) and on a phone (two) */
+@media (min-width: 861px) { .op-topo #menu .ch-vitrine-menu:has(> :nth-child(7)) { grid-template-columns: repeat(4, minmax(0, 1fr)); } } .ch-vitrine-menu > :first-child:nth-last-child(odd) { grid-column: span 2; }

@@ -1,5 +1,5 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
-// Donate time, machine or money. The vault only shows as open when publicacao.js has an address.
+// Give time, equipment or resources. The vault only appears open when publicacao.js has an address.
 import { $, el, T, FRENTES, lingua, base, botao, janela, num, fora, cartao, pegar, frente, noProjeto, juntarGente } from './comum.js';
 import { todas } from './tarefas.js';
 import { PUBLICACAO, avisarDoacao } from './publicacao.js';
@@ -55,11 +55,11 @@ $('#membro')?.before(jaDoei());
 // The cash book: livro.js is written every hour by caixa.mjs, which reads the public record. The browser of the visitor asks nobody anything.
 const P = t.painel, btc = v => `${num(v / 1e8, v ? 8 : 0)} BTC`, quandoFoi = x => new Date(x).toLocaleString(document.documentElement.lang + '-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }), ver = x => `https://mempool.space/${x}`;
 const temHoje = LIVRO.entrou - LIVRO.saiu, k = LIVRO.cotacao, motivo = l => { const g = [GASTOS[l.id]].flat(); return l.valor > 0 ? [P.doacao] : g[0] ? [g[0], ' ', g[1] && fora(J.decisao, g[1])] : [P.falta]; };
-const painel = () => el('div.op-bloco', { id: 'caixa' }, el('h3', P.h), el('p.op-suave', P.p), el('div.op-blocos', [[P.entrou, LIVRO.entrou], [P.saiu, LIVRO.saiu], [P.tem, temHoje]].map(([n, v]) => el('p.op-numero.op-bloco', { style: '--l:4' }, el('b', btc(v)), el('span', n)))), c && semSaida(LIVRO) && el('p', fala, R.semSaida),
+const painel = () => el('div.op-bloco', { id: 'caixa', tabindex: '-1' }, el('h3', P.h), el('p.op-suave', P.p), el('div.op-blocos', [[P.entrou, LIVRO.entrou], [P.saiu, LIVRO.saiu], [P.tem, temHoje]].map(([n, v]) => el('p.op-numero.op-bloco', { style: '--l:4' }, el('b', btc(v)), el('span', n)))), c && semSaida(LIVRO) && el('p', fala, R.semSaida),
   LIVRO.linhas.length > 0 && el('table.op-tabela.empilha', { role: 'table' }, el('caption.so-leitor', P.h), el('thead', { role: 'rowgroup' }, el('tr', { role: 'row' }, [P.dia, P.valor, P.motivo].map(x => el('th', { role: 'columnheader', scope: 'col' }, x)))), el('tbody', { role: 'rowgroup' }, LIVRO.linhas.map(l => el('tr', { role: 'row' }, el('th', { role: 'rowheader', scope: 'row' }, l.quando ? quandoFoi(l.quando) : P.espera), el('td', { role: 'cell', 'data-rotulo': P.valor }, `${l.valor < 0 ? '−' : '+'}${btc(Math.abs(l.valor))}`), el('td', { role: 'cell', 'data-rotulo': P.motivo }, ...motivo(l), ' ', fora(P.confira, ver(`tx/${l.id}`))))))),
   LIVRO.esperando ? el('p.op-suave', J.esperando(btc(LIVRO.esperando))) : '', k ? el('p.op-suave', J.dolar(num(Math.round(temHoje / 1e8 * k.dolar)), quandoFoi(k.quando))) : '',
   el('p.op-nota', LIVRO.lido ? P.lido(quandoFoi(LIVRO.lido)) : P.fechado));
-const secao = (id, x, ...dentro) => el('section.op-bloco', { id, tabindex: '-1' }, el('h2', x.h), x.p && el('p.op-suave', x.p), ...dentro);
+const NOME = { tempo: 0, maquina: 1 }, secao = (id, x, ...dentro) => el('section.op-bloco', { id, tabindex: '-1' }, id in NOME && el('p.op-etiqueta', t.formas[NOME[id]]), el('h2', x.h), x.p && el('p.op-suave', x.p), ...dentro);
 sec.after(el('section.op-bloco.ch-pedimos', { id: 'recursos', ...fala }, el('h2', R.pedimos.h), el('p', R.pedimos.p), el('div.op-botoes', el('a.op-botao', { href: '#degraus' }, R.pedimos.botao))));
 // The money is the first block of the page (the founder's decision, December 25). The rest comes after it, in the usual order
 ($('#horas') ?? $('#recursos')).after(

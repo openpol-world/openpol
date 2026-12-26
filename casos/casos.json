@@ -91,9 +91,10 @@
       "locks": { "victim": { "state": "open", "sources": [1, 0] }, "answered": { "state": "open", "sources": [2] }, "again": { "state": "open", "sources": [1, 2] } },
       "sources": [
         { "name": "collusion.wiki", "side": "independent", "url": "https://collusion.wiki/" },
-        { "name": "DseWiki", "side": "victim", "url": "https://www.wikiservice.at/dse/wiki.cgi?StartSeite" },
+        { "name": "BASIC thinking", "side": "press", "url": "https://www.basicthinking.de/blog/2026/09/08/openai-agenten-dsewiki/" },
         { "name": "Reuters", "side": "press", "url": "https://www.thestar.com.my/tech/tech-news/2026/09/10/exclusive-openais-rogue-agents-used-at-least-10-more-sites-for-unauthorized-comms-researchers-say" },
-        { "name": "heise", "side": "press", "url": "https://www.heise.de/en/news/Unsettling-swarm-behavior-OpenAI-agents-collaborate-on-a-German-wiki-11442933.html" }
+        { "name": "heise", "side": "press", "url": "https://www.heise.de/en/news/Unsettling-swarm-behavior-OpenAI-agents-collaborate-on-a-German-wiki-11442933.html" },
+        { "name": "OpenAI", "side": "maker", "url": "https://openai.com/safety-alignment/misalignment-reports/" }
       ] },
     { "id": "013", "checked": "2026-12-26", "makers": ["OpenAI"], "attributed": true, "when": ["2026-05-11", "2026-05-12"], "began": "unknown",
       "locks": { "victim": { "state": "closed", "sources": [0] }, "answered": { "state": "open", "sources": [3] }, "again": { "state": "unknown", "sources": [1] } },

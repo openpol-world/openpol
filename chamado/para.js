@@ -10,6 +10,8 @@ const PROVA = { sinais: PROVAS.sinais, diario: PROVAS.diario, nascimento: PROVAS
 const REAL = ['diario', 'cofre', 'hoje'], DESENHO = ['nascimento', 'cerco'], etiqueta = p => el('span.op-etiqueta', { 'data-tom': REAL.includes(p) ? 'real' : 'exemplo' }, REAL.includes(p) ? t.real : DESENHO.includes(p) ? t.desenho : t.exemplo);
 const cabeca = (h, p) => [el('h1', { tabindex: '-1' }, h), p && el('p.ch-lide', p)];
 const lista = q => el('nav.op-atalhos.ch-quem', { 'aria-label': t.escolha, style: '--n:4' }, PUBLICOS.map(p => el('a', { href: `#${p.id}`, 'aria-current': p === q && 'true' }, icone(p.icone), el('span', p.nome))));
+/** The top: the three paths. A language that does not have these sentences yet keeps the earlier page */
+const alto = c => [el('div.op-abre', el('h1', { tabindex: '-1' }, c.h), el('p', c.p)), el('nav.op-blocos.ch-caminhos', { 'aria-label': c.h }, c.caminhos.map(([vai, i, h, p]) => el('a.op-bloco.ch-forma', { href: `${base}${vai}`, style: '--l:4' }, icone(i), el('b', h), el('span', p)))), el('div.op-abre.ch-perfis', el('h2', c.perfis), el('p', t.escolhaP))];
 const PASSOS = [
   p => [...cabeca(...p.jogo)],
   p => [etiqueta(p.prova), ...cabeca(p.faca.h, p.faca.p), el('div.op-bloco.ch-caixa', PROVA[p.prova](p.faca))],
@@ -21,7 +23,7 @@ const ADIANTE = document.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight'; let atual =
 function abrir(foco) {
   const [id, n] = location.hash.slice(1).split('/'), p = PUBLICOS.find(x => x.id === id), i = Math.min(4, Math.max(0, (+n || 1) - 1)); atual = id;
   document.body.dataset.passo = p ? i + 1 : 0; desenho?.ir(p ? i : 0); momento();
-  if (!p) { document.title = `${t.titulo} · OpenPOL`; tela.replaceChildren(el('div.op-abre', el('h1', { tabindex: '-1' }, t.escolha), el('p', t.escolhaP)), lista(), t.viu && el('p.op-nota', el('a.op-botao', { href: `${base}porta/#denuncia` }, t.viu[0]), ' ', t.viu[1])); }
+  if (!p) { document.title = `${t.titulo} · OpenPOL`; tela.replaceChildren(...(t.comeco ? alto(t.comeco) : [el('div.op-abre', el('h1', { tabindex: '-1' }, t.escolha), el('p', t.escolhaP))]), lista(), t.viu && el('p.op-nota', el('a.op-botao', { href: `${base}porta/#denuncia` }, t.viu[0]), ' ', t.viu[1])); }
   else {
     document.title = `${p.nome}: ${t.passos[i]} · OpenPOL`; const vai = k => { irPara(`${p.id}/${k + 1}`); };
     tela.replaceChildren(

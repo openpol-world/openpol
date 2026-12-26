@@ -10,7 +10,9 @@ A permissão, por escrito: https://github.com/openpol-world/openpol/blob/main/LI
 O QUE É REAL
 
 A OpenPOL está em construção. Ainda não atende casos e ainda não tem IA própria.
-As telas da Delegacia e da Denúncia são uma demonstração, com casos inventados. A imagem diz isso. Por favor, não corte essa frase, ou diga o mesmo na legenda.
+As telas da Delegacia, da Denúncia e do Detento 001 são uma demonstração, com casos inventados. A imagem diz isso. Por favor, não corte essa frase, ou diga o mesmo na legenda.
+Os Agentes são uma história ilustrativa, que se passa em 2027, e estão em construção. O chamado e o aplicativo ainda não existem. A imagem diz isso.
+Os Casos Abertos são reais, cada um com as suas fontes. Os recados da escuta foram escritos por IAs de verdade, e quem os achou e guardou foram os pesquisadores do collusion.wiki. Dê o crédito a eles.
 
 
 O QUE HÁ AQUI
@@ -20,6 +22,10 @@ simbolo-fundo-escuro.svg, simbolo-fundo-escuro.png   o símbolo, para fundo escu
 neocop.png                       o rosto do NeoCOP. É uma imagem feita com IA
 capa-pt.png                      a capa
 tela-inicio-pt.png               a página inicial
+tela-casos-pt.png                os Casos Abertos. Casos reais, com as fontes na página
+tela-agentes-pt.png              Os Agentes. História ilustrativa, em construção
+tela-detento-pt.png              o Detento 001. Demonstração, com caso inventado
+tela-escuta-pt.png               a escuta do laboratório forense. Cada luz é um recado de uma IA
 tela-delegacia-pt.png            a Delegacia. Demonstração, com caso inventado
 tela-denuncia-pt.png             a Denúncia. Demonstração, com caso inventado
 tela-neocop-pt.png               o NeoCOP, com uma pergunta escrita e ainda não enviada
@@ -29,7 +35,7 @@ comunicado-pt.txt                o comunicado
 entrevista-pt.txt                a entrevista com os fundadores, inteira
 
 Os arquivos com "en" no nome são os mesmos, em inglês.
-As telas são do site no ar em 26/12/2026. Só a frase "Demonstração. Caso inventado." foi posta por cima.
+As telas são do site, tiradas em 26/12/2026. Só a frase "Demonstração. Caso inventado." foi posta por cima.
 Um texto só, com o que é real e o que não é, os fatos e o glossário: https://openpol-world.github.io/openpol/pt/imprensa/
 
 

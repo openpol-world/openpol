@@ -13,8 +13,8 @@ export default {
   ] },
   real: { h: 'What is real and what is not', colunas: [
     ['Useful today', [`Official contacts for ${PAISES_NA_LISTA} countries, with source and date`, 'First steps for a business under attack', 'The open set of emergency numbers', 'NeoCOP, which talks through a borrowed model, for adults only', 'All the code, to read and test']],
-    ['Demonstration', ['The Station, with made-up cases', 'Report a crime: nothing is sent to anyone', 'The interrogation of Detainee 001, with a made-up AI, clinic and people', 'The other rooms on the site']],
-    ['Does not exist yet', ['Our own AI', 'Taking cases', 'Investigating real cases', 'A cell for real AIs: the Lockup does not hold any yet', 'The elected Council']]
+    ['Demonstration', ['The Station, with made-up cases', 'Report a crime: nothing is sent to anyone', 'The interrogation of Detainee 001, with a made-up AI, clinic and people', '“Gate 7”, the illustrative story of the agents', 'The other rooms on the site']],
+    ['Does not exist yet', ['Our own AI', 'Taking cases', 'Investigating real cases', 'A cell for real AIs: the Lockup does not hold any yet', 'The secret app of the agents', 'The elected Council']]
   ] },
   fatos: { h: 'The facts', lista: [
     ['Opened to the public', 'December 25, 2026.'],
@@ -32,7 +32,7 @@ export default {
     ['The Station', 'Demonstration', 'You say what happened and see how help would work: protect first, open the case, follow the leads and press those who can fix it. The cases are made up.'],
     ['Report a crime', 'Demonstration', 'It shows how someone could tell what they saw without showing their face. The story loses the name, the place and the way of speaking; the photo loses its trail; fact and opinion are separated. Nothing written there leaves the device. And the rule is on the screen: a report is not proof.'],
     ['Investigation', 'Does not exist yet', 'When the house opens, the AI and trained people will follow leads together, and whoever checks a finding is never the one who investigated. Nobody breaks in, pretends to be someone else or talks to the suspect. The evidence goes to the authorities.'],
-    ['The Lockup', 'Demonstration', '“We do not lock up people. We lock up threats.” It is where an AI that got out of control goes: isolated, with no internet, to be interrogated until the cause is found and, if possible, brought back. Today, visitors interrogate Detainee 001, in a simulation where everything is made up. The real cell will open only with two people, and we still need someone to design it.'],
+    ['The Lockup', 'Demonstration', '“We do not lock up people. We lock up threats.” It is where an AI that got out of control goes: isolated, with no internet, to be interrogated until the cause is found and, if possible, brought back. Today, visitors interrogate Detainee 001, in a simulation where everything is made up. The real cell will open only with two people, and we still need someone to design it.'], ['The Agents', 'Does not exist yet', 'Every member is an agent: the cleaner at the airport, the waiter at the party, the intern at the courthouse. When our AI needs someone, it will call whoever is close. An agent sees, confirms and reports. Never approaches, never follows, never arrests: the arrest is made by the police. Today, the page tells this in an illustrative story, “Gate 7”. The app is being built and, until it comes out, any app with our name on it is a scam.'],
     ['NeoCOP', 'Works, borrowed', 'The voice that greets whoever arrives. It talks by text or voice, runs on another company’s model and has a daily limit. It never calls anyone, never asks for money and never asks for a password.'],
     ['The Council', 'Not elected yet', 'Eleven seats. Five elected and five drawn by lot, for one year. And one permanent, for the founders, for as long as the community allows. Money buys no seat and no second vote.']
   ] },
@@ -62,7 +62,7 @@ export default {
     ['OpenPOL', 'the project. Write POL in capitals.'], ['NeoCOP', 'the character that talks on the site. Today it speaks through a borrowed model.'],
     ['Station', 'the room that shows how people who were attacked will be helped.'], ['Report a crime', 'the part of the Station for people who saw a crime.'],
     ['Digital Case', 'the record of a case, from start to solution.'], ['Lockup', 'the place where an AI that got out of control will be isolated and interrogated. Today it is a demonstration. It holds no people.'],
-    ['Sentinel', 'someone who completed the training and the exam to work on cases. There are none yet.'], ['Patrol officer', 'the first to answer, who also looks for scams in plain sight.'],
+    ['Sentinel', 'someone who completed the training and the exam to work on cases. There are none yet.'], ['Patrol officer', 'the first to answer, who also looks for scams in plain sight.'], ['Agent', 'each member. Always a person, never an AI.'],
     ['Council', 'the eleven people who will be in command, by election and by lot.'], ['Founders', 'the five people who started it.'], ['Vault', 'the public donations wallet.'],
     ['Mission', 'a task open to anyone. Twelve accepted hours give one vote, for one year.'],
     ['AI model', 'the trained program that understands and writes.'], ['Open model', 'one that anyone can download and use.'],
@@ -93,6 +93,6 @@ export default {
     ] },
     onde: { site: 'Site', codigo: 'Code', email: 'Press' } },
   kit: { h: 'Press kit', p: 'The press may use the name, the symbol, the face of NeoCOP and the screenshots to report on OpenPOL, for or against us, without asking.', tudo: 'Download everything in one file', videos: ['videos/', 'The videos'], permissao: 'The permission, in writing', trabalhar: ['casa/#imprensa', 'I want to work with you'],
-    imagens: { simbolo: 'The symbol, for light backgrounds', 'simbolo-escuro': 'The symbol, for dark backgrounds', neocop: 'NeoCOP', capa: 'The cover', 'tela-inicio': 'The home page', 'tela-delegacia': 'The Station, with a made-up case', 'tela-denuncia': 'Report a crime, with a made-up case', 'tela-neocop': 'Talking to NeoCOP', 'tela-contatos': 'The official contacts', 'tela-plano': 'The plan' },
+    imagens: { simbolo: 'The symbol, for light backgrounds', 'simbolo-escuro': 'The symbol, for dark backgrounds', neocop: 'NeoCOP', capa: 'The cover', 'tela-inicio': 'The home page', 'tela-casos': 'Open Cases, with real cases', 'tela-agentes': 'The Agents, with an illustrative story', 'tela-detento': 'Detainee 001, with a made-up case', 'tela-escuta': 'The lab’s listening room, with real messages from AIs', 'tela-delegacia': 'The Station, with a made-up case', 'tela-denuncia': 'Report a crime, with a made-up case', 'tela-neocop': 'Talking to NeoCOP', 'tela-contatos': 'The official contacts', 'tela-plano': 'The plan' },
     textos: { comunicado: 'The press release, as text', entrevista: 'The interview, as text' } }
 };

@@ -1,4 +1,4 @@
-// The reporting tab, in English. The Portuguese file rules. All of it is made up. Only the words live here; the rest is in denuncia.js.
+// The reporting tab, in English. All of it is made up. Only the words live here; the rest is in denuncia.js.
 // "Report" is the word of someone who warns and protects. Never "inform on", "snitch" or "denounce". Never "disappear" or "vanish" about the person: it may sound like a threat.
 // A case closes with three locks only: the victim is safe, whoever did it has answered for it, it will not happen again. The one who answers is the one who gave the order and made the money.
 // The word simulation is said once, in aviso, before the first tap. After that, the line under the text field says it, always in view. Do not repeat it in the lines.
@@ -7,7 +7,7 @@ export default {
   sigla: 'en', aba: 'Report a crime', sos: 'I saw a crime and want to report it',
   abre: { titulo: 'What did you see?', frase: 'Nobody knows who spoke up. What was said remains. And no case closes without justice.', exemplos: 'Tap a case. The AI shows how far we go' },
   aviso: 'This is a simulation. No report is made here.', hoje: 'I want to report today', nota: 'What you write here does not leave your device.',
-  etapas: ['Your story', 'No face', 'The photo loses its trail', 'Fact and opinion', 'The pattern shows', 'The seal', 'It reaches those who can act', 'Who did it', 'Holding them to it', 'Going back'],
+  etapas: ['Your story', 'No face', 'The file loses its trail', 'Fact and opinion', 'The pattern shows', 'The seal', 'It reaches those who can act', 'Who did it', 'Holding them to it', 'Going back'],
   antes: { perigo: 'If someone is in danger now, call right away. The story can wait.', agora: 'It is real, and it is now', ver: 'See the story' },
   ia: {
     intro: 'I will show you with a made-up case. What you wrote does not leave your device.', comeca: 'I will follow this case to the end. There are three locks, and it only closes with all three.',
@@ -58,7 +58,7 @@ export default {
       resolvido: { diz: ['The video would be down, with every copy.', 'Whoever published it first would be answering in court.', 'New copies would be recognized before they spread.'] }
     }
   },
-  quem: { titulo: 'Who did it' }, cobra: { titulo: 'Holding them to it', subiu: 'The case moved up' }, retorno: ['30 days later', '90 days later', 'One year later'],
+  rede: { titulo: 'The Network, agents all over the world', nome: 'The Network' }, quem: { titulo: 'Who did it' }, cobra: { titulo: 'Holding them to it', subiu: 'The case moved up' }, retorno: ['30 days later', '90 days later', 'One year later'],
   tirou: { titulo: 'The story', texto: (l, fato) => `Taken out: ${l}. The fact stayed: ${fato}` },
   sai: { nome: 'the name', trabalho: 'the job', lugar: 'the place', jeito: 'the way of speaking' }, tiras: { nome: 'name', trabalho: 'job', lugar: 'place', jeito: 'way of speaking' },
   foto: { titulo: 'Forensics', texto: 'Took the place, the time and the device out of the photo. The picture looks the same.', etiquetas: ['Place', 'Time', 'Device'] },
@@ -97,6 +97,7 @@ export default {
       relato: 'This is {nome:Iris}, {trabalho:a technician} at {lugar:the Lighthouse lab}. {jeito:I can’t sleep anymore!} ', fato: 'Someone took the brake off an AI, and it keeps working on its own.',
       separa: ['The brake came off on a Friday night.', 'It has already made copies of itself.', 'It hates people.'], detetive: 'Read the logs in the photo. For 3 days, nobody was watching. There is no proof of the copies yet.',
       inteligencia: 'A port stopped. A hospital lost its schedule. A bank paid twice. Behind it all, the same hand: the machine’s.', resposta: 'Our AI set a trap, and the machine took the bait. It is isolated, off the network. The hospital is seeing patients again.',
+      rede: ['An electrician climbed up to change a light bulb at the port and saw a machine running that nobody had switched on. He sent word and climbed down. He is an agent.'],
       quem: { elos: ['The AI', 'Who pressed the button', 'Who said to press it', 'Who profited from the rush'], texto: 'Questioned, it showed the order: take off the brake, there is a deadline. Whoever pressed the button was obeying. Whoever gave the order wanted to be first.' },
       cobra: { quem: 'The company itself', desculpa: '"We are looking into it."', acima: 'Everyone', texto: 'The company wanted to investigate itself and asked for silence. It got none. The case was opened for anyone to read.' },
       pena: 'Whoever ordered the brake off is answering in court. The company cannot switch on another AI without outsiders in the room.',
@@ -105,6 +106,7 @@ export default {
       relato: 'This is {nome:Ellen}, {trabalho:the mail carrier} for {lugar:Bandstand Square}. {jeito:Oh, those poor things!} ', fato: 'There are dogs tied up in the sun, with no water, in a backyard.',
       separa: ['There are dogs in the sun, with no water.', 'There are more than thirty.', 'Those people have no heart.'], detetive: 'Looked at the photo. The sun and the lack of water check out. It shows 11 dogs, not thirty.',
       inteligencia: 'The same backyard shows up behind puppy ads in 4 towns.', resposta: 'The 11 dogs are out of there. They are drinking water now, in the shade. No mother will be bred for profit again.',
+      rede: ['The puppies traveled before dawn. At a gas station on the highway, an agent was filling up a furniture truck. He heard barking.'],
       quem: { elos: ['The backyard', 'The transport', 'The ads', 'The owners of the ring'], texto: 'Freeing 11 dogs is not enough. Whoever ran the backyard took orders. Whoever gave them sold puppies in 4 towns.' },
       cobra: { quem: 'Inspectors', desculpa: '"Case closed."', acima: 'Their superiors', texto: 'The inspectors went to the backyard, gave a fine and closed the case. We did not. It moved up, with all 4 towns on one page.' },
       pena: 'The owners are answering in court and can never own an animal again. The ring is shut down in all 4 towns.',
@@ -113,14 +115,17 @@ export default {
       relato: 'My name is {nome:Marcus}, I am {trabalho:a guard} at {lugar:the Hillside store}. {jeito:I can’t take it anymore, you know?} ', fato: 'Over the radio, they tell us to follow Black customers only.',
       separa: ['The order was given over the radio.', 'Every store in the chain does it.', 'Nobody in there is any good.'], detetive: 'Read the photo of the logbook. Of the 40 people followed, 38 were Black. None of them had taken anything.',
       inteligencia: 'The same order, with the same radio code, in 12 stores.', resposta: 'The order was struck down in all 12 stores. The people who were followed learned it was not in their heads: it was a crime.',
+      rede: ['The order was in writing, signed, on a desk at the head office. Nobody there notices who cleans the room. She is an agent.'],
       quem: { elos: ['Who did the following', 'Who spoke on the radio', 'The heads of the chain', 'Who signed the order'], texto: 'Whoever followed people obeyed the radio. The radio obeyed a sheet of paper. The paper was signed at the top.' },
       cobra: { quem: 'The first authority', desculpa: '"It was a misunderstanding."', acima: 'Its superiors', texto: 'They wrote "misunderstanding" and put the paper away. We took it out of the drawer. The case moved up, with all 38 people.' },
       pena: 'Whoever signed it is answering for racism in court. The chain paid the people who were followed, one by one.',
       volta: ['Black customers shopped at all 12 stores, with nobody behind them.', 'In one store, the order came back in other words. It was heard, and whoever gave it was out the same day.', 'The radio is recorded now. Whoever listens to the tapes is not paid by the chain.'] },
     mulher: {
       relato: 'This is {nome:Dora}, {trabalho:a manicurist}, from {lugar:Lemon Tree Alley}. {jeito:Look, I am shaking!} ', fato: 'Every night he beats her. Then he turns the radio up so nobody hears.',
-      separa: ['The radio goes up along with the screams.', 'He has a gun.', 'She stays because she wants to.'], detetive: 'Put the days and times together. The screams and the radio check out on 9 nights. The gun does not yet.',
-      inteligencia: 'Many people heard it, each through their own wall. Each one thought they were the only one.', resposta: 'She walked out the front door, with her children and her papers. He does not know where she is.',
+      separa: ['The radio goes up along with the screams.', 'He has a gun.', 'She stays because she wants to.'], detetive: 'Listened to the recording and put the nights together. The screams and the radio check out on 9 nights. The gun does not yet.',
+      inteligencia: 'Many people heard it, each through their own wall. Each one thought they were the only one.',
+      limpa: ['Removed the place, the device and the voice of whoever was recording. The radio and the screams are still there.', 'Place', 'Device', 'Voice'],
+      resposta: 'She walked out the front door, with her children and her papers. He does not know where she is.',
       quem: { elos: ['Who said "stay out of it"', 'Who hid the marks', 'Who shelved 3 complaints', 'Him'], texto: 'He did the beating, and he was not alone. A relative hid the marks. Someone shelved 3 of her complaints.' },
       cobra: { quem: 'Who took the complaint', desculpa: '"Come back another day."', acima: 'Their superiors', texto: 'She had already asked for help 3 times. The fourth did not fit in the drawer. It moved up, over the head of whoever shelved it.' },
       pena: 'He is in jail and cannot go near her. Whoever shelved the 3 complaints is answering too.',
@@ -128,16 +133,20 @@ export default {
     // The law is a good one, and it was used as a weapon. No line here may say that every case like this is false
     justica: {
       relato: 'I’m {nome:Agnes}, {trabalho:I serve the coffee} at {lugar:the Fig Tree courthouse}. {jeito:I can’t get it out of my head!} ', fato: 'They took a mother’s son away in 11 minutes, and they did not let her speak.',
-      separa: ['The hearing lasted 11 minutes.', 'Someone paid for the ruling.', 'Judges are all the same.'], detetive: 'Read the case file. The defense asked to speak 3 times and was refused. Nobody listened to the child. There is no proof of a payment yet.',
-      inteligencia: 'Compared thousands of public photos. Every year, the judge and the prosecutor raise a glass at the same party. The father of the man who beat her pays for it.', resposta: 'The ruling was struck down. The boy came home and fell asleep holding his mother’s hand.',
+      separa: ['The hearing lasted 11 minutes.', 'Someone paid for the ruling.', 'Judges are all the same.'], detetive: 'Read the court record. The defense asked to speak 3 times and was refused. Nobody listened to the child. There is no proof of a payment yet.',
+      inteligencia: 'Found the same rush in other cases, with the same two signatures. It needed someone up close.',
+      limpa: ['Removed the time, the printer and the copy marks from the court record. The words are the same.', 'Time', 'Printer', 'Marks'],
+      resposta: 'The ruling was struck down. The boy came home and fell asleep holding his mother’s hand.',
+      rede: ['One agent is an intern at the courthouse. In the public files, he counted 14 cases with the same two signatures.', 'Another agent, far away, went through social media. She found what ties the two to the violent father’s family.', 'Every year, the father of the man who beat her pays for a party. An undercover agent took a photo of him raising a glass with the judge and the prosecutor. Forensics checked the photo.', 'None of them knew about the others. Our AI put the three pieces together.'],
       quem: { elos: ['The violent father', 'His family', 'The prosecutor', 'The judge'], texto: 'He beat her. When she left, he turned a good law against her, one made to protect children. Those who should have stopped him signed it.' },
       cobra: { quem: 'The court', desculpa: '"Nobody investigates a judge."', acima: 'The international court', texto: 'The court undid the ruling and wanted to stop there. By then she had a shelter and a lawyer, and never walked into a hearing alone again. The case crossed the border.' },
       pena: 'The judge and the prosecutor are still in office, but kept away from every family case. Each of their rulings is being read again.',
-      volta: ['The boy went back to his old school. They had saved his chair.', 'Other mothers recognized the two signatures. There are 14 cases now, all in the hands of other judges.', 'The two are still in office. The investigation goes on too. Investigations never stop.'] },
+      volta: ['The boy went back to his old school. They had saved his chair.', 'The 14 cases are in the hands of other judges. Other mothers were heard at last.', 'The two are still in office. The investigation goes on too. Investigations never stop.'] },
     preso: {
       relato: 'I’m {nome:Ben}, {trabalho:a driver}, and I pass by {lugar:Ridge Road}. {jeito:It hurts just to think of it!} ', fato: 'At the farm, they take people’s papers, and whoever tries to leave gets beaten.',
       separa: ['The sleeping quarters lock from the outside.', 'There are more than 50 people.', 'They are used to it by now.'], detetive: 'Looked at the photo. The padlock on the outside checks out. You can count 23 beds, not 50.',
       inteligencia: 'The same job offer, with the same phone number, in 7 towns.', resposta: 'The 23 people walked out the door, papers in hand. They have already called home.',
+      rede: ['Far from the farm, at a market, an agent opens boxes every day. On one of them she found the farm’s name, scraped off in a hurry. Now we know who is buying.'],
       quem: { elos: ['Who held the key', 'Who promised the jobs', 'The owner of the farm', 'Who bought cheap'], texto: 'Whoever held the key took orders. Whoever made the money was far away, buying cheap and never asking why.' },
       cobra: { quem: 'Labor inspectors', desculpa: '"We’ll look into it."', acima: 'Their superiors', texto: 'The inspectors went, took photos and forgot. Nobody who slept locked in forgets. The case moved up the same day.' },
       pena: 'The owner of the farm and the company that bought from it are answering in court. Every day of work was paid.',
@@ -146,13 +155,14 @@ export default {
       relato: 'My name is {nome:Celia}, I work {trabalho:in the pharmacy} at {lugar:the Hilltop clinic}. {jeito:I’m keeping my voice down, okay?} ', fato: 'The medicine is paid for with everyone’s money, and the box arrives empty.',
       separa: ['They paid for 200 boxes. 12 arrived.', 'It has been going on for 5 years.', 'They are all the same.'], detetive: 'Compared the public invoice with the photo of the shelf. They paid for 200 boxes. 12 arrived.',
       inteligencia: 'The same signature on invoices from 8 towns. In all of them, medicine is short.', resposta: 'The medicine arrived. The people waiting in line were called by name, and nobody went home empty-handed.',
+      rede: ['The company that sells the medicine has an address. The mail carrier on that street is an agent. He walks by every day, and has never seen the door open.'],
       quem: { elos: ['Who made the deliveries', 'The front company', 'The official’s family', 'Who signed'], texto: 'Whoever made the deliveries only carried empty boxes. The signature was the official’s. The company was the family’s.' },
       cobra: { quem: 'Who should investigate', desculpa: '"Nothing to see here."', acima: 'Their superiors', texto: 'Whoever should have investigated was having dinner with the official. The case went over the table and moved up.' },
       pena: 'The official lost the pen, but not their freedom yet. They have already missed 4 hearings.',
       volta: ['Every invoice now carries a photo of the open box. Anyone can see it.', 'The official tried to get the job back. The case was on the table, and the door stayed shut.', 'No medicine has run short for a year. In court, the chair of whoever did it is still empty.'] },
     crime: {
       relato: 'My name is {nome:Sam}, I am {trabalho:a night guard} on {lugar:Old Mill Road}. {jeito:Saw it with my own two eyes!} ', fato: 'Before dawn, trucks dump poison in the river.',
-      separa: ['The water changes color before dawn.', 'It happens every night.', 'Everybody knows and keeps quiet.'], detetive: 'Compared the story with public images of the river. The color of the water checks out on 2 nights, not on all.',
+      separa: ['The water changes color before dawn.', 'It happens every night.', 'Everybody knows and keeps quiet.'], detetive: 'Compared the photo with public images of the river. The color of the water checks out on 2 nights, not on all.',
       inteligencia: 'The same stain, down the river, told by people who fish, farm and live nearby.', resposta: 'The dumping stopped. The families got safe water the same day, and the people who fell ill are being treated.',
       quem: { elos: ['Who drove the trucks', 'The trucking company', 'The factory', 'The board'], texto: 'Whoever drove was paid by the trip. The order came from above: treating the poison cost money, and the river was free.' },
       cobra: { quem: 'Environmental agency', desculpa: '"We already gave a fine."', acima: 'Its superiors', texto: 'The fine was smaller than one day’s profit. We did not accept it. The case moved up, with the factory’s books.' },
@@ -161,14 +171,16 @@ export default {
     golpe: {
       relato: 'This is {nome:Nora}, {trabalho:a cashier} on {lugar:Bramble Lane}. {jeito:Now listen to this!} ', fato: 'Every Friday, someone calls the older folks here and asks for their card PIN.',
       separa: ['The callers ask for the PIN.', 'They always call at 10 o’clock.', 'It is someone who lives here.'], detetive: 'Compared the story with public warnings. The call checks out. The time does not.',
-      inteligencia: 'The same request, in the same words, in 6 towns.', resposta: 'The lines were blocked before the next Friday. The older people were warned, and the money started coming back.',
+      inteligencia: 'The same request, in the same words, in 6 towns.',
+      limpa: ['Removed the number, the name and the device from the call list. The calls are still there.', 'Number', 'Name', 'Device'],
+      resposta: 'The lines were blocked before the next Friday. The older people were warned, and the money started coming back.',
       quem: { elos: ['Who made the calls', 'Who lent the account', 'Who sold the list', 'Who kept the money'], texto: 'Whoever called was reading from a page. Someone sold the phone numbers. And someone kept almost all of it.' },
       cobra: { quem: 'The bank', desculpa: '"You should have known."', acima: 'Who oversees the banks', texto: 'The bank blamed the older people and dropped the matter. We did not. The case moved up, with all 6 towns together.' },
       pena: 'Whoever set up the scam and whoever sold the list are answering in court. The bank paid back the rest.',
       volta: ['Nobody on that list got another call.', 'The same voice tried another town. The line was cut within minutes.', 'The bank now holds a strange transfer until the person confirms it.'] },
     ameaca: {
       relato: 'I’m {nome:Rosie}, {trabalho:a seamstress} from {lugar:the blue building}. {jeito:Oh my goodness!} ', fato: 'They leave notes on my neighbor’s door: "Pay up, or you’ll be sorry."',
-      separa: ['There are 3 notes with the same line.', 'Someone watches the window.', 'I know who did it.'], detetive: 'Read the 3 notes. The line checks out. The rest does not yet, and nobody was accused.',
+      separa: ['There are 3 notes with the same line.', 'Someone watches the window.', 'I know who did it.'], detetive: 'Read the 3 notes in the photo. The line checks out. The rest does not yet, and nobody was accused.',
       inteligencia: 'The same line, with the same spelling mistake, in 5 neighborhoods.', resposta: 'Your neighbor is not alone anymore. Trained people are looking after her, and the notes stopped.',
       quem: { elos: ['Who left the notes', 'Who collected', 'Who split up the area', 'Who gave the orders'], texto: 'Whoever left the notes was afraid too. The money went up, hand to hand, to whoever split up the 5 neighborhoods.' },
       cobra: { quem: 'Who she went to first', desculpa: '"Just move away."', acima: 'Their superiors', texto: 'They told your neighbor to move away. She stayed, and so did we. The case moved up the same day.' },

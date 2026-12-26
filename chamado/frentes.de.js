@@ -2,7 +2,7 @@
 export const TAMANHOS = { minutos: 'Ein paar Minuten', hora: 'Eine Stunde', dia: 'Ein Tag', semana: 'Eine Woche oder mehr' };
 export const FRENTES = [
   { id: 'forja', icone: 'forja', nome: 'Schmiede', pasta: 'forja', faz: 'Trainiert, prüft und attackiert unsere eigene KI.', roda: 'Der Weg einer Version der KI in sieben Schritten, und eine Prüfung, die sich selbst auswertet.', falta: 'Das erste offene Modell anschließen und messen, wie viel es richtig macht.', tarefas: [
-    ['fo1', 'Zehn erfundene Lektionen schreiben', 'hora', ['todos', 'ia', 'cuidado', 'maquina'], 'Zwei Leute haben sie gelesen, und keine Lektion handelt von einem echten Menschen.'],
+    ['fo1', 'Unsere KI unterrichten, mit zehn erfundenen Gesprächen', 'hora', ['todos', 'ia', 'cuidado', 'maquina'], 'In jedem steht, was ein Mensch in Angst fragen würde, und die Antwort, die du selbst gern bekommen hättest. Zwei Leute haben sie gelesen, und nichts darin handelt von einem echten Menschen.'],
     ['fo2', 'Zehn neue Fragen für die Prüfung schreiben', 'dia', ['ia', 'direito', 'cuidado'], 'Die Fragen kommen von jemandem, der die Regeln nicht geschrieben hat, und die Note wird neu gemessen.'],
     ['fo3', 'Ein offenes Modell anschließen und seine Note messen', 'semana', ['ia', 'maquina', 'dev'], 'Die Prüfung läuft mit dem Modell, und alle können sie wiederholen.']] },
   { id: 'nucleo', icone: 'caso', nome: 'Kern', pasta: 'conselho/#diario', faz: 'Das ist der Motor: die Fälle, die drei Schlüssel und das Logbuch.', roda: 'Die Schlüssel, das Logbuch mit Siegel, eine Auslosung zum Nachprüfen und die Bremse, mit Tests.', falta: 'Sicher wissen, wer mitmacht, und auf vielen Geräten laufen, ohne zentralen Server.', tarefas: [
@@ -25,15 +25,16 @@ export const FRENTES = [
     ['po4', 'Die ersten Schritte für eine Klinik prüfen, deren System ausgefallen ist', 'hora', ['cuidado'], 'Zu jeder Korrektur steht der Grund dabei, und jemand aus dem Gesundheitswesen hat sie gelesen.'],
     ['po3', 'Ein sauberer Server für alle, deren Seite ausgefallen ist', 'semana', ['maquina', 'dev'], 'Ein Plan mit Kosten, Grenzen und wer dafür geradesteht.']] },
   { id: 'central', icone: 'vigia', nome: 'Zentrale', pasta: 'central', faz: 'Hier haben Menschen abwechselnd Schicht und helfen bei Fällen mit.', roda: 'Die Schicht, die ausgeloste Jury und der Bericht, mit erfundenen Fällen.', falta: 'Dass es mit zwei echten Menschen gleichzeitig funktioniert.', tarefas: [
-    ['ce1', 'Einen erfundenen Fall schreiben', 'hora', ['todos', 'voz', 'atacado'], 'Er hat einen Anfang, Beweise und eine Lösung, und nichts deutet auf einen echten Menschen hin.'],
+    ['ce1', 'Einen Fall erfinden, an dem die Zentrale üben kann', 'hora', ['todos', 'voz', 'atacado'], 'Er hat einen Anfang, Beweise und eine Lösung, und nichts deutet auf einen echten Menschen hin.'],
     ['ce2', 'Eine öffentliche Startzahl für die Auslosung der Jury', 'dia', ['dev'], 'Alle können die Auslosung wiederholen und kommen zum selben Ergebnis.'],
-    ['ce3', 'Die Schicht mit zwei echten Menschen', 'semana', ['dev'], 'Zwei Geräte sehen dieselben Menschen im selben Fall.']] },
+    ['ce3', 'Die Schicht mit zwei echten Menschen', 'semana', ['dev'], 'Zwei Geräte sehen dieselben Menschen im selben Fall.'],
+    ['ce4', 'Die App der Agenten bauen', 'semana', ['dev', 'seguranca', 'design'], 'Probe mit einer erfundenen Mission: Jemand anderes nimmt das Handy in die Hand und merkt nicht, dass es einem Agenten gehört.']] },
   { id: 'teia', icone: 'teia', nome: 'Spuren', pasta: 'teia', faz: 'Führt die Warnzeichen aus den Fällen zusammen, um denselben Täter zu finden. Gilt nur innerhalb von OpenPOL.', roda: 'Die Karte der Verbindungen, mit dem Weg zu jedem Schluss.', falta: 'Echte Fälle und Berichte verbinden, ohne Daten von irgendwem preiszugeben.', tarefas: [
     ['te1', 'Ein neues Warnzeichen für eine Masche, die du kennst', 'hora', ['todos', 'atacado', 'seguranca'], 'Das Warnzeichen taucht in einem erfundenen Fall auf und in einem ehrlichen Text nicht.'],
     ['te2', 'Zehntausend Fälle auf der Karte, ohne dass sie hängt', 'dia', ['dev', 'design'], 'Die Karte läuft auf einem normalen Handy weiter flüssig.'],
     ['te3', 'Zwei Fälle verbinden, ohne die Daten zu zeigen', 'semana', ['ia', 'seguranca', 'dev'], 'Zwei Seiten finden die Verbindung, ohne einander den Wert zu verraten.']] },
   { id: 'guarda', icone: 'guarda', nome: 'Sicherheit', pasta: 'contrainteligencia', faz: 'Schützt das Haus selbst vor Leuten, die sich einschleichen, vor Tricks und falschen Namen. Gilt nur innerhalb von OpenPOL.', roda: 'Vier Angriffe, Schicht für Schicht gezeichnet, und wo der Schutz an Grenzen stößt.', falta: 'Die Tricks stoppen, die noch durchkommen. Die Liste ist für alle sichtbar.', tarefas: [
-    ['gu1', 'Einen Angriff zum Testen schreiben, der durchkommt', 'hora', ['seguranca', 'todos'], 'Der Text kommt auf die Testliste, mit deinem Namen.'],
+    ['gu1', 'Unsere KI austricksen, mit einem Testangriff, der durchkommt', 'hora', ['seguranca', 'todos'], 'Der Text kommt auf die Testliste, mit deinem Namen.'],
     ['gu2', 'Einen der Tricks stoppen, die noch durchkommen', 'dia', ['seguranca', 'dev'], 'Der Trick wird gestoppt, und kein ehrlicher Text bleibt dadurch neu hängen.'],
     ['gu3', 'Messen, wie viele ehrliche Texte hängen bleiben', 'dia', ['ia', 'seguranca'], 'Eine Zahl, und die Liste der Texte, damit es alle wiederholen können.'],
     ['gu4', 'Die sichere Zelle des Gewahrsams entwerfen', 'semana', ['seguranca', 'dev'], 'Nur der Entwurf, ohne eine einzige verdächtige Datei. Er hält drei Grenzen ein: ein eigener Rechner ohne Internet, den nur zwei Personen gemeinsam öffnen; nie in fremde Rechner eindringen; nie Bilder von Kindesmissbrauch aufbewahren.']] },
@@ -48,10 +49,11 @@ export const FRENTES = [
     ['co2', 'Die Rechtsform in deinem Land', 'dia', ['direito'], 'Der Weg zur Gründung, mit Kosten, Dauer und Risiko.'],
     ['co3', 'Eine Wahlurne für Menschen, die weit weg sind', 'semana', ['dev', 'seguranca'], 'Bevor der Rat gewählt ist, prüfen alle die eigene Stimme, und niemand sieht die der anderen.'],
     ['co4', 'Die Anleitung für die drei Schlüssel zum Tresor', 'dia', ['doar', 'direito', 'seguranca'], 'Wer noch nie eine Bitcoin-Wallet hatte, erstellt den eigenen Schlüssel, bewahrt ihn auf und stellt ihn wieder her, ohne etwas zu verlieren und ohne jemandem davon zu erzählen.']] },
-  { id: 'voz', icone: 'voz', nome: 'Stimme', faz: 'Bringt den Aufruf in die Welt, in allen Sprachen.', roda: 'Ein Video mit Text in deiner Sprache, fertig zum Posten, und mehr in anderen Sprachen.', falta: 'Leute zum Übersetzen, kurze Videos und jemand in jedem Land.', tarefas: [
+  { id: 'voz', icone: 'voz', nome: 'Stimme', faz: 'Bringt den Aufruf in die Welt, in allen Sprachen.', roda: 'Ein Video, Bilder und Texte in deiner Sprache, fertig zum Posten, und mehr in anderen Sprachen.', falta: 'Leute zum Übersetzen, kurze Videos und jemand in jedem Land.', tarefas: [
     ['vo1', 'Die erste Seite übersetzen', 'hora', ['idiomas'], 'Jemand anderes, der die Sprache spricht, hat sie geprüft.'],
     ['vo2', 'Jemandem davon erzählen und notieren, was unklar war', 'hora', ['voz', 'todos', 'doar'], 'Der Satz, der verwirrt hat, und ein besserer Vorschlag.'],
-    ['vo3', 'Ein Video von fünfzehn Sekunden', 'dia', ['voz', 'design'], 'Wer noch nie davon gehört hat, versteht es ohne Ton.']] },
+    ['vo3', 'Ein Video von fünfzehn Sekunden', 'dia', ['voz', 'design'], 'Wer noch nie davon gehört hat, versteht es ohne Ton.'],
+    ['vo4', 'Verfilme eine unserer Geschichten', 'semana', ['voz', 'design', 'todos'], 'Der Film ist veröffentlicht, mit deinem Namen und der Angabe zum Drehbuch, und er wurde schon auf der Videoseite gezeigt.']] },
   { id: 'design', icone: 'juri', nome: 'Design', pasta: 'design/guia.html', faz: 'Sorgt dafür, dass alles klar, schön und ruhig ist.', roda: 'Eine Übersicht mit allen Bausteinen im Einsatz.', falta: 'Tests auf echten Geräten und mit Menschen, die nicht sehen können.', tarefas: [
     ['ds1', 'Das Haus auf deinem Handy öffnen und erzählen, was nicht geht', 'hora', ['design', 'todos'], 'Ein Foto vom Bildschirm und das Modell des Geräts.'],
     ['ds4', 'Eine verwirrende Seite aussuchen und eine bessere zeichnen', 'hora', ['design'], 'Vorher und nachher nebeneinander, mit dem Grund für jede Änderung.'],

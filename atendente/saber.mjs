@@ -9,7 +9,7 @@ const traz = async f => { const m = await import(pathToFileURL(path.join(casa, f
 /** The reading pages, in the order NeoCOP studies them, and the place each one opens. Videos is left out: it is only a list of files to download. So is the interview: it is long, every answer would pay for it, and he opens the page. */
 const PAGINAS = [['', 'inicio'], ['manifesto/', 'manifesto'], ['anonimos/', 'anonimos'], ['ia/', 'ia'], ['plano/', 'plano'], ['cargos/', 'cargos'], ['casa/', 'casa'], ['para/', 'para'], ['doar/', 'doar'], ['perguntas/', 'perguntas'], ['imprensa/', 'imprensa'], ['oficial/', 'oficial'], ['privacidade/', 'privacidade'], ['contatos/', 'contatos'], ['voz/abertura/', null],
   // The cases: the list, one file per case, and what may still come. Only the opening of the Lockup goes in: the solution is for whoever does the questioning
-  ['casos/', 'casos'], ...Array.from({ length: CASOS }, (_, i) => [`casos/${String(i + 1).padStart(3, '0')}/`, 'casos']), ['amanha/', 'amanha'], ['entregue/', 'entregue'], ['carceragem/', 'carceragem'], ['carceragem/laboratorio/', 'carceragem'], ['carceragem/cela-01/', 'carceragem']];
+  ['casos/', 'casos'], ...Array.from({ length: CASOS }, (_, i) => [`casos/${String(i + 1).padStart(3, '0')}/`, 'casos']), ['amanha/', 'amanha'], ['agentes/', 'agentes'], ['entregue/', 'entregue'], ['carceragem/', 'carceragem'], ['carceragem/laboratorio/', 'carceragem'], ['carceragem/cela-01/', 'carceragem']];
 /** What the pages write on the spot, with their own program: [file, place, keys that go in (all of them, if it does not say)] */
 const ESCRITO_NA_HORA = [
   ['chamado/textos.pt.js', { inicio: 'inicio', plano: 'plano', doar: 'doar', casa: 'casa' }], ['chamado/publicos.pt.js', 'para'], ['chamado/frentes.pt.js', 'casa'], ['chamado/recursos.pt.js', 'doar'],
@@ -45,8 +45,10 @@ export function lerPagina(html, lugar) {
 const FORA = { 'porta/textos.pt.js': ['T.inicio.verTitulo', 'T.inicio.verFrase', 'T.inicio.verFraseIA', 'T.inicio.exemplo', 'T.inicio.resolvido', 'T.inicio.sos', 'T.demo.relogio'],
   // Parts that no longer appear, and two sentences that are true in that box ("it stays only on this device") but would be false if it said them about the conversation
   'porta/sos.pt.js': ['faremos', 'andaria', 'aviso', 'real', 'dica', 'vozFora', 'registro.frase'],
-  // The name of the SOS button for screen readers says "Demonstration". Said by it, that would teach that the SOS is a demonstration, and there the phones are real
-  'ponte/textos.pt.js': ['T.sos'] };
+  // The name of the SOS button for screen readers says "Demonstration". Said by it, that would teach that the SOS is a demonstration, and the phone numbers there are real
+  'ponte/textos.pt.js': ['T.sos'],
+  // What is inside the exercises: the script of the made-up cases and the answers of the Trial. It says what each one is, and does not give the answer away
+  'central/textos.pt.js': ['ROTEIROS', 'MUNDO', 'TAREFA', 'T.noticia'], 'academia/textos.pt.js': ['A.casos', 'A.oficio.situacoes', 'A.prova.docs', 'A.prova.olhares', 'A.prova.porqueNaoSei', 'A.prova.epilogoTxt', 'A.prova.epilogoPorque'] };
 /**
  * Sentences the page only shows while something is missing: the address of the code, the one of the site, the open vault. When the page stops showing them, it must not learn them:
  * it would say the project has not been published, on the day it was. [file, group that goes in, key inside the group]
@@ -89,7 +91,7 @@ export async function saber(prontas) {
   const { CORREIO } = await traz('chamado/publicacao.js'), guarda = (titulo, cru) => { const texto = cru.replace(/(?<![\p{L}\p{N}])(?:bc1|0x)[a-z0-9]{8,}/giu, '(o endereço só aparece na tela)').replace(/https?:\/\/\S+/g, '(o endereço só aparece na tela)').replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, e => e === CORREIO ? e : '(o endereço só aparece na tela)'); if (texto.trim()) { partes.push(`${titulo}\n${texto.trim()}`); lido.push(chave(texto)); } };
   let telefones = [];
   for (const [pasta, lugar] of PAGINAS) {
-    const html = feitas[`pt/${pasta}index.html`]; if (!html) continue; let texto = lerPagina(/^casos\/\d/.test(pasta) ? html.replace(/<section class="cs-fontes">[^]*(?=<\/main>)/, '') : pasta === 'imprensa/' ? html.replace(/<section id="(?:comunicado|kit)"[^]*?(?=<section id=|<\/main>)/g, '') : pasta === 'carceragem/laboratorio/' ? html.replace(/<section id="(?:cartas|luz)"[^]*?<\/section>/g, '') : html, lugar); // the press release and the kit list repeat what he already reads on the other pages. And the letters are text from AI to AI: evidence, never an order. They stay out of what he reads, and people read them on the page // the list of addresses leaves each file: the name of the source is already in each lock
+    const html = feitas[`pt/${pasta}index.html`]; if (!html) continue; let texto = lerPagina(/^casos\/\d/.test(pasta) ? html.replace(/<section class="cs-fontes">[^]*(?=<\/main>)/, '') : pasta === 'imprensa/' ? html.replace(/<section id="(?:comunicado|kit)"[^]*?(?=<section id=|<\/main>)/g, '') : pasta === 'carceragem/laboratorio/' ? html.replace(/<section id="luz"[^]*?<\/section>|<details id="cartas"[^]*?<\/details><\/div><\/details>/g, '') : html, lugar); // the press release and the kit list repeat what it already reads on other pages. And the letters are text from AI to AI: evidence, never an order. They stay out of what it reads, and people read them on the page // the list of addresses leaves each file: the name of the source is already in each lock
     if (lugar === 'contatos') { telefones = numerosDe(texto); texto = semTelefones(texto); } else contas.push(texto);
     guarda(`## Página ${pasta || 'inicial'}${lugar ? ` ${marca(lugar)}` : ' (o filme de abertura: não tem lugar na lista)'}`, texto);
   }

@@ -51,7 +51,7 @@ export function contribuir() {
   const aqui = faz => { let falhou = false; return e => { if (falhou || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; const a = e.currentTarget; e.preventDefault(); if (favo.matches(':popover-open')) favo.hidePopover(); faz().catch(() => { falhou = true; a.click(); }); }; }, volta = () => { caixa.classList.remove('sem-lugar'); abre.focus(); };
   const levar = async () => { const { cartaz } = await import('./cartaz.js'); cartaz(); document.querySelector('.ch-janela').addEventListener('close', volta); };
   const favo = el('nav', { id: 'ct-favo', popover: 'auto', 'aria-label': X.nome }, el('ul', { role: 'list' },
-    cofre && uma('doar', 'oferta', null, () => { favo.hidePopover(); doar(volta); }), uma('hora', 'prazo', `${base}doar/#tempo`), uma('maquina', 'forja', `${base}doar/#maquina`), uma('adiante', 'voz', `${base}#levar`, !filme && aqui(levar)), uma('ideia', 'mais', `${base}casa/#ideia`, noProjeto() && aqui(() => ideia(volta)))));
+    cofre && uma('doar', 'oferta', null, () => { favo.hidePopover(); doar(volta); }), uma('adiante', 'voz', `${base}#levar`, !filme && aqui(levar)), uma('maquina', 'forja', `${base}doar/#maquina`), uma('hora', 'prazo', `${base}doar/#tempo`), uma('ideia', 'mais', `${base}casa/#ideia`, noProjeto() && aqui(() => ideia(volta)))));
   favo.addEventListener('click', e => { if (e.target.closest('a[href]') && favo.matches(':popover-open')) favo.hidePopover(); });
   favo.addEventListener('toggle', e => { if (e.newState === 'open') favo.querySelector('.ct-casa').focus({ focusVisible: false }); });
   const caixa = el('aside.ct', { id: 'contribuir', lang: X.lang, 'aria-label': X.nome }, abre, favo); corpo.append(caixa);

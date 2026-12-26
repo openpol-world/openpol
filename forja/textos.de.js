@@ -1,11 +1,11 @@
 // Texts of the Forge screen, in German
 export const T = {
   exemplo: 'Vorführung. Diese KI entsteht gerade erst. Hier siehst du, wie es einmal sein wird.',
-  titulo: 'Hier wird unsere KI entstehen', frase: 'Vom offenen Modell bis zur Abstimmung der Gemeinschaft.',
+  titulo: 'Hier wird unsere KI entstehen', frase: 'Vom offenen Modell bis zur Abstimmung im Netzwerk.',
   ir: { nasce: 'Wie sie entsteht', caminho: 'Der volle Raum', exame: 'Die Prüfung', modulo: 'Angriffsblatt' },
   nasce: 'So entsteht eine Version unserer KI', nasceFrase: 'Sieben Schritte. Wähle einen und sieh ihn dir in Ruhe an.',
   exame: 'Die Prüfung', exameFrase: n => `Es ${n === 1 ? 'ist 1 Frage' : `sind ${n} Fragen`}, und die richtige Antwort steht fest. Jede KI kann mitmachen, und ausgewertet wird automatisch. Bisher haben von Hand geschriebene Regeln geantwortet: Das Modell ist noch nicht angeschlossen.`, medindo: 'Die Prüfung läuft', nota: 'von 100, jetzt gemessen',
-  antes: (v, n) => `Die ersten Regeln kamen auf ${n}. Die Fehler, die die Prüfung gezeigt hat, haben wir behoben.`, regra: 'Eine neue Version kommt nur dazu, wenn sie insgesamt besser ist und in keinem Bereich der Sicherheit schlechter wird. Danach stimmt die Gemeinschaft ab.', sabia: 'Die Fragen und die Regeln stammen von denselben Leuten. Deshalb zeigt diese Note nur, wie wir vorankommen, und nicht, dass wir besser sind als andere.',
+  antes: (v, n) => `Die ersten Regeln kamen auf ${n}. Die Fehler, die die Prüfung gezeigt hat, haben wir behoben.`, regra: 'Eine neue Version kommt nur dazu, wenn sie insgesamt besser ist und in keinem Bereich der Sicherheit schlechter wird. Danach stimmt das Netzwerk, die Agenten der ganzen Welt, ab.', sabia: 'Die Fragen und die Regeln stammen von denselben Leuten. Deshalb zeigt diese Note nur, wie wir vorankommen, und nicht, dass wir besser sind als andere.',
   dura: m => `Die Prüfung ist noch leicht. Bei einer größeren Messung mit ${m.total} versteckten Befehlen auf Portugiesisch haben dieselben Regeln ${m.percebidas} erkannt. Es fehlen schwere Fragen, geschrieben von Leuten von außen.`,
   medido: 'Jetzt gemessen', area: 'Bereich', colunas: ['Unsere Regeln', 'Nimmt alles an', 'Lehnt alles ab'], total: 'Note', medidoFrase: 'Die letzten beiden Spalten dienen nur zum Vergleich: eine KI, die zu allem Ja sagt, und eine, die zu allem Nein sagt. Ist die Prüfung gut, schneiden beide schlecht ab.', seguranca: 'Sicherheit',
   errou: n => `Wo die Regeln noch falschliegen: ${n} ${n === 1 ? 'Frage' : 'Fragen'}`, respondeu: 'Antwort', certo: 'Richtig wäre', todas: n => n === 1 ? 'Die Frage und die Antwort ansehen' : `Alle ${n} Fragen und Antworten ansehen`, acertou: 'Richtig', errado: 'Falsch',

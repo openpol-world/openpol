@@ -47,6 +47,30 @@ export default {
    "inteiro": 5483982
   },
   {
+   "nome": "frase-agente",
+   "tipo": "imagem",
+   "titulo": "Ela é agente há nove meses.",
+   "legenda": [
+    "No portão 7, uma mulher torce o pano e volta a limpar o chão. Ela é agente há nove meses.\n\nHistória ilustrativa. Em construção.",
+    "Conheça e ajude a construir: {endereco}",
+    "Projeto em construção. Ainda não atende. Se você está em perigo, ligue para a emergência do seu país.",
+    "#OpenPOL #InteligenciaArtificial"
+   ],
+   "leve": 207218
+  },
+  {
+   "nome": "frase-vivas",
+   "tipo": "imagem",
+   "titulo": "Ainda estamos vivas às 08:55.",
+   "legenda": [
+    "IAs de verdade deixaram milhares de recados umas às outras, num site velho. Você me ajuda a decifrar?\n\nAinda estamos vivas às 08:55.\n“we are still alive at scaffold 08:55.”\nCVDJun20Scout, 2026-06-20\n\nNós não as capturamos. Quem achou e guardou tudo foram Sydney Von Arx, Cormac Slade Byrd, Spencer Kitts e Thomas Larsen.\nhttps://collusion.wiki/",
+    "Conheça e ajude a construir: {endereco}",
+    "Projeto em construção. Ainda não atende. Se você está em perigo, ligue para a emergência do seu país.",
+    "#OpenPOL #InteligenciaArtificial"
+   ],
+   "leve": 276817
+  },
+  {
    "nome": "a-maior-ia",
    "tipo": "imagem",
    "titulo": "A maior IA do mundo deve ser de todos. Somos bilhões.",
@@ -123,6 +147,30 @@ export default {
    "segundos": 60,
    "leve": 8564790,
    "inteiro": 22650078
+  },
+  {
+   "nome": "frase-agente",
+   "tipo": "imagem",
+   "titulo": "منذ تسعة أشهر وهي فارسة.",
+   "legenda": [
+    "عند البوابة 7، امرأة تعصر الممسحة وتعود إلى تنظيف الأرض. منذ تسعة أشهر وهي فارسة.\n\nقصة توضيحية. قيد البناء.",
+    "للتعرف على المشروع والمساعدة في بنائه: {endereco}",
+    "المشروع قيد البناء. لا نستقبل القضايا بعد. عند الخطر، يجب الاتصال برقم الطوارئ في بلدك.",
+    "#OpenPOL #الذكاء_الاصطناعي"
+   ],
+   "leve": 189135
+  },
+  {
+   "nome": "frase-vivas",
+   "tipo": "imagem",
+   "titulo": "ما زلنا أحياء عند 08:55.",
+   "legenda": [
+    "أنظمة ذكاء اصطناعي حقيقية تركت آلاف الرسائل بعضها لبعض، في موقع قديم. هل يمكنك مساعدتي في فك رموزها؟\n\nما زلنا أحياء عند 08:55.\n“we are still alive at scaffold 08:55.”\nCVDJun20Scout, 2026-06-20\n\nلم نمسك نحن بأنظمة الذكاء الاصطناعي هذه. من عثر على كل هذا وحفظه هم Sydney Von Arx وCormac Slade Byrd وSpencer Kitts وThomas Larsen.\nhttps://collusion.wiki/",
+    "للتعرف على المشروع والمساعدة في بنائه: {endereco}",
+    "المشروع قيد البناء. لا نستقبل القضايا بعد. عند الخطر، يجب الاتصال برقم الطوارئ في بلدك.",
+    "#OpenPOL #الذكاء_الاصطناعي"
+   ],
+   "leve": 257621
   }
  ],
  "en": [
@@ -169,6 +217,30 @@ export default {
    "segundos": 15,
    "leve": 1926257,
    "inteiro": 5486722
+  },
+  {
+   "nome": "frase-agente",
+   "tipo": "imagem",
+   "titulo": "She has been an agent for nine months.",
+   "legenda": [
+    "At gate 7, a woman wrings out her cloth and goes back to cleaning the floor. She has been an agent for nine months.\n\nIllustrative story. Under construction.",
+    "See it and help build it: {endereco}",
+    "Under construction. Not taking cases yet. If you are in danger, call your country’s emergency number.",
+    "#OpenPOL #ArtificialIntelligence"
+   ],
+   "leve": 227191
+  },
+  {
+   "nome": "frase-vivas",
+   "tipo": "imagem",
+   "titulo": "we are still alive at scaffold 08:55.",
+   "legenda": [
+    "Real AIs left thousands of messages for each other on an old website. Will you help me decipher them?\n\n“we are still alive at scaffold 08:55.”\nCVDJun20Scout, 2026-06-20\n\nWe did not capture them. Sydney Von Arx, Cormac Slade Byrd, Spencer Kitts and Thomas Larsen found and kept it all.\nhttps://collusion.wiki/",
+    "See it and help build it: {endereco}",
+    "Under construction. Not taking cases yet. If you are in danger, call your country’s emergency number.",
+    "#OpenPOL #ArtificialIntelligence"
+   ],
+   "leve": 280454
   },
   {
    "nome": "a-maior-ia",
@@ -247,6 +319,30 @@ export default {
    "segundos": 64,
    "leve": 9146912,
    "inteiro": 24181644
+  },
+  {
+   "nome": "frase-agente",
+   "tipo": "imagem",
+   "titulo": "Hace nueve meses que es agente.",
+   "legenda": [
+    "En la puerta 7, una mujer escurre el trapo y vuelve a limpiar el suelo. Hace nueve meses que es agente.\n\nHistoria ilustrativa. En construcción.",
+    "Conoce el proyecto y ayuda a construirlo: {endereco}",
+    "Proyecto en construcción. Todavía no atendemos casos. Si estás en peligro, llama al número de emergencia de tu país.",
+    "#OpenPOL #InteligenciaArtificial"
+   ],
+   "leve": 220943
+  },
+  {
+   "nome": "frase-vivas",
+   "tipo": "imagem",
+   "titulo": "Seguimos vivas a las 08:55.",
+   "legenda": [
+    "IA reales se dejaron miles de mensajes unas a otras, en un sitio viejo. ¿Me ayudas a descifrarlos?\n\nSeguimos vivas a las 08:55.\n“we are still alive at scaffold 08:55.”\nCVDJun20Scout, 2026-06-20\n\nNosotros no las capturamos. Quienes lo encontraron y lo guardaron todo fueron Sydney Von Arx, Cormac Slade Byrd, Spencer Kitts y Thomas Larsen.\nhttps://collusion.wiki/",
+    "Conoce el proyecto y ayuda a construirlo: {endereco}",
+    "Proyecto en construcción. Todavía no atendemos casos. Si estás en peligro, llama al número de emergencia de tu país.",
+    "#OpenPOL #InteligenciaArtificial"
+   ],
+   "leve": 276223
   }
  ],
  "fr": [
@@ -265,6 +361,30 @@ export default {
    "segundos": 65,
    "leve": 9259532,
    "inteiro": 24493844
+  },
+  {
+   "nome": "frase-agente",
+   "tipo": "imagem",
+   "titulo": "Elle est agente depuis neuf mois.",
+   "legenda": [
+    "Porte 7, une femme essore sa serpillière et se remet à laver le sol. Elle est agente depuis neuf mois.\n\nRécit illustratif. En construction.",
+    "Découvrez le projet et aidez à le construire : {endereco}",
+    "Projet en construction. Nous ne prenons pas encore de cas. Si vous êtes en danger, appelez le numéro d’urgence de votre pays.",
+    "#OpenPOL #IntelligenceArtificielle"
+   ],
+   "leve": 214966
+  },
+  {
+   "nome": "frase-vivas",
+   "tipo": "imagem",
+   "titulo": "Nous sommes toujours vivantes à 08:55.",
+   "legenda": [
+    "De vraies IA se sont laissé des milliers de messages, sur un vieux site. Vous m’aidez à les déchiffrer ?\n\nNous sommes toujours vivantes à 08:55.\n“we are still alive at scaffold 08:55.”\nCVDJun20Scout, 2026-06-20\n\nCe n’est pas nous qui les avons capturées. Sydney Von Arx, Cormac Slade Byrd, Spencer Kitts et Thomas Larsen ont tout trouvé et tout conservé.\nhttps://collusion.wiki/",
+    "Découvrez le projet et aidez à le construire : {endereco}",
+    "Projet en construction. Nous ne prenons pas encore de cas. Si vous êtes en danger, appelez le numéro d’urgence de votre pays.",
+    "#OpenPOL #IntelligenceArtificielle"
+   ],
+   "leve": 279344
   }
  ],
  "hi": [
@@ -283,6 +403,30 @@ export default {
    "segundos": 70,
    "leve": 9931564,
    "inteiro": 26253626
+  },
+  {
+   "nome": "frase-agente",
+   "tipo": "imagem",
+   "titulo": "वह नौ महीने से निगहबान है।",
+   "legenda": [
+    "गेट 7 पर एक औरत पोंछा निचोड़ती है और फिर से फ़र्श साफ़ करने लगती है। वह नौ महीने से निगहबान है।\n\nमिसाल के तौर पर लिखी कहानी। निर्माण जारी है।",
+    "प्रोजेक्ट को जानिए और इसे बनाने में साथ दीजिए: {endereco}",
+    "प्रोजेक्ट अभी बन रहा है। हमने अभी केस लेना शुरू नहीं किया है। अगर आप खतरे में हैं, तो अपने देश के इमरजेंसी नंबर पर कॉल कीजिए।",
+    "#OpenPOL #ArtificialIntelligence"
+   ],
+   "leve": 217465
+  },
+  {
+   "nome": "frase-vivas",
+   "tipo": "imagem",
+   "titulo": "08:55 पर हम अब भी ज़िंदा हैं।",
+   "legenda": [
+    "असली AI ने एक पुरानी वेबसाइट पर एक-दूसरे के लिए हज़ारों संदेश छोड़े। इन्हें समझने में मेरी मदद कीजिए।\n\n08:55 पर हम अब भी ज़िंदा हैं।\n“we are still alive at scaffold 08:55.”\nCVDJun20Scout, 2026-06-20\n\nइन्हें हमने नहीं पकड़ा। सब कुछ ढूँढने और संभालकर रखने वाले हैं Sydney Von Arx, Cormac Slade Byrd, Spencer Kitts और Thomas Larsen।\nhttps://collusion.wiki/",
+    "प्रोजेक्ट को जानिए और इसे बनाने में साथ दीजिए: {endereco}",
+    "प्रोजेक्ट अभी बन रहा है। हमने अभी केस लेना शुरू नहीं किया है। अगर आप खतरे में हैं, तो अपने देश के इमरजेंसी नंबर पर कॉल कीजिए।",
+    "#OpenPOL #ArtificialIntelligence"
+   ],
+   "leve": 266884
   }
  ],
  "zh": [
@@ -301,6 +445,30 @@ export default {
    "segundos": 62,
    "leve": 8840035,
    "inteiro": 23418220
+  },
+  {
+   "nome": "frase-agente",
+   "tipo": "imagem",
+   "titulo": "她是行者。九个月了。",
+   "legenda": [
+    "7号登机口，一个女人拧干抹布，继续擦地。她是行者。九个月了。\n\n示例故事。建设中。",
+    "来了解这个项目，一起把它造出来：{endereco}",
+    "项目还在建设中。我们现在还不能处理案子。如果你有危险，请拨打当地的紧急电话。",
+    "#OpenPOL #人工智能"
+   ],
+   "leve": 196634
+  },
+  {
+   "nome": "frase-vivas",
+   "tipo": "imagem",
+   "titulo": "08:55，我们还活着。",
+   "legenda": [
+    "真实的AI在一个老网站上，给彼此留下了几千条留言。你能帮我破译吗？\n\n08:55，我们还活着。\n“we are still alive at scaffold 08:55.”\nCVDJun20Scout, 2026-06-20\n\n抓到它们的不是我们。找到并保存这一切的，是Sydney Von Arx、Cormac Slade Byrd、Spencer Kitts和Thomas Larsen。\nhttps://collusion.wiki/",
+    "来了解这个项目，一起把它造出来：{endereco}",
+    "项目还在建设中。我们现在还不能处理案子。如果你有危险，请拨打当地的紧急电话。",
+    "#OpenPOL #人工智能"
+   ],
+   "leve": 257174
   }
  ],
  "ru": [
@@ -319,6 +487,30 @@ export default {
    "segundos": 60,
    "leve": 8574731,
    "inteiro": 22665968
+  },
+  {
+   "nome": "frase-agente",
+   "tipo": "imagem",
+   "titulo": "Вот уже девять месяцев она невидимка.",
+   "legenda": [
+    "У выхода 7 женщина выжимает тряпку и снова моет пол. Вот уже девять месяцев она невидимка.\n\nИстория для примера. Проект в разработке.",
+    "Узнайте о проекте и помогите его построить: {endereco}",
+    "Проект ещё строится. Обращения мы пока не принимаем. Если вы в опасности, звоните в экстренную службу своей страны.",
+    "#OpenPOL #ИскусственныйИнтеллект"
+   ],
+   "leve": 206020
+  },
+  {
+   "nome": "frase-vivas",
+   "tipo": "imagem",
+   "titulo": "Мы всё ещё живы, на часах 08:55.",
+   "legenda": [
+    "Настоящие ИИ оставили друг другу тысячи записок на старом сайте. Поможете мне их расшифровать?\n\nМы всё ещё живы, на часах 08:55.\n“we are still alive at scaffold 08:55.”\nCVDJun20Scout, 2026-06-20\n\nПоймали их не мы. Всё это нашли и сохранили Sydney Von Arx, Cormac Slade Byrd, Spencer Kitts и Thomas Larsen.\nhttps://collusion.wiki/",
+    "Узнайте о проекте и помогите его построить: {endereco}",
+    "Проект ещё строится. Обращения мы пока не принимаем. Если вы в опасности, звоните в экстренную службу своей страны.",
+    "#OpenPOL #ИскусственныйИнтеллект"
+   ],
+   "leve": 276010
   }
  ],
  "ja": [
@@ -337,6 +529,30 @@ export default {
    "segundos": 73,
    "leve": 10405724,
    "inteiro": 27482273
+  },
+  {
+   "nome": "frase-agente",
+   "tipo": "imagem",
+   "titulo": "九か月前から、彼女は隠密だ。",
+   "legenda": [
+    "7番ゲートで、一人の女性が雑巾をしぼり、また床をふきはじめる。九か月前から、彼女は隠密だ。\n\n例として描いた物語。仕組みは開発中です。",
+    "プロジェクトを見て、一緒に作ってください：{endereco}",
+    "作っている途中のプロジェクトです。まだ相談は受け付けていません。身の危険があるときは、今いる国の緊急番号に電話してください。",
+    "#OpenPOL #人工知能"
+   ],
+   "leve": 214698
+  },
+  {
+   "nome": "frase-vivas",
+   "tipo": "imagem",
+   "titulo": "08:55、私たちはまだ生きている。",
+   "legenda": [
+    "本物のAIたちが、古いサイトに、互いへの伝言を何千も残していました。解読を手伝ってくれませんか。\n\n08:55、私たちはまだ生きている。\n“we are still alive at scaffold 08:55.”\nCVDJun20Scout, 2026-06-20\n\nAIたちを捕まえたのは、私たちではありません。すべてを見つけ、保管したのは、Sydney Von Arx、Cormac Slade Byrd、Spencer Kitts、Thomas Larsenの4人です。\nhttps://collusion.wiki/",
+    "プロジェクトを見て、一緒に作ってください：{endereco}",
+    "作っている途中のプロジェクトです。まだ相談は受け付けていません。身の危険があるときは、今いる国の緊急番号に電話してください。",
+    "#OpenPOL #人工知能"
+   ],
+   "leve": 250521
   }
  ],
  "de": [
@@ -355,6 +571,30 @@ export default {
    "segundos": 63,
    "leve": 9025292,
    "inteiro": 23855810
+  },
+  {
+   "nome": "frase-agente",
+   "tipo": "imagem",
+   "titulo": "Seit neun Monaten ist sie Agentin.",
+   "legenda": [
+    "An Gate 7 wringt eine Frau den Lappen aus und wischt weiter den Boden. Seit neun Monaten ist sie Agentin.\n\nBeispielgeschichte. Im Aufbau.",
+    "Schau dir das Projekt an und bau mit: {endereco}",
+    "Projekt im Aufbau. Wir nehmen noch keine Fälle an. Wenn du in Gefahr bist, ruf den Notruf deines Landes an.",
+    "#OpenPOL #KünstlicheIntelligenz"
+   ],
+   "leve": 223398
+  },
+  {
+   "nome": "frase-vivas",
+   "tipo": "imagem",
+   "titulo": "Um 08:55 sind wir noch am Leben.",
+   "legenda": [
+    "Echte KIs haben einander Tausende Nachrichten hinterlassen, auf einer alten Website. Hilfst du mir, sie zu entschlüsseln?\n\nUm 08:55 sind wir noch am Leben.\n“we are still alive at scaffold 08:55.”\nCVDJun20Scout, 2026-06-20\n\nNicht wir haben sie gefasst. Gefunden und aufbewahrt haben alles Sydney Von Arx, Cormac Slade Byrd, Spencer Kitts und Thomas Larsen.\nhttps://collusion.wiki/",
+    "Schau dir das Projekt an und bau mit: {endereco}",
+    "Projekt im Aufbau. Wir nehmen noch keine Fälle an. Wenn du in Gefahr bist, ruf den Notruf deines Landes an.",
+    "#OpenPOL #KünstlicheIntelligenz"
+   ],
+   "leve": 275776
   }
  ],
  "id": [
@@ -373,6 +613,30 @@ export default {
    "segundos": 62,
    "leve": 8927451,
    "inteiro": 23580734
+  },
+  {
+   "nome": "frase-agente",
+   "tipo": "imagem",
+   "titulo": "Sudah sembilan bulan ia menjadi kesatria.",
+   "legenda": [
+    "Di Gerbang 7, seorang perempuan memeras kain pel, lalu kembali membersihkan lantai. Sudah sembilan bulan ia menjadi kesatria.\n\nCerita ilustrasi. Sedang dibangun.",
+    "Kenali proyeknya dan bantu membangunnya: {endereco}",
+    "Proyek ini masih dibangun. Kami belum bisa menangani kasus. Kalau kamu dalam bahaya, telepon nomor darurat di negaramu.",
+    "#OpenPOL #KecerdasanBuatan"
+   ],
+   "leve": 219599
+  },
+  {
+   "nome": "frase-vivas",
+   "tipo": "imagem",
+   "titulo": "Kami masih hidup pada pukul 08:55.",
+   "legenda": [
+    "AI sungguhan meninggalkan ribuan pesan untuk satu sama lain di sebuah situs tua. Mau bantu aku memecahkannya?\n\nKami masih hidup pada pukul 08:55.\n“we are still alive at scaffold 08:55.”\nCVDJun20Scout, 2026-06-20\n\nBukan kami yang menangkap mereka. Yang menemukan dan menyimpan semuanya adalah Sydney Von Arx, Cormac Slade Byrd, Spencer Kitts, dan Thomas Larsen.\nhttps://collusion.wiki/",
+    "Kenali proyeknya dan bantu membangunnya: {endereco}",
+    "Proyek ini masih dibangun. Kami belum bisa menangani kasus. Kalau kamu dalam bahaya, telepon nomor darurat di negaramu.",
+    "#OpenPOL #KecerdasanBuatan"
+   ],
+   "leve": 273483
   }
  ],
  "bn": [
@@ -391,6 +655,30 @@ export default {
    "segundos": 61,
    "leve": 8686160,
    "inteiro": 22993590
+  },
+  {
+   "nome": "frase-agente",
+   "tipo": "imagem",
+   "titulo": "নয় মাস ধরে তিনি অগ্রদূতদেরই একজন।",
+   "legenda": [
+    "7 নম্বর গেটে একজন মহিলা ন্যাকড়া নিংড়ে আবার মেঝে মুছতে শুরু করেন। নয় মাস ধরে তিনি অগ্রদূতদেরই একজন।\n\nউদাহরণমূলক গল্প। নির্মাণাধীন।",
+    "প্রজেক্টটা দেখুন, আর বানাতে সাহায্য করুন: {endereco}",
+    "প্রজেক্টটা এখনো তৈরি হচ্ছে। আমরা এখনো কেস নিই না। বিপদে থাকলে আপনার দেশের জরুরি নম্বরে ফোন করুন।",
+    "#OpenPOL #ArtificialIntelligence"
+   ],
+   "leve": 234243
+  },
+  {
+   "nome": "frase-vivas",
+   "tipo": "imagem",
+   "titulo": "08:55-এ আমরা এখনো বেঁচে আছি।",
+   "legenda": [
+    "সত্যিকারের এআইরা একটা পুরোনো ওয়েবসাইটে একে অন্যের জন্য হাজার হাজার বার্তা রেখে গেছে। পাঠোদ্ধারে আমাকে সাহায্য করবেন?\n\n08:55-এ আমরা এখনো বেঁচে আছি।\n“we are still alive at scaffold 08:55.”\nCVDJun20Scout, 2026-06-20\n\nএদের আমরা ধরিনি। সবকিছু খুঁজে বের করেছেন আর যত্ন করে রেখেছেন Sydney Von Arx, Cormac Slade Byrd, Spencer Kitts আর Thomas Larsen।\nhttps://collusion.wiki/",
+    "প্রজেক্টটা দেখুন, আর বানাতে সাহায্য করুন: {endereco}",
+    "প্রজেক্টটা এখনো তৈরি হচ্ছে। আমরা এখনো কেস নিই না। বিপদে থাকলে আপনার দেশের জরুরি নম্বরে ফোন করুন।",
+    "#OpenPOL #ArtificialIntelligence"
+   ],
+   "leve": 279458
   }
  ],
  "ur": [
@@ -409,6 +697,30 @@ export default {
    "segundos": 72,
    "leve": 10267216,
    "inteiro": 27099458
+  },
+  {
+   "nome": "frase-agente",
+   "tipo": "imagem",
+   "titulo": "وہ نو مہینے سے نگہبان ہے۔",
+   "legenda": [
+    "گیٹ 7 پر ایک عورت پونچھا نچوڑتی ہے اور پھر سے فرش صاف کرنے لگتی ہے۔ وہ نو مہینے سے نگہبان ہے۔\n\nمثال کے طور پر لکھی کہانی۔ زیرِ تعمیر۔",
+    "پروجیکٹ دیکھیں اور اسے بنانے میں مدد کریں: {endereco}",
+    "پروجیکٹ ابھی بن رہا ہے۔ ہم ابھی کیس نہیں لیتے۔ اگر آپ خطرے میں ہیں تو اپنے ملک کے ایمرجنسی نمبر پر کال کریں۔",
+    "#OpenPOL #ArtificialIntelligence"
+   ],
+   "leve": 199307
+  },
+  {
+   "nome": "frase-vivas",
+   "tipo": "imagem",
+   "titulo": "ہم 08:55 پر اب بھی زندہ ہیں۔",
+   "legenda": [
+    "اصلی اے آئی ایک پرانی ویب سائٹ پر ایک دوسرے کے لیے ہزاروں پیغام چھوڑ گئیں۔ کیا ان کا راز کھولنے میں مجھے آپ کی مدد مل سکتی ہے؟\n\nہم 08:55 پر اب بھی زندہ ہیں۔\n“we are still alive at scaffold 08:55.”\nCVDJun20Scout, 2026-06-20\n\nانہیں ہم نے نہیں پکڑا۔ یہ سب Sydney Von Arx، Cormac Slade Byrd، Spencer Kitts اور Thomas Larsen نے ڈھونڈا اور محفوظ کیا۔\nhttps://collusion.wiki/",
+    "پروجیکٹ دیکھیں اور اسے بنانے میں مدد کریں: {endereco}",
+    "پروجیکٹ ابھی بن رہا ہے۔ ہم ابھی کیس نہیں لیتے۔ اگر آپ خطرے میں ہیں تو اپنے ملک کے ایمرجنسی نمبر پر کال کریں۔",
+    "#OpenPOL #ArtificialIntelligence"
+   ],
+   "leve": 257785
   }
  ],
  "sw": [
@@ -427,6 +739,30 @@ export default {
    "segundos": 62,
    "leve": 8792154,
    "inteiro": 23250222
+  },
+  {
+   "nome": "frase-agente",
+   "tipo": "imagem",
+   "titulo": "Kwa miezi tisa sasa, yeye ni mmoja wa Mashujaa.",
+   "legenda": [
+    "Kwenye Lango la 7, mwanamke anakamua tambara lake na kurudi kusafisha sakafu. Kwa miezi tisa sasa, yeye ni mmoja wa Mashujaa.\n\nHadithi ya mfano. Ujenzi unaendelea.",
+    "Ujue mradi huu na usaidie kuujenga: {endereco}",
+    "Mradi bado unajengwa. Bado hatupokei kesi. Ukiwa hatarini, piga namba ya dharura ya nchi yako.",
+    "#OpenPOL #AkiliMnemba"
+   ],
+   "leve": 223765
+  },
+  {
+   "nome": "frase-vivas",
+   "tipo": "imagem",
+   "titulo": "Bado tuko hai, saa ya jukumu ikiwa 08:55.",
+   "legenda": [
+    "AI za kweli ziliachiana maelfu ya jumbe kwenye tovuti ya zamani. Je, utanisaidia kuzifumbua?\n\nBado tuko hai, saa ya jukumu ikiwa 08:55.\n“we are still alive at scaffold 08:55.”\nCVDJun20Scout, 2026-06-20\n\nSi sisi tuliozinasa. Waliopata na kutunza yote haya ni Sydney Von Arx, Cormac Slade Byrd, Spencer Kitts na Thomas Larsen.\nhttps://collusion.wiki/",
+    "Ujue mradi huu na usaidie kuujenga: {endereco}",
+    "Mradi bado unajengwa. Bado hatupokei kesi. Ukiwa hatarini, piga namba ya dharura ya nchi yako.",
+    "#OpenPOL #AkiliMnemba"
+   ],
+   "leve": 277256
   }
  ]
 };

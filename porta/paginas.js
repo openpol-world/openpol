@@ -11,9 +11,9 @@ ${botao(t.fim, liga)}`;
 
 /** Only accept a real address: a typo in publicacao.js must not become a link. */
 const endereco = (nome, url, falta) => `<p><b>${e(nome)}</b><br>${/^https:\/\/\S+$/.test(url) ? `<a href="${e(url)}" style="overflow-wrap:anywhere">${e(url)}</a>` : e(falta)}</p>`;
-export const oficial = (t, { liga, publicacao }) => { const a = t.endereco, r = t.redes, cofre = publicacao.cofre, redes = bloco('redes', r, r.lista.length ? `<p>${e(r.cheia)}</p>${r.lista.map(([n, u]) => endereco(n, u, '')).join('')}` : `<p>${e(r.p)}</p>`, cofre ? 6 : 4); return `${abre(t)}
+export const oficial = (t, { liga, publicacao }) => { const a = t.endereco, r = t.redes, cofre = publicacao.cofre, redes = bloco('redes', r, r.lista.length ? `<p>${e(r.cheia)}</p>${r.lista.map(([n, u]) => endereco(n, u, '')).join('')}` : `<p>${e(r.p)}</p>`, cofre ? 4 : 6); return `${abre(t)}
 <div class="op-blocos">${[
     bloco('endereco', a, `${endereco(a.site, publicacao.site, a.falta)}${endereco(a.codigo, publicacao.casa, a.falta)}<p class="op-nota">${e(a.nota)}</p>`, 12),
     bloco('nunca', t.nunca, lista(t.nunca.lista)), bloco('golpe', t.golpe, lista(t.golpe.lista) + botao(t.golpe.liga, liga)),
-    bloco('casos', t.casos, `<p>${e(t.casos.p)}</p>`, cofre ? 6 : 4), cofre ? redes : '', bloco('doacao', t.doar, `<p>${e(publicacao.cofre ? t.doar.aberto : t.doar.p)}</p>${publicacao.cofre ? `<p class="ch-endereco"><b>${e(publicacao.cofre.nome)}</b><code>${e(publicacao.cofre.endereco)}</code></p>` : ''}${botao(t.doar.liga, liga)}`, cofre ? 12 : 4),
+    bloco('casos', t.casos, `<p>${e(t.casos.p)}</p>`, cofre ? 4 : 6), bloco('aplicativo', t.aplicativo, `<p>${e(t.aplicativo.p)}</p>`, cofre ? 4 : 6), cofre ? redes : '', bloco('doacao', t.doar, `<p>${e(publicacao.cofre ? t.doar.aberto : t.doar.p)}</p>${publicacao.cofre ? `<p class="ch-endereco"><b>${e(publicacao.cofre.nome)}</b><code>${e(publicacao.cofre.endereco)}</code></p>` : ''}${botao(t.doar.liga, liga)}`, cofre ? 12 : 6),
     cofre ? '' : redes].filter(Boolean).join('\n')}</div>`; };

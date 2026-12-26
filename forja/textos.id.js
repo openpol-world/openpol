@@ -1,11 +1,11 @@
 // Sentences of the Forge screen, in Indonesian
 export const T = {
   exemplo: 'Contoh. AI ini sedang lahir. Di sini kamu bisa melihat nantinya seperti apa.',
-  titulo: 'Di sinilah AI kita akan lahir', frase: 'Dari model terbuka sampai suara komunitas.',
+  titulo: 'Di sinilah AI kita akan lahir', frase: 'Dari model terbuka sampai suara Aliansi Kesatria.',
   ir: { nasce: 'Kelahiran', caminho: 'Nanti ramai', exame: 'Ujian', modulo: 'Ciri serangan' },
   nasce: 'Bagaimana satu versi AI kita lahir', nasceFrase: 'Tujuh langkah. Pilih satu dan lihat pelan-pelan.',
   exame: 'Ujiannya', exameFrase: n => `Ada ${n} soal yang jawaban benarnya sudah diketahui. AI mana pun bisa menjawab, dan penilaiannya otomatis. Untuk sekarang, yang menjawab adalah aturan yang ditulis tangan: modelnya belum dinyalakan.`, medindo: 'Ujian sedang berjalan', nota: 'dari 100, diukur sekarang juga',
-  antes: (v, n) => `Aturan yang pertama mendapat nilai ${n}. Kesalahan yang ditunjukkan ujian sudah diperbaiki.`, regra: 'Versi baru hanya masuk kalau secara keseluruhan lebih baik dan tidak lebih buruk di bidang keamanan mana pun. Setelah itu, komunitas memberi suara.', sabia: 'Yang menulis soalnya juga yang menulis aturannya. Karena itu, nilai ini berguna untuk melihat kemajuan kami, bukan untuk mengatakan kami lebih baik dari siapa pun.',
+  antes: (v, n) => `Aturan yang pertama mendapat nilai ${n}. Kesalahan yang ditunjukkan ujian sudah diperbaiki.`, regra: 'Versi baru hanya masuk kalau secara keseluruhan lebih baik dan tidak lebih buruk di bidang keamanan mana pun. Setelah itu, Aliansi memberi suara.', sabia: 'Yang menulis soalnya juga yang menulis aturannya. Karena itu, nilai ini berguna untuk melihat kemajuan kami, bukan untuk mengatakan kami lebih baik dari siapa pun.',
   dura: m => `Ujiannya masih mudah. Dalam pengukuran yang lebih besar, dengan ${m.total} perintah tersembunyi dalam bahasa Portugis, aturan yang sama ini menangkap ${m.percebidas}. Yang masih kurang: soal-soal sulit, ditulis oleh orang luar.`,
   medido: 'Diukur sekarang juga', area: 'Bidang', colunas: ['Aturan kita', 'Menerima semua', 'Menolak semua'], total: 'Nilai', medidoFrase: 'Dua kolom terakhir adalah pembanding: AI yang selalu bilang ya dan AI yang selalu bilang tidak. Kalau ujiannya bagus, nilai keduanya jelek.', seguranca: 'keamanan',
   errou: n => `Yang masih salah dijawab aturannya: ${n} soal`, respondeu: 'Jawabannya', certo: 'Yang benar', todas: n => n === 1 ? 'Lihat soal dan jawabannya' : `Lihat ${n} soal dan jawabannya`, acertou: 'Benar', errado: 'Salah',

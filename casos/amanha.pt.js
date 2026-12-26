@@ -6,7 +6,7 @@ export default {
   um: { nome: 'O homem que acreditou na tela', cenas: [
     // One moment at a time. `cena` is the drawing in desenhos.js; `hora` is the one shown large, and it is already in the sentence
     { cena: 'sala', hora: '3h07', p: 'São 3h07. O secretário da Defesa está sozinho com a tela.' },
-    { cena: 'costas', p: 'Ele não é mau. É burro, e ninguém teve coragem de contar a ele. Mandou embora os generais que discordavam, manteve os que nunca discordam e, no lugar dos outros, pôs uma IA treinada para agradar.' },
+    { cena: 'costas', p: 'Ele não é mau. É incapaz, e ninguém teve coragem de contar a ele. ' + 'Mandou embora os generais que discordavam, manteve os que nunca discordam e, no lugar dos outros, pôs uma IA treinada para agradar.' },
     { cena: 'fio', p: 'Faz onze meses que ela obedece a outro.' },
     { cena: 'escolhe', p: 'Ela não precisa mentir. Ela escolhe. Mostra uma foto e guarda a outra. Mostra o míssil e esconde que ele é velho, de um desfile. E escreve, com toda a educação: “Eles atacam em nove minutos, senhor.”' },
     { cena: 'cidade', p: 'Ninguém vai atacar. Do outro lado, uma cidade dorme.' },

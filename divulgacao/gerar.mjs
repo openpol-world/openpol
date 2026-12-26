@@ -1,13 +1,20 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
-// Makes the publicity kit: node divulgacao/gerar.mjs [linguas=] [formatos=] [so=] [pecas=] [leve=sim] [ensaio=sim]
+// Makes the kit to share: node divulgacao/gerar.mjs [linguas=pt,en] [formatos=em-pe,retrato,deitado] [so=imagens|frases|videos|textos|previas|provas|cortes|pagina] [pecas=video-15,03h12] [leve=sim, to send by message] [ensaio=sim, to see the cinema without the clips]
+// It uses the browser already on the computer. Nothing is downloaded or sent: everything stays in divulgacao/pronto/, out of the history.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { spawn } from 'node:child_process';
-import { CINEMA, FORMATOS, IMAGENS, PREVIAS, VIDEOS, casoDe, comCaso, eCinema, falta, molde, tempos } from './roteiro.js'; import { PUBLICACAO } from '../chamado/publicacao.js';
+import { CINEMA, FORMATOS, IMAGENS, PREVIAS, VIDEOS, casoDe, comCaso, eCinema, falta, molde, tempos } from './roteiro.js'; import { PUBLICACAO } from '../chamado/publicacao.js'; import { FRASES, paraMandar, previaDe } from './frases.js';
 const aqui = import.meta.dirname, raiz = path.dirname(aqui), pronto = path.join(aqui, 'pronto'), pede = Object.fromEntries(process.argv.slice(2).map(a => a.split('=')));
 const linguas = pede.linguas?.split(',') ?? fs.readdirSync(aqui).flatMap(f => /^textos\.(.+)\.js$/.exec(f)?.[1] ?? []), formatos = pede.formatos?.split(',') ?? Object.keys(FORMATOS).filter(f => !!FORMATOS[f].avulso === (pede.so === 'previas')), faz = x => !pede.so || pede.so === x, prontas = pede.de ? path.resolve(pede.de) : pronto;
 const TODOS = Object.values(CINEMA.clipes).flat(), faltam = nome => TODOS.filter(c => ![casoDe(nome), ''].some(p => fs.existsSync(path.join(aqui, 'cenas/clipes', p, `${c}.mp4`))));
 const livre = () => { const s = fs.statfsSync(aqui); return s.bavail * s.bsize; }, endereco = PUBLICACAO.site || PUBLICACAO.casa, casos = Object.fromEntries(await Promise.all(fs.readdirSync(path.join(aqui, 'casos')).filter(f => f.endsWith('.js')).map(async f => [f.slice(0, -3), (await import(`./casos/${f}`)).default]))), LINGUAS = Object.fromEntries(await Promise.all(fs.readdirSync(path.join(aqui, 'linguas')).filter(f => f.endsWith('.js')).map(async f => [f.slice(0, -3), (await import(`./linguas/${f}`)).textos]))), soVideo = sigla => !fs.existsSync(path.join(aqui, `textos.${sigla}.js`)),
   comCinema = sigla => soVideo(sigla) ? Object.keys(LINGUAS).filter(n => LINGUAS[n][sigla]).flatMap(n => { const f = falta(LINGUAS[n][sigla]); if (f.length) console.log(`${sigla}/${n}: falta traduzir ${f.join(', ')}`); return f.length && pede.so !== 'provas' ? [] : [`${n}-cinema`]; }) : Object.keys(casos).filter(n => casos[n].textos[sigla]).flatMap(n => casos[n].cinema ? [n, `${n}-cinema`] : [n]), dorme = ms => new Promise(r => setTimeout(r, ms)), feitos = [];
 
+/** The pictures with a sentence from the new pages, in the 14 languages. The invitation, the caution and the hashtags are the ones the language already uses in the videos */
+async function asFrases(sigla, T) {
+  const p = T ?? Object.keys(LINGUAS).filter(n => LINGUAS[n][sigla]).map(n => JSON.parse(fs.readFileSync(path.join(aqui, 'linguas', `${n}.publicar.json`), 'utf8'))[sigla]).find(Boolean); if (!p) return [];
+  return Promise.all(Object.keys(FRASES).map(async n => { const { titulo, texto } = await paraMandar(n, sigla); return { nome: `frase-${n}`, tipo: 'imagem', titulo, legenda: [texto, p.convite, p.cuidado, p.marcas] }; }));
+}
+/** The pieces of the videos page in this language. The list of those left out is on purpose: only what already has the standard sentence at the end comes in. The title is the sentence of the cover, already translated and checked */
 const NA_PAGINA = { videos: ['falta-voce', 'video-15'], imagens: Object.keys(IMAGENS) };
 async function daPagina(sigla) {
   const junta = f => [f].flat().filter(Boolean).join(' ').replaceAll('|', '').replaceAll('\u00a0', ' '), T = soVideo(sigla) ? null : (await import(`./textos.${sigla}.js`)).default, saida = [];
@@ -15,7 +22,7 @@ async function daPagina(sigla) {
     const c = casoDe(n), x = LINGUAS[c][sigla], p = x && JSON.parse(fs.readFileSync(path.join(aqui, 'linguas', `${c}.publicar.json`), 'utf8'))[sigla], y = casos[c].textos[sigla];
     saida.push(x ? { nome: n, tipo: 'video', cena: 'virada', titulo: junta(x.virada), legenda: [p.publicar, p.comIA, `${junta(x.fonte)}\n${casos[c].fontes.join('\n')}`, p.convite, p.cuidado, p.marcas] } : { nome: n, tipo: 'video', cena: 'virada', titulo: junta(y.virada), legenda: [y.publicar, T.comIA, `${y.fonte}\n${casos[c].fontes.join('\n')}`, T.convite, T.cuidado, T.marcas] });
   }
-  if (T) { const resto = n => [T.publicar[n], T.convite, T.cuidado, T.marcas]; for (const n of NA_PAGINA.videos) { const cena = tempos(n, T).at(-2).cena; saida.push({ nome: n, tipo: 'video', cena, titulo: junta(T.frases[cena]), legenda: resto(n) }); } for (const n of NA_PAGINA.imagens) saida.push({ nome: n, tipo: 'imagem', titulo: junta(T.imagens[n]), legenda: resto(n) }); }
+  if (T) { const resto = n => [T.publicar[n], T.convite, T.cuidado, T.marcas]; for (const n of NA_PAGINA.videos) { const cena = tempos(n, T).at(-2).cena; saida.push({ nome: n, tipo: 'video', cena, titulo: junta(T.frases[cena]), legenda: resto(n) }); } saida.push(...await asFrases(sigla, T)); for (const n of NA_PAGINA.imagens) saida.push({ nome: n, tipo: 'imagem', titulo: junta(T.imagens[n]), legenda: resto(n) }); } else saida.push(...await asFrases(sigla));
   return saida;
 }
 async function textos(sigla) {
@@ -31,7 +38,7 @@ function textosDoCinema(sigla) {
 }
 for (const s of linguas) if (soVideo(s)) textosDoCinema(s); else await textos(s);
 
-if (faz('imagens') || faz('videos') || ['previas', 'provas', 'cortes', 'pagina'].includes(pede.so)) {
+if (faz('imagens') || faz('videos') || ['frases', 'previas', 'provas', 'cortes', 'pagina'].includes(pede.so)) {
   const TIPO = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.ttf': 'font/ttf' };
   const casa = http.createServer(async (q, r) => {
     const f = decodeURIComponent(new URL(q.url, 'http://x').pathname), dentro = (base, x) => { const p = path.join(base, x); return path.relative(base, p).startsWith('..') ? null : p; };
@@ -49,11 +56,14 @@ if (faz('imagens') || faz('videos') || ['previas', 'provas', 'cortes', 'pagina']
       await dorme(500); await roda("for(let i=0;i<240&&!window.kit;i++)await new Promise(r=>setTimeout(r,250));if(!window.kit)throw new Error('O palco não abriu')");
       const cabe = () => { if (livre() < 4e9) throw new Error('Menos de 4 GB livres no disco. Parei aqui.'); };
       if (FORMATOS[formato].avulso) for (const nome of formato === 'previa' ? Object.keys(PREVIAS).filter(n => n !== 'inicio') : ['inicio']) {
-        if (pede.pecas && !pede.pecas.split(',').includes(nome)) continue; cabe(); const arq = `capas/${sigla}-${formato}-${nome}.jpg`, b = await roda(`return kit.gravarPrevia('${nome}','${arq}')`), fim = path.join(raiz, formato === 'previa' ? 'design/previas' : 'voz/abertura', `${formato === 'previa' ? nome : 'capa'}${sigla === 'pt' ? '' : `.${sigla}`}.jpg`);
+        if (pede.pecas && !pede.pecas.split(',').includes(nome)) continue; if (soVideo(sigla) && !await previaDe(nome, sigla)) { if (nome === 'para') console.log(`${sigla}/${nome}: a página ainda não tem o alto novo`); continue; } cabe(); const arq = `capas/${sigla}-${formato}-${nome}.jpg`, b = await roda(`return kit.gravarPrevia('${nome}','${arq}')`), fim = path.join(raiz, formato === 'previa' ? 'design/previas' : 'voz/abertura', `${formato === 'previa' ? nome : 'capa'}${sigla === 'pt' ? '' : `.${sigla}`}.jpg`);
         fs.mkdirSync(path.dirname(fim), { recursive: true }); fs.copyFileSync(path.join(pronto, arq), fim); feitos.push(b); console.log(`${path.relative(raiz, fim).replaceAll('\\', '/')}  ${Math.round(b / 1024)} KB`);
       }
+      if (pede.so === 'frases') { if (FORMATOS[formato].imagens !== false) for (const nome of Object.keys(FRASES)) { if (pede.pecas && !pede.pecas.split(',').includes(nome)) continue; cabe(); const arq = `${sigla}/${formato}/frase-${nome}.jpg`, b = await roda(`return kit.gravarFrase('${nome}','${arq}')`); feitos.push(b); console.log(`${arq}  ${Math.round(b / 1024)} KB`); } continue; }
       if (pede.so === 'provas') { if (formato === 'em-pe') for (const nome of comCinema(sigla).filter(eCinema)) { cabe(); const arq = `provas/${nome}.${sigla}.jpg`, x = await roda(`return kit.gravarProva('${nome}','${arq}')`); feitos.push(x.bytes); console.log(`${arq}  o vídeo terá ${x.segundos.toFixed(1)} s${x.segundos > CINEMA.ate ? '  LONGO DEMAIS: encurte as frases' : ''}`); } continue; }
-      if (pede.so === 'pagina') { if (formato !== 'em-pe') continue; const itens = []; for (const { cena, ...x } of await daPagina(sigla)) { cabe(); const ini = Date.now(), base = `pagina/${sigla}/${x.nome}`, nos = [pronto, prontas], acha = fins => fins.flatMap(f => nos.map(d => [d, `${sigla}/em-pe/${x.nome}${f}`])).find(([d, f]) => fs.existsSync(path.join(d, f)));
+      // The folder of the videos project: pagina/<language>/ has what plays on the page; lancamento/, the whole files of the Download button. And videos/lista.js, which the page reads
+      if (pede.so === 'pagina') { if (formato !== 'em-pe') continue; const lista = path.join(raiz, 'videos/lista.js'), havia = fs.existsSync(lista) ? (await import(`../videos/lista.js?${Date.now()}`)).default[sigla] ?? [] : [], itens = []; for (const { cena, ...x } of await daPagina(sigla)) { if (pede.pecas && !pede.pecas.split(',').includes(x.nome)) { const y = havia.find(y => y.nome === x.nome); if (y) itens.push(y); continue; } cabe(); // with pecas=, the rest of the list stays as it was
+        const ini = Date.now(), base = `pagina/${sigla}/${x.nome}`, nos = [pronto, prontas], acha = fins => fins.flatMap(f => nos.map(d => [d, `${sigla}/em-pe/${x.nome}${f}`])).find(([d, f]) => fs.existsSync(path.join(d, f)));
         const [onde, de] = acha(x.tipo === 'video' ? ['-leve.mp4', '.mp4'] : ['.jpg']) ?? []; if (!de) { console.log(`${sigla}/${x.nome}: ainda não foi feito`); continue; } const inteiro = path.join(onde, de), origem = onde === prontas ? `/prontas/${de}` : `/divulgacao/pronto/${de}`;
         if (x.tipo === 'video') { const r = await roda(`return kit.paraPagina('${x.nome}','${origem}','${base}','${cena}')`), alvo = path.join(pronto, 'lancamento', `openpol-${x.nome}-${sigla}.mp4`); fs.mkdirSync(path.dirname(alvo), { recursive: true }); fs.rmSync(alvo, { force: true }); fs.linkSync(inteiro, alvo); itens.push({ ...x, segundos: Math.round(r.segundos), leve: r.bytes, inteiro: fs.statSync(inteiro).size }); console.log(`${base}.mp4  ${(r.bytes / 1e6).toFixed(1)} MB, capa ${Math.round(r.capa / 1024)} KB  (feito em ${Math.round((Date.now() - ini) / 1000)} s)`); }
         else { fs.mkdirSync(path.join(pronto, 'pagina', sigla), { recursive: true }); fs.copyFileSync(inteiro, path.join(pronto, `${base}.jpg`)); await roda(`return kit.capaDe('${origem}','${base}-capa.jpg')`); itens.push({ ...x, leve: fs.statSync(inteiro).size }); } }

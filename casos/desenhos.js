@@ -3,16 +3,16 @@
 // Only what the file tells is drawn. The numbers drawn (84, 53, nine seconds) are its own.
 import { CENAS } from '../chamado/cenas.js';
 import { semear } from './luzes.js';
-const VOLTA = Math.PI * 2, largo = (l, h) => l > 900;
+export const VOLTA = Math.PI * 2, largo = (l, h) => l > 900;
 /** Each layer is [stroke, part, light, color]. People spread along the strokes of each one, and whoever is left over becomes dust around it */
-function traco(camadas, { vao = 1.1, lado = 520, poeira = .07, cor = 1 } = {}) {
+export function traco(camadas, { vao = 1.1, lado = 520, poeira = .07, cor = 1 } = {}) {
   return (n, sorte, [e, d, c, b]) => {
     const escala = lado / 2 / vao, tela = document.createElement('canvas'); tela.width = tela.height = lado; const g = tela.getContext('2d', { willReadFrequently: true });
     const prontas = camadas.map(([risco, parte, luz, q]) => { g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, lado, lado); g.translate(lado / 2, lado / 2); g.scale(escala, escala); g.lineJoin = g.lineCap = 'round'; g.lineWidth = .03; g.strokeStyle = g.fillStyle = '#fff'; risco(g, semear(97)); const x = g.getImageData(0, 0, lado, lado).data, cheios = []; for (let i = 3; i < x.length; i += 4) if (x[i] > 90) cheios.push((i - 3) / 4); return { cheios, parte, luz, q }; });
     const s = new Float32Array(n * 4); for (let i = 0; i < n; i++) { let u = sorte(), k = prontas.find(p => (u -= p.parte) < 0); if (k?.cheios.length) { const q = k.cheios[Math.floor(sorte() * k.cheios.length)]; s.set([((q % lado) + sorte() - lado / 2) / escala, (Math.floor(q / lado) + sorte() - lado / 2) / escala, k.luz, k.q], i * 4); } else s.set([e + sorte() * (d - e), c + sorte() * (b - c), poeira * sorte() * 2, cor], i * 4); } return s;
   };
 }
-const apagar = (g, f) => { g.globalCompositeOperation = 'destination-out'; f(); g.globalCompositeOperation = 'source-over'; }, linha = (g, ...p) => { g.beginPath(); p.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x, y)); g.stroke(); }, disco = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+export const apagar = (g, f) => { g.globalCompositeOperation = 'destination-out'; f(); g.globalCompositeOperation = 'source-over'; }, linha = (g, ...p) => { g.beginPath(); p.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x, y)); g.stroke(); }, disco = (g, x, y, r) => { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
 
 // ---------- The night ----------
 // Him, from behind: only the dark outline against the light of the screen. The face never shows
@@ -59,12 +59,12 @@ const carros = () => {
 };
 /** The same city, in another light: nobody moves */
 const comLuz = f => base => { const s = base.slice(); for (let i = 0; i < s.length / 4; i++) s[i * 4 + 2] = f(s[i * 4 + 2], i); return s; };
-const nada = (n, sorte, [e, d, c, b]) => { const s = new Float32Array(n * 4); for (let i = 0; i < n; i++) s.set([e + sorte() * (d - e), c + sorte() * (b - c), 0, 1], i * 4); return s; };
+export const nada = (n, sorte, [e, d, c, b]) => { const s = new Float32Array(n * 4); for (let i = 0; i < n; i++) s.set([e + sorte() * (d - e), c + sorte() * (b - c), 0, 1], i * 4); return s; };
 // On the other side: another screen, small and far away
 const outraTela = traco([[(g, s) => { for (let y = -.5; y < .44; y += .11) { let x = -.82; while (x < .78) { const w = .06 + .24 * s(); g.fillRect(x, y, Math.min(w, .8 - x), .045); x += w + .06; } } }, .3, .9, 2], [g => { g.lineWidth = .05; g.strokeRect(-.95, -.64, 1.9, 1.24); }, .12, .8, 2], [g => { g.beginPath(); g.moveTo(-.9, .9); g.lineTo(.9, .9); g.lineTo(1.8, 1.9); g.lineTo(-1.8, 1.9); g.fill(); }, .05, .12, 2]], { vao: 2, poeira: 0 });
 const amanhecer = traco([[g => { for (const [x, y, w] of [[-.8, -.62, .5], [-.8, -.5, .3]]) g.fillRect(x, y, w, .03); g.fillRect(-.44, -.515, .03, .06); }, .07, 1, 1], [g => { g.fillRect(-.95, -.8, 1.9, .98); semEle(g, cadeira); }, .3, .3, 1], [moldura(cadeira), .1, .85, 1], [contorno(cadeira), .04, .5, 1], [sala(cadeira), .05, .17, 1], [chao(cadeira), .14, .15, 1]], { vao: 2.4, lado: 900, poeira: .025 });
 
-const naSala = (l, h) => largo(l) ? [l * .715, h * .46, Math.min(l * .25, h * .42)] : [l * .5, h * .3, Math.min(l * .43, h * .25)], noAlto = (l, h) => largo(l) ? [l * .69, h * .47, Math.max(l * .36, h * .62)] : [l * .5, h * .38, Math.max(l * .72, h * .4)], longe = (l, h) => largo(l) ? [l * .74, h * .3, h * .085] : [l * .7, h * .2, l * .13];
+export const naSala = (l, h) => largo(l) ? [l * .715, h * .46, Math.min(l * .25, h * .42)] : [l * .5, h * .3, Math.min(l * .43, h * .25)], noAlto = (l, h) => largo(l) ? [l * .69, h * .47, Math.max(l * .36, h * .62)] : [l * .5, h * .38, Math.max(l * .72, h * .4)], longe = (l, h) => largo(l) ? [l * .74, h * .3, h * .085] : [l * .7, h * .2, l * .13];
 export const NOITE = {
   capa: { pontos: quarto(homem), lugar: (l, h) => { const [x, y, r] = naSala(l, h); return [x, y, r * .74]; }, dur: 2, anda: 1.05 },
   sala: { usa: null, lugar: naSala, dur: 2.2, anda: 1.08 },
@@ -111,8 +111,10 @@ const FICHAS = {
 };
 // They got away: thirteen streaks, one per case, leaving from the same place
 FICHAS.lista = traco([[g => { for (let i = 0; i < 13; i++) { const a = i / 13 * VOLTA + .35, r = .5 + .42 * ((i * 5) % 13) / 13; for (let q = 0; q < 26; q++) { const u = q / 26, k = a + .5 * (1 - u); g.globalAlpha = 1; g.lineWidth = .004 + .012 * u; linha(g, [Math.cos(k) * r * (.22 + .78 * u), Math.sin(k) * r * (.22 + .78 * u)], [Math.cos(a + .5 * (1 - u - 1 / 26)) * r * (.22 + .78 * (u + 1 / 26)), Math.sin(a + .5 * (1 - u - 1 / 26)) * r * (.22 + .78 * (u + 1 / 26))]); } } }, .2, .6, 2], [g => { for (let i = 0; i < 13; i++) { const a = i / 13 * VOLTA + .35, r = .5 + .42 * ((i * 5) % 13) / 13; disco(g, Math.cos(a) * r, Math.sin(a) * r, .017); } }, .07, 1, 2]], { vao: 1, lado: 900, poeira: .16, cor: 0 });
+// Where people read from right to left, the text changes sides and the drawing flips with it (casos.css). The clock does not flip: it only changes place
+export const doOutroLado = globalThis.document?.documentElement.dir === 'rtl', noRelogio = (l, h) => { const [x, y, r] = naFicha(l, h); return [doOutroLado ? l - x : x, y, r]; };
 const naFicha = (l, h) => largo(l) ? [l * .74, h * .5, Math.min(l * .2, h * .38)] : [l * .5, h * .5, Math.min(l * .4, h * .42)];
-export const CASOS = Object.fromEntries(Object.entries(FICHAS).map(([id, pontos]) => [id, { pontos, lugar: id === 'lista' ? (l, h) => largo(l) ? [l * .46, h * .5, l * .5] : [l * .5, h * .42, l * .95] : naFicha, anda: id === 'lista' ? 1.12 : 1.05, forte: 1.1 }]));
+export const CASOS = Object.fromEntries(Object.entries(FICHAS).map(([id, pontos]) => [id, { pontos, lugar: id === 'lista' ? (l, h) => largo(l) ? [l * .46, h * .5, l * .5] : [l * .5, h * .42, l * .95] : id === '008' ? noRelogio : naFicha, anda: id === 'lista' ? 1.12 : 1.05, forte: 1.1 }]));
 
 // ---------- The door ----------
 // Loose: a restless light, with nothing around it. Surrounded: three rings of people close in

@@ -27,7 +27,7 @@ test('cada escolha tem a sua frase, e a resposta certa existe', () => {
 test('as línguas têm as mesmas peças, frases curtas, e uma simulação dita uma vez', () => {
   for (const [l, t] of Object.entries(T)) {
     assert.deepEqual(forma(t), forma(T.pt), l); const todas = frases(t), curta = /^(zh|ja|hi|bn)$/.test(l) ? null : 20;
-    for (const f of todas) { assert.doesNotMatch(f, /—|undefined/, f); if (curta) for (const s of f.split(/(?<=[.?!:])\s+/)) assert.ok(s.split(/\s+/).length <= curta, `${l}: ${s}`); }
+    for (const f of todas) { assert.doesNotMatch(f, /—|undefined/, f); if (curta) for (const s of f.split(/(?<=[.?!:؟۔])\s+/)) assert.ok(s.split(/\s+/).length <= curta, `${l}: ${s}`); }
     const html = carceragem(t); assert.ok(html.includes(t.abre.simulacao)); assert.equal(todas.filter(f => f === t.abre.simulacao).length, 1);
   }
   for (const [l, r] of [['pt', /simula[çd]/i], ['en', /simulat/i]]) if (T[l]) { const viaja = [T[l].descricao, T[l].curta.texto, ...Object.values(T[l].fim.mensagem), T[l].salas.detento[1]]; for (const f of viaja) assert.match(f, r, 'o que chega sem a página, ou fica ao lado das salas de verdade, diz que é simulação'); assert.deepEqual(frases(T[l]).filter(f => r.test(f) && !viaja.includes(f)), [T[l].abre.simulacao], l); }
@@ -44,14 +44,14 @@ test('o plano de verdade diz o que não promete, e não diz que já começou', (
 // ---------- the real rooms: the lab and Cell 01 ----------
 const ler = f => fs.readFileSync(path.join(import.meta.dirname, f), 'utf8'), L = {}, V = {}; for (const f of fs.readdirSync(import.meta.dirname)) { const [, qual, l] = /^(laboratorio|vazia)\.(\w\w)\.js$/.exec(f) ?? []; if (l) (qual === 'vazia' ? V : L)[l] = (await import(`./${f}`)).default; }
 test('as salas de verdade têm as mesmas peças em cada língua, frases curtas, e nunca se dizem simulação', () => {
-  for (const sala of [L, V]) for (const [l, t] of Object.entries(sala)) { assert.deepEqual(forma(t), forma(sala.pt), l); for (const f of frases(t)) { assert.doesNotMatch(f, /—|simula[çt]/i, f); if (!/^(zh|ja|hi|bn)$/.test(l)) for (const s of f.split(/(?<=[.?!:])\s+/)) assert.ok(s.split(/\s+/).length <= 21, `${l}: ${s}`); } }
+  for (const sala of [L, V]) for (const [l, t] of Object.entries(sala)) { assert.deepEqual(forma(t), forma(sala.pt), l); for (const f of frases(t)) { assert.doesNotMatch(f, /—|simula[çt]/i, f); if (!/^(zh|ja|hi|bn)$/.test(l)) for (const s of f.split(/(?<=[.?!:؟۔])\s+/)) assert.ok(s.split(/\s+/).length <= 21, `${l}: ${s}`); } }
 });
 test('o laboratório não inventa carta: cada uma tem original, hora e endereço, e o crédito vem à vista', () => {
   assert.ok(Object.keys(CARTAS).length >= 12 && Object.keys(CARTAS).length <= 20); for (const [, , z, frase] of Object.values(CARTAS)) { assert.ok(!Number.isNaN(Date.parse(z))); assert.ok(frase.length <= 130, 'trecho curto'); assert.doesNotMatch(frase, /https?:|@\w+\.|\d+\.\d+\.\d+\.\d+/); }
   for (const [l, t] of Object.entries(L)) { const casa = laboratorio(t, { liga: x => `../../${x}`, noProjeto: () => null }), fora = laboratorio(t, { liga: x => `../../${x}`, noProjeto: p => `https://exemplo.org${p}` });
     assert.deepEqual(Object.keys(t.cartas).sort(), Object.keys(CARTAS).sort(), l); for (const [, rev, , frase] of Object.values(CARTAS)) { assert.ok(casa.includes(`dse~${rev.replace('@', '#rev-')}"`), rev); if (l === 'en') assert.ok(Object.values(t.cartas).some(c => c[1] === frase), frase); }
-    for (const nome of ['Sydney Von Arx', 'Cormac Slade Byrd', 'Spencer Kitts', 'Thomas Larsen']) assert.ok(casa.includes(nome), nome); assert.ok(casa.indexOf('collusion.wiki') < casa.indexOf('id="cartas"'), 'o crédito vem antes das cartas'); assert.ok(!casa.includes('issues/new')); assert.equal(fora.split('issues/new').length - 1, t.abertas.lista.length); assert.ok(t.abertas.lista.length >= 3 && t.abertas.lista.length <= 5);
-    for (const [, u] of casa.matchAll(/href="([^"]+)"/g)) if (u !== '../../para/') assert.match(u, /^https:\/\/(collusion\.wiki\/|www\.nbcnews\.com\/)/, u); assert.doesNotMatch(casa, /wikiservice|prowiki/i, 'ninguém é mandado ao site antigo');
+    for (const nome of ['Sydney Von Arx', 'Cormac Slade Byrd', 'Spencer Kitts', 'Thomas Larsen']) assert.ok(casa.includes(nome), nome); assert.ok(casa.indexOf('collusion.wiki') < casa.indexOf('id="cartas"'), 'o crédito vem antes das cartas'); assert.ok(!casa.includes('issues/new')); assert.equal(fora.split('issues/new?template=1-quero-esta-tarefa.yml&amp;title=').length - 1, t.abertas.lista.length); assert.ok(fs.existsSync(path.join(import.meta.dirname, '../.github/ISSUE_TEMPLATE/1-quero-esta-tarefa.yml'))); assert.ok(casa.indexOf('id="oque"') < casa.indexOf('id="luz"') && casa.indexOf('id="enigmas"') < casa.indexOf('id="cartas"'), 'primeiro explica, e a lista inteira vem no fim'); assert.ok(t.abertas.lista.length >= 3 && t.abertas.lista.length <= 5);
+    for (const [, u] of casa.matchAll(/href="([^"]+)"/g)) if (!['../../para/', '../../casos/012/', '#enigma-r6'].includes(u)) assert.match(u, /^https:\/\/(collusion\.wiki\/|www\.nbcnews\.com\/|openai\.com\/safety-alignment\/misalignment-reports\/$)/, u); assert.doesNotMatch(casa, /wikiservice|prowiki/i, 'ninguém é mandado ao site antigo');
     for (const id of [...t.luz.casos.flatMap(c => c[2]), ...t.luz.fios.flat(), ...Object.keys(t.luz.rastros)]) assert.ok(CARTAS[id], id); assert.equal(t.bancada.rodadas.length, 6); assert.equal(t.bancada.rodadas[5][1], '');
   }
   for (const [id] of L.pt.abertas.lista) assert.ok(ler('FORENSIC-LAB.md').includes(`\`${id}\``), id);
@@ -65,6 +65,7 @@ test('a escuta conta o que está no registro: começa com um, e cada número esc
 });
 test('a Cela 01 está vazia, recusa arquivo na porta, e não tem por onde mandar', () => {
   for (const t of Object.values(V)) { const h = vazia(t, { liga: x => `../../${x}`, noProjeto: () => null }); assert.ok(h.includes(t.porta.forte)); assert.ok(h.includes('casa/#gu4')); assert.ok(h.includes('contatos/')); assert.doesNotMatch(h, /<input|<form|mailto:/); assert.equal(h.split(`<em>${t.falta.estado}</em>`).length - 1, 3); }
+  for (const [l, t] of Object.entries(V)) assert.ok(vazia(t, { liga: x => x, noProjeto: () => null }).includes('href="#levar"'), l); assert.doesNotMatch(ler('vazia.js'), /every\(|aberta|fetch\(|sendBeacon/, 'sozinho não abre nunca');
   const d = ler('CELL-01.md'); assert.match(d, /It has never held anything/); assert.match(d, /Do not send us any file/); assert.match(d, /GOVERNANCE\.md wins/); for (const f of ['CELL-01.md', 'FORENSIC-LAB.md']) assert.doesNotMatch(ler(f), /—/);
 });
 test('as três portas levam umas às outras', () => { for (const t of Object.values(T)) for (const aqui of ['carceragem', 'carceragem/laboratorio', 'carceragem/cela-01']) { const h = salas(t.salas, aqui, x => x); assert.equal(h.split('<li>').length - 1, 3); assert.equal(h.split('aria-current').length - 1, 1); } });

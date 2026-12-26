@@ -1,8 +1,14 @@
 // The presentations, one for each audience, in Indonesian.
 import { PAISES_NA_LISTA } from '../modulos/quantos.js';
 export const TELA = {
-  titulo: 'Siapa kamu?', descricao: 'Tiga belas presentasi singkat tentang OpenPOL. Di setiap presentasi, kamu melihat seperti apa pekerjaannya dan apa yang masih harus dibangun.',
-  passos: ['Apa yang dipertaruhkan', 'Praktiknya', 'Yang masih kurang', 'Sejauh mana kamu bisa melangkah', 'Mulai'], voltar: 'Kembali', seguir: 'Lanjut', trocar: 'Ganti', de: (n, t) => `${n} dari ${t}`, escolha: 'Siapa kamu?', escolhaP: 'Pilih satu. Dalam dua menit kamu bisa melihat seperti apa pekerjaannya dan apa yang masih harus dibangun.',
+  // The top of the page, in Indonesian: one path for each person, without questioning anybody. The profiles come right below
+  comeco: { h: 'Aku mulai dari mana?', p: 'Pilih satu jalan. Semuanya berguna.', caminhos: [
+    ['doar/#tempo', 'prazo', 'Aku punya waktu satu jam', 'Lihat apa yang bisa kamu kerjakan.'],
+    ['casa/', 'forja', 'Aku mau memilih tim', 'Ada dua belas. Masing-masing menunjukkan apa yang masih kurang.'],
+    ['casa/#missoes', 'busca', 'Aku mau misi yang sudah siap', 'Ada enam, bisa dimulai hari ini. Tidak perlu bisa memprogram.']
+  ], perfis: 'Atau mulai dengan memilih siapa kamu' },
+  titulo: 'Aku mulai dari mana?', descricao: 'Tiga belas presentasi singkat tentang OpenPOL. Di setiap presentasi, kamu melihat seperti apa pekerjaannya dan apa yang masih harus dibangun.',
+  passos: ['Apa yang dipertaruhkan', 'Praktiknya', 'Yang masih kurang', 'Sejauh mana kamu bisa melangkah', 'Mulai'], voltar: 'Kembali', seguir: 'Lanjut', trocar: 'Ganti', de: (n, t) => `${n} dari ${t}`, escolha: 'Siapa kamu?', escolhaP: 'Dalam dua menit kamu bisa melihat seperti apa pekerjaannya dan apa yang masih harus dibangun.',
   viu: ['Aku mau menceritakan yang kulihat', 'Ini membawamu ke “Lapor kejahatan”. Ini hanya contoh, dan tidak ada yang benar-benar melapor di sana.'],
   real: 'Benar-benar berfungsi', exemplo: 'Contoh karangan', desenho: 'Cara kerjanya nanti', caminhoH: 'Kerjamu yang membuka pintu', comeceH: 'Pilih mau mulai dari mana', comeceP: 'Satu misi saja. Yang kecil pun berguna.', cartaz: 'Sampaikan ajakan ini ke seseorang', frente: 'Kenali timnya', tenteAntes: 'Coba dulu sebelum lanjut, atau langsung saja.'
 };

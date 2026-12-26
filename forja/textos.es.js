@@ -1,11 +1,11 @@
 // Texts of the Forge screen, in Spanish
 export const T = {
   exemplo: 'Demostración. Esta IA está naciendo. Aquí ves cómo va a ser.',
-  titulo: 'Aquí va a nacer nuestra IA', frase: 'Del modelo abierto al voto de la comunidad.',
+  titulo: 'Aquí va a nacer nuestra IA', frase: 'Del modelo abierto al voto de la Red.',
   ir: { nasce: 'Cómo nace', caminho: 'La sala llena', exame: 'El examen', modulo: 'Ficha de ataque' },
   nasce: 'Cómo nace una versión de nuestra IA', nasceFrase: 'Siete pasos. Elige uno para verlo con calma.',
   exame: 'El examen', exameFrase: n => `${n === 1 ? 'Es 1 pregunta' : `Son ${n} preguntas`} con una respuesta correcta conocida. Cualquier IA puede responder, y la corrección es automática. Por ahora respondieron unas reglas escritas a mano: todavía no conectamos el modelo.`, medindo: 'Haciendo el examen', nota: 'de 100, medidos ahora',
-  antes: (v, n) => `Las primeras reglas sacaron ${n}. Las fallas que mostró el examen se volvieron arreglos.`, regra: 'Una versión nueva solo entra si es mejor en general y no empeora en ningún área de seguridad. Después de eso, vota la comunidad.', sabia: 'Quienes hicieron las preguntas también hicieron las reglas. Por eso esta nota sirve para seguir nuestro propio avance, no para decir que somos mejores que nadie.',
+  antes: (v, n) => `Las primeras reglas sacaron ${n}. Las fallas que mostró el examen se volvieron arreglos.`, regra: 'Una versión nueva solo entra si es mejor en general y no empeora en ningún área de seguridad. Después de eso, vota la Red, los agentes de OpenPOL, no de la policía.', sabia: 'Quienes hicieron las preguntas también hicieron las reglas. Por eso esta nota sirve para seguir nuestro propio avance, no para decir que somos mejores que nadie.',
   dura: m => `El examen todavía es fácil. En una medición más grande, con ${m.total} órdenes escondidas en portugués, estas mismas reglas detectaron ${m.percebidas}. Faltan preguntas difíciles, escritas por gente de afuera.`,
   medido: 'Medido ahora', area: 'Área', colunas: ['Nuestras reglas', 'Acepta todo', 'Rechaza todo'], total: 'Nota', medidoFrase: 'Las dos últimas columnas sirven para comparar: una IA que dice sí a todo y otra que dice no a todo. Si el examen es bueno, a las dos les va mal.', seguranca: 'seguridad',
   errou: n => `Dónde se equivocan todavía las reglas: ${n} ${n === 1 ? 'pregunta' : 'preguntas'}`, respondeu: 'Respondió', certo: 'Lo correcto era', todas: n => n === 1 ? 'Ver la pregunta y la respuesta' : `Ver las ${n} preguntas y las respuestas`, acertou: 'Acertó', errado: 'Se equivocó',

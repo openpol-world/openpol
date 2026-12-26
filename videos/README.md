@@ -34,6 +34,14 @@ To try it first: `OPENPOL_VIDEOS='<pages>|<files>' node chamado/gerar.mjs --comp
 
 Only pieces that already end with the standard sentence go on the page. The choice is in `NA_PAGINA`, in `divulgacao/gerar.mjs`.
 
+**The two pictures with a sentence**, `frase-agente` and `frase-vivas`, come out with `so=frases` and appear in the 14 languages, with the words of the pages themselves. To remake only one piece and leave the rest of the list as it is, add `pecas=frase-agente` to the page command. Upload the files before the site: the new list without them shows empty covers.
+
+## Film a story of ours
+
+The three scripts live in `roteiros/<code>.js`, one file per language; the times and the sources, the same in all of them, in `roteiros.js`. The page shows each one scene by scene, and the file to download is born from the same text. The sentences of the stories come from `agentes/`, `casos/` and `carceragem/`: if they change there, they change here.
+
+Only these three scripts are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Our finished videos stay under CC BY-ND 4.0: see `LICENSES.md`.
+
 ## Community video
 
 It arrives through the form `5-mostre-seu-video.yml`. Two people, neither of them the one who made it, watch it to the end and check:

@@ -28,10 +28,11 @@ export const LUGARES = {
   'negocio': { vai: 'porta/#negocio', tem: 'O Gabinete de Crise: o negócio ou a organização que foi atacada.', pagina: true },
   'denuncia': { vai: 'porta/#denuncia', tem: 'A Denúncia, para quem viu um crime: simulação, e canais oficiais.', pagina: true },
   // What we came to do. The Lockup is a scene and changes the page; the other three are read in the panel
-  'casos': { vai: 'casos/', tem: 'Casos Abertos: IAs que saíram do controle, com as fontes.' },
-  'amanha': { vai: 'amanha/', tem: 'Casos de Amanhã: o que ainda não aconteceu.' },
+  'casos': { vai: 'casos/', tem: 'Casos Abertos: IAs sem controle, com fontes.' },
+  'amanha': { vai: 'amanha/', tem: 'Casos de Amanhã, inventados.' },
+  'agentes': { vai: 'agentes/', tem: 'Os Agentes.' },
   'entregue': { vai: 'entregue/', tem: 'Para quem tem a prova.' },
-  'carceragem': { vai: 'carceragem/', tem: 'A Carceragem, em simulação.', pagina: true },
+  'carceragem': { vai: 'carceragem/', tem: 'A Carceragem, simulada.', pagina: true },
   'contatos': { vai: 'contatos/', tem: 'Os contatos oficiais, país por país, e como falar com a OpenPOL.', pagina: true },
   // The demonstration rooms. They replace the whole page, and the conversation on that page ends.
   'central': { vai: 'central/', tem: 'Sala de demonstração: a Central, o turno de quem atende.', pagina: true },

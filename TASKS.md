@@ -1,7 +1,7 @@
 <!-- This list comes from chamado/frentes.en.js. Change it there and run: node chamado/gerar.mjs -->
 # Missions
 
-These 54 missions are really missing. Choose one, say you want it and start. A small one counts.
+These 56 missions are really missing. Choose one, say you want it and start. A small one counts.
 
 These are suggestions. You can also propose what you know how to do: the team agrees beforehand how many hours it is worth, and someone else accepts it. With 12 accepted hours, you have one vote, for a year. Repeating the same mission counts for 6 hours at most.
 
@@ -13,7 +13,7 @@ Anyone can do them. You don’t need to know how to code.
 
 - **[Teach our AI](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bfo1%5D%20Teach%20our%20AI).** Write what a frightened person would ask, and the answer you wish you had been given. That is how the AI learns, from thousands of them. All made up, so that nobody exposes a real pain.
 - **[Close a lock](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Btranca%5D%20Close%20a%20lock).** Take an Open Case and find out whether anyone answered for it, with the source. Without an answer, the case does not close.
-- **[Decode the letters](https://openpol-world.github.io/openpol/carceragem/laboratorio/).** Solve a riddle from the lab: why were the machines writing to each other? Your name stays on the case.
+- **[Decode the letters](https://openpol-world.github.io/openpol/carceragem/laboratorio/).** Solve a riddle from the lab: is there a sixth question? Your name stays on the case.
 - **[Find the missing one](https://openpol-world.github.io/openpol/entregue/).** An AI that got away in your country or your language. If nobody brings the case, nobody answers for it.
 - **[Imagine the next crime](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bamanha%5D%20Imagine%20the%20next%20crime).** Write a Case of Tomorrow, with a way to stop it. The point is to get there first.
 - **[Fool our AI](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu1%5D%20Fool%20our%20AI).** Invent a scam and try to get it past the AI. Every scam that gets through becomes a lesson.
@@ -59,6 +59,7 @@ Where people stand guard and join the cases.
 | `ce1` [Make up a case for the Central to train on](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce1%5D%20Make%20up%20a%20case%20for%20the%20Central%20to%20train%20on) | [`nucleo/exemplos.js`](nucleo/exemplos.js) | One hour | It has a beginning, evidence and a solution, and nothing points to a real person. | 1 |
 | `ce2` [A public seed for the jury draw](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce2%5D%20A%20public%20seed%20for%20the%20jury%20draw) | [`central/juri.js`](central/juri.js) | One day | Anyone can redo the draw and reach the same result. | 6 |
 | `ce3` [The shift with two real people](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce3%5D%20The%20shift%20with%20two%20real%20people) | [`central/turno.js`](central/turno.js) | A week or more | Two devices see the same people on the same case. | To be agreed |
+| `ce4` [Build the agent’s app](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce4%5D%20Build%20the%20agent%E2%80%99s%20app) | [`central/AGENT-APP.md`](central/AGENT-APP.md) | A week or more | With a made-up mission, someone else picks up the phone and cannot tell that it belongs to an agent. | To be agreed |
 
 ## Intelligence
 
@@ -148,6 +149,7 @@ Takes the call to the world, in every language.
 | `vo1` [Translate the first page](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bvo1%5D%20Translate%20the%20first%20page) | `chamado/textos.<language>.js` | One hour | Another person who speaks the language checked it. | 1 |
 | `vo2` [Tell someone about it and note what was not clear](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bvo2%5D%20Tell%20someone%20about%20it%20and%20note%20what%20was%20not%20clear) | In the form | One hour | The sentence that confused them, and a better one. | Only the name on the list |
 | `vo3` [A fifteen-second video](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bvo3%5D%20A%20fifteen-second%20video) | In the form | One day | Someone who has never heard of us understands it with the sound off. | 6 |
+| `vo4` [Film one of our stories](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bvo4%5D%20Film%20one%20of%20our%20stories) | `videos/roteiros/<language>.js` | A week or more | The film is posted with your name and the credit for the script, and it has been shown on the videos page. | To be agreed |
 
 ### Design
 

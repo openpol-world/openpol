@@ -1,8 +1,14 @@
 // The presentations, one for each audience, in Swahili.
 import { PAISES_NA_LISTA } from '../modulos/quantos.js';
 export const TELA = {
-  titulo: 'Wewe ni nani?', descricao: 'Maelezo mafupi kumi na matatu kuhusu OpenPOL. Katika kila moja, unaona kazi ilivyo na kile ambacho bado hakijajengwa.',
-  passos: ['Kwa nini ni muhimu', 'Kwa vitendo', 'Kinachokosekana', 'Unaweza kufika wapi', 'Anza'], voltar: 'Rudi', seguir: 'Endelea', trocar: 'Badilisha', de: (n, t) => `Hatua ${n} kati ya ${t}`, escolha: 'Wewe ni nani?', escolhaP: 'Chagua. Ndani ya dakika mbili utaona kazi ilivyo na kile ambacho bado hakijajengwa.',
+  // The top of the page, in Swahili: one path for each person, without questioning anybody. The profiles come right below
+  comeco: { h: 'Nianzie wapi?', p: 'Chagua njia. Zote zinasaidia.', caminhos: [
+    ['doar/#tempo', 'prazo', 'Nina saa moja', 'Ona unachoweza kufanya ndani ya saa hiyo.'],
+    ['casa/', 'forja', 'Nataka kuchagua timu', 'Ziko kumi na mbili. Kila moja inaonyesha kinachokosekana.'],
+    ['casa/#missoes', 'busca', 'Nataka kazi maalumu iliyo tayari', 'Ziko sita, za kuanza leo. Huhitaji kujua kuandika programu za kompyuta.']
+  ], perfis: 'Au anza kwa kuchagua wewe ni nani' },
+  titulo: 'Nianzie wapi?', descricao: 'Maelezo mafupi kumi na matatu kuhusu OpenPOL. Katika kila moja, unaona kazi ilivyo na kile ambacho bado hakijajengwa.',
+  passos: ['Kwa nini ni muhimu', 'Kwa vitendo', 'Kinachokosekana', 'Unaweza kufika wapi', 'Anza'], voltar: 'Rudi', seguir: 'Endelea', trocar: 'Badilisha', de: (n, t) => `Hatua ${n} kati ya ${t}`, escolha: 'Wewe ni nani?', escolhaP: 'Ndani ya dakika mbili utaona kazi ilivyo na kile ambacho bado hakijajengwa.',
   viu: ['Nataka kusimulia nilichoona', 'Inakupeleka kwenye “Ripoti uhalifu”. Ni mfano tu, na hakuna anayeripoti kweli hapo.'],
   real: 'Inafanya kazi kweli', exemplo: 'Mfano wa kubuni', desenho: 'Jinsi itakavyofanya kazi', caminhoH: 'Kazi yako ndiyo inayofungua milango', comeceH: 'Chagua pa kuanzia', comeceP: 'Kazi maalumu moja tu. Hata ndogo inasaidia.', cartaz: 'Mpelekee mtu wito huu', frente: 'Ifahamu timu', tenteAntes: 'Jaribu kabla ya kusonga mbele, au endelea tu.'
 };

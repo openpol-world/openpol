@@ -47,7 +47,7 @@ situacao(contato).texto                     // 'Conferido em 23/12/2026' or 'A c
 Always show `situacao(contato).texto` and the source next to the contact, and always a way to change country. No screen text carries a phone number: it comes from here.
 
 ## The source rule
-- `conferido` is the day a person or agent **read the source**. Without a reading, it is `null` and "A conferir" (to be checked) appears.
+- `conferido` is the day a person or an AI **read the source**. Without a reading, it is `null` and "A conferir" (to be checked) appears.
 - Never from memory. A wrong number sends someone in danger to the wrong place.
 - After six months, the checker asks for a new reading.
 - Two reviewers who did not choose each other approve every module.

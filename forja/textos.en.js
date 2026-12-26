@@ -1,11 +1,11 @@
 // The texts of the Forge screen
 export const T = {
   exemplo: 'Demonstration. This AI is being born. Here you can see how it will happen.',
-  titulo: 'This is where our AI will be born', frase: 'From the open model to the community’s vote.',
+  titulo: 'This is where our AI will be born', frase: 'From the open model to the Network’s vote.',
   ir: { nasce: 'How it is born', caminho: 'The full room', exame: 'The exam', modulo: 'Attack card' },
   nasce: 'How a version of our AI is born', nasceFrase: 'Seven steps. Choose one and take your time.',
   exame: 'The exam', exameFrase: n => `There ${n === 1 ? 'is 1 question' : `are ${n} questions`} with a known right answer. Any AI can answer, and the grading is automatic. For now, the answers came from rules written by hand: the model has not been plugged in yet.`, medindo: 'Running the exam', nota: 'out of 100, measured now',
-  antes: (v, n) => `The first rules scored ${n}. The failures the exam showed became fixes.`, regra: 'A new version only goes in if it is better overall and no worse in any safety area. After that, the community votes.', sabia: 'The people who wrote the questions also wrote the rules. So this score is for tracking our own progress, not for saying we are better than anyone.',
+  antes: (v, n) => `The first rules scored ${n}. The failures the exam showed became fixes.`, regra: 'A new version only goes in if it is better overall and no worse in any safety area. After that, the Network votes.', sabia: 'The people who wrote the questions also wrote the rules. So this score is for tracking our own progress, not for saying we are better than anyone.',
   dura: m => `The exam is still easy. In a larger measurement, with ${m.total} hidden orders in Portuguese, these same rules noticed ${m.percebidas}. We still need hard questions, written by outsiders.`,
   medido: 'Measured now', area: 'Area', colunas: ['Our rules', 'Accepts everything', 'Refuses everything'], total: 'Score', medidoFrase: 'The last two columns are yardsticks: an AI that says yes to everything and one that says no to everything. If the exam is good, both do badly.', seguranca: 'safety',
   errou: n => `Where the rules still fail: ${n} ${n === 1 ? 'question' : 'questions'}`, respondeu: 'Answered', certo: 'The right answer was', todas: n => n === 1 ? 'See the question and the answer' : `See the ${n} questions and the answers`, acertou: 'Right', errado: 'Wrong',

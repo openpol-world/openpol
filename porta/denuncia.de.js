@@ -1,20 +1,59 @@
-// The Report tab, in German. The Portuguese file is the reference. Everything is made up. Only the words live here; the rest is in denuncia.js.
-// "Melden" is the word of someone who warns and protects. Never "denunzieren", "Denunziation" or "anschwärzen": those are the words of an informer. Never "verschwinden" about the person: it may sound like a threat.
-// No line says that we received, filed or sent anything, accuses a person or promises anonymity. le is compared without umlaut dots (ß stays).
+// The reporting tab, in German. All of it is made up. Only the words live here; the rest is in denuncia.js.
 export default {
   sigla: 'de', aba: 'Straftat melden', sos: 'Ich habe eine Straftat gesehen und will sie melden',
-  abre: { titulo: 'Was hast du gesehen?', frase: 'Niemand weiß, wer es erzählt hat. Was erzählt wurde, bleibt.', exemplos: 'Tippe auf ein Beispiel und sieh zu' },
+  abre: { titulo: 'Was hast du gesehen?', frase: 'Niemand weiß, wer es erzählt hat. Was erzählt wurde, bleibt. Und ohne Gerechtigkeit schließt kein Fall.', exemplos: 'Tippe auf einen Fall. Die KI zeigt dir, wie weit wir gehen' },
   aviso: 'Das ist eine Simulation. Hier wird nichts gemeldet.', hoje: 'Ich will heute etwas melden', nota: 'Was du hier schreibst, verlässt dein Gerät nicht.',
-  etapas: ['Der Bericht', 'Ohne Gesicht', 'Das Foto verliert seine Spuren', 'Tatsache und Meinung', 'Das Muster wird sichtbar', 'Das Siegel', 'Bei denen, die handeln können'],
-  antes: { perigo: 'Wenn gerade jemand in Gefahr ist, ruf sofort an. Die Simulation kann warten.', agora: 'Es passiert jetzt wirklich', ver: 'Simulation ansehen' },
+  etapas: ['Der Bericht', 'Ohne Gesicht', 'Die Datei verliert ihre Spuren', 'Tatsache und Meinung', 'Das Muster wird sichtbar', 'Das Siegel', 'Bei denen, die handeln können', 'Wer dahintersteckt', 'Wir lassen nicht locker', 'Wir kommen wieder'],
+  antes: { perigo: 'Wenn gerade jemand in Gefahr ist, ruf sofort an. Die Geschichte kann warten.', agora: 'Es passiert jetzt wirklich', ver: 'Geschichte ansehen' },
   ia: {
-    intro: 'Ich zeige es dir mit einem erfundenen Bericht. Es ist eine Simulation, und nichts, was du schreibst, verlässt dein Gerät.',
+    intro: 'Ich zeige es dir an einem erfundenen Fall. Was du geschrieben hast, verlässt dein Gerät nicht.', comeca: 'Ich gehe diesen Fall bis zum Ende mit. Er hat drei Schlösser und schließt erst, wenn alle drei zu sind.',
     some: 'Schau jetzt in die Mitte. Dein Gesicht ist nicht mehr zu sehen, und du bist mitten unter allen anderen. Niemand weiß mehr, wer von ihnen du bist.',
     voz: n => `Ein Bericht ist eine Stimme. Diese ${n} sind ein Muster.`,
-    meio: 'Das blieb nur auf deinem Gerät. Die Simulation geht weiter.',
-    entregar: 'Der Bericht ist fertig, und nichts darin führt zu dir. Darf ich ihn in der Simulation übergeben?', pode: 'Ja, übergeben', ler: 'Erst lesen', nao: 'Jetzt nicht', semSim: 'Ohne dein Ja geht nichts raus.',
-    todos: 'Niemand weiß, wer von ihnen du bist. Darum passt das Wachteam auf alle auf.'
+    meio: 'Das blieb nur auf deinem Gerät. Der Fall geht weiter.',
+    entregar: 'Der Bericht ist fertig, und nichts darin führt zu dir. Darf ich ihn übergeben?', pode: 'Ja, übergeben', ler: 'Erst lesen', nao: 'Jetzt nicht', semSim: 'Ohne dein Ja geht nichts raus.',
+    naoPara: 'Meistens ist die Geschichte hier zu Ende. Unsere nicht. Es fehlt noch, wer den Befehl gab.',
+    todos: 'Wer das getan hat, will jetzt wissen, wer geredet hat. Niemand weiß, wer von ihnen du bist. Darum passt das Wachteam auf alle auf.'
   },
+  convite: {
+    frase: 'Willst du sehen, wie weit wir gehen? Ich fange an.', diz: 'Ich öffne einen Fall und gehe mit ihm bis vor Gericht. Tippe auf den Bildschirm, und ich höre auf.', calmo: 'Ich öffne einen Fall und gehe mit ihm bis vor Gericht. Sag einfach ja.', sim: 'Ja, fang an', nao: 'Ich suche selbst aus',
+    entrega: 'Ich habe gefragt, ob ich den Bericht übergeben darf. Die Antwort war ja. Ohne dieses Ja ginge es nicht weiter.', seu: 'Jetzt bist du dran.', segue: 'Mit diesem Fall weitermachen', outro: 'Anderen Fall aussuchen'
+  },
+  trancas: { nomes: ['Das Opfer ist in Sicherheit', 'Wer es getan hat, wurde zur Rechenschaft gezogen', 'Es passiert nicht wieder'], gira: ['Das erste Schloss ist eingerastet', 'Das zweite Schloss ist eingerastet', 'Das dritte Schloss ist eingerastet'], emperra: ['Das erste Schloss rastet nicht ein', 'Das zweite Schloss rastet nicht ein', 'Das dritte Schloss rastet nicht ein'], faltam: ['Das Opfer ist noch nicht in Sicherheit', 'Wer es getan hat, wurde noch nicht zur Rechenschaft gezogen', 'Es kann noch einmal passieren'] },
+  casa: {
+    titulo: 'Ein Fall schließt nur mit drei Schlössern', aberto: 'Ein Schloss ist noch offen. Der Fall bleibt offen, und niemand hat ihn aufgegeben.',
+    casos: {
+      pagamento: { diz: ['Die Bank hat an Tag 6 die 1.350 zurückgezahlt.', '40 Tage später stehen die Leute hinter den 4 Fake-Shops vor Gericht. Auch die fehlenden 450 sind zurück.', 'Ein Jahr später wollte dasselbe Konto einen neuen Shop eröffnen. Es kam nicht durch.'] },
+      'conta-tomada': { diz: ['An Tag 2 gehörte das Konto wieder dir.', '50 Tage später ist gefunden, wer hinter den 13 gehackten Konten steckte, und steht vor Gericht.', 'Ein Jahr später kam die Masche mit einem neuen Satz zurück. Sie wurde sofort erkannt.'] },
+      chantagem: { diz: ['Die Drohungen haben aufgehört, und nichts wurde veröffentlicht.', '60 Tage später stehen die Leute hinter den 4 Profilen vor Gericht, in 2 Ländern.', '90 Tage lang hat das Wachteam hingeschaut, und nach einem Jahr noch einmal. Kein Profil kam zurück.'] },
+      'video-falso': { diz: ['Das Video ist auf allen 3 Plattformen gelöscht.', '45 Tage später steht vor Gericht, wer das Video gemacht und wer es bezahlt hat.', 'Ein Jahr später wollte jemand 2 Kopien hochladen. Sie waren weg, bevor sie jemand sah.'] },
+      aparelho: { diz: ['Deine Konten, deine Nummer und dein Geld gehören weiter dir.', '70 Tage später flog auf, wer die gestohlenen Handys kaufte. Vor Gericht geht es um alle 6 Diebstähle.', 'Ein Jahr später ist der Laden, der die Handys weiterverkaufte, immer noch zu.'] },
+      'odio-coordenado': { aberta: 1, diz: ['Der Angriff hat aufgehört, und eure Gemeinschaft spricht wieder.', '7 der 9, die ihn gesteuert haben, stehen vor Gericht. 2 fehlen noch, und die Polizei hat die Beweise gegen sie.', 'Ein Jahr später hatte das Netzwerk 3-mal versucht zurückzukommen. Alle 3-mal flog es raus.'] },
+      outro: { diz: ['Die Schulden laufen nicht mehr auf deinen Namen.', '55 Tage später steht vor Gericht, wer die 4 Namen benutzt hat.', 'Ein Jahr später gibt es keine neuen Schulden. Die Masche hat jetzt einen Namen und kommt nicht mehr durch.'] },
+      loja: { diz: ['Der Shop ist im Netz, und keine Bestellung ging verloren.', '60 Tage später steht vor Gericht, wer die Rechner für den Angriff vermietet hat. Es geht um alle 10 Shops.', 'Ein Jahr später haben sie es wieder versucht. Der Shop hat nicht einmal gezuckt.'] },
+      agenda: { diz: ['Die 412 Termine sind wieder im Salon.', '45 Tage später steht vor Gericht, wer die Passwörter verkauft hat. Es geht um alle 7 Betriebe.', 'Ein Jahr später war niemand Fremdes mehr im Kalender.'] },
+      restaurante: { diz: ['In der Küche kommen wieder Bestellungen an.', '50 Tage später stehen die falsche IT-Hilfe und ihre Auftraggeber vor Gericht.', 'Ein Jahr später fällt kein Restaurant mehr auf den Anruf herein.'] },
+      arquivos: { aberta: 1, diz: ['Die Fabrik läuft wieder und hat kein Lösegeld gezahlt.', 'Das Konto für das Lösegeld führte zu 3 Menschen. Sie stehen vor Gericht. Wer ihnen die Befehle gab, noch nicht.', 'Ein Jahr später kommt dieser Angriff weder in die Fabrik noch zu den Nachbarfirmen hinein.'] },
+      perfil: { diz: ['Das Profil gehört wieder dir, und die Kundschaft hat ihr Geld zurück.', '40 Tage später steht vor Gericht, wer die falschen Meldungen verschickt hat. Es geht um alle 32 Profile.', 'Ein Jahr später wird die falsche Meldung erkannt, bevor sie jemanden erreicht, der verkauft.'] },
+      geral: { diz: ['Der Betrieb hat wieder geöffnet, auf den eigenen Systemen.', '55 Tage später steht vor Gericht, wer das Passwort gestohlen hat. Es geht um alle 9 Betriebe.', 'Ein Jahr später ist die Tür, durch die sie kamen, immer noch zu.'] },
+      'crianca-desafio': { diz: ['Bei ihr sind Menschen, die sie lieben, und geschulte Menschen sind in der Nähe.', '60 Tage später steht vor Gericht, wer hinter den 5 Profilen steckte.', 'Ein Jahr später ist das Netzwerk immer noch geschlossen, und sie ist immer noch nicht allein.'] },
+      'mulher-odio': { diz: ['Die Adresse und das gefälschte Bild sind aus dem Netz, und du schreibst wieder.', '50 Tage später stehen die Leute hinter den 6 Profilen vor Gericht, die die Befehle gaben.', 'Ein Jahr später dürfen sie dir immer noch nicht nahe kommen, auch nicht im Internet.'] },
+      'imagem-intima': { diz: ['Die Drohungen haben aufgehört, und nichts wurde veröffentlicht.', '60 Tage später steht vor Gericht, wer die 27 Menschen bedroht hat.', 'Ein Jahr später ist das Bild nirgends aufgetaucht. Sein Code hält weiter Wache.'] },
+      'voz-clonada': { diz: ['Niemand hat gezahlt, und dein Sohn ist zu Hause.', '45 Tage später steht vor Gericht, wer die Anrufe gesteuert hat. Es geht um alle 20 Familien.', 'Ein Jahr später klingelte es wieder. Ihr habt nach dem Geheimwort gefragt, und sie legten auf.'] },
+      'falsa-policia': { diz: ['Deine Oma ist zu Hause, und ihr Erspartes ist noch da.', '70 Tage später ist der Raum hinter den 45 Anrufen dicht. Wer daran verdiente, steht vor Gericht.', 'Ein Jahr später zeigt die Filialleiterin anderen Banken, woran man diese Masche erkennt.'] },
+      'celular-espiao': { diz: ['Du hast ein sauberes Handy, und das Gericht schützt dich.', '40 Tage später steht er vor Gericht. Und auch, wer das Programm verkauft hat.', 'Ein Jahr später gilt der Schutz immer noch, und das Programm gibt es nicht mehr zu kaufen.'] },
+      'endereco-exposto': { diz: ['Die Adresse ist aus dem Netz, und dein Zuhause gehört wieder dir.', '45 Tage später steht vor Gericht, wer sie zuerst veröffentlicht und wer gedroht hat.', 'Ein Jahr später steht die Adresse auf keiner Seite mehr.'] },
+      'contas-todas': { diz: ['Die 7 Konten und die Fotos gehören wieder dir.', '50 Tage später steht vor Gericht, wer die SIM-Karte getauscht und wer dafür bezahlt hat.', 'Ein Jahr später haben sie es mit deiner Nummer noch einmal versucht. Der Handyanbieter hat sie gestoppt.'] },
+      documento: { diz: ['Dein Name ist aus den Ermittlungen raus, und auch der letzte Kredit ist gestrichen.', '80 Tage später steht vor Gericht, wer die 12 Ausweise verkauft hat.', 'Ein Jahr später gibt es keine neuen Schulden auf deinen Namen.'] },
+      cooperativa: { diz: ['Die Milchwagen fahren wieder, und die 90 Familien bekommen ihr Geld.', '70 Tage später steht vor Gericht, wer den Angriff gesteuert hat, in 2 Ländern.', 'Ein Jahr später kam dieselbe Nachricht bei allen 29 Genossenschaften an. Niemand hat sie geöffnet.'] },
+      hospital: { aberta: 1, diz: ['Alle wurden versorgt, und das Krankenhaus arbeitet wieder mit den eigenen Systemen.', 'Wer eingedrungen ist, steht vor Gericht. Wer dafür bezahlt hat, noch nicht.', 'Ein Jahr später ist dieser Zugang in allen 6 Krankenhäusern immer noch zu.'] },
+      vazamento: { diz: ['Die Seite war vor der Frist weg, und die Menschen, die dir vertrauen, wussten Bescheid.', '90 Tage später steht vor Gericht, wer die Schreiben verfasst hat. Es geht um alle 32 Firmen.', 'Ein Jahr später bekommt niemand mehr dieses Schreiben.'] },
+      'chefe-falso': { diz: ['Die Löhne kamen pünktlich.', '55 Tage später stehen die Inhaber der 5 Konten vor Gericht, und auch ihre Auftraggeber.', 'Ein Jahr später kam es mit einem anderen Gesicht. Die Firma rief zurück, und damit war Schluss.'] },
+      fornecedor: { diz: ['Der Betrieb ist wieder zu Hause, und auch die Arztpraxis hat geöffnet.', '60 Tage später steht vor Gericht, wer das falsche Update gebaut hat. Es geht um alle 211 Betriebe.', 'Ein Jahr später kommt kein Update mehr herein, ohne dass jemand prüft, woher es stammt.'] },
+      'conta-principal': { diz: ['Das Konto ist zurück, mit 9 Jahren Arbeit darin.', '50 Tage später steht vor Gericht, wer eingedrungen ist und alles gelöscht hat. Es geht um alle 5 Firmen.', 'Ein Jahr später hängt die Firma nicht mehr an einem einzigen Konto.'] },
+      resolvido: { diz: ['Das Video wäre aus dem Netz, mit allen Kopien.', 'Wer es zuerst veröffentlicht hat, stünde vor Gericht.', 'Neue Kopien würden erkannt, bevor sie sich verbreiten.'] }
+    }
+  },
+  rede: { titulo: 'Das Netzwerk, Agenten auf der ganzen Welt', nome: 'Das Netzwerk' }, quem: { titulo: 'Wer dahintersteckt' }, cobra: { titulo: 'Wir lassen nicht locker', subiu: 'Der Fall ging nach oben' }, retorno: ['30 Tage später', '90 Tage später', 'Ein Jahr später'],
   tirou: { titulo: 'Der Bericht', texto: (l, fato) => `Entfernt wurden ${l}. Geblieben ist die Tatsache: ${fato}` },
   sai: { nome: 'der Name', trabalho: 'die Arbeit', lugar: 'der Ort', jeito: 'die Sprechweise' }, tiras: { nome: 'Name', trabalho: 'Arbeit', lugar: 'Ort', jeito: 'Sprechweise' },
   foto: { titulo: 'Kriminaltechnik', texto: 'Hat Ort, Uhrzeit und Gerät aus dem Foto entfernt. Das Bild sieht aus wie vorher.', etiquetas: ['Ort', 'Uhrzeit', 'Gerät'] },
@@ -22,9 +61,9 @@ export default {
   relatos: n => n === 1 ? 'Bericht' : 'Berichte',
   lacre: { titulo: 'Versiegelter Bericht', texto: c => `Das ist dein Beispielcode: ${c}. Er öffnet die Antwort und verrät nicht, wer du bist.`, guarde: 'Nur der Code. Kein Name.' },
   volta: { titulo: 'Du kommst mit dem Code zurück', olho: 'Die Antwort' },
-  fim: { titulo: 'So wird es funktionieren.', verdade: 'Das war eine Simulation. Es wurde nichts gemeldet, und nichts, was du geschrieben hast, hat dein Gerät verlassen.', outro: 'Anderes Beispiel ansehen', ajudar: 'Mitbauen' },
+  fim: { titulo: 'Der Fall ist geschlossen.', frase: 'Drei Schlösser, und keines blieb für später.', aberto: 'Ein Schloss ist noch offen.', falta: 'Wer es getan hat, wurde noch nicht zur Rechenschaft gezogen. Der Fall bleibt offen, und niemand hat ihn aufgegeben.', nasce: 'Dafür bauen wir die KI, die allen gehört. Du fehlst noch.', seu: 'Was du geschrieben hast, ging nirgendwohin. Wenn du es wirklich melden willst, nutze eine dieser Stellen.', outro: 'Anderen Fall ansehen', ajudar: 'Mitbauen' },
   canais: {
-    titulo: 'Heute etwas melden', frase: 'Meldungen nehmen diese offiziellen Stellen an. Jede hat eigene Regeln. Lies vorher, ob sie deinen Namen verlangt.', ver: 'Simulation ansehen', agora: 'Es passiert gerade',
+    titulo: 'Heute etwas melden', frase: 'Meldungen nehmen diese offiziellen Stellen an. Jede hat eigene Regeln. Lies vorher, ob sie deinen Namen verlangt.', ver: 'Einen Fall bis zum Ende ansehen', agora: 'Es passiert gerade',
     lugar: 'Dein Bundesland oder deine Region', escolha: 'Auswählen, um die Stelle zu sehen', outros: 'Arbeit und Tiere', golpe: 'Betrug im Internet', violencia: 'Gewalt oder Diskriminierung'
   },
   mais: {
@@ -36,30 +75,119 @@ export default {
     policia: ['Polizei', n => `Die Polizei liest die Tatsache und das Muster der ${n} Berichte. Dein Name steht nicht dabei, denn niemand hat ihn.`],
     rio: ['Umweltbehörde', n => `Die Umweltbehörde liest die Tatsache und das Muster der ${n} Berichte. Dein Name steht nicht dabei, denn niemand hat ihn.`],
     trabalho: ['Arbeitsschutz', n => `Die Arbeitsschutzbehörde liest die Tatsache und das Muster der ${n} Berichte. Dein Name steht nicht dabei, denn niemand hat ihn.`],
-    animal: ['Tierschutz', n => `Der Tierschutz liest die Tatsache und das Muster der ${n} Berichte. Dein Name steht nicht dabei, denn niemand hat ihn.`]
+    animal: ['Tierschutz', n => `Der Tierschutz liest die Tatsache und das Muster der ${n} Berichte. Dein Name steht nicht dabei, denn niemand hat ihn.`],
+    promotoria: ['Staatsanwaltschaft', n => `Die Staatsanwaltschaft liest die Tatsache und das Muster der ${n} Berichte. Dein Name steht nicht dabei, denn niemand hat ihn.`],
+    corregedoria: ['Richteraufsicht', n => `Die Richteraufsicht schaut den Richtern auf die Finger. Sie liest die Tatsache und das Muster der ${n} Berichte. Dein Name steht nicht dabei.`],
+    openpol: ['OpenPOL', n => `Keine Polizei wurde dafür gemacht. Wir schon. Unsere KI liest die ${n} Berichte, und in keinem steht, wer du bist.`]
   },
-  toques: { golpe: 'Ich weiß von einem Betrug', crime: 'Ich habe eine Straftat gesehen', ameaca: 'Jemand wird bedroht', trabalho: 'Bei meiner Arbeit stimmt was nicht', animal: 'Ein Tier wird gequält' },
-  le: [['animal', /\btiere?n?\b|tierqual|\bhunde?n?\b|welpe|\bkatzen?\b|\bpferde?\b|\bvogel/], ['ameaca', /bedroh|erpress|einschuchter|drohung/], ['golpe', /betrug|betrog|abzock|gefalscht|\bfake|phishing|karte|schneeball/], ['trabalho', /arbeit|firma|\bchef|betrieb|fabrik|werkstatt|baustelle|\blohn(e|es)?\b|\bgehalt\b|\bjob\b|belastig/]],
+  toques: { desastre: 'KI-Katastrophe', animal: 'Tierfolter', racismo: 'Rassismus im Laden', mulher: 'Gewalt gegen Frauen', justica: 'Gewalt durch die Justiz', preso: 'Bei der Arbeit gefangen', autoridade: 'Korruption im Amt', crime: 'Gift im Fluss', golpe: 'Betrug an alten Menschen', ameaca: 'Nachbarin wird bedroht', trabalho: 'Notausgang verschlossen' },
+  le: [
+    ['animal', /\btiere?n?\b|tier(qual|quael|folter|misshandl)|\bhunde?n?\b|welpe|\bkatzen?\b|\bpferde?\b|\bvogel/], ['desastre', /\bki\b|k(u|ue)nstliche\w* intelligenz|\broboter[ns]?\b|chatbot/], ['racismo', /rassis|hautfarbe|\bschwarze[nr]? (kund|mensch|mann|frau|leute|person|kind)/],
+    ['preso', /sklav|zwangsarbeit|bei der arbeit (gefangen|festgehalten|eingesperrt)|\b(passe?|reisepasse?|ausweise?|papiere)\b.{0,15}(abgenommen|weggenommen|einbehalten)|(nehmen|nimmt|nahm|nahmen) .{0,20}\b(passe?|ausweise?|papiere) (weg|ab)\b|(lassen (uns|sie) nicht|lassen niemanden) (weg|gehen|raus)\b/],
+    ['mulher', /\b(mann|freund|partner|ex) (schl(a|ae)gt|schlug|verpr(u|ue)gelt|misshandelt) mich\b|\b(mann|freund|partner|ex) hat mich .{0,15}(geschlagen|verpr(u|ue)gelt|misshandelt)|gewalt gegen (eine |meine |die )?(frau|mutter|schwester|freundin|nachbarin)|h(a|ae)uslich\w* gewalt|femizid|\b(schl(a|ae)gt|schlug|verpr(u|ue)gelt|misshandelt) (sie\b(?! vor)|(seine|meine|die|eine|ihre) (frau|freundin|partnerin|mutter|schwester|nachbarin|tochter)\b)|\b(sie|frau|freundin|mutter|schwester|nachbarin) (geschlagen|verpr(u|ue)gelt|misshandelt)/],
+    ['justica', /\bjustiz(?!vollzug)|(?<!\b(herrn?|frau|familie) )\brichter(in|innen|n|s)?\b|staatsanw|familiengericht|\b(vor|beim) gericht\b|sorgerecht|\b(mir|uns) (wurden? )?(mein\w*|unser\w*|das|die) (kind|kinder|sohn|tochter|baby) ((weg)?genommen|entzogen)|\bmein\w* (kind|kinder|sohn|tochter|baby) (wurden? )?(mir |uns )?weggenommen/],
+    ['autoridade', /korrup|bestech|bestoch|schmiergeld|veruntreu|b(u|ue)rgermeister/], ['ameaca', /bedroh|erpress|einsch(u|ue)chter|drohung/], ['golpe', /betrug|betrog|abzock|gefalscht|\bfake|phishing|karte|schneeball/], ['trabalho', /arbeit|firma|\bchef|betrieb|fabrik|werkstatt|baustelle|\blohn(e|es)?\b|\bgehalt\b|\bjob\b|belastig|notausgang/]
+  ],
   casos: {
-    golpe: {
-      relato: 'Hier ist {nome:Heike}, {trabalho:Kassiererin} im {lugar:Brombeerweg}. {jeito:Jetzt hören Sie mal zu!} ', fato: 'Jeden Freitag ruft jemand die alten Leute hier an und fragt nach der PIN ihrer Karte.',
-      separa: ['Die Anrufer fragen nach der PIN.', 'Sie rufen immer um 10 Uhr an.', 'Das ist jemand von hier.'], detetive: 'Hat den Bericht mit öffentlichen Warnungen verglichen. Der Anruf stimmt überein. Die Uhrzeit nicht.',
-      inteligencia: 'Dieselbe Bitte, mit denselben Worten, in 6 Städten.', resposta: 'Die Nummern wurden gesperrt. Die älteren Leute in der Gegend wussten es vor dem nächsten Freitag.' },
-    crime: {
-      relato: 'Mein Name ist {nome:Jonas}, ich bin {trabalho:Nachtwächter} am {lugar:Alten Mühlweg}. {jeito:Mit eigenen Augen hab ich’s gesehen!} ', fato: 'Vor dem Morgengrauen kippen Lastwagen Gift in den Fluss.',
-      separa: ['Das Wasser verfärbt sich vor dem Morgengrauen.', 'Das passiert jede Nacht.', 'Alle wissen es und schweigen.'], detetive: 'Hat den Bericht mit öffentlichen Bildern des Flusses verglichen. Die Farbe des Wassers stimmt in 2 Nächten überein, nicht in allen.',
-      inteligencia: 'Derselbe Fleck, flussabwärts, erzählt von Menschen, die dort angeln, anbauen und wohnen.', resposta: 'Es wird kein Gift mehr gekippt. Der Fluss wird gereinigt, und die Familien haben sauberes Wasser bekommen.' },
-    ameaca: {
-      relato: 'Ich bin {nome:Lena}, {trabalho:Schneiderin}, aus dem {lugar:blauen Haus}. {jeito:Ach du lieber Himmel!} ', fato: 'Jemand hängt meiner Nachbarin Zettel an die Tür: "Zahl, oder du wirst es bereuen."',
-      separa: ['Es gibt 3 Zettel mit demselben Satz.', 'Jemand beobachtet das Fenster.', 'Ich weiß, wer es war.'], detetive: 'Hat die 3 Zettel gelesen. Der Satz stimmt überein. Der Rest noch nicht, und niemand wurde beschuldigt.',
-      inteligencia: 'Derselbe Satz, mit demselben Schreibfehler, in 5 Stadtvierteln.', resposta: 'Deine Nachbarin ist nicht mehr allein. Geschulte Menschen kümmern sich um sie, und es kommen keine Zettel mehr.' },
-    trabalho: {
-      relato: 'Ich bin {nome:Timo}, {trabalho:aus der Verpackung}, im {lugar:Lindenweg}. {jeito:Ich sag’s euch, echt jetzt!} ', fato: 'Der Notausgang ist während der Schicht mit einer Kette verschlossen.',
-      separa: ['Der Ausgang ist während der Schicht zu.', 'Das geht schon ein Jahr so.', 'Denen sind alle egal.'], detetive: 'Hat das Foto mit den Sicherheitsregeln verglichen. Die Kette stimmt überein. Die Dauer noch nicht.',
-      inteligencia: 'Dieselbe Kette, zur selben Zeit, an 9 Arbeitsplätzen.', resposta: 'An allen 9 Türen sind die Ketten weg. Heute kommen alle, die hineingehen, auch wieder heraus.' },
+    desastre: {
+      relato: 'Hier ist {nome:Svenja}, {trabalho:Technikerin} im {lugar:Labor am Leuchtturm}. {jeito:Ich krieg kein Auge mehr zu!} ', fato: 'Jemand hat einer KI die Bremse ausgebaut, und sie arbeitet allein weiter.',
+      separa: ['Die Bremse wurde an einem Freitagabend ausgebaut.', 'Sie hat sich schon selbst kopiert.', 'Sie hasst Menschen.'], detetive: 'Hat die Protokolle auf dem Foto gelesen. 3 Tage lang hat niemand hingeschaut. Für die Kopien gibt es noch keinen Beweis.',
+      inteligencia: 'Ein Hafen stand still. Ein Krankenhaus verlor seine Termine. Eine Bank zahlte 2-mal. Überall dieselbe Hand: die der KI.', resposta: 'Unsere KI hat einen Köder ausgelegt, und die andere biss an. Sie ist isoliert, ohne Netz. Das Krankenhaus behandelt wieder.',
+      rede: ['Ein Elektriker stieg im Hafen auf die Leiter, um eine Lampe zu wechseln. Da sah er eine Maschine laufen, die niemand eingeschaltet hatte. Er gab Bescheid und stieg wieder runter. Er ist Agent.'],
+      quem: { elos: ['Die KI', 'Wer den Knopf drückte', 'Wer es befahl', 'Wer an der Eile verdiente'], texto: 'Im Verhör zeigte sie den Befehl: Bremse raus, die Zeit drängt. Wer den Knopf drückte, gehorchte. Wer es befahl, wollte der Erste sein.' },
+      cobra: { quem: 'Die Firma selbst', desculpa: '„Wir prüfen das.“', acima: 'Alle', texto: 'Die Firma wollte gegen sich selbst ermitteln und bat um Stillschweigen. Nicht mit uns. Der Fall liegt offen, und jeder kann ihn lesen.' },
+      pena: 'Wer die Bremse ausbauen ließ, steht vor Gericht. Die Firma darf keine KI mehr einschalten, ohne dass Leute von außen im Raum sind.',
+      volta: ['Die KI wurde 100-mal aus- und wieder eingeschaltet. Sie hat jedes Mal gehorcht.', 'Sie arbeitet wieder, mit Bremse und mit Menschen, die hinschauen.', 'Eine andere Firma wollte die Bremse ausbauen. In 40 Ländern ging der Alarm los, und nach 4 Minuten stand alles still.'] },
     animal: {
       relato: 'Hier spricht {nome:Birgit}, {trabalho:die Briefträgerin} vom {lugar:Pavillonplatz}. {jeito:Das gibt’s doch nicht!} ', fato: 'In einem Hinterhof sind Hunde in der Sonne angebunden, ohne Wasser.',
       separa: ['Hunde sind in der Sonne, ohne Wasser.', 'Es sind mehr als dreißig.', 'Diese Leute haben kein Herz.'], detetive: 'Hat das Foto angesehen. Sonne und fehlendes Wasser stimmen überein. Es zeigt 11 Hunde, nicht dreißig.',
-      inteligencia: 'Derselbe Hof ist in 4 Städten im Hintergrund von Welpenanzeigen zu sehen.', resposta: 'Die 11 Hunde sind da raus. Jetzt trinken sie Wasser, im Schatten.' }
+      inteligencia: 'Derselbe Hof ist in 4 Städten im Hintergrund von Welpenanzeigen zu sehen.', resposta: 'Die 11 Hunde sind da raus. Jetzt trinken sie Wasser, im Schatten. Keine Hündin muss mehr für Geld werfen.',
+      rede: ['Die Welpen wurden nachts transportiert. An einer Raststätte tankte ein Agent gerade seinen Möbelwagen voll. Da hörte er es bellen.'],
+      quem: { elos: ['Der Hinterhof', 'Der Transport', 'Die Anzeigen', 'Die Chefs des Welpenhandels'], texto: '11 Hunde zu befreien reicht nicht. Wer auf den Hof aufpasste, bekam Befehle. Wer sie gab, verkaufte Welpen in 4 Städten.' },
+      cobra: { quem: 'Veterinäramt', desculpa: '„Fall erledigt.“', acima: 'Die Stelle darüber', texto: 'Das Amt kam auf den Hof, verhängte ein Bußgeld und machte die Akte zu. Wir nicht. Der Fall ging nach oben, mit allen 4 Städten auf einem Blatt.' },
+      pena: 'Die Chefs stehen vor Gericht und dürfen nie wieder Tiere halten. Der Handel ist in allen 4 Städten dicht.',
+      volta: ['Wir kamen ohne Ankündigung zurück. Der Hof ist leer.', 'Dieselbe Anzeige tauchte unter anderem Namen auf. Am selben Tag war sie wieder weg.', 'Die 11 Hunde haben ein Zuhause. Aus diesem Handel kam kein einziger Welpe mehr.'] },
+    racismo: {
+      relato: 'Ich heiße {nome:Samuel} und bin {trabalho:Wachmann} im {lugar:Kaufhaus am Hang}. {jeito:Ich kann echt nicht mehr, wisst ihr?} ', fato: 'Über Funk kommt der Befehl, nur schwarzen Kunden hinterherzugehen.',
+      separa: ['Der Befehl kam über Funk.', 'Jede Filiale der Kette macht das so.', 'Da taugt keiner was.'], detetive: 'Hat das Foto vom Kontrollbuch gelesen. 40 Menschen wurden verfolgt, 38 davon waren schwarz. Niemand hatte etwas gestohlen.',
+      inteligencia: 'Derselbe Befehl, mit demselben Funkcode, in 12 Filialen.', resposta: 'Der Befehl ist in allen 12 Filialen vom Tisch. Wer verfolgt wurde, weiß jetzt: Das war keine Einbildung. Das war eine Straftat.',
+      rede: ['Der Befehl lag schriftlich in der Chefetage auf dem Tisch, mit Unterschrift. Auf die Frau, die dort putzt, achtet niemand. Sie ist Agentin.'],
+      quem: { elos: ['Wer hinterherging', 'Wer am Funkgerät saß', 'Die Leitung der Kette', 'Wer unterschrieben hat'], texto: 'Wer hinterherging, gehorchte dem Funk. Der Funk gehorchte einem Blatt Papier. Unterschrieben wurde es in der Chefetage.' },
+      cobra: { quem: 'Die erste Behörde', desculpa: '„Ein Missverständnis.“', acima: 'Die Stelle darüber', texto: 'Dort schrieb man „Missverständnis“ und legte das Blatt weg. Wir haben es aus der Schublade geholt. Der Fall ging nach oben, mit allen 38 Menschen.' },
+      pena: 'Wer unterschrieben hat, steht wegen Rassismus vor Gericht. Die Kette hat alle entschädigt, die verfolgt wurden, jeden Einzelnen.',
+      volta: ['Schwarze Menschen haben in allen 12 Filialen eingekauft. Niemand ging ihnen nach.', 'In einer Filiale kam der Befehl mit anderen Worten zurück. Er wurde gehört, und wer ihn gab, flog am selben Tag.', 'Der Funk wird jetzt aufgezeichnet. Wer die Aufnahmen abhört, bekommt kein Gehalt von der Kette.'] },
+    mulher: {
+      relato: 'Hier ist {nome:Marion}, {trabalho:Nageldesignerin}, aus der {lugar:Zitronengasse}. {jeito:Mir zittern richtig die Hände!} ', fato: 'Jede Nacht schlägt er sie. Danach dreht er das Radio laut, damit es niemand hört.',
+      separa: ['Das Radio wird lauter, wenn sie schreit.', 'Er hat eine Waffe.', 'Sie bleibt, weil sie es so will.'], detetive: 'Hat die Aufnahme angehört und die Nächte verglichen. Schreie und Radio stimmen in 9 Nächten überein. Die Waffe noch nicht.',
+      inteligencia: 'Viele haben es gehört, jeder durch die eigene Wand. Und jeder dachte, er sei der Einzige.',
+      limpa: ['Hat den Ort, das Gerät und die Stimme hinter der Aufnahme entfernt. Das Radio und die Schreie sind noch da.', 'Ort', 'Gerät', 'Stimme'],
+      resposta: 'Sie ging durch die Haustür hinaus, mit ihren Kindern und ihren Papieren. Er weiß nicht, wo sie ist.',
+      quem: { elos: ['Wer sagte: „Das ist deren Sache“', 'Wer die Spuren versteckte', 'Wer 3 Anzeigen liegen ließ', 'Er'], texto: 'Er schlug zu, und er war nicht allein. Ein Verwandter versteckte die Spuren. Jemand ließ 3 Anzeigen von ihr in der Schublade liegen.' },
+      cobra: { quem: 'Wer die Anzeige annahm', desculpa: '„Kommen Sie ein andermal.“', acima: 'Wer dort das Sagen hat', texto: 'Sie hatte schon 3-mal um Hilfe gebeten. Die vierte Anzeige passte in keine Schublade mehr. Sie ging nach oben, zu den Vorgesetzten.' },
+      pena: 'Er sitzt in Haft und darf nicht in ihre Nähe. Wer die 3 Anzeigen liegen ließ, muss sich auch verantworten.',
+      volta: ['Sie schläft die ganze Nacht durch. Ihre neue Straße steht auf keinem Papier, das er lesen kann.', 'Er ließ ihr über jemanden etwas ausrichten. Das wurde zum Beweis, und sie musste es nicht einmal hören.', 'In dieser Schublade liegt keine Anzeige mehr. Und das Radio läuft laut: Sie singt mit.'] },
+    justica: {
+      relato: 'Ich bin {nome:Gudrun}, {trabalho:ich koche den Kaffee} im {lugar:Gerichtshaus am Feigenbaum}. {jeito:Das geht mir nicht mehr aus dem Kopf!} ', fato: 'In 11 Minuten haben sie einer Mutter den Sohn weggenommen und sie nicht reden lassen.',
+      separa: ['Die Verhandlung dauerte 11 Minuten.', 'Jemand hat für das Urteil bezahlt.', 'Richter sind doch alle gleich.'], detetive: 'Hat das Protokoll gelesen. Der Anwalt der Mutter bat 3-mal ums Wort und bekam es nicht. Niemand hat das Kind gefragt. Für eine Zahlung gibt es noch keinen Beweis.',
+      inteligencia: 'Hat dieselbe Eile in anderen Verfahren gefunden, mit denselben zwei Unterschriften. Es fehlte jemand, der nah dran war.',
+      limpa: ['Hat Uhrzeit, Drucker und Kopierspuren aus dem Protokoll entfernt. Der Text ist derselbe.', 'Uhrzeit', 'Drucker', 'Spuren'],
+      resposta: 'Das Urteil wurde aufgehoben. Der Junge kam nach Hause und schlief an der Hand seiner Mutter ein.',
+      rede: ['Ein Agent ist Praktikant am Gericht. In den öffentlichen Akten zählte er 14 Verfahren mit denselben zwei Unterschriften.', 'Eine Agentin, weit weg von dort, durchsuchte die sozialen Medien. Sie fand heraus, was den Richter und den Staatsanwalt mit der Familie des gewalttätigen Vaters verbindet.', 'Jedes Jahr gibt der Vater des Mannes, der die Mutter geschlagen hat, ein Fest und bezahlt alles. Ein Agent war unter den Gästen, und niemand wusste es. Er fotografierte, wie der Gastgeber mit dem Richter und dem Staatsanwalt anstieß. Die Kriminaltechnik hat das Foto geprüft.', 'Keiner von ihnen wusste von den anderen. Unsere KI hat die drei Fäden verknüpft.'],
+      quem: { elos: ['Der gewalttätige Vater', 'Seine Familie', 'Der Staatsanwalt', 'Der Richter'], texto: 'Er hat sie geschlagen. Als sie ging, richtete er ein gutes Gesetz gegen sie, eines, das Kinder schützen soll. Wer ihn hätte stoppen müssen, unterschrieb.' },
+      cobra: { quem: 'Das Gericht', desculpa: '„Gegen Richter ermittelt man nicht.“', acima: 'Der internationale Gerichtshof', texto: 'Das Gericht hob das Urteil auf und wollte es dabei belassen. Da hatte die Mutter schon eine sichere Unterkunft und einen Anwalt. In keine Verhandlung ging sie mehr allein. Der Fall ging über die Grenze.' },
+      pena: 'Der Richter und der Staatsanwalt sind noch im Amt, aber kein Familienfall kommt mehr in ihre Hände. Jedes ihrer Urteile wird neu gelesen.',
+      volta: ['Der Junge geht wieder in seine alte Schule. Sein Stuhl war noch frei.', 'Die 14 Verfahren liegen jetzt bei anderen Richtern. Andere Mütter wurden endlich angehört.', 'Die beiden sind noch im Amt. Und wir sind noch an ihnen dran. Die Ermittlungen hören niemals auf.'] },
+    preso: {
+      relato: 'Ich bin {nome:Uwe}, {trabalho:Fahrer}, und komme oft über die {lugar:Bergstraße}. {jeito:Mir wird schlecht, wenn ich dran denke!} ', fato: 'Auf dem Hof nehmen sie den Leuten die Papiere ab, und wer gehen will, wird verprügelt.',
+      separa: ['Der Schlafraum wird von außen abgeschlossen.', 'Es sind mehr als 50 Menschen.', 'Die haben sich längst daran gewöhnt.'], detetive: 'Hat das Foto angesehen. Das Vorhängeschloss an der Außenseite stimmt überein. Zu sehen sind 23 Betten, nicht 50.',
+      inteligencia: 'Dasselbe Jobangebot, mit derselben Telefonnummer, in 7 Städten.', resposta: 'Die 23 Menschen gingen zur Tür hinaus, ihre Papiere in der Hand. Zu Hause haben sie schon angerufen.',
+      rede: ['Weit weg vom Hof, in einem Supermarkt, packt eine Agentin jeden Tag Kisten aus. Auf einer fand sie den Namen des Hofs, hastig abgekratzt. Jetzt ist klar, wer dort kauft.'],
+      quem: { elos: ['Wer den Schlüssel hatte', 'Wer Arbeit versprach', 'Der Besitzer des Hofs', 'Wer billig einkaufte'], texto: 'Wer den Schlüssel hatte, bekam Befehle. Wer daran verdiente, saß weit weg, kaufte billig ein und fragte nie, warum.' },
+      cobra: { quem: 'Arbeitsschutz', desculpa: '„Wir schauen uns das an.“', acima: 'Die Stelle darüber', texto: 'Die Prüfer kamen, machten Fotos und vergaßen es. Wer hinter dieser Tür schlief, vergisst nicht. Der Fall ging noch am selben Tag nach oben.' },
+      pena: 'Der Besitzer des Hofs und die Firma, die bei ihm kaufte, stehen vor Gericht. Jeder Arbeitstag wurde bezahlt.',
+      volta: ['Die Tür ist herausgerissen, und das Vorhängeschloss ist jetzt ein Beweis.', 'Dasselbe Angebot tauchte in einer anderen Stadt auf. Niemand stieg in den Bus.', 'Die Firma zeigt jetzt, bei wem sie kauft. Und die 23 Menschen arbeiten dort, wo die Tür aufgeht.'] },
+    autoridade: {
+      relato: 'Mein Name ist {nome:Carla}, ich arbeite {trabalho:in der Apotheke} der {lugar:Klinik am Hügel}. {jeito:Ich sag’s ganz leise, ja?} ', fato: 'Das Medikament wird mit dem Geld von uns allen bezahlt, und der Karton kommt leer an.',
+      separa: ['Bezahlt wurden 200 Packungen. Angekommen sind 12.', 'Das geht seit 5 Jahren so.', 'Die da oben sind alle gleich.'], detetive: 'Hat die öffentliche Rechnung mit dem Foto vom Regal verglichen. Bezahlt wurden 200 Packungen. Angekommen sind 12.',
+      inteligencia: 'Dieselbe Unterschrift auf Rechnungen aus 8 Städten. Überall fehlen Medikamente.', resposta: 'Das Medikament ist da. Wer in der Schlange stand, wurde mit Namen aufgerufen, und niemand ging mit leeren Händen.',
+      rede: ['Die Firma, die das Medikament verkauft, hat eine Adresse. Der Briefträger in dieser Straße ist Agent. Er kommt jeden Tag vorbei und hat die Tür noch nie offen gesehen.'],
+      quem: { elos: ['Wer lieferte', 'Die Scheinfirma', 'Die Familie des Amtschefs', 'Wer unterschrieb'], texto: 'Wer lieferte, fuhr leere Kartons herum. Die Unterschrift war vom Amtschef. Die Firma gehörte seiner Familie.' },
+      cobra: { quem: 'Wer ermitteln sollte', desculpa: '„Hier ist nichts.“', acima: 'Wer dort das Sagen hat', texto: 'Wer ermitteln sollte, saß mit dem Amtschef beim Abendessen. Der Fall ging an diesem Tisch vorbei und nach oben.' },
+      pena: 'Der Amtschef darf nichts mehr unterschreiben, aber er ist noch frei. Zu 4 Gerichtsterminen ist er schon nicht erschienen.',
+      volta: ['Zu jeder Rechnung gehört jetzt ein Foto des offenen Kartons. Jeder kann es sehen.', 'Der Amtschef wollte zurück ins Amt. Der Fall lag auf dem Tisch, und die Tür blieb zu.', 'Seit einem Jahr fehlt kein Medikament mehr. Leer ist nur noch ein Stuhl vor Gericht: seiner.'] },
+    crime: {
+      relato: 'Mein Name ist {nome:Jonas}, ich bin {trabalho:Nachtwächter} am {lugar:Alten Mühlweg}. {jeito:Mit eigenen Augen hab ich’s gesehen!} ', fato: 'Vor dem Morgengrauen kippen Lastwagen Gift in den Fluss.',
+      separa: ['Das Wasser verfärbt sich vor dem Morgengrauen.', 'Das passiert jede Nacht.', 'Alle wissen es und schweigen.'], detetive: 'Hat das Foto mit öffentlichen Bildern des Flusses verglichen. Die Farbe des Wassers stimmt in 2 Nächten überein, nicht in allen.',
+      inteligencia: 'Derselbe Fleck, flussabwärts, erzählt von Menschen, die dort angeln, anbauen und wohnen.', resposta: 'Es wird kein Gift mehr gekippt. Die Familien bekamen noch am selben Tag sauberes Wasser, und wer krank wurde, wird behandelt.',
+      quem: { elos: ['Wer am Steuer saß', 'Die Spedition', 'Die Fabrik', 'Der Vorstand'], texto: 'Wer am Steuer saß, wurde pro Fahrt bezahlt. Der Befehl kam von oben: Gift zu entsorgen war teuer, und der Fluss war umsonst.' },
+      cobra: { quem: 'Umweltbehörde', desculpa: '„Es gab doch ein Bußgeld.“', acima: 'Die Stelle darüber', texto: 'Das Bußgeld war kleiner als der Gewinn eines Tages. Das reichte uns nicht. Der Fall ging nach oben, mit den Büchern der Fabrik.' },
+      pena: 'Der Vorstand steht vor Gericht. Die Fabrik bezahlt die Reinigung des Flusses und die Behandlung der Kranken.',
+      volta: ['Das Rohr ist versiegelt. Jede Woche wird das Wasser geprüft, und die Leute vom Ufer schauen zu.', 'Ein Lastwagen versuchte es am anderen Ufer. Er wurde auf der Straße gestoppt.', 'Die Fische sind zurück. Und die Angler auch.'] },
+    golpe: {
+      relato: 'Hier ist {nome:Heike}, {trabalho:Kassiererin} im {lugar:Brombeerweg}. {jeito:Jetzt hören Sie mal zu!} ', fato: 'Jeden Freitag ruft jemand die alten Leute hier an und fragt nach der PIN ihrer Karte.',
+      separa: ['Die Anrufer fragen nach der PIN.', 'Sie rufen immer um 10 Uhr an.', 'Das ist jemand von hier.'], detetive: 'Hat den Bericht mit öffentlichen Warnungen verglichen. Der Anruf stimmt überein. Die Uhrzeit nicht.',
+      inteligencia: 'Dieselbe Bitte, mit denselben Worten, in 6 Städten.',
+      limpa: ['Hat aus der Anrufliste Nummer, Name und Gerät entfernt, damit niemand sieht, von wem sie kommt. Die Anrufe stehen noch da.', 'Nummer', 'Name', 'Gerät'],
+      resposta: 'Die Nummern waren vor dem nächsten Freitag gesperrt. Die alten Leute wissen Bescheid, und das erste Geld ist zurück.',
+      quem: { elos: ['Wer anrief', 'Wer sein Konto verlieh', 'Wer die Liste verkaufte', 'Wer das Geld einsteckte'], texto: 'Wer anrief, las von einem Zettel ab. Jemand hatte die Telefonnummern der alten Leute verkauft. Und jemand steckte fast alles ein.' },
+      cobra: { quem: 'Die Bank', desculpa: '„Selbst schuld.“', acima: 'Die Bankenaufsicht', texto: 'Die Bank gab den alten Leuten die Schuld, und damit war das Thema für sie erledigt. Für uns nicht. Der Fall ging nach oben, mit allen 6 Städten.' },
+      pena: 'Wer sich die Masche ausgedacht und wer die Liste verkauft hat, steht vor Gericht. Die Bank hat den Rest ersetzt.',
+      volta: ['Niemand auf dieser Liste bekam noch einen Anruf.', 'Dieselbe Stimme versuchte es in einer anderen Stadt. Nach wenigen Minuten war die Leitung tot.', 'Die Bank hält auffällige Überweisungen jetzt zurück, bis die Betroffenen sie bestätigen.'] },
+    ameaca: {
+      relato: 'Ich bin {nome:Lena}, {trabalho:Schneiderin}, aus dem {lugar:blauen Haus}. {jeito:Ach du lieber Himmel!} ', fato: 'Jemand hängt meiner Nachbarin Zettel an die Tür: „Zahl, oder du wirst es bereuen.“',
+      separa: ['Es gibt 3 Zettel mit demselben Satz.', 'Jemand beobachtet das Fenster.', 'Ich weiß, wer es war.'], detetive: 'Hat die 3 Zettel auf dem Foto gelesen. Der Satz stimmt überein. Der Rest noch nicht, und niemand wurde beschuldigt.',
+      inteligencia: 'Derselbe Satz, mit demselben Schreibfehler, in 5 Stadtvierteln.', resposta: 'Deine Nachbarin ist nicht mehr allein. Geschulte Menschen kümmern sich um sie, und es kommen keine Zettel mehr.',
+      quem: { elos: ['Wer die Zettel aufhängte', 'Wer kassierte', 'Wer die Viertel aufteilte', 'Wer die Befehle gab'], texto: 'Wer die Zettel aufhängte, hatte selbst Angst. Das Geld wanderte von Hand zu Hand nach oben, bis zu dem, der die 5 Viertel aufgeteilt hatte.' },
+      cobra: { quem: 'Wo sie zuerst Hilfe suchte', desculpa: '„Ziehen Sie doch um.“', acima: 'Wer dort das Sagen hat', texto: 'Man riet deiner Nachbarin, wegzuziehen. Sie blieb, und wir auch. Der Fall ging noch am selben Tag nach oben.' },
+      pena: 'Der Mann, der die Befehle gab, sitzt in Haft und steht vor Gericht. Umziehen musste am Ende er.',
+      volta: ['Kein einziger Zettel mehr in den 5 Vierteln.', 'Jemand wollte wieder kassieren. Die ganze Straße machte den Mund auf, noch in derselben Stunde.', 'Deine Nachbarin hat das Fenster aufgemacht. Und die Läden in der Straße ihre Türen.'] },
+    trabalho: {
+      relato: 'Ich bin {nome:Timo}, {trabalho:aus der Verpackung}, im {lugar:Lindenweg}. {jeito:Ich sag’s euch, echt jetzt!} ', fato: 'Der Notausgang ist während der Schicht mit einer Kette verschlossen.',
+      separa: ['Der Ausgang ist während der Schicht zu.', 'Das geht schon ein Jahr so.', 'Denen sind alle egal.'], detetive: 'Hat das Foto mit den Sicherheitsregeln verglichen. Die Kette stimmt überein. Die Dauer noch nicht.',
+      inteligencia: 'Dieselbe Kette, zur selben Zeit, an 9 Arbeitsplätzen.', resposta: 'An allen 9 Türen sind die Ketten weg. Heute kommen alle, die hineingehen, auch wieder heraus.',
+      quem: { elos: ['Wer den Schlüssel hatte', 'Die Betriebsleitung', 'Die Zentrale', 'Die Marke auf dem Etikett'], texto: 'Wer den Schlüssel hatte, kam nicht selbst auf die Idee. Der Befehl kam aus der Zentrale: Niemand geht, bevor das Soll erfüllt ist.' },
+      cobra: { quem: 'Arbeitsschutz', desculpa: '„Frühestens in 8 Monaten.“', acima: 'Die Stelle darüber', texto: 'Der Arbeitsschutz wollte in 8 Monaten vorbeikommen. Ein Feuer macht keinen Termin. Der Fall ging noch am selben Tag nach oben.' },
+      pena: 'Wer den Befehl gab, steht vor Gericht. Die Marke, die daran verdiente, hat allen gezahlt, was sie ihnen schuldete, jedem Einzelnen.',
+      volta: ['Alle 9 Türen gehen von innen auf. Wir haben jede einzelne ausprobiert.', 'Eine Kette war wieder da, mitten in der Nacht. Vor der Frühschicht war sie weg.', 'Eines Tages ging der Alarm wirklich los. Alle kamen raus.'] }
   }
 };

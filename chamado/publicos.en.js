@@ -1,8 +1,14 @@
 // The presentations, one for each audience, in English.
 import { PAISES_NA_LISTA } from '../modulos/quantos.js';
 export const TELA = {
-  titulo: 'Who are you?', descricao: 'Thirteen short presentations of OpenPOL. In each one you see what the work is like and what is left to build.',
-  passos: ['What is at stake', 'In practice', 'What is missing', 'How far you can go', 'Start'], voltar: 'Back', seguir: 'Continue', trocar: 'Change audience', de: (n, t) => `Step ${n} of ${t}`, escolha: 'Who are you?', escolhaP: 'Choose. In two minutes you see what the work is like and what is left to build.',
+  // The top of the page: one path for each person, without questioning anybody. The profiles come right below
+  comeco: { h: 'Where do I start?', p: 'Choose a path. They all count.', caminhos: [
+    ['doar/#tempo', 'prazo', 'I have an hour', 'See what fits in it.'],
+    ['casa/', 'forja', 'I want to choose a front', 'There are twelve. Each one shows what is missing.'],
+    ['casa/#missoes', 'busca', 'I want a mission that is ready', 'There are six, to start today. No coding needed.']
+  ], perfis: 'Or start with who you are' },
+  titulo: 'Where do I start?', descricao: 'Thirteen short presentations of OpenPOL. In each one you see what the work is like and what is left to build.',
+  passos: ['What is at stake', 'In practice', 'What is missing', 'How far you can go', 'Start'], voltar: 'Back', seguir: 'Continue', trocar: 'Change audience', de: (n, t) => `Step ${n} of ${t}`, escolha: 'Who are you?', escolhaP: 'In two minutes you see what the work is like and what is left to build.',
   viu: ['I want to tell what I saw', 'This takes you to “Report a crime”. It is a demonstration, and nobody really reports anything there.'],
   real: 'Really works', exemplo: 'Made-up example', desenho: 'How it will work', caminhoH: 'Your work opens the doors', comeceH: 'Choose where to start', comeceP: 'Just one mission. A small one counts.', cartaz: 'Pass the call on to someone', frente: 'Meet the front', tenteAntes: 'Try it before moving on, or just continue.'
 };

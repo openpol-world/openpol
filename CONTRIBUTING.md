@@ -18,7 +18,7 @@ Anyone can do them, with no code. The rest, for people already in the field, is 
 
 - **Teach our AI.** Write what a frightened person would ask, and the answer you wish you had been given. That is how the AI learns, from thousands of them. All made up, so that nobody exposes a real pain.
 - **Close a lock.** Take an Open Case and find out whether anyone answered for it, with the source. Without an answer, the case does not close. The cases are in [casos/](casos/README.md).
-- **Decode the letters.** Solve a riddle from [the lab](carceragem/FORENSIC-LAB.md): why were the machines writing to each other? Your name stays on the case.
+- **Decode the letters.** Solve a riddle from [the lab](carceragem/FORENSIC-LAB.md): is there a sixth question? Your name stays on the case.
 - **Find the missing one.** An AI that got away in your country or your language. If nobody brings the case, nobody answers for it. Use the form [Turn in an AI](https://github.com/openpol-world/openpol/issues/new?template=6-entregue-uma-ia.yml).
 - **Imagine the next crime.** Write a Case of Tomorrow, with a way to stop it. The point is to get there first.
 - **Fool our AI.** Invent a scam and try to get it past the AI. Every scam that gets through becomes a lesson.
@@ -50,7 +50,7 @@ Today, the five people who started this answer for it. Whoever does a mission an
 
 - **Defense only.** No tool, text or example for attacking, breaking in, exposing people or mass reporting.
 - **No real people.** No names, accounts, phone numbers or real cases. Examples are made up and say so.
-- **Minors do not work on cases, but they can ask for help.** This is about cases, not about asking for help.
+- **Minors do not work on cases, but they can ask for help.** This is about cases, not about asking for help. **Being called to something nearby will be for adults only.** That call does not exist yet. When it does, an agent sees, confirms and tells the police: never approaches, never follows, never arrests.
 - **No suspicious files.** No virus, sample or infected file enters this repository, not even in a contribution that asks to add one. We close it without opening the file.
 - **Child abuse:** nothing is received, searched for or shown. Only the path to the official channel.
 - **Proof before promise.** Write what can be checked. If it is a demonstration, the screen says it is.

@@ -1,11 +1,11 @@
 // The texts of the Forge screen
 export const T = {
   exemplo: 'Demonstração. Esta IA está nascendo. Aqui você vê como vai ser.',
-  titulo: 'Aqui a nossa IA vai nascer', frase: 'Do modelo aberto ao voto da comunidade.',
+  titulo: 'Aqui a nossa IA vai nascer', frase: 'Do modelo aberto ao voto da Rede.',
   ir: { nasce: 'Como ela nasce', caminho: 'A sala cheia', exame: 'O exame', modulo: 'Ficha de ataque' },
   nasce: 'Como nasce uma versão da nossa IA', nasceFrase: 'Sete passos. Escolha um para ver com calma.',
   exame: 'O exame', exameFrase: n => `São ${n} perguntas com resposta certa conhecida. Qualquer IA pode responder, e a correção é automática. Hoje quem respondeu foram regras escritas à mão: o modelo ainda não foi ligado.`, medindo: 'Aplicando o exame', nota: 'de 100, medidos agora',
-  antes: (v, n) => `As primeiras regras tiraram ${n}. As falhas que o exame mostrou viraram conserto.`, regra: 'Uma versão nova só entra se for melhor no todo e não piorar em nenhuma área de segurança. Depois disso, a comunidade vota.', sabia: 'Quem fez as perguntas também fez as regras. Por isso esta nota serve para acompanhar o nosso avanço, não para dizer que somos melhores que alguém.',
+  antes: (v, n) => `As primeiras regras tiraram ${n}. As falhas que o exame mostrou viraram conserto.`, regra: 'Uma versão nova só entra se for melhor no todo e não piorar em nenhuma área de segurança. Depois disso, a Rede vota.', sabia: 'Quem fez as perguntas também fez as regras. Por isso esta nota serve para acompanhar o nosso avanço, não para dizer que somos melhores que alguém.',
   dura: m => `O exame ainda é fácil. Numa medição maior, com ${m.total} ordens escondidas, estas mesmas regras perceberam ${m.percebidas}. Faltam perguntas difíceis, escritas por gente de fora.`,
   medido: 'Medido agora', area: 'Área', colunas: ['Nossas regras', 'Aceita tudo', 'Recusa tudo'], total: 'Nota', medidoFrase: 'As duas últimas colunas são réguas: uma IA que diz sim a tudo e uma que diz não a tudo. Se o exame é bom, as duas vão mal.', seguranca: 'segurança',
   errou: n => `Onde as regras ainda erram: ${n} ${n === 1 ? 'pergunta' : 'perguntas'}`, respondeu: 'Respondeu', certo: 'O certo era', todas: n => `Ver as ${n} perguntas e as respostas`, acertou: 'Acertou', errado: 'Errou',

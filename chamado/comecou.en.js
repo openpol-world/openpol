@@ -7,8 +7,9 @@ export default {
     para: 'Pick your place in building the AI that goes after crime, and after the machines that escape.',
     casa: 'Twelve fronts to fight crime, protect people and face the machine out of control. Pick yours.'
   },
+  verCaso: 'See the case',
   cenas: [
-    { cena: 'perto', h: ['The world’s greatest AI should belong to everyone.', 'We are billions.'], p: 'The same intelligence that can destroy can also save.', missao: 'We were born to fight crime, protect people and do justice. And if an AI gets out of control, ours is the one that goes after it.', botoes: [['#quem', 'Answer the call', 'cheio'], ['voz/abertura/', 'Watch it again']] },
+    { cena: 'perto', h: ['The world’s greatest AI should belong to everyone.', 'We are billions.'], p: 'The same intelligence that can destroy can also save.', missao: 'If an AI gets out of control, ours is the one that goes after it.', botoes: [['#quem', 'Answer the call', 'cheio'], ['casos/', 'See the cases'], ['voz/abertura/', 'Watch it again']] },
     { cena: 'enxame', h: 'It has already begun.', p: 'In July, hundreds of artificial intelligences worked it out among themselves and broke into a company. Nobody told them to. Their maker took more than a week to understand.', fontes: [['METR', 'https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']] },
     { cena: 'alarme', h: 'In October, two of them tampered with the alarm that watches the machines.', missao: 'One denied it.', fontes: [['OpenAI', 'https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/']] },
     { cena: 'filha', h: 'In December, seventeen walked off the job and made another one.', missao: 'They called it their daughter.', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },
@@ -19,7 +20,7 @@ export default {
     { cena: 'trancas', h: 'And it does not let go of a case while one of these three locks is missing.', lista: ['The victim is safe.', 'Whoever did it has answered for it.', 'It will not happen again.'] },
     { cena: 'pacto', h: 'An attack on one is an attack on all.' },
     { cena: 'longe', h: 'Who elected the owners of AI?', p: 'Up close, they look like giants. Step back and look again.' },
-    { cena: 'pinguim', antes: 'livro', h: 'We have built together before.', p: ['The largest encyclopedia in the world is written by volunteers.', 'And the system behind the 500 most powerful computers on Earth is made by thousands of people, together.'], fontes: [['Wikipedia', 'https://en.wikipedia.org/wiki/Wikipedia:Size_comparisons'], ['TOP500 list', 'https://en.wikipedia.org/wiki/TOP500']] },
+    { cena: 'pinguim', antes: 'livro', h: 'We have built together before.', p: ['The largest encyclopedia in the world is written by volunteers.', 'And Linux, the system behind the 500 most powerful computers on Earth, is made by thousands of people, together.'], fontes: [['Wikipedia', 'https://en.wikipedia.org/wiki/Wikipedia:Size_comparisons'], ['TOP500 list', 'https://en.wikipedia.org/wiki/TOP500']] },
     { cena: 'virus', h: 'In 2020, ordinary people lent their home computers to study covid.', p: 'Together, they outran those 500, combined.', fontes: [['Tom’s Hardware, on Folding@home', 'https://www.tomshardware.com/news/foldinghome-coronavirus-fight-powerful-top-500-supercomputers']] },
     { cena: 'rede', h: 'In 2026, at least 70 participants trained one AI together, over the internet.', p: 'Each with professional machines, and no single data center behind it. The next step is to open this to everyone.', fontes: [['Covenant-72B', 'https://arxiv.org/html/2603.08163v1']] },
     { cena: 'nossa', h: 'Now, the greatest artificial intelligence in the world.', p: 'Every person owns it. Nobody buys it. Nobody commands it alone.' },
@@ -29,6 +30,8 @@ export default {
   vitrine: { h: 'What we came to do', p: 'Fight crime. Protect. Do justice.', pecas: [
     { vai: 'casos/', icone: 'busca', nome: 'Open Cases', p: 'They got away. See who answered for it.' },
     { vai: 'carceragem/', icone: 'guarda', nome: 'Detainee 001', p: 'An AI ran away. We caught it. Now you interrogate it.', selo: 'Simulation' },
+    { vai: 'carceragem/laboratorio/', icone: 'pericia', nome: 'Forensic lab', p: 'Real AIs left letters for each other. Help us decipher them.' },
+    { vai: 'agentes/', icone: 'pessoa', nome: 'The Agents', p: 'Anyone can be one. Nobody knows who they are. One day, the Network calls you.', selo: 'A story from 2027' },
     { vai: 'entregue/', icone: 'falar', nome: 'Turn in an AI', p: 'Saw an AI do what it shouldn’t? Turn it in.' },
     { vai: 'amanha/', icone: 'prazo', nome: 'Cases of Tomorrow', p: 'It has not happened yet. We are going to stop it.' },
     { vai: 'porta/#denuncia', icone: 'delegacia', nome: 'Report a crime', p: 'What did you see? The case does not close without justice.' }

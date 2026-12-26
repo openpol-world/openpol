@@ -22,10 +22,11 @@ const livro = g => {
     for (let l = 0; l < 11; l++) { let x = .12; const fim = l === 10 ? .5 : .88; let q = l * 7 + (lado > 0 ? 3 : 0); g.lineWidth = .03; while (x < fim) { q = (q * 31 + 17) % 97; const w = Math.min(fim - x, .05 + q / 97 * .13); g.beginPath(); g.moveTo(lado * x, y(x, -.36 + l * .088)); g.lineTo(lado * (x + w), y(x + w, -.36 + l * .088)); g.stroke(); x += w + .045; } } };
   pagina(1); pagina(-1); g.lineWidth = .03; g.beginPath(); g.moveTo(0, -.54); g.lineTo(0, .6); g.stroke();
 };
+// Linux: a sober penguin, smaller than the other drawings, only the outline, the chest and two dots for eyes
 const pinguim = g => {
   g.lineWidth = .035; g.beginPath(); g.moveTo(0, -.98); g.bezierCurveTo(.34, -.98, .4, -.68, .4, -.42); g.bezierCurveTo(.42, -.12, .72, .12, .68, .5); g.bezierCurveTo(.66, .78, .42, .84, 0, .84); g.bezierCurveTo(-.42, .84, -.66, .78, -.68, .5); g.bezierCurveTo(-.72, .12, -.42, -.12, -.4, -.42); g.bezierCurveTo(-.4, -.68, -.34, -.98, 0, -.98); g.closePath(); g.stroke(); g.globalAlpha = .3; g.globalAlpha = 1;
-  for (const l of [1, -1]) { g.beginPath(); g.moveTo(l * .44, -.12); g.bezierCurveTo(l * .8, .06, l * .98, .4, l * .86, .56); g.bezierCurveTo(l * .8, .62, l * .72, .5, l * .68, .4); g.stroke(); g.beginPath(); g.ellipse(l * .33, .9, .27, .1, l * -.12, 0, 7); g.fill(); g.beginPath(); g.ellipse(l * .15, -.66, .1, .14, 0, 0, 7); g.lineWidth = .028; g.stroke(); g.lineWidth = .035; g.beginPath(); g.arc(l * .12, -.62, .036, 0, 7); g.fill(); }
-  g.beginPath(); g.moveTo(-.2, -.4); g.quadraticCurveTo(0, -.5, .2, -.4); g.quadraticCurveTo(0, -.2, -.2, -.4); g.fill();
+  for (const l of [1, -1]) { g.beginPath(); g.moveTo(l * .44, -.12); g.bezierCurveTo(l * .8, .06, l * .98, .4, l * .86, .56); g.bezierCurveTo(l * .8, .62, l * .72, .5, l * .68, .4); g.stroke(); g.beginPath(); g.ellipse(l * .33, .9, .27, .1, l * -.12, 0, 7); g.fill(); g.beginPath(); g.arc(l * .15, -.66, .042, 0, 7); g.fill(); }
+  g.beginPath(); g.moveTo(-.1, -.5); g.lineTo(.1, -.5); g.lineTo(0, -.36); g.closePath(); g.fill();
   g.beginPath(); g.moveTo(0, -.2); g.bezierCurveTo(.4, -.2, .5, .24, .46, .5); g.bezierCurveTo(.4, .74, .2, .76, 0, .76); g.bezierCurveTo(-.2, .76, -.4, .74, -.46, .5); g.bezierCurveTo(-.5, .24, -.4, -.2, 0, -.2); g.fill();
 };
 const virus = g => { g.lineWidth = .04; g.beginPath(); g.arc(0, 0, .56, 0, 7); g.stroke(); for (let i = 0; i < 15; i++) { const a = i / 15 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); g.lineWidth = .035; g.beginPath(); g.moveTo(c * .56, s * .56); g.lineTo(c * .82, s * .82); g.stroke(); g.lineWidth = .1; g.beginPath(); g.moveTo(c * .85 - s * .06, s * .85 + c * .06); g.lineTo(c * .85 + s * .06, s * .85 - c * .06); g.stroke(); } for (let i = 0; i < 9; i++) { const a = i * 2.4, r = .14 * Math.sqrt(i); g.beginPath(); g.arc(Math.cos(a) * r, Math.sin(a) * r, .045, 0, 7); g.fill(); } };
@@ -69,7 +70,8 @@ export const CENAS = {
   perto: { usa: 'longe', zoom: 7.5, seis: [0, .1, .5, 1], meio: null },
   longe: { zoom: 1, seis: [0, 0, .066, 1], pontos: cidades },
   gente: { usa: 'longe', seis: [0, 0, .066, 0] },
-  livro: { pontos: desenhar(livro, { tam: .8 }) }, pinguim: { pontos: desenhar(pinguim, { tam: .9 }) }, virus: { pontos: desenhar(virus, { tam: .92 }) }, rede: { pontos: desenhar(rede, { parte: .7, tam: .88 }) },
+  livro: { pontos: desenhar(livro, { tam: .8 }) }, pinguim: { pontos: desenhar(pinguim, { tam: .63 }) }, virus: { pontos: desenhar(virus, { tam: .92 }) }, rede: { pontos: desenhar(rede, { parte: .7, tam: .88 }) },
+  // The biggest of all does not fit on the screen. The half dozen stands beside it, at the same size it had when we looked from afar.
   nossa: { onda: 1, forte: 1.4, pontos: inteira(1, .8, .22), largo: { seis: [-1.36, .94, .05, 1], zoom: 1.34, meio: .82 }, estreito: { seis: [-.86, 1.45, .066, 1], zoom: 1.02 } },
   enxame: { pontos: desenhar(enxame, { parte: .66, tam: .95 }) }, alarme: { pontos: desenhar(alarme, { tam: .92 }) }, filha: { pontos: desenhar(filha, { parte: .5, tam: .95 }) }, voz: { pontos: desenhar(voz, { tam: .95 }) }, pacto: { onda: 1, pontos: desenhar(pacto, { parte: .74, tam: .95 }) }, cerco: { onda: .5, pontos: desenhar(cerco, { parte: .7, tam: .92 }) }, trancas: { pontos: desenhar(trancas, { parte: .6, tam: .95 }) },
   sozinho: { pontos: lista((i, s, a) => { if (i === 0) return [0, 0, 1.9]; let p; do p = campo(s, .26, a); while (s() > ((Math.hypot(p[0], p[1]) - .5) / 1.5) ** 2 || Math.hypot(p[0], p[1]) < .5); return p; }) },

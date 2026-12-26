@@ -1,17 +1,17 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
 // Takes the pictures of the press kit again: node imprensa/kit/fotos.mjs [folder] [only these, with commas]. Then run montar.mjs, and look at each picture.
 // The face (neocop.png) is not made here: it comes from design/identidade/neocop.py, at 1,600 pixels.
-// The screens come from the live site. Only the address of the site answers: the visit counter and the AI server are blocked, and no question is sent.
+// The screens come from the live site or, with SITE=http://127.0.0.1:port/ before the command, from the finished copy that is about to go there. Only the address of the site answers: the visit counter and the AI server are blocked, and no question is sent.
 // Every screen with a made-up case carries the SELO sentence inside the picture, one on each panel. Without it, the program stops.
 import { execFileSync, spawn } from 'node:child_process'; import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gravar, ler } from './png.mjs'; import { IMAGENS } from './montar.mjs';
-export const SELO = { pt: 'Demonstração. Caso inventado.', en: 'Demonstration. Made-up case.' }, COM_CASO = ['tela-delegacia', 'tela-denuncia'];
-const SITE = 'https://openpol-world.github.io/openpol/', CASA = new URL('../../', import.meta.url).href, leve = (png, passo = 6) => gravar(ler(png), passo), dorme = ms => new Promise(r => setTimeout(r, ms));
+export const SELO = { pt: 'Demonstração. Caso inventado.', en: 'Demonstration. Made-up case.' }, COM_CASO = ['tela-delegacia', 'tela-denuncia'], PAINEIS = { 'tela-delegacia': ['.dg-conversa', '.dg-cena'], 'tela-denuncia': ['.dg-conversa', '.dg-cena'], 'tela-detento': ['.cr'] };
+const SITE = process.env.SITE ?? 'https://openpol-world.github.io/openpol/', CASA = new URL('../../', import.meta.url).href, leve = (png, passo = 6) => gravar(ler(png), passo), dorme = ms => new Promise(r => setTimeout(r, ms));
 // The country on the screens is the same in both languages
 const FUSO = 'America/Jamaica';
 const LINGUAS = {
-  pt: { raiz: 'pt/', local: 'pt', golpe: 'Paguei um golpe', viu: 'Sei de um golpe', perigo: 'Perigo agora', pergunta: 'O que é a OpenPOL?', capa: 'capa.png' },
-  en: { raiz: '', local: 'en', golpe: 'I paid a scammer', viu: 'I know about a scam', perigo: 'Danger now', pergunta: 'What is OpenPOL?', capa: 'capa.en.png' }
+  pt: { raiz: 'pt/', local: 'pt', golpe: 'Paguei um golpe', perigo: 'Perigo agora', pergunta: 'O que é a OpenPOL?', capa: 'capa.png' },
+  en: { raiz: '', local: 'en', golpe: 'I paid a scammer', perigo: 'Danger now', pergunta: 'What is OpenPOL?', capa: 'capa.en.png' }
 };
 
 const programa = [process.env.NAVEGADOR, 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find(x => x && existsSync(x));
@@ -20,7 +20,7 @@ const FLAGS = ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-fir
 /** A still page, with nothing to play. The Plan, in high resolution, blocks the capture any other way. Here, outside the site, no address exists */
 function parada(arquivo, url, l, w, h, passo) {
   const perfil = novoPerfil(), cru = join(perfil, 'foto.png');
-  try { execFileSync(programa, [...FLAGS, `--lang=${LINGUAS[l].local}`, '--force-device-scale-factor=2', `--window-size=${w},${h}`, '--virtual-time-budget=8000', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE openpol-world.github.io', `--user-data-dir=${perfil}`, `--screenshot=${cru}`, url], { stdio: 'ignore', timeout: 90000 }); writeFileSync(arquivo, leve(readFileSync(cru), passo)); console.log(arquivo); } finally { semPerfil(perfil); }
+  try { execFileSync(programa, [...FLAGS, `--lang=${LINGUAS[l].local}`, '--force-device-scale-factor=2', `--window-size=${w},${h}`, '--virtual-time-budget=8000', `--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE ${new URL(SITE).hostname}`, `--user-data-dir=${perfil}`, `--screenshot=${cru}`, url], { stdio: 'ignore', timeout: 90000 }); writeFileSync(arquivo, leve(readFileSync(cru), passo)); console.log(arquivo); } finally { semPerfil(perfil); }
 }
 
 async function navegador() {
@@ -48,17 +48,21 @@ async function navegador() {
 }
 
 /** The sentence goes at the top of each panel, so it is still there if someone crops the picture. It only counts if it can be seen: the page hides what is not its own */
-const selar = (n, l) => n.js(`return ['.dg-conversa', '.dg-cena'].filter(onde => {
+const selar = (n, l, paineis) => n.js(`return ${JSON.stringify(paineis)}.filter(onde => {
   const painel = document.querySelector(onde), s = document.createElement('div'); s.textContent = ${JSON.stringify(SELO[l])}; painel.append(s); const q = painel.getBoundingClientRect();
-  s.style.cssText = 'position:fixed;z-index:99999;padding:6px 14px;border-radius:99px;background:#0f1931;color:#e9cf72;font:700 16px/1.3 var(--letra, sans-serif);white-space:nowrap;margin:0;left:auto;top:' + (q.top + 9) + 'px;right:' + (document.documentElement.clientWidth - q.right + 22) + 'px';
+  s.style.cssText = 'position:fixed;z-index:99999;padding:6px 14px;border-radius:99px;background:#0f1931;color:#e9cf72;font:700 16px/1.3 var(--letra, sans-serif);white-space:nowrap;margin:0;left:auto;right:auto;top:' + (q.top + 9) + 'px;' + (onde === '.cr' ? 'left:' + (q.left + 22) + 'px' : 'right:' + (document.documentElement.clientWidth - q.right + 22) + 'px');
   const v = s.getBoundingClientRect(); return v.width > 200 && v.left > q.left && v.right < q.right && [[4, 14], [v.width / 2, v.height / 2], [v.width - 4, 14]].every(([x, y]) => document.elementFromPoint(v.left + x, v.top + y) === s);
 }).length;`);
 
 const TELAS = {
   'tela-inicio': async (n, L, l) => { await n.ir(`${SITE}${L.raiz}?l=${l}#inicio`, 7000); },
   'tela-delegacia': async (n, L, l) => { await n.ir(`${SITE}${L.raiz}porta/?l=${l}`, 5000); await n.tocar(L.golpe); await dorme(24000); },
-  'tela-denuncia': async (n, L, l) => { await n.ir(`${SITE}${L.raiz}porta/?l=${l}#denuncia`, 5000); await n.tocar(L.viu); await dorme(12500); },
-  'tela-neocop': async (n, L, l) => { await n.tela(1024, 640, 2.8125); await n.ir(`${SITE}${L.raiz}contatos/?l=${l}`, 3000); await n.js("sessionStorage.setItem('openpol-neo-lugar', '[0.56,0.97]')"); await n.ir(`${SITE}${L.raiz}?l=${l}#inicio`, 7000); await n.js("document.querySelector('.nc-rosto').click()"); await dorme(16000); await n.js(`const c = document.querySelector('.nc-campo input'); c.value = ${JSON.stringify(L.pergunta)}; c.focus({ preventScroll: true });`); await dorme(500); },
+  'tela-denuncia': async (n, L, l) => { await n.ir(`${SITE}${L.raiz}porta/?l=${l}#denuncia`, 5000); },
+  'tela-casos': async (n, L, l) => { await n.ir(`${SITE}${L.raiz}casos/?l=${l}`, 9000); },
+  'tela-agentes': async (n, L, l) => { await n.ir(`${SITE}${L.raiz}agentes/?l=${l}`, 9000); },
+  'tela-detento': async (n, L, l) => { await n.ir(`${SITE}${L.raiz}carceragem/?l=${l}`, 8000); },
+  'tela-escuta': async (n, L, l) => { await n.ir(`${SITE}${L.raiz}contatos/?l=${l}`, 3000); await n.js("sessionStorage.setItem('openpol-neo-lugar', '[0.97,0.05]')"); await n.ir(`${SITE}${L.raiz}carceragem/laboratorio/?l=${l}`, 5000); await n.js("document.querySelector('#escuta .lb-mesa .op-botao').click()"); await dorme(2500); await n.js("const b = document.querySelector('#escuta input[type=range]'); b.value = b.max; b.dispatchEvent(new Event('input', { bubbles: true }))"); await dorme(3000); },
+  'tela-neocop': async (n, L, l) => { await n.tela(1024, 640, 2.8125); await n.ir(`${SITE}${L.raiz}contatos/?l=${l}`, 3000); await n.js("sessionStorage.setItem('openpol-neo-lugar', '[0.56,0.8]')"); await n.ir(`${SITE}${L.raiz}?l=${l}#inicio`, 7000); await n.js("document.querySelector('.nc-rosto').click()"); await dorme(16000); await n.js(`const c = document.querySelector('.nc-campo input'); c.value = ${JSON.stringify(L.pergunta)}; c.focus({ preventScroll: true });`); await dorme(500); },
   'tela-contatos': async (n, L, l) => { await n.ir(`${SITE}${L.raiz}contatos/?l=${l}`, 5000); await n.tocar(L.perigo); await dorme(1500); }
 };
 
@@ -89,7 +93,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (const [nome, origem] of [['simbolo', 'simbolo-claro'], ['simbolo-fundo-escuro', 'simbolo-noite']]) if (quer(nome)) await simbolo(pasta, nome, origem);
   for (const [l, L] of Object.entries(LINGUAS)) {
     for (const [nome, prepara] of Object.entries(TELAS)) if (quer(`${nome}-${l}`)) await tirar(join(pasta, `${nome}-${l}.png`), async n => {
-      await n.lugar(L); await n.tela(1440, 900, 2); await prepara(n, L, l); if (COM_CASO.includes(nome) && await selar(n, l) !== 2) throw new Error(`${nome} ficou sem o selo`);
+      await n.lugar(L); await n.tela(1440, 900, 2); await prepara(n, L, l); if (PAINEIS[nome] && await selar(n, l, PAINEIS[nome]) !== PAINEIS[nome].length) throw new Error(`${nome} ficou sem o selo`);
     });
     const frase = readFileSync(new URL('../../design/identidade/capa.mjs', import.meta.url), 'utf8').match(new RegExp(`'${L.capa}': '([^']+)'`))[1];
     if (quer(`tela-plano-${l}`)) parada(join(pasta, `tela-plano-${l}.png`), `${SITE}${L.raiz}plano/?l=${l}`, l, 1440, 900);

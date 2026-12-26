@@ -2,7 +2,7 @@
 export const TAMANHOS = { minutos: 'Beberapa menit', hora: 'Satu jam', dia: 'Satu hari', semana: 'Seminggu atau lebih' };
 export const FRENTES = [
   { id: 'forja', icone: 'forja', nome: 'Bengkel', pasta: 'forja', faz: 'Melatih, menguji, dan menyerang AI kita sendiri.', roda: 'Perjalanan satu versi AI dalam tujuh langkah, dan ujian yang menilai dirinya sendiri.', falta: 'Menyambungkan model terbuka yang pertama dan mengukur berapa banyak jawabannya yang benar.', tarefas: [
-    ['fo1', 'Menulis sepuluh pelajaran karangan', 'hora', ['todos', 'ia', 'cuidado', 'maquina'], 'Dua orang sudah membacanya, dan tidak ada pelajaran tentang orang nyata.'],
+    ['fo1', 'Mengajari AI kita, dengan sepuluh percakapan karangan', 'hora', ['todos', 'ia', 'cuidado', 'maquina'], 'Masing-masing berisi apa yang akan ditanyakan orang yang sedang takut dan jawaban yang dulu ingin kamu terima. Dua orang sudah membacanya, dan tidak ada yang tentang orang nyata.'],
     ['fo2', 'Membuat sepuluh soal baru untuk ujian', 'dia', ['ia', 'direito', 'cuidado'], 'Soalnya dibuat orang yang tidak ikut menulis aturan, dan nilainya diukur lagi.'],
     ['fo3', 'Menyambungkan model terbuka dan mengukur nilainya', 'semana', ['ia', 'maquina', 'dev'], 'Ujiannya berjalan dengan model itu, dan siapa saja bisa mengulangnya.']] },
   { id: 'nucleo', icone: 'caso', nome: 'Inti', pasta: 'conselho/#diario', faz: 'Mesin rumah ini: kasus, tiga kunci, dan Jurnal.', roda: 'Kunci, Jurnal bersegel, undian yang bisa diperiksa, dan rem, lengkap dengan tesnya.', falta: 'Identitas sungguhan, dan berjalan di banyak perangkat tanpa server pusat.', tarefas: [
@@ -25,15 +25,16 @@ export const FRENTES = [
     ['po4', 'Meninjau langkah-langkah pertama untuk klinik yang sistemnya lumpuh', 'hora', ['cuidado'], 'Setiap perbaikan disertai alasannya, dan sudah dibaca orang yang bekerja di bidang kesehatan.'],
     ['po3', 'Tempat yang bersih untuk menampung sistem yang tumbang', 'semana', ['maquina', 'dev'], 'Sebuah rencana dengan biaya, batas, dan siapa yang bertanggung jawab.']] },
   { id: 'central', icone: 'vigia', nome: 'Ruang Kasus', pasta: 'central', faz: 'Tempat orang-orang bergantian bertugas dan ikut dalam kasus.', roda: 'Giliran tugas, juri yang diundi, dan laporan, dengan kasus karangan.', falta: 'Berjalan dengan dua orang sungguhan pada saat yang sama.', tarefas: [
-    ['ce1', 'Menulis satu kasus karangan', 'hora', ['todos', 'voz', 'atacado'], 'Ada awal, bukti, dan penyelesaiannya, dan tidak ada yang mengarah ke orang nyata.'],
+    ['ce1', 'Mengarang satu kasus untuk latihan Ruang Kasus', 'hora', ['todos', 'voz', 'atacado'], 'Ada awal, bukti, dan penyelesaiannya, dan tidak ada yang mengarah ke orang nyata.'],
     ['ce2', 'Angka awal yang terbuka untuk undian juri', 'dia', ['dev'], 'Siapa saja bisa mengulang undiannya dan mendapat hasil yang sama.'],
-    ['ce3', 'Giliran tugas dengan dua orang sungguhan', 'semana', ['dev'], 'Dua perangkat melihat orang-orang yang sama di kasus yang sama.']] },
+    ['ce3', 'Giliran tugas dengan dua orang sungguhan', 'semana', ['dev'], 'Dua perangkat melihat orang-orang yang sama di kasus yang sama.'],
+    ['ce4', 'Bangun aplikasi kesatria', 'semana', ['dev', 'seguranca', 'design'], 'Dengan misi karangan, orang lain memegang HP itu dan tidak menyadari bahwa pemiliknya seorang kesatria.']] },
   { id: 'teia', icone: 'teia', nome: 'Intelijen', pasta: 'teia', faz: 'Menghubungkan satu serangan dengan serangan lain, dan memberi peringatan sebelum yang berikutnya.', roda: 'Peta hubungan antarserangan, dengan jalan menuju setiap kesimpulan.', falta: 'Menghubungkan kasus dan cerita nyata tanpa membuka data siapa pun.', tarefas: [
     ['te1', 'Satu tanda baru dari penipuan yang kamu tahu', 'hora', ['todos', 'atacado', 'seguranca'], 'Tandanya muncul di kasus karangan dan tidak muncul di pesan yang jujur.'],
     ['te2', 'Sepuluh ribu kasus di peta, tanpa macet', 'dia', ['dev', 'design'], 'Petanya tetap ringan di HP biasa.'],
     ['te3', 'Menghubungkan dua kasus tanpa memperlihatkan datanya', 'semana', ['ia', 'seguranca', 'dev'], 'Dua pihak menemukan hubungannya tanpa saling membuka nilainya.']] },
   { id: 'guarda', icone: 'guarda', nome: 'Kontra\u00adintelijen', pasta: 'contrainteligencia', faz: 'Melindungi rumah ini sendiri dari penyusup, trik, dan penyamar.', roda: 'Empat serangan yang digambar lapis demi lapis, dan batas kemampuan penjagaannya.', falta: 'Menutup trik yang masih lolos. Daftarnya terbuka.', tarefas: [
-    ['gu1', 'Menulis serangan uji coba yang lolos', 'hora', ['seguranca', 'todos'], 'Teksnya masuk daftar tes, dengan namamu.'],
+    ['gu1', 'Mengelabui AI kita, dengan serangan uji coba yang lolos', 'hora', ['seguranca', 'todos'], 'Teksnya masuk daftar tes, dengan namamu.'],
     ['gu2', 'Menutup salah satu trik yang masih lolos', 'dia', ['seguranca', 'dev'], 'Triknya tertahan, dan tidak ada teks jujur yang ikut tertahan.'],
     ['gu3', 'Mengukur berapa teks jujur yang ikut tertahan', 'dia', ['ia', 'seguranca'], 'Satu angka, dan daftar teksnya supaya siapa saja bisa mengulang.'],
     ['gu4', 'Merancang sel tahanan yang aman', 'semana', ['seguranca', 'dev'], 'Hanya rancangannya, tanpa satu pun file mencurigakan. Tiga batasnya dipatuhi: komputer tersendiri dan tanpa internet, yang hanya dibuka oleh dua orang bersama-sama; tidak pernah masuk ke komputer orang lain; tidak pernah menyimpan gambar kekerasan seksual terhadap anak.']] },
@@ -48,10 +49,11 @@ export const FRENTES = [
     ['co2', 'Bentuk badan hukum di negaramu', 'dia', ['direito'], 'Jalan untuk berdiri secara sah, dengan biaya, waktu, dan risikonya.'],
     ['co3', 'Kotak suara untuk orang yang saling berjauhan', 'semana', ['dev', 'seguranca'], 'Sebelum Pengurus dipilih, setiap orang bisa memeriksa suaranya sendiri, dan tidak ada yang melihat suara orang lain.'],
     ['co4', 'Panduan tiga kunci brankas', 'dia', ['doar', 'direito', 'seguranca'], 'Orang yang belum pernah punya dompet bitcoin bisa membuat kuncinya, menyimpannya, dan memulihkannya, tanpa kehilangan apa pun dan tanpa memberi tahu siapa pun.']] },
-  { id: 'voz', icone: 'voz', nome: 'Gema', faz: 'Membawa ajakan ini ke seluruh dunia, dalam semua bahasa.', roda: 'Satu video beserta teksnya dalam bahasamu, siap diposting, dan lebih banyak lagi dalam bahasa lain.', falta: 'Penerjemah, video pendek, dan satu orang di setiap negara.', tarefas: [
+  { id: 'voz', icone: 'voz', nome: 'Gema', faz: 'Membawa ajakan ini ke seluruh dunia, dalam semua bahasa.', roda: 'Satu video, gambar, dan teksnya dalam bahasamu, siap diposting, dan lebih banyak lagi dalam bahasa lain.', falta: 'Penerjemah, video pendek, dan satu orang di setiap negara.', tarefas: [
     ['vo1', 'Menerjemahkan halaman pertama', 'hora', ['idiomas'], 'Sudah diperiksa orang lain yang menguasai bahasa itu.'],
     ['vo2', 'Menceritakan ini ke seseorang dan mencatat apa yang tidak jelas', 'hora', ['voz', 'todos', 'doar'], 'Kalimat yang membingungkan dan usul kalimat yang lebih baik.'],
-    ['vo3', 'Video lima belas detik', 'dia', ['voz', 'design'], 'Orang yang belum pernah dengar tentang kita bisa mengerti tanpa suara.']] },
+    ['vo3', 'Video lima belas detik', 'dia', ['voz', 'design'], 'Orang yang belum pernah dengar tentang kita bisa mengerti tanpa suara.'],
+    ['vo4', 'Filmkan salah satu cerita kami', 'semana', ['voz', 'design', 'todos'], 'Filmnya sudah diposting dengan namamu dan kredit naskahnya, dan sudah ditunjukkan di halaman video.']] },
   { id: 'design', icone: 'juri', nome: 'Desain', pasta: 'design/guia.html', faz: 'Menjaga supaya semuanya jelas, indah, dan tenang.', roda: 'Panduan berisi semua bagian yang dipakai.', falta: 'Uji coba di perangkat sungguhan dan bersama orang yang tidak bisa melihat.', tarefas: [
     ['ds1', 'Membuka rumah ini di HP-mu dan menceritakan apa yang rusak', 'hora', ['design', 'todos'], 'Foto layarnya dan tipe HP-nya.'],
     ['ds4', 'Memilih satu layar yang membingungkan dan menggambar yang lebih baik', 'hora', ['design'], 'Sebelum dan sesudahnya, berdampingan, dengan alasan setiap perubahan.'],

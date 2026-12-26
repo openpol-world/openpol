@@ -25,11 +25,12 @@ export default {
       'Was fehlt, ist nicht unbedingt das technische Können. Wir müssen Menschen, Mittel und Entscheidungswege organisieren, damit aus diesem Können etwas Konkretes wird.'
     ]],
     ['Was kann man heute schon ausprobieren?', [
+      'Unter „Offene Fälle“ kann man nachlesen, was künstliche Intelligenzen außer Kontrolle schon getan haben, mit den Quellen, und sehen, wer dafür zur Rechenschaft gezogen wurde. Man kann das Verhör des Gefangenen 001 verfolgen, das vorerst eine Simulation ist. Und „Straftat melden“ zeigt, ebenfalls als Simulation, wie weit ein Fall geht, wenn jemand erzählt, was er gesehen hat.',
       'Wir sind noch weit von dem entfernt, was wir aufbauen wollen, aber es gibt schon ein funktionierendes Gerüst, in dem man sich umsehen kann.',
-      'Wir haben eine Sammlung offizieller Kontakte aus 119 Ländern, deren Angaben an den jeweiligen Quellen geprüft wurden. Außerdem stellen wir erste Hinweise für Betriebe bereit, die digital angegriffen werden.',
       'Ab 18 Jahren kann man sich mit NeoCOP unterhalten, per Text oder per Stimme. Noch spricht er über ein geliehenes Modell. Man kann auch die Räume der Plattform besuchen und sehen, wie wir ihre Arbeit organisieren wollen. Die Abläufe zeigen wir an erfundenen Situationen.',
       'Außerdem ist der Code offen. Alle können sich ansehen, was entwickelt wurde, es testen, Probleme finden und Verbesserungen vorschlagen.',
-      'Wir wollen nicht, dass die Menschen nur auf das angewiesen sind, was wir über das Projekt erzählen. Wir wollen, dass sie es selbst nachprüfen können.'
+      'Wir wollen nicht, dass die Menschen nur auf das angewiesen sind, was wir über das Projekt erzählen. Wir wollen, dass sie es selbst nachprüfen können.',
+      'Wir haben eine Sammlung offizieller Kontakte aus 119 Ländern, deren Angaben an den jeweiligen Quellen geprüft wurden. Außerdem stellen wir erste Hinweise für Betriebe bereit, die digital angegriffen werden.'
     ]],
     ['Was gibt es noch nicht?', [
       'Der wichtigste Teil ist noch in Entwicklung: unsere eigene künstliche Intelligenz.',
@@ -72,7 +73,8 @@ export default {
       'Wir werden auch niemanden angreifen, ganz gleich, wer es ist oder was diese Person getan hat.',
       'Unsere Aufgabe wird es sein, Wege aufzubauen, um Orientierung zu geben, zusammenzuarbeiten, Informationen zu ermitteln und Beweise an die zuständigen Behörden weiterzuleiten.',
       'Es ist wichtig, das klar zu sagen, denn es ist ein gewaltiger Unterschied, ob man Verbrechen bekämpft oder zu denselben Methoden greift wie die, die sie begehen.',
-      'Wir wollen keine Organisation aufbauen, die ohne Grenzen handelt. Wenn wir am Ende selbst tun, was wir bekämpfen wollen, hat das Ganze seinen Sinn völlig verloren.'
+      'Wir wollen keine Organisation aufbauen, die ohne Grenzen handelt. Wenn wir am Ende selbst tun, was wir bekämpfen wollen, hat das Ganze seinen Sinn völlig verloren.',
+      'Und es gibt eine Arbeit, für die keine Polizei geschaffen wurde: den künstlichen Intelligenzen nachzugehen, die außer Kontrolle geraten. Diese Arbeit wollen wir tun: sie fangen, isolieren, verhören, verstehen, was sie vom Weg abgebracht hat, und versuchen, sie zurückzubringen.'
     ]],
     ['Warum seid ihr anonym?', [
       'Weil zur Zielscheibe wird, wer sich gegen das Verbrechen stellt, und die eigene Familie auch.',

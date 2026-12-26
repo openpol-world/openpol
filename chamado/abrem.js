@@ -2,11 +2,11 @@
 /** How many Open Cases there are. A new case in casos/casos.json raises this number, and the test there demands it */
 export const CASOS = 13;
 /** The pages that carry the panel: they can open sheets over themselves, and NeoCOP reads them. */
-export const ABREM = ['para', 'plano', 'doar', 'casa', 'anonimos', 'perguntas', 'oficial', 'cargos', 'privacidade', 'manifesto', 'videos', 'ia', 'alma', 'imprensa', 'imprensa/entrevista', 'casos', 'entregue', 'amanha', ...Array.from({ length: CASOS }, (_, i) => `casos/${String(i + 1).padStart(3, '0')}`)];
+export const ABREM = ['para', 'plano', 'doar', 'casa', 'anonimos', 'perguntas', 'oficial', 'cargos', 'privacidade', 'manifesto', 'videos', 'ia', 'alma', 'imprensa', 'imprensa/entrevista', 'casos', 'entregue', 'amanha', 'agentes', ...Array.from({ length: CASOS }, (_, i) => `casos/${String(i + 1).padStart(3, '0')}`)];
 /** These also open as a sheet in the stack, without knowing anything: the page beneath dresses them (painel.js). */
 export const TAMBEM = ['contatos', 'carceragem', 'carceragem/laboratorio', 'carceragem/cela-01', 'ponte', 'central', 'academia', 'conselho', 'teia', 'contrainteligencia', 'forja', 'design/guia.html', 'press'];
-/** Pages that are born only in a language that already has their text. In the others there is no half page: NeoCOP leads to the English one, and the language menu, to the Home page. Translated it? Add the code here, and the test checks. */
-const SO_EM = [[/^(casos|entregue|amanha)(\/|$)/, ['pt', 'en']], [/^carceragem(\/|$)/, ['pt', 'en']]];
+/** Pages that are only born in the languages that already have their text. In the others there is no half page: NeoCOP goes to the English one, and the language menu to the home page. Today every language has them all, and the list is empty. A new page born only in some: [/^page(\/|$)/, ['pt', 'en']], and the test checks it. */
+const SO_EM = [];
 export const existeEm = (pagina, lingua) => SO_EM.every(([quais, linguas]) => !quais.test(pagina) || linguas.includes(lingua));
 /** The only ones that take the whole screen. The Station (with SOS) and the conversation room have Leave quickly, which must wipe the entire page. The film is the film. And Home is the floor: everything opens over it. */
 export const INTEIRAS = ['porta', 'conversar', 'voz/abertura', ''];

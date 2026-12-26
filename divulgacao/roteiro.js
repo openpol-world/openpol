@@ -30,7 +30,10 @@ export const cortes = lista => lista.flatMap(c => { const n = CINEMA.clipes[c.ce
 export const comCaso = (T, caso, sigla) => { const c = caso.textos[sigla]; return { ...T, frases: { ...T.frases, ...Object.fromEntries([...REAIS, 'revela'].map(n => [n, c[n]])) }, quando: c.quando, fonte: c.fonte, ajustes: caso.clipes ?? {} }; };
 export const falta = x => Object.keys(x).filter(k => !x[k]?.length);
 export const soCinema = (x, caso, reserva = {}) => { const v = k => x[k]?.length ? x[k] : reserva[k]?.en ?? ''; return { lingua: x.lingua, final: x.final, realComIA: v('realComIA'), quando: v('quando'), fonte: v('fonte'), ajustes: caso.clipes ?? {}, frases: Object.fromEntries(CINEMA.cenas.map(c => [c, v(c)])) }; };
-export const PREVIAS = { inicio: ['ia', 5], para: ['faltaVoce', 5], plano: ['construir', 5], doar: ['luzes', 2.4], casa: ['nosso', 5], anonimos: ['ia', 5], contatos: ['proteja', 3], perguntas: ['ia', 5], oficial: ['proteja', 3] };
+/** In each link preview: the page, the scene and the second */
+export const PREVIAS = { inicio: ['ia', 5], para: ['faltaVoce', 5], plano: ['construir', 5], doar: ['luzes', 2.4], casa: ['nosso', 5], anonimos: ['ia', 5], contatos: ['proteja', 3], perguntas: ['ia', 5], oficial: ['proteja', 3],
+  casos: ['proteja', 3], carceragem: ['luzes', 2.4], laboratorio: ['ia', 5], entregue: ['todos', 5], amanha: ['ainda', 4], imprensa: ['nosso', 5], agentes: null }; // the one of the Agents is the woman at gate 7, and not the planet
+/** In each picture: the scene of the film and the second at which it is taken */
 export const IMAGENS = { 'a-maior-ia': ['ia', 5], 'atacou-um': ['todos', 5], 'poucos-controlam': ['poucos', 5], 'o-pacto': ['pacto', 3.4], 'esta-nascendo': ['ainda', 4] };
 
 export function tempos(video, T, vozes = {}) {

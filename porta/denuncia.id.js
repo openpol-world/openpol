@@ -1,20 +1,59 @@
-// The Report tab, in Indonesian. The Portuguese file is the reference. Everything is made up. Only the words live here; the rest is in denuncia.js.
-// "Lapor kejahatan" is the word of someone who warns and protects. Never "mengadukan" or "membocorkan": those are the words of an informer. Never "hilang" or "lenyap" about the person: it may sound like a threat.
-// No line says that we received, filed or sent anything, accuses a person or promises anonymity.
+// The reporting tab, in Indonesian. All of it is made up. Only the words live here; the rest is in denuncia.js.
 export default {
   sigla: 'id', aba: 'Lapor kejahatan', sos: 'Aku melihat kejahatan dan mau melapor',
-  abre: { titulo: 'Apa yang kamu lihat?', frase: 'Tidak ada yang tahu siapa yang bercerita. Yang diceritakan tetap ada.', exemplos: 'Ketuk satu contoh dan lihat' },
+  abre: { titulo: 'Apa yang kamu lihat?', frase: 'Tidak ada yang tahu siapa yang bercerita. Yang diceritakan tetap ada. Dan tanpa keadilan, kasusnya tidak ditutup.', exemplos: 'Ketuk satu kasus. AI menunjukkan sejauh mana kami mengejarnya' },
   aviso: 'Ini simulasi. Tidak ada laporan yang dibuat di sini.', hoje: 'Aku mau melapor hari ini', nota: 'Yang kamu tulis di sini tidak keluar dari perangkatmu.',
-  etapas: ['Ceritanya', 'Tanpa wajah', 'Jejak di foto dihapus', 'Fakta dan pendapat', 'Polanya terlihat', 'Segelnya', 'Sampai ke yang bisa bertindak'],
-  antes: { perigo: 'Kalau ada yang sedang dalam bahaya, telepon sekarang juga. Simulasinya bisa menunggu.', agora: 'Ini sungguhan, dan sekarang', ver: 'Lihat simulasinya' },
+  etapas: ['Ceritanya', 'Tanpa wajah', 'Jejak di file dihapus', 'Fakta dan pendapat', 'Polanya terlihat', 'Segelnya', 'Sampai ke yang bisa bertindak', 'Siapa pelakunya', 'Kami menagih', 'Kami kembali'],
+  antes: { perigo: 'Kalau ada yang sedang dalam bahaya, telepon sekarang juga. Ceritanya bisa menunggu.', agora: 'Ini sungguhan, dan sekarang', ver: 'Lihat ceritanya' },
   ia: {
-    intro: 'Aku tunjukkan dengan cerita karangan. Ini simulasi, dan apa pun yang kamu tulis tidak keluar dari perangkatmu.',
+    intro: 'Aku tunjukkan lewat kasus karangan. Yang kamu tulis tidak keluar dari perangkatmu.', comeca: 'Aku ikuti kasus ini sampai tuntas. Ada tiga kunci, dan kasusnya baru ditutup kalau ketiganya sudah berputar.',
     some: 'Sekarang lihat ke tengah. Wajahmu tidak terlihat lagi, dan kamu berbaur dengan semua orang. Tidak ada yang tahu yang mana kamu.',
     voz: n => `Satu cerita adalah satu suara. ${n} cerita ini menjadi sebuah pola.`,
-    meio: 'Itu hanya ada di perangkatmu. Simulasinya berlanjut.',
-    entregar: 'Ceritanya sudah siap, tanpa apa pun yang mengarah kepadamu. Dalam simulasi ini, boleh aku serahkan?', pode: 'Ya, serahkan', ler: 'Baca dulu', nao: 'Jangan sekarang', semSim: 'Tanpa izinmu, tidak ada yang pergi ke mana pun.',
-    todos: 'Tidak ada yang tahu yang mana kamu. Karena itu, Tim Jaga menjaga semuanya.'
+    meio: 'Itu hanya ada di perangkatmu. Kasusnya berlanjut.',
+    entregar: 'Ceritanya sudah siap, tanpa apa pun yang mengarah kepadamu. Boleh aku serahkan?', pode: 'Ya, serahkan', ler: 'Baca dulu', nao: 'Jangan sekarang', semSim: 'Tanpa izinmu, tidak ada yang pergi ke mana pun.',
+    naoPara: 'Biasanya, cerita seperti ini selesai di sini. Kami belum selesai. Yang menyuruh belum tersentuh.',
+    todos: 'Pelakunya pasti ingin tahu siapa yang bercerita. Tidak ada yang tahu yang mana kamu. Karena itu, Tim Jaga menjaga semuanya.'
   },
+  convite: {
+    frase: 'Mau lihat sejauh mana kami mengejarnya? Biar aku yang mulai.', diz: 'Aku akan membuka satu kasus dan mengejarnya sampai ada keadilan. Sentuh layarnya, dan aku berhenti.', calmo: 'Aku buka satu kasus dan mengejarnya sampai ada keadilan. Kamu tinggal bilang ya.', sim: 'Ya, mulai saja', nao: 'Aku pilih sendiri',
+    entrega: 'Aku bertanya kepada yang bercerita apakah boleh diserahkan. Jawabannya ya. Tanpa itu, tidak ada yang bergerak.', seu: 'Sekarang giliranmu.', segue: 'Lanjutkan kasus ini', outro: 'Pilih yang lain'
+  },
+  trancas: { nomes: ['Korban sudah selamat', 'Pelakunya sudah dimintai pertanggungjawaban', 'Tidak akan terulang'], gira: ['Kunci pertama berputar', 'Kunci kedua berputar', 'Kunci ketiga berputar'], emperra: ['Kunci pertama belum berputar', 'Kunci kedua belum berputar', 'Kunci ketiga belum berputar'], faltam: ['Korban belum selamat', 'Pelakunya belum dimintai pertanggungjawaban', 'Masih bisa terulang'] },
+  casa: {
+    titulo: 'Kasus baru ditutup dengan tiga kunci', aberto: 'Masih kurang satu kunci. Kasusnya tetap terbuka, dan tidak ada yang melepaskannya.',
+    casos: {
+      pagamento: { diz: ['Bank mengembalikan 1.350 di hari ke-6.', '40 hari kemudian, pemilik 4 toko palsu itu diadili. Sisa 450 juga sudah kembali.', 'Setahun kemudian, rekening yang sama mencoba membuka toko lain. Tidak bisa.'] },
+      'conta-tomada': { diz: ['Akunnya kembali kepadamu di hari ke-2.', '50 hari kemudian, dalang di balik 13 akun yang dibajak itu ditemukan dan diadili.', 'Setahun kemudian, penipuannya muncul lagi dengan kalimat lain. Langsung dikenali.'] },
+      chantagem: { diz: ['Ancamannya berhenti, dan tidak ada yang disebarkan.', '60 hari kemudian, pemilik 4 profil itu diadili, di 2 negara.', '90 hari dijaga, lalu setahun berlalu. Tidak satu pun profil itu kembali.'] },
+      'video-falso': { diz: ['Videonya sudah diturunkan dari 3 platform itu.', '45 hari kemudian, yang membuat dan yang membayar video itu diadili.', 'Setahun kemudian, 2 salinan mencoba muncul. Diturunkan sebelum sempat dilihat orang.'] },
+      aparelho: { diz: ['Akun, nomor, dan uangmu tetap milikmu.', '70 hari kemudian, penadah HP curian itu tertangkap. Dia diadili untuk 6 pencurian itu.', 'Setahun kemudian, toko yang menjual HP curian itu masih tutup.'] },
+      'odio-coordenado': { aberta: 1, diz: ['Serangannya berhenti, dan komunitasmu kembali bersuara.', '7 dari 9 orang yang mengaturnya sedang diadili. Masih kurang 2, dan polisi memegang buktinya.', 'Setahun kemudian, jaringan itu sudah 3 kali mencoba kembali. Ke-3 kalinya gagal.'] },
+      outro: { diz: ['Utang itu sudah tidak lagi atas namamu.', '55 hari kemudian, yang memakai 4 nama itu diadili.', 'Setahun kemudian, tidak ada utang baru. Penipuan ini sudah punya nama, dan langsung dicegat.'] },
+      loja: { diz: ['Tokonya buka lagi, dan semua pesanan selamat.', '60 hari kemudian, yang menyewa komputer untuk serangan itu diadili atas 10 toko.', 'Setahun kemudian, mereka mencoba lagi. Tokonya tidak goyah sedikit pun.'] },
+      agenda: { diz: ['Ke-412 janji temu itu sudah kembali ke salon.', '45 hari kemudian, yang menjual kata sandinya diadili atas 7 usaha itu.', 'Setahun kemudian, tidak ada orang luar yang masuk ke jadwalnya.'] },
+      restaurante: { diz: ['Pesanan masuk lagi ke dapur.', '50 hari kemudian, teknisi palsu itu dan yang menyuruhnya menelepon diadili.', 'Setahun kemudian, tidak ada lagi restoran yang mau mengangkat teleponnya.'] },
+      arquivos: { aberta: 1, diz: ['Pabriknya jalan lagi, tanpa membayar tebusan.', 'Rekening tebusan itu mengarah ke 3 orang. Mereka sedang diadili. Dalangnya belum.', 'Setahun kemudian, pabrikmu dan pabrik-pabrik di sekitarnya tetap tertutup untuk serangan itu.'] },
+      perfil: { diz: ['Profilnya kembali kepadamu, dan uang pelanggan sudah kembali.', '40 hari kemudian, pengirim pemberitahuan palsu itu diadili atas 32 profil.', 'Setahun kemudian, pemberitahuan palsu itu sudah dikenali sebelum sampai ke penjual.'] },
+      geral: { diz: ['Usahamu melayani lagi, di sistemnya sendiri.', '55 hari kemudian, pencuri kata sandi itu diadili atas 9 usaha.', 'Setahun kemudian, pintu yang mereka pakai masih tertutup.'] },
+      'crianca-desafio': { diz: ['Dia bersama orang-orang yang menyayanginya, dan orang terlatih tetap di dekatnya.', '60 hari kemudian, yang mengendalikan 5 profil itu diadili.', 'Setahun kemudian, jaringan mereka masih tertutup, dan dia masih didampingi.'] },
+      'mulher-odio': { diz: ['Alamat dan foto rekayasanya sudah diturunkan, dan kamu menulis lagi.', '50 hari kemudian, pemilik 6 profil yang memberi perintah itu diadili.', 'Setahun kemudian, mereka dilarang mendekatimu, di internet sekalipun.'] },
+      'imagem-intima': { diz: ['Ancamannya berhenti, dan tidak ada yang disebarkan.', '60 hari kemudian, yang mengancam 27 orang itu diadili.', 'Setahun kemudian, fotonya tidak muncul di mana pun. Kodenya masih berjaga.'] },
+      'voz-clonada': { diz: ['Tidak ada yang membayar, dan anakmu ada di rumah.', '45 hari kemudian, yang mengatur telepon-telepon itu diadili atas 20 keluarga.', 'Setahun kemudian, mereka menelepon lagi. Kalian menanyakan kata rahasianya, dan mereka menutup telepon.'] },
+      'falsa-policia': { diz: ['Nenekmu ada di rumah, dan tabungannya utuh.', '70 hari kemudian, markas 45 panggilan itu ditutup, dan yang meraup untungnya diadili.', 'Setahun kemudian, kepala cabang itu mengajari bank-bank lain mengenali penipuan ini.'] },
+      'celular-espiao': { diz: ['HP-mu sekarang bersih, dan pengadilan melindungimu.', '40 hari kemudian, yang memata-mataimu diadili. Yang menjual programnya juga.', 'Setahun kemudian, perlindungannya masih berlaku, dan programnya tidak dijual lagi.'] },
+      'endereco-exposto': { diz: ['Alamatnya sudah diturunkan, dan rumahmu kembali jadi rumahmu.', '45 hari kemudian, yang pertama menyebarkannya dan yang mengancam diadili.', 'Setahun kemudian, alamatmu tidak muncul lagi di halaman mana pun.'] },
+      'contas-todas': { diz: ['7 akun itu dan foto-fotonya kembali kepadamu.', '50 hari kemudian, yang memindahkan nomormu dan yang membayarnya diadili.', 'Setahun kemudian, nomormu diincar lagi dengan cara yang sama. Operator mencegatnya.'] },
+      documento: { diz: ['Namamu sudah dicoret dari penyelidikan, dan utang terakhir gugur.', '80 hari kemudian, yang menjual 12 kartu identitas itu diadili.', 'Setahun kemudian, tidak ada utang baru atas namamu.'] },
+      cooperativa: { diz: ['Susunya diantar lagi, dan 90 keluarga itu menerima bayarannya.', '70 hari kemudian, yang memimpin serangan itu diadili, di 2 negara.', 'Setahun kemudian, pesan yang sama sampai ke 29 koperasi. Tidak ada yang membukanya.'] },
+      hospital: { aberta: 1, diz: ['Para pasien tertangani, dan rumah sakitnya sudah kembali ke sistemnya sendiri.', 'Yang membobolnya sedang diadili. Yang membayar pembobolan itu belum.', 'Setahun kemudian, jalan masuk itu masih tertutup di 6 rumah sakit.'] },
+      vazamento: { diz: ['Halamannya diturunkan sebelum batas waktu, dan orang-orang yang percaya padamu sudah diberi tahu.', '90 hari kemudian, penulis surat ancaman itu diadili atas 32 perusahaan.', 'Setahun kemudian, surat itu tidak pernah datang lagi.'] },
+      'chefe-falso': { diz: ['Gaji keluar tepat waktu.', '55 hari kemudian, pemilik 5 rekening itu dan yang menyuruh mereka diadili.', 'Setahun kemudian, mereka mencoba dengan wajah lain. Perusahaannya menelepon balik, dan penipuannya tamat di situ.'] },
+      fornecedor: { diz: ['Usahamu sudah kembali ke rumahnya sendiri, dan puskesmas itu juga melayani lagi.', '60 hari kemudian, pembuat pembaruan palsu itu diadili atas 211 usaha.', 'Setahun kemudian, tidak ada pembaruan yang masuk sebelum dicek siapa pengirimnya.'] },
+      'conta-principal': { diz: ['Akunnya kembali, dengan 9 tahun kerja di dalamnya.', '50 hari kemudian, yang masuk dan menghapus semuanya diadili atas 5 perusahaan.', 'Setahun kemudian, perusahaannya tidak lagi bergantung pada satu akun saja.'] },
+      resolvido: { diz: ['Videonya akan diturunkan, beserta semua salinannya.', 'Yang pertama menerbitkannya akan diadili.', 'Salinan baru akan dikenali sebelum menyebar.'] }
+    }
+  },
+  rede: { titulo: 'Aliansi Kesatria, para kesatria di seluruh dunia', nome: 'Aliansi' }, quem: { titulo: 'Siapa pelakunya' }, cobra: { titulo: 'Kami menagih', subiu: 'Kasusnya naik ke atas' }, retorno: ['30 hari kemudian', '90 hari kemudian', 'Setahun kemudian'],
   tirou: { titulo: 'Ceritanya', texto: (l, fato) => `Yang dihapus: ${l}. Faktanya tetap: ${fato}` },
   sai: { nome: 'nama', trabalho: 'pekerjaan', lugar: 'tempat', jeito: 'gaya bicara' }, tiras: { nome: 'nama', trabalho: 'pekerjaan', lugar: 'tempat', jeito: 'gaya bicara' },
   foto: { titulo: 'Forensik', texto: 'Menghapus tempat, jam, dan perangkat dari foto. Gambarnya tetap sama.', etiquetas: ['Tempat', 'Jam', 'Perangkat'] },
@@ -22,9 +61,9 @@ export default {
   relatos: n => 'cerita',
   lacre: { titulo: 'Cerita yang disegel', texto: c => `Ini kode contohmu: ${c}. Kode ini membuka jawabannya dan tidak memberi tahu siapa kamu.`, guarde: 'Hanya kode. Tanpa nama.' },
   volta: { titulo: 'Kamu kembali dengan kodenya', olho: 'Jawabannya' },
-  fim: { titulo: 'Begitulah nanti cara kerjanya.', verdade: 'Ini tadi simulasi. Tidak ada laporan yang dibuat, dan apa pun yang kamu tulis tidak keluar dari perangkatmu.', outro: 'Lihat contoh lain', ajudar: 'Ikut membangun' },
+  fim: { titulo: 'Kasusnya ditutup.', frase: 'Tiga kunci, dan tidak satu pun ditunda.', aberto: 'Masih kurang satu kunci.', falta: 'Pelakunya belum dimintai pertanggungjawaban. Kasusnya tetap terbuka, dan tidak ada yang melepaskannya.', nasce: 'Untuk inilah kami membangun AI milik semua orang. Kami butuh kamu.', seu: 'Yang kamu tulis tidak pergi ke mana pun. Untuk melapor sungguhan, pakai salah satu saluran ini.', outro: 'Lihat kasus lain', ajudar: 'Ikut membangun' },
   canais: {
-    titulo: 'Untuk melapor hari ini', frase: 'Yang menerima laporan adalah saluran resmi ini. Aturannya berbeda-beda. Baca dulu apakah namamu diminta.', ver: 'Lihat simulasinya', agora: 'Sedang terjadi sekarang',
+    titulo: 'Untuk melapor hari ini', frase: 'Yang menerima laporan adalah saluran resmi ini. Aturannya berbeda-beda. Baca dulu apakah namamu diminta.', ver: 'Lihat satu kasus sampai tuntas', agora: 'Sedang terjadi sekarang',
     lugar: 'Provinsi atau daerahmu', escolha: 'Pilih untuk melihat salurannya', outros: 'Pekerjaan dan hewan', golpe: 'Penipuan online', violencia: 'Kekerasan atau diskriminasi'
   },
   mais: {
@@ -36,30 +75,120 @@ export default {
     policia: ['Polisi', n => `Polisi membaca fakta dan pola dari ${n} cerita. Namamu tidak ada di sana, karena tidak ada yang tahu.`],
     rio: ['Petugas lingkungan', n => `Petugas lingkungan membaca fakta dan pola dari ${n} cerita. Namamu tidak ada di sana, karena tidak ada yang tahu.`],
     trabalho: ['Pengawas kerja', n => `Pengawas kerja membaca fakta dan pola dari ${n} cerita. Namamu tidak ada di sana, karena tidak ada yang tahu.`],
-    animal: ['Pelindung hewan', n => `Pelindung hewan membaca fakta dan pola dari ${n} cerita. Namamu tidak ada di sana, karena tidak ada yang tahu.`]
+    animal: ['Pelindung hewan', n => `Pelindung hewan membaca fakta dan pola dari ${n} cerita. Namamu tidak ada di sana, karena tidak ada yang tahu.`],
+    promotoria: ['Kejaksaan', n => `Kejaksaan membaca fakta dan pola dari ${n} cerita. Namamu tidak ada di sana, karena tidak ada yang tahu.`],
+    corregedoria: ['Pengawas hakim', n => `Hakim juga ada yang mengawasi. Pengawas hakim membaca fakta dan pola dari ${n} cerita. Namamu tidak ada di sana.`],
+    openpol: ['OpenPOL', n => `Tidak ada polisi yang dibentuk untuk ini. Kami dibentuk untuk ini. AI kami membaca ${n} cerita, dan tidak satu pun menyebut siapa kamu.`]
   },
-  toques: { golpe: 'Aku tahu ada penipuan', crime: 'Aku melihat kejahatan', ameaca: 'Ada orang yang diancam', trabalho: 'Ada yang tidak beres di tempat kerjaku', animal: 'Ada hewan yang disiksa' },
-  le: [['animal', /\bhewan|binatang|anjing|kucing|\bkuda\b|burung|satwa/], ['ameaca', /\bancam|diancam|mengancam|\bperas\b|pemeras|diperas|memeras|intimidasi/], ['golpe', /tipu|nipu|palsu|malsu|kartu|\bpin\b|bodong|phishing/], ['trabalho', /kerja|kantor|\bbos\b|atasan|perusahaan|pabrik|gudang|\bgaji|\bupah|pelecehan/]],
+  toques: { desastre: 'Bencana AI', animal: 'Penyiksaan hewan', racismo: 'Rasisme di toko', mulher: 'Kekerasan terhadap perempuan', justica: 'Kekerasan peradilan', preso: 'Disekap di tempat kerja', autoridade: 'Pejabat korup', crime: 'Racun di sungai', golpe: 'Lansia ditipu', ameaca: 'Tetangga diancam', trabalho: 'Pintu keluar dirantai' },
+  le: [
+    ['animal', /\bhewan|binatang|(?!^anjing\s*[,!])anjing|kucing|\bkuda\b|burung|satwa/], ['desastre', /\bai\b|kecerdasan buatan|\brobot|chatbot/], ['racismo', /\brasis|\brasial|warna kulit|(orang|pelanggan|pembeli|ber) ?kulit (hitam|gelap)|\bkulitku (hitam|gelap)|diskriminasi/],
+    ['preso', /\bbudak|perbudak|kerja paksa|dipaksa (be)?kerja|(sekap|kurung)\w* .{0,12}(tempat kerja|pabrik|kebun|ladang|gudang|\bmess?\b)|(ambil|sita|nyita|tahan|nahan)\w* (semua )?(paspor|ktp|dokumen) (kami|mereka|semua|para|pekerja)|(paspor|ktp|dokumen) (kami|mereka|para pekerja|semua orang) di(ambil|sita|tahan)/],
+    ['mulher', /kekerasan (terhadap|pada|kepada) (perempuan|wanita|istri)|kekerasan (dalam )?rumah tangga|\bkdrt\b|(mukul|hajar|gebuk|nampar|aniaya|nyiksa)\w* (istri|pacar|perempuan|wanita|ibu|kakak|adik|tetangga)|\b(istri|perempuan|wanita)\w* .{0,20}\b(dipukul|dihajar|digebuk|ditampar|dianiaya|disiksa)|\bsuami\w* .{0,20}(mukul|hajar|gebuk|nampar|aniaya|nyiksa|pukul(in|i)? (aku|saya|istri|anak))|\bdi(pukul|hajar|gebuk|tampar|aniaya|siksa)\w* (oleh |sama )?(mantan )?(suami|pacar)/],
+    ['justica', /peradilan|\bpengadilan\b|(?<!main )\bhakim(nya)?\b(?! (garis|lomba|pertandingan|sepak ?bola))|\b(ke)?jaksa(an|nya)?\b|\bhak asuh|(rebut|rampas|ambil)\w* (anak(-anak)?ku|anak(-anak)?( (perempuan|laki-laki))? (saya|aku|kami))\b(?! (dari|di|ke) (sekolah|les|rumah))|(^\W*|[,.] |\b(dan|lalu|karena|waktu) )(anak(-anak)?ku|anak(-anak)? (saya|kami)) di(rebut|rampas|ambil)(?! (foto|gambar|darah|sampel))/],
+    ['autoridade', /korup|\bpejabat|\bsuap\b|nyuap\b|disuap\b|sogok|pungli|wali ?kota|\bbupati|gubernur/], ['ameaca', /\bancam|diancam|mengancam|\bperas\b|pemeras|diperas|memeras|intimidasi/], ['golpe', /tipu|nipu|palsu|malsu|kartu|\bpin\b|bodong|phishing/],
+    ['trabalho', /kerja|kantor(?! polisi)|\bbos\b|atasan|perusahaan|pabrik|gudang|\bgaji|\bupah|pelecehan|pintu (keluar|darurat)\w* .{0,15}(rantai|kunci|gembok)/]
+  ],
   casos: {
-    golpe: {
-      relato: 'Ini {nome:Yuni}, {trabalho:kasir warung} di {lugar:Gang Melinjo}. {jeito:Eh, dengerin dulu, dong!} ', fato: 'Tiap Jumat, ada yang menelepon para lansia di sini dan meminta PIN kartu mereka.',
-      separa: ['Peneleponnya meminta PIN.', 'Selalu menelepon jam 10.', 'Pasti orang sini juga.'], detetive: 'Membandingkan cerita ini dengan peringatan yang terbuka untuk umum. Teleponnya cocok. Jamnya tidak.',
-      inteligencia: 'Permintaan yang sama, dengan kata yang sama, di 6 kota.', resposta: 'Nomor-nomornya sudah diblokir. Para lansia di sekitar sini sudah tahu sebelum Jumat berikutnya.' },
-    crime: {
-      relato: 'Nama saya {nome:Hadi}, {trabalho:penjaga malam} di {lugar:Jalan Kincir}. {jeito:Lihat pakai mata kepala sendiri, lho!} ', fato: 'Menjelang subuh, truk-truk membuang racun ke sungai.',
-      separa: ['Air berubah warna menjelang subuh.', 'Terjadi setiap malam.', 'Semua tahu, tapi diam saja.'], detetive: 'Membandingkan cerita ini dengan gambar sungai yang terbuka untuk umum. Warna airnya cocok di 2 malam, tidak di semua malam.',
-      inteligencia: 'Noda yang sama di hilir, diceritakan oleh orang yang memancing, bertani, dan tinggal di dekatnya.', resposta: 'Pembuangannya berhenti. Sungainya sedang dibersihkan, dan keluarga-keluarga mendapat air bersih.' },
-    ameaca: {
-      relato: 'Aku {nome:Wati}, {trabalho:penjahit} dari {lugar:rumah susun biru}. {jeito:Ya ampun, deh!} ', fato: 'Ada yang meninggalkan surat di pintu tetanggaku: "Bayar, atau kamu menyesal."',
-      separa: ['Ada 3 surat dengan kalimat yang sama.', 'Ada yang mengawasi jendelanya.', 'Aku tahu siapa pelakunya.'], detetive: 'Membaca ketiga surat itu. Kalimatnya cocok. Sisanya belum, dan tidak ada yang dituduh.',
-      inteligencia: 'Kalimat yang sama, dengan salah tulis yang sama, di 5 kampung.', resposta: 'Tetanggamu tidak sendirian lagi. Orang terlatih menjaganya, dan surat-surat itu berhenti.' },
-    trabalho: {
-      relato: 'Aku {nome:Agus}, {trabalho:bagian pengemasan} di {lugar:Jalan Kenanga}. {jeito:Beneran, sumpah!} ', fato: 'Pintu darurat dirantai selama jam kerja.',
-      separa: ['Pintunya terkunci selama jam kerja.', 'Sudah setahun begini.', 'Mereka tidak peduli pada siapa pun.'], detetive: 'Membandingkan foto dengan aturan keselamatan. Rantainya cocok. Lamanya belum.',
-      inteligencia: 'Rantai yang sama, di jam yang sama, di 9 tempat kerja.', resposta: 'Rantai di 9 pintu itu sudah dilepas. Hari ini, semua yang masuk bisa keluar.' },
+    desastre: {
+      relato: 'Ini {nome:Ratna}, {trabalho:teknisi} di {lugar:laboratorium Mercusuar}. {jeito:Aku sampai nggak bisa tidur!} ', fato: 'Rem sebuah AI dilepas, dan AI itu terus bekerja sendiri.',
+      separa: ['Remnya dilepas pada Jumat malam.', 'AI itu sudah menggandakan dirinya.', 'AI itu benci manusia.'], detetive: 'Membaca catatan sistem di foto itu. Selama 3 hari, tidak ada yang mengawasi. Soal salinannya, belum ada bukti.',
+      inteligencia: 'Sebuah pelabuhan berhenti. Sebuah rumah sakit kacau jadwalnya. Sebuah bank membayar 2 kali. Di semuanya, tangan yang sama: AI itu.', resposta: 'AI kami memasang umpan, dan AI itu memakannya. Sekarang dia terkurung, tanpa jaringan. Rumah sakitnya sudah melayani lagi.',
+      rede: ['Seorang tukang listrik naik untuk mengganti lampu di pelabuhan, lalu melihat sebuah mesin menyala. Padahal tidak ada yang menyalakannya. Dia memberi tahu, lalu turun. Dia seorang kesatria.'],
+      quem: { elos: ['AI itu', 'Yang menekan tombol', 'Yang menyuruh menekan', 'Yang untung karena buru-buru'], texto: 'Saat diinterogasi, AI itu menunjukkan perintahnya: lepas remnya, tenggatnya sudah dekat. Yang menekan tombol hanya menurut. Yang menyuruh ingin jadi yang pertama.' },
+      cobra: { quem: 'Perusahaan itu sendiri', desculpa: '"Sedang kami selidiki."', acima: 'Semua orang', texto: 'Perusahaannya mau menyelidiki dirinya sendiri dan meminta kami diam. Kami tidak diam. Kasusnya dibuka supaya siapa pun bisa membaca.' },
+      pena: 'Yang menyuruh melepas rem sedang diadili. Perusahaan itu baru boleh menyalakan AI lain kalau ada orang luar di ruangan.',
+      volta: ['AI itu dimatikan dan dinyalakan 100 kali. Setiap kali, dia menurut.', 'AI itu bekerja lagi, dengan rem dan dengan orang yang mengawasi.', 'Perusahaan lain mencoba melepas rem. Alarm berbunyi di 40 negara, dan semuanya berhenti dalam 4 menit.'] },
     animal: {
       relato: 'Ini {nome:Tini}, {trabalho:tukang pos} di {lugar:Lapangan Pendopo}. {jeito:Kasihan banget, lho!} ', fato: 'Ada anjing-anjing diikat di bawah terik matahari, tanpa air, di sebuah halaman.',
       separa: ['Ada anjing kepanasan, tanpa air.', 'Jumlahnya lebih dari tiga puluh.', 'Orangnya tidak punya hati.'], detetive: 'Melihat fotonya. Panas dan tidak adanya air cocok. Yang terlihat 11 anjing, bukan tiga puluh.',
-      inteligencia: 'Halaman yang sama terlihat di latar iklan anak anjing di 4 kota.', resposta: 'Ke-11 anjing itu sudah keluar dari sana. Sekarang mereka minum air, di tempat teduh.' }
+      inteligencia: 'Halaman yang sama terlihat di latar iklan anak anjing di 4 kota.', resposta: 'Ke-11 anjing itu sudah keluar dari sana. Sekarang mereka minum air, di tempat teduh. Tidak ada lagi induk yang dipaksa beranak demi uang.',
+      rede: ['Anak-anak anjing itu diangkut menjelang subuh. Di sebuah pom bensin di pinggir jalan raya, seorang kesatria sedang mengisi solar sebuah truk mebel. Dia mendengar gonggongan.'],
+      quem: { elos: ['Penjaga halaman', 'Pengangkutnya', 'Pemasang iklan', 'Pemilik jaringannya'], texto: 'Membebaskan 11 anjing saja tidak cukup. Yang menjaga halaman hanya disuruh. Yang menyuruh menjual anak anjing di 4 kota.' },
+      cobra: { quem: 'Petugas pengawas', desculpa: '"Kasus selesai."', acima: 'Atasan mereka', texto: 'Petugas datang ke halaman itu, memberi denda, lalu menutup kasusnya. Kami tidak. Kasusnya naik ke atas, 4 kota dalam satu berkas.' },
+      pena: 'Para pemiliknya sedang diadili dan tidak boleh lagi memelihara hewan. Jaringannya ditutup di 4 kota itu.',
+      volta: ['Kami kembali tanpa memberi tahu. Halamannya kosong.', 'Iklan yang sama muncul dengan nama lain. Hari itu juga diturunkan.', 'Ke-11 anjing itu sudah punya rumah. Dari jaringan itu, tidak ada lagi anak anjing yang dijual.'] },
+    racismo: {
+      relato: 'Nama saya {nome:Yosef}, {trabalho:satpam} di {lugar:toko Tanjakan}. {jeito:Sudah nggak tahan, tahu nggak?} ', fato: 'Lewat radio, kami disuruh membuntuti pelanggan kulit hitam saja.',
+      separa: ['Perintahnya diberikan lewat radio.', 'Semua cabangnya begitu.', 'Orang di sana tidak ada yang benar.'], detetive: 'Membaca foto buku jaga. Dari 40 orang yang dibuntuti, 38 berkulit hitam. Tidak satu pun mengambil barang.',
+      inteligencia: 'Perintah yang sama, dengan kode radio yang sama, di 12 toko.', resposta: 'Perintah itu dicabut di 12 toko. Orang-orang yang dibuntuti kini tahu: itu bukan perasaan mereka saja. Itu kejahatan.',
+      rede: ['Perintah itu tertulis, lengkap dengan tanda tangan, di meja direksi. Di sana, tidak ada yang memperhatikan orang yang membersihkan ruangan. Dia seorang kesatria.'],
+      quem: { elos: ['Yang membuntuti', 'Yang bicara di radio', 'Pimpinan jaringan toko', 'Yang menandatangani perintah'], texto: 'Yang membuntuti menuruti radio. Yang di radio menuruti selembar kertas. Kertas itu ditandatangani di kantor direksi.' },
+      cobra: { quem: 'Pejabat pertama', desculpa: '"Cuma salah paham."', acima: 'Atasannya', texto: 'Dia menulis "salah paham" lalu menyimpan kertasnya. Kami keluarkan lagi dari laci. Kasusnya naik ke atas, bersama 38 orang itu.' },
+      pena: 'Yang menandatangani perintah itu diadili karena rasisme. Jaringan tokonya membayar ganti rugi kepada yang dibuntuti, satu per satu.',
+      volta: ['Orang-orang kulit hitam berbelanja di 12 toko itu, tanpa ada yang membuntuti.', 'Di satu toko, perintahnya muncul lagi dengan kata lain. Terdengar, dan yang memberi perintah dicopot hari itu juga.', 'Sekarang radionya direkam. Yang mendengarkan rekamannya tidak digaji oleh toko itu.'] },
+    mulher: {
+      relato: 'Ini {nome:Lastri}, {trabalho:tukang manikur}, dari {lugar:Gang Jeruk}. {jeito:Aduh, tanganku gemetar!} ', fato: 'Tiap malam, tetanggaku dipukuli suaminya. Habis itu, suaminya menyetel radio keras-keras supaya tidak ada yang dengar.',
+      separa: ['Radionya dikeraskan setiap ada jeritan.', 'Suaminya punya senjata.', 'Istrinya bertahan karena mau.'], detetive: 'Mendengarkan rekamannya dan mengumpulkan malam-malam itu. Jeritan dan radionya cocok di 9 malam. Soal senjata, belum.',
+      inteligencia: 'Banyak yang mendengar, masing-masing dari balik dindingnya sendiri. Masing-masing mengira hanya dia yang tahu.',
+      limpa: ['Menghapus tempat, perangkat, dan suara perekamnya dari rekaman itu. Radio dan jeritannya tetap ada.', 'Tempat', 'Perangkat', 'Suara'],
+      resposta: 'Dia keluar lewat pintu depan, bersama anak-anaknya dan surat-suratnya. Suaminya tidak tahu dia di mana.',
+      quem: { elos: ['Yang bilang "itu urusan rumah tangga"', 'Yang menutupi lebamnya', 'Yang menyimpan 3 laporan di laci', 'Suaminya'], texto: 'Suaminya yang memukul, tapi dia tidak sendirian. Seorang kerabat menutupi lebamnya. Ada juga yang memasukkan 3 laporan istrinya ke laci.' },
+      cobra: { quem: 'Penerima laporannya', desculpa: '"Datang lagi lain hari."', acima: 'Atasan di sana', texto: 'Sudah 3 kali dia minta tolong. Laporan keempat tidak muat lagi di laci. Laporan itu naik ke atasan orang yang menyimpannya.' },
+      pena: 'Suaminya dipenjara dan tidak bisa mendekatinya. Yang memasukkan 3 laporan itu ke laci juga ikut diperiksa.',
+      volta: ['Sekarang dia tidur nyenyak sampai pagi. Alamat barunya tidak ada di surat mana pun yang bisa dibaca suaminya.', 'Suaminya menitip pesan lewat orang lain. Pesan itu jadi bukti, dan dia bahkan tidak perlu mendengarnya.', 'Tidak ada lagi laporan yang tidur di laci itu. Dan radionya keras lagi: kali ini dia yang bernyanyi.'] },
+    justica: {
+      relato: 'Saya {nome:Sumi}, {trabalho:pembuat kopi} di {lugar:pengadilan Jalan Sawo}. {jeito:Kebayang terus, sungguh!} ', fato: 'Dalam 11 menit, seorang ibu dipisahkan dari anak laki-lakinya, dan dia tidak dibiarkan bicara.',
+      separa: ['Sidangnya hanya 11 menit.', 'Ada yang membayar putusannya.', 'Semua hakim sama saja.'], detetive: 'Membaca catatan sidangnya. Pembela 3 kali minta bicara, dan ditolak. Anaknya tidak pernah ditanya. Soal pembayaran, belum ada bukti.',
+      inteligencia: 'Perkara lain ternyata sama buru-burunya, dengan dua tanda tangan yang sama. Yang masih kurang: orang yang ada di dekat sana.',
+      limpa: ['Menghapus jam, jejak printer, dan tanda penyalin dari salinan catatan sidang. Isinya tetap sama.', 'Jam', 'Printer', 'Tanda'],
+      resposta: 'Putusannya dibatalkan. Anak itu pulang, dan tertidur sambil menggenggam tangan ibunya.',
+      rede: ['Seorang kesatria sedang magang di pengadilan. Dari berkas yang terbuka untuk umum, dia menghitung 14 perkara dengan dua tanda tangan yang sama.', 'Kesatria lain, jauh dari sana, menelusuri media sosial. Dia menemukan hubungan pemilik dua tanda tangan itu dengan keluarga si ayah yang suka memukul.', 'Tiap tahun, ayah dari laki-laki yang memukuli sang ibu membiayai sebuah pesta. Seorang kesatria ada di antara para tamunya, dan tidak ada yang tahu. Dia memotret si tuan pesta bersulang dengan hakim dan jaksa itu. Forensik sudah memeriksa keaslian foto itu.', 'Mereka tidak saling tahu. AI kami menyatukan ketiga potongannya.'],
+      quem: { elos: ['Ayah yang suka memukul', 'Keluarga si ayah', 'Jaksa', 'Hakim'], texto: 'Laki-laki itu memukuli sang ibu. Waktu sang ibu pergi, dia menyerangnya dengan hukum yang baik, yang dibuat untuk melindungi anak. Yang seharusnya mencegah malah ikut tanda tangan.' },
+      cobra: { quem: 'Pengadilan', desculpa: '"Hakim tidak bisa diselidiki."', acima: 'Mahkamah internasional', texto: 'Pengadilan membatalkan putusannya dan mau berhenti di situ. Saat itu sang ibu sudah punya tempat aman dan pengacara, dan tidak pernah lagi masuk ruang sidang sendirian. Kasusnya melintasi perbatasan.' },
+      pena: 'Hakim dan jaksa itu masih menjabat, tapi dijauhkan dari semua perkara keluarga. Setiap putusan mereka sedang dibaca ulang.',
+      volta: ['Anak itu kembali ke sekolahnya yang dulu. Bangkunya masih disimpan untuknya.', 'Ke-14 perkara itu sekarang di tangan hakim lain. Ibu-ibu lain akhirnya didengar.', 'Keduanya masih menjabat. Penyelidikannya juga masih berjalan. Penyelidikan tidak pernah berhenti.'] },
+    preso: {
+      relato: 'Aku {nome:Joko}, {trabalho:sopir}, sering lewat {lugar:Jalan Lereng}. {jeito:Ingat saja sudah sakit, Bang!} ', fato: 'Di perkebunan itu, KTP para pekerja diambil, dan yang mencoba pergi dipukuli.',
+      separa: ['Pintu tempat tidur mereka dikunci dari luar.', 'Jumlahnya lebih dari 50 orang.', 'Mereka sudah terbiasa.'], detetive: 'Melihat fotonya. Gembok di sisi luar pintu cocok. Yang bisa dihitung 23 ranjang, bukan 50.',
+      inteligencia: 'Janji kerja yang sama, dengan nomor telepon yang sama, di 7 kota.', resposta: 'Ke-23 orang itu keluar lewat pintu, dengan KTP di tangan. Mereka sudah menelepon ke rumah.',
+      rede: ['Jauh dari perkebunan itu, di sebuah pasar, seorang kesatria membuka kardus setiap hari. Di salah satunya, dia menemukan nama perkebunan itu, dikerok buru-buru. Sekarang ketahuan siapa pembelinya.'],
+      quem: { elos: ['Yang memegang kunci', 'Yang menjanjikan kerja', 'Pemilik perkebunan', 'Pembeli murahnya'], texto: 'Yang memegang kunci hanya disuruh. Yang meraup untung ada jauh di sana, membeli murah tanpa pernah bertanya kenapa.' },
+      cobra: { quem: 'Pengawas kerja', desculpa: '"Nanti kami cek."', acima: 'Atasan mereka', texto: 'Pengawas datang, memotret, lalu lupa. Orang yang tidur terkunci tidak akan lupa. Kasusnya naik ke atas hari itu juga.' },
+      pena: 'Pemilik perkebunan dan perusahaan yang membeli darinya sedang diadili. Setiap hari kerja sudah dibayar.',
+      volta: ['Pintunya dicopot, dan gemboknya jadi barang bukti.', 'Iklan yang sama muncul di kota lain. Tidak ada yang berangkat.', 'Sekarang perusahaan itu membuka dari siapa mereka membeli. Ke-23 orang itu bekerja di tempat yang pintunya bisa dibuka.'] },
+    autoridade: {
+      relato: 'Namaku {nome:Endah}, kerja {trabalho:di bagian obat} di {lugar:puskesmas Bukit}. {jeito:Aku ngomongnya pelan-pelan, ya!} ', fato: 'Obatnya dibayar dengan uang rakyat, tapi kardusnya datang kosong.',
+      separa: ['Yang dibayar 200 kardus. Yang datang 12.', 'Sudah 5 tahun begini.', 'Semua pejabat sama saja.'], detetive: 'Membandingkan nota yang terbuka untuk umum dengan foto raknya. Yang dibayar 200 kardus. Yang datang 12.',
+      inteligencia: 'Tanda tangan yang sama di nota dari 8 kota. Di semua kota itu, obatnya kurang.', resposta: 'Obatnya sudah datang. Yang antre dipanggil namanya satu per satu, dan tidak ada yang pulang dengan tangan kosong.',
+      rede: ['Perusahaan penjual obat itu punya alamat. Tukang pos di jalan itu seorang kesatria. Tiap hari dia lewat di sana, dan belum pernah melihat pintunya terbuka.'],
+      quem: { elos: ['Yang mengantar', 'Perusahaan boneka', 'Keluarga sang pejabat', 'Yang tanda tangan'], texto: 'Yang mengantar hanya membawa kardus kosong. Tanda tangannya milik sang pejabat. Perusahaannya milik keluarganya.' },
+      cobra: { quem: 'Yang wajib menyelidiki', desculpa: '"Tidak ada apa-apa di sini."', acima: 'Atasan di sana', texto: 'Yang wajib menyelidiki malah makan malam dengan sang pejabat. Kasusnya melewati meja makan itu dan naik ke atas.' },
+      pena: 'Pejabat itu tidak bisa lagi tanda tangan apa pun, tapi masih bebas. Sudah 4 kali dia mangkir dari sidang.',
+      volta: ['Sekarang setiap nota disertai foto kardus yang terbuka. Siapa pun bisa melihatnya.', 'Pejabat itu mencoba menjabat lagi. Kasusnya sudah ada di meja, dan pintunya tetap tertutup.', 'Sudah setahun obat tidak pernah kurang. Di ruang sidang, kursi pelakunya masih kosong.'] },
+    crime: {
+      relato: 'Nama saya {nome:Hadi}, {trabalho:penjaga malam} di {lugar:Jalan Kincir}. {jeito:Lihat pakai mata kepala sendiri, lho!} ', fato: 'Menjelang subuh, truk-truk membuang racun ke sungai.',
+      separa: ['Air berubah warna menjelang subuh.', 'Terjadi setiap malam.', 'Semua tahu, tapi diam saja.'], detetive: 'Membandingkan foto itu dengan gambar sungai yang terbuka untuk umum. Warna airnya cocok di 2 malam, tidak di semua malam.',
+      inteligencia: 'Noda yang sama di hilir, diceritakan oleh orang yang memancing, bertani, dan tinggal di dekatnya.', resposta: 'Pembuangannya berhenti. Keluarga-keluarga di sana mendapat air bersih hari itu juga, dan yang jatuh sakit sedang dirawat.',
+      quem: { elos: ['Sopir truknya', 'Perusahaan angkutan', 'Pabriknya', 'Direksinya'], texto: 'Sopirnya dibayar per perjalanan. Perintahnya dari atas: mengolah racun itu mahal, sedangkan sungai gratis.' },
+      cobra: { quem: 'Petugas lingkungan', desculpa: '"Sudah kami denda."', acima: 'Atasan mereka', texto: 'Dendanya lebih kecil daripada untung satu hari. Kami tidak terima. Kasusnya naik ke atas, bersama pembukuan pabrik itu.' },
+      pena: 'Direksinya sedang diadili. Pabrik itu membayar pembersihan sungai dan pengobatan yang jatuh sakit.',
+      volta: ['Pipanya sudah disegel. Airnya diperiksa setiap minggu, di depan warga sekitar.', 'Ada truk mencoba lewat tepi sungai yang lain. Truk itu dihentikan di jalan.', 'Ikan-ikan sudah kembali. Yang memancing juga.'] },
+    golpe: {
+      relato: 'Ini {nome:Yuni}, {trabalho:kasir warung} di {lugar:Gang Melinjo}. {jeito:Eh, dengerin dulu, dong!} ', fato: 'Tiap Jumat, ada yang menelepon para lansia di sini dan meminta PIN kartu mereka.',
+      separa: ['Peneleponnya meminta PIN.', 'Selalu menelepon jam 10.', 'Pasti orang sini juga.'], detetive: 'Membandingkan cerita ini dengan peringatan yang terbuka untuk umum. Teleponnya cocok. Jamnya tidak.',
+      inteligencia: 'Permintaan yang sama, dengan kata yang sama, di 6 kota.',
+      limpa: ['Menghapus nomor, nama, dan perangkat pelapor dari daftar panggilan. Panggilannya tetap ada.', 'Nomor', 'Nama', 'Perangkat'],
+      resposta: 'Nomor-nomornya diblokir sebelum Jumat berikutnya. Para lansia sudah diberi tahu, dan uangnya mulai kembali.',
+      quem: { elos: ['Yang menelepon', 'Yang meminjamkan rekening', 'Yang menjual daftarnya', 'Yang mengantongi uangnya'], texto: 'Yang menelepon hanya membaca naskah. Ada yang menjual nomor telepon para lansia. Dan ada yang mengantongi hampir semuanya.' },
+      cobra: { quem: 'Bank', desculpa: '"Salah sendiri, kok percaya."', acima: 'Pengawas bank', texto: 'Bank menyalahkan para lansia dan menganggapnya selesai. Kami tidak. Kasusnya naik ke atas, 6 kota sekaligus.' },
+      pena: 'Dalang penipuannya dan yang menjual daftar itu sedang diadili. Bank mengembalikan sisa uangnya.',
+      volta: ['Tidak ada lagi orang di daftar itu yang ditelepon.', 'Suara yang sama mencoba di kota lain. Dalam hitungan menit, nomornya diputus.', 'Sekarang bank menahan transfer yang janggal sampai pemiliknya memastikan.'] },
+    ameaca: {
+      relato: 'Aku {nome:Wati}, {trabalho:penjahit} dari {lugar:rumah susun biru}. {jeito:Ya ampun, ngeri banget!} ', fato: 'Ada yang meninggalkan surat di pintu tetanggaku: "Bayar, atau kamu menyesal."',
+      separa: ['Ada 3 surat dengan kalimat yang sama.', 'Ada yang mengawasi jendelanya.', 'Aku tahu siapa pelakunya.'], detetive: 'Membaca 3 surat di foto itu. Kalimatnya cocok. Sisanya belum, dan tidak ada yang dituduh.',
+      inteligencia: 'Kalimat yang sama, dengan salah tulis yang sama, di 5 kampung.', resposta: 'Tetanggamu tidak sendirian lagi. Orang terlatih menjaganya, dan surat-surat itu berhenti.',
+      quem: { elos: ['Yang menaruh surat', 'Yang menagih', 'Yang membagi wilayah', 'Bosnya'], texto: 'Yang menaruh surat juga ketakutan. Uangnya naik, dari tangan ke tangan, sampai ke orang yang membagi 5 kampung itu.' },
+      cobra: { quem: 'Yang melayani tetanggamu', desculpa: '"Pindah rumah saja."', acima: 'Atasan di sana', texto: 'Tetanggamu disuruh pindah rumah. Dia bertahan, dan kami juga. Kasusnya naik ke atas hari itu juga.' },
+      pena: 'Bosnya dipenjara dan sedang diadili. Akhirnya dia sendiri yang pindah alamat.',
+      volta: ['Tidak ada satu surat pun di 5 kampung itu.', 'Ada yang mencoba menagih lagi. Saat itu juga, orang sejalan ramai-ramai bersuara.', 'Tetanggamu membuka jendelanya. Toko-toko di jalan itu juga buka lagi.'] },
+    trabalho: {
+      relato: 'Aku {nome:Agus}, {trabalho:bagian pengemasan} di {lugar:Jalan Kenanga}. {jeito:Beneran, sumpah!} ', fato: 'Pintu darurat dirantai selama jam kerja.',
+      separa: ['Pintunya terkunci selama jam kerja.', 'Sudah setahun begini.', 'Mereka tidak peduli pada siapa pun.'], detetive: 'Membandingkan foto dengan aturan keselamatan. Rantainya cocok. Lamanya belum.',
+      inteligencia: 'Rantai yang sama, di jam yang sama, di 9 tempat kerja.', resposta: 'Rantai di 9 pintu itu sudah dilepas. Hari ini, semua yang masuk bisa keluar.',
+      quem: { elos: ['Yang memegang kunci', 'Manajernya', 'Kantor pusat', 'Merek di labelnya'], texto: 'Yang memegang kunci bukan yang punya ide. Perintahnya dari kantor pusat: tidak ada yang boleh keluar sebelum target tercapai.' },
+      cobra: { quem: 'Pengawas kerja', desculpa: '"Baru bisa 8 bulan lagi."', acima: 'Atasan mereka', texto: 'Pengawas menjadwalkan kunjungan 8 bulan lagi. Kebakaran tidak pakai janji. Kasusnya naik ke atas hari itu juga.' },
+      pena: 'Yang memberi perintah sedang diadili. Merek yang meraup untung membayar kewajibannya, orang per orang.',
+      volta: ['Ke-9 pintu itu bisa dibuka dari dalam. Kami coba satu per satu.', 'Satu rantai dipasang lagi, menjelang subuh. Sebelum giliran pagi mulai, sudah dilepas.', 'Suatu hari, alarmnya berbunyi sungguhan. Semua orang keluar dengan selamat.'] }
   }
 };

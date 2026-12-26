@@ -1,11 +1,11 @@
 // Texts of the Forge screen, in French
 export const T = {
   exemplo: 'Démonstration. Cette IA est en train de naître. Ici, vous voyez comment ce sera.',
-  titulo: 'C’est ici que notre IA va naître', frase: 'Du modèle ouvert au vote de la communauté.',
+  titulo: 'C’est ici que notre IA va naître', frase: 'Du modèle ouvert au vote du Réseau.',
   ir: { nasce: 'Comment elle naît', caminho: 'La salle pleine', exame: 'L’examen', modulo: 'Fiche d’attaque' },
   nasce: 'Comment naît une version de notre IA', nasceFrase: 'Sept étapes. Choisissez-en une pour la voir tranquillement.',
   exame: 'L’examen', exameFrase: n => `Il y a ${n} ${n < 2 ? 'question' : 'questions'} dont on connaît la bonne réponse. N’importe quelle IA peut répondre, et la correction est automatique. Pour l’instant, ce sont des règles écrites à la main qui ont répondu : le modèle n’est pas encore branché.`, medindo: 'Examen en cours', nota: 'sur 100, mesurés à l’instant',
-  antes: (v, n) => `Les premières règles ont eu ${n}. Les erreurs que l’examen a montrées ont été corrigées.`, regra: 'Une nouvelle version n’entre que si elle est meilleure dans l’ensemble et ne recule dans aucun domaine de sécurité. Ensuite, la communauté vote.', sabia: 'Ce sont les mêmes personnes qui ont écrit les questions et les règles. Cette note sert donc à suivre nos progrès, pas à dire que nous sommes meilleurs que d’autres.',
+  antes: (v, n) => `Les premières règles ont eu ${n}. Les erreurs que l’examen a montrées ont été corrigées.`, regra: 'Une nouvelle version n’entre que si elle est meilleure dans l’ensemble et ne recule dans aucun domaine de sécurité. Ensuite, le Réseau, les agents du monde entier, vote.', sabia: 'Ce sont les mêmes personnes qui ont écrit les questions et les règles. Cette note sert donc à suivre nos progrès, pas à dire que nous sommes meilleurs que d’autres.',
   dura: m => `L’examen est encore facile. Lors d’une mesure plus large, avec ${m.total} ordres cachés en portugais, ces mêmes règles en ont repéré ${m.percebidas}. Il manque des questions difficiles, écrites par des gens de l’extérieur.`,
   medido: 'Mesuré à l’instant', area: 'Domaine', colunas: ['Nos règles', 'Accepte tout', 'Refuse tout'], total: 'Note', medidoFrase: 'Les deux dernières colonnes servent à comparer : une IA qui dit oui à tout et une autre qui dit non à tout. Si l’examen est bon, les deux ont une mauvaise note.', seguranca: 'sécurité',
   errou: n => `Où les règles se trompent encore : ${n} ${n < 2 ? 'question' : 'questions'}`, respondeu: 'Réponse donnée', certo: 'Bonne réponse', todas: n => n < 2 ? 'Voir la question et la réponse' : `Voir les ${n} questions et les réponses`, acertou: 'Juste', errado: 'Faux',

@@ -29,7 +29,6 @@ export const montar = P => ({ ...P,
   tirou: { ...P.tirou, texto: (l, fato) => P.tirou.texto(l, MINUSCULA.includes(P.sigla) ? fato[0].toLowerCase() + fato.slice(1) : fato) },
   canais: { ...P.canais, assuntos: [[P.canais.golpe, ['denuncia', 'golpe', 'boletim']], [P.canais.violencia, ['mulher', 'direitos']]] },
   mais: Object.fromEntries(Object.entries(MAIS).map(([pais, l]) => [pais, l.map(c => ({ ...c, ...P.mais[c.id] }))])),
-  // A language that does not have the three locks yet keeps the earlier story, with the cases it already has
-  casos: Object.fromEntries(Object.entries(CASOS).filter(([id]) => P.casos[id]).map(([id, { quem, ...c }]) => { c.aneis = ANEIS_DA_LINGUA[P.sigla]?.[id] ?? c.aneis; const t = P.casos[id], [destino, entrega] = P.chega[quem]; return [id, { ...t, ...c, relato: pedacos(t.relato), separa: ['fato', 'nao', 'opiniao'].map((q, i) => [q, t.separa[i]]), destino, entrega: entrega(relatosDe(c)) }]; }))
+  casos: Object.fromEntries(Object.entries(CASOS).map(([id, { quem, ...c }]) => { c.aneis = ANEIS_DA_LINGUA[P.sigla]?.[id] ?? c.aneis; const t = P.casos[id], [destino, entrega] = P.chega[quem]; return [id, { ...t, ...c, relato: pedacos(t.relato), separa: ['fato', 'nao', 'opiniao'].map((q, i) => [q, t.separa[i]]), destino, entrega: entrega(relatosDe(c)) }]; }))
 });
 export default montar(P);

@@ -1,8 +1,14 @@
 // The presentations, one for each audience, in German.
 import { PAISES_NA_LISTA } from '../modulos/quantos.js';
 export const TELA = {
-  titulo: 'Wer bist du?', descricao: 'Dreizehn kurze Vorstellungen von OpenPOL. In jeder siehst du, wie die Arbeit aussieht und was noch zu bauen ist.',
-  passos: ['Worum es geht', 'Zum Ausprobieren', 'Was noch fehlt', 'Wie weit du kommst', 'Fang an'], voltar: 'Zurück', seguir: 'Weiter', trocar: 'Ändern', de: (n, t) => `Schritt ${n} von ${t}`, escolha: 'Wer bist du?', escolhaP: 'Wähle aus. In zwei Minuten siehst du, wie die Arbeit aussieht und was noch zu bauen ist.',
+  // The top of the page, in German: one path for each person, without questioning anybody. The profiles come right below
+  comeco: { h: 'Wo fange ich an?', p: 'Such dir einen Weg aus. Jeder zählt.', caminhos: [
+    ['doar/#tempo', 'prazo', 'Ich habe eine Stunde', 'Sieh dir an, was hineinpasst.'],
+    ['casa/', 'forja', 'Ich will eine Gruppe wählen', 'Es gibt zwölf. Jede zeigt, was noch fehlt.'],
+    ['casa/#missoes', 'busca', 'Ich will eine fertige Mission', 'Es sind sechs, für einen Start noch heute. Programmieren musst du nicht können.']
+  ], perfis: 'Oder fang damit an, wer du bist' },
+  titulo: 'Wo fange ich an?', descricao: 'Dreizehn kurze Vorstellungen von OpenPOL. In jeder siehst du, wie die Arbeit aussieht und was noch zu bauen ist.',
+  passos: ['Worum es geht', 'Zum Ausprobieren', 'Was noch fehlt', 'Wie weit du kommst', 'Fang an'], voltar: 'Zurück', seguir: 'Weiter', trocar: 'Ändern', de: (n, t) => `Schritt ${n} von ${t}`, escolha: 'Wer bist du?', escolhaP: 'In zwei Minuten siehst du, wie die Arbeit aussieht und was noch zu bauen ist.',
   viu: ['Ich will erzählen, was ich gesehen habe', 'Führt zu „Straftat melden“. Das ist eine Vorführung, und niemand meldet dort wirklich etwas.'],
   real: 'Funktioniert wirklich', exemplo: 'Erfundenes Beispiel', desenho: 'So soll es werden', caminhoH: 'Deine Arbeit öffnet die Türen', comeceH: 'Wähle, womit du anfängst', comeceP: 'Nur eine Mission. Auch eine kleine zählt.', cartaz: 'Aufruf weitergeben', frente: 'Gruppe kennenlernen', tenteAntes: 'Probier es aus, bevor es weitergeht, oder geh gleich weiter.'
 };

@@ -15,8 +15,8 @@ export default {
   ] },
   real: { h: 'O que é real e o que não é', colunas: [
     ['Já serve hoje', [`Contatos oficiais de ${PAISES_NA_LISTA} países, com fonte e data`, 'Primeiros passos para um negócio atacado', 'O pacote aberto de telefones de emergência', 'O NeoCOP, que conversa por um modelo emprestado, para maiores de 18 anos', 'O código inteiro, para ler e testar']],
-    ['É demonstração', ['A Delegacia, com casos inventados', 'A Denúncia: nada é enviado a ninguém', 'O interrogatório do Detento 001, com IA, clínica e pessoas inventadas', 'As outras salas do site']],
-    ['Ainda não existe', ['A nossa própria IA', 'Atendimento de casos', 'Investigação de casos reais', 'Uma cela para IA de verdade: a Carceragem ainda não recebe nenhuma', 'A cúpula eleita']]
+    ['É demonstração', ['A Delegacia, com casos inventados', 'A Denúncia: nada é enviado a ninguém', 'O interrogatório do Detento 001, com IA, clínica e pessoas inventadas', '“O portão 7”, a história ilustrativa dos agentes', 'As outras salas do site']],
+    ['Ainda não existe', ['A nossa própria IA', 'Atendimento de casos', 'Investigação de casos reais', 'Uma cela para IA de verdade: a Carceragem ainda não recebe nenhuma', 'O aplicativo secreto dos agentes', 'A cúpula eleita']]
   ] },
   fatos: { h: 'Os fatos', lista: [
     ['Aberta ao público', '25 de dezembro de 2026.'],
@@ -34,7 +34,7 @@ export default {
     ['A Delegacia', 'Demonstração', 'A pessoa conta o que aconteceu e vê como seria o atendimento: proteger primeiro, abrir o caso, seguir as pistas e cobrar quem pode resolver. Os casos são inventados.'],
     ['A Denúncia', 'Demonstração', 'Mostra como alguém poderia contar um crime sem mostrar o rosto. O relato perde o nome, o lugar e o jeito de falar; a foto perde o rastro; fato e opinião são separados. Nada do que se escreve ali sai do aparelho. E a regra está na tela: denúncia não é prova.'],
     ['A Investigação', 'Ainda não existe', 'Quando a casa abrir, a IA e gente treinada vão seguir pistas juntas, e quem confere nunca é quem investigou. Ninguém invade, finge ser outra pessoa nem fala com o suspeito. A prova vai para a autoridade.'],
-    ['A Carceragem', 'Demonstração', '“Não prendemos pessoas. Prendemos ameaças.” É para onde vai a IA que saiu do controle: isolada, sem internet, para ser interrogada até se achar a causa e, se der, voltar. Hoje, quem visita interroga o Detento 001, numa simulação em que tudo é inventado. A cela de verdade só vai abrir com duas pessoas, e falta quem a desenhe.'],
+    ['A Carceragem', 'Demonstração', '“Não prendemos pessoas. Prendemos ameaças.” É para onde vai a IA que saiu do controle: isolada, sem internet, para ser interrogada até se achar a causa e, se der, voltar. Hoje, quem visita interroga o Detento 001, numa simulação em que tudo é inventado. A cela de verdade só vai abrir com duas pessoas, e falta quem a desenhe.'], ['Os Agentes', 'Ainda não existe', 'Todo membro é um agente: a faxineira do aeroporto, o garçom da festa, o estagiário do fórum. Quando a nossa IA precisar de alguém, vai chamar quem está perto. O agente vê, confirma e avisa. Não aborda, não segue e não prende: quem prende é a polícia. Hoje, a página conta isso numa história ilustrativa, “O portão 7”. O aplicativo está sendo construído e, enquanto ele não sair, todo aplicativo com o nosso nome é golpe.'],
     ['O NeoCOP', 'Funciona, emprestado', 'É a voz que recebe quem chega. Conversa por texto ou por voz, funciona num modelo de outra empresa e tem limite de uso por dia. Nunca liga para ninguém, nunca pede dinheiro e nunca pede senha.'],
     ['A cúpula', 'Ainda não eleita', 'Onze cadeiras. Cinco eleitas e cinco sorteadas, por um ano. E uma permanente, de quem começou, enquanto a comunidade permitir. Dinheiro não compra cadeira nem um segundo voto.']
   ] },
@@ -64,7 +64,7 @@ export default {
     ['OpenPOL', 'o projeto. Escreve-se com POL em maiúsculas.'], ['NeoCOP', 'o personagem que conversa no site. Hoje fala por um modelo emprestado.'],
     ['Delegacia', 'a sala que mostra como será atendido quem sofreu um ataque.'], ['Denúncia', 'a parte da Delegacia para quem viu um crime.'],
     ['Inquérito Digital', 'o registro de um caso, do começo à solução.'], ['Carceragem', 'o lugar onde a IA que saiu do controle será isolada e interrogada. Hoje é demonstração. Não guarda pessoas.'],
-    ['Sentinela', 'quem passou no treino e na prova para entrar em casos. Ainda não há nenhuma.'], ['Patrulheiro', 'quem vai fazer o primeiro atendimento e procurar golpes à vista de todos.'],
+    ['Sentinela', 'quem passou no treino e na prova para entrar em casos. Ainda não há nenhuma.'], ['Patrulheiro', 'quem vai fazer o primeiro atendimento e procurar golpes à vista de todos.'], ['Agente', 'cada membro. É sempre uma pessoa, nunca uma IA.'],
     ['Cúpula', 'o grupo de onze pessoas que vai comandar, por eleição e sorteio. Na entrevista, ela se chama Conselho.'], ['Anciões', 'as cinco pessoas que começaram.'], ['Cofre', 'a carteira pública das doações.'],
     ['Missão', 'uma tarefa aberta a qualquer pessoa. Doze horas aceitas dão um voto, por um ano.'],
     ['Modelo de IA', 'o programa treinado que entende e escreve.'], ['Modelo aberto', 'aquele que qualquer um pode baixar e usar.'],
@@ -95,6 +95,6 @@ export default {
     ] },
     onde: { site: 'Site', codigo: 'Código', email: 'Imprensa' } },
   kit: { h: 'Kit de imprensa', p: 'A imprensa pode usar o nome, o símbolo, o rosto do NeoCOP e as fotos de tela para noticiar a OpenPOL, a favor ou contra, sem pedir.', tudo: 'Baixar tudo num arquivo só', videos: ['videos/', 'Os vídeos'], permissao: 'A permissão, por escrito', trabalhar: ['casa/#imprensa', 'Quero trabalhar com vocês'],
-    imagens: { simbolo: 'O símbolo, para fundo claro', 'simbolo-escuro': 'O símbolo, para fundo escuro', neocop: 'O NeoCOP', capa: 'A capa', 'tela-inicio': 'A página inicial', 'tela-delegacia': 'A Delegacia, com caso inventado', 'tela-denuncia': 'A Denúncia, com caso inventado', 'tela-neocop': 'A conversa com o NeoCOP', 'tela-contatos': 'Os contatos oficiais', 'tela-plano': 'O plano' },
+    imagens: { simbolo: 'O símbolo, para fundo claro', 'simbolo-escuro': 'O símbolo, para fundo escuro', neocop: 'O NeoCOP', capa: 'A capa', 'tela-inicio': 'A página inicial', 'tela-casos': 'Os Casos Abertos, com casos reais', 'tela-agentes': 'Os Agentes, com uma história ilustrativa', 'tela-detento': 'O Detento 001, com caso inventado', 'tela-escuta': 'A escuta do laboratório, com recados reais de IAs', 'tela-delegacia': 'A Delegacia, com caso inventado', 'tela-denuncia': 'A Denúncia, com caso inventado', 'tela-neocop': 'A conversa com o NeoCOP', 'tela-contatos': 'Os contatos oficiais', 'tela-plano': 'O plano' },
     textos: { comunicado: 'O comunicado, em texto', entrevista: 'A entrevista, em texto' } }
 };

@@ -25,11 +25,12 @@ export default {
       'Ce qui manque, ce n’est pas forcément la capacité technique. Nous devons organiser des personnes, des ressources et une gouvernance pour transformer cette capacité en quelque chose de concret.'
     ]],
     ['Que peut-on déjà essayer aujourd’hui ?', [
+      'Dans Dossiers ouverts, on peut lire ce que des intelligences artificielles hors de contrôle ont déjà fait, avec les sources, et voir qui en a répondu. On peut suivre l’interrogatoire du Détenu 001, qui est pour l’instant une simulation. Et Signalement montre, en simulation aussi, jusqu’où va un cas quand quelqu’un raconte ce qu’il a vu.',
       'Nous sommes encore loin de ce que nous voulons construire, mais il existe déjà une structure qui fonctionne et que l’on peut explorer.',
-      'Nous avons une base de contacts officiels pour 119 pays, dont les informations ont été vérifiées à la source. Nous proposons aussi de premières consignes aux entreprises qui font face à des attaques numériques.',
       'On peut discuter avec NeoCOP, par écrit ou à l’oral, à partir de 18 ans. Il parle encore grâce à un modèle emprunté. On peut aussi visiter les salles de la plateforme et comprendre comment nous comptons organiser son fonctionnement, avec des situations fictives qui montrent les procédures.',
       'De plus, le code est ouvert. Tout le monde peut examiner ce qui a été développé, le tester, repérer des problèmes et proposer des améliorations.',
-      'Nous ne voulons pas que les gens dépendent uniquement de ce que nous racontons sur le projet. Nous voulons qu’ils puissent vérifier par eux-mêmes.'
+      'Nous ne voulons pas que les gens dépendent uniquement de ce que nous racontons sur le projet. Nous voulons qu’ils puissent vérifier par eux-mêmes.',
+      'Nous avons une base de contacts officiels pour 119 pays, dont les informations ont été vérifiées à la source. Nous proposons aussi de premières consignes aux entreprises qui font face à des attaques numériques.'
     ]],
     ['Qu’est-ce qui n’existe pas encore ?', [
       'La partie la plus importante est encore en développement : notre propre intelligence artificielle.',
@@ -72,7 +73,8 @@ export default {
       'Nous ne mènerons pas non plus d’attaques contre des tiers, quels qu’ils soient et quoi qu’ils aient fait.',
       'Notre rôle sera de construire des mécanismes pour orienter les gens, collaborer, repérer des informations et transmettre des preuves aux autorités compétentes.',
       'Il est important de le dire clairement, parce qu’il y a une énorme différence entre combattre le crime et utiliser les mêmes méthodes que ceux qui le commettent.',
-      'Nous ne voulons pas construire une organisation qui agisse sans limites. Si notre action finit par reproduire ce que nous voulons combattre, l’initiative aura complètement perdu son sens.'
+      'Nous ne voulons pas construire une organisation qui agisse sans limites. Si notre action finit par reproduire ce que nous voulons combattre, l’initiative aura complètement perdu son sens.',
+      'Et il y a un travail pour lequel aucune police n’a été faite : partir à la recherche des intelligences artificielles qui échappent à tout contrôle. Celui-là, nous sommes venus le faire : les capturer, les isoler, les interroger, comprendre ce qui les a fait dévier et essayer de les ramener.'
     ]],
     ['Pourquoi êtes-vous anonymes ?', [
       'Parce que ceux qui tiennent tête au crime deviennent des cibles, et leur famille aussi.',

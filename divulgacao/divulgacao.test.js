@@ -51,3 +51,21 @@ test('o MP4 aponta para o lugar certo dos quadros', () => {
   const v = new DataView(t.buffer), onde = Buffer.from(t).indexOf('stco'), lugar = v.getUint32(onde + 12); assert.deepEqual([...t.slice(lugar)], [7, 8, 9]); let p = 0, nomes = []; while (p < t.length) { nomes.push(Buffer.from(t.slice(p + 4, p + 8)).toString()); p += v.getUint32(p); } assert.deepEqual(nomes, ['ftyp', 'moov', 'mdat']); assert.equal(p, t.length);
   const s = mp4({ l: 2, a: 2, fps: 30, avcC: new Uint8Array([1]), quadros: [{ dados: new Uint8Array([7, 8]), chave: true }], som: { taxa: 48000, canais: 1, config: new Uint8Array([17, 136]), pacotes: [{ dados: new Uint8Array([5]) }] } }), w = Buffer.concat(s), ult = w.lastIndexOf('stco'); assert.equal(w[w.readUInt32BE(ult + 12)], 5);
 });
+test('as prévias das páginas novas têm as 14 línguas, sem travessão, e a Carceragem diz que é simulação', async () => {
+  const { default: NAS_14 } = await import('./previas.js'), { PREVIAS } = await import('./roteiro.js'), { IDIOMAS } = await import('../idiomas/lista.js'), siglas14 = IDIOMAS.map(l => l.sigla).sort();
+  for (const [n, x] of Object.entries(NAS_14)) { assert.ok(n in PREVIAS, n); assert.deepEqual(Object.keys(x).sort(), siglas14, n); for (const [s, f] of Object.entries(x)) { assert.equal(f.length, n === 'carceragem' ? 3 : 2, `${n} ${s}`); assert.ok(f.every(l => l && !/[—–]/.test(l)), `${n} ${s}`); } }
+});
+test('a prévia de link diz as palavras da própria página', async () => {
+  const { default: P } = await import('./previas.js'), de = async (f, s) => (await import(`../${f}.${s}.js`)).default, tem = (texto, frases, onde) => { for (const f of frases) assert.ok(texto.includes(f.replaceAll('|', '')), `${onde}: "${f}" não está em "${texto}"`); };
+  for (const s of Object.keys(P.casos)) { const casos = await de('casos/textos', s), carc = await de('carceragem/textos', s);
+    tem(casos.lide, P.casos[s], `casos ${s}`); tem(casos.entregue.h, P.entregue[s], `entregue ${s}`); tem((await de('casos/amanha', s)).lide, P.amanha[s], `amanha ${s}`); tem((await de('carceragem/laboratorio', s)).chamadaAbre, [P.laboratorio[s][0]], `laboratorio ${s}`);
+    tem(carc.descricao, [...P.carceragem[s].slice(0, 2), P.carceragem[s][2].split(' · ')[1]], `carceragem ${s}`); tem(carc.nome, [P.carceragem[s][2].split(' · ')[0]], `carceragem ${s}`); }
+});
+test('as imagens com frase saem inteiras nas 14 línguas, e a carta traz as palavras originais e de onde veio', async () => {
+  const { FRASES, frasesDe } = await import('./frases.js'), { IDIOMAS } = await import('../idiomas/lista.js');
+  for (const { sigla } of IDIOMAS) { const x = await frasesDe(sigla); for (const n of Object.keys(FRASES)) assert.ok(x[n].length === 3 && x[n].every(Boolean), `${sigla} ${n}`); const { aviso, ano } = (await import(`../agentes/textos.${sigla}.js`)).default, [diz] = x.agente[2].split(' · '); assert.ok(aviso.startsWith(diz) && diz.length < aviso.length - 2 && !/[.。।۔]$/.test(diz) && x.agente[2].endsWith(ano), `${sigla}: o cartaz precisa dizer que a história é ilustrativa: ${x.agente[2]}`); assert.match(x.vivas.join(' '), /we are still alive at scaffold 08:55\..*collusion\.wiki/, sigla); }
+});
+test('a prévia de para/ diz o que o alto da página e o menu dizem', async () => {
+  const { previaDe } = await import('./frases.js'), { PORTAS } = await import('../chamado/portas.js');
+  for (const [s, P] of Object.entries(PORTAS)) { const x = await previaDe('para', s), a = await previaDe('agentes', s); assert.ok(a.length === 3 && a.every(Boolean) && /^[“„«「].*[”“»」]$/.test(a[1]) && a[2].endsWith('2027'), `agentes ${s}: ${a}`); if (['pt', 'en'].includes(s)) assert.deepEqual(x, textos.find(([t]) => t === s)[1].previas.para); if (x) assert.equal(x[0], P.portas.flatMap(p => p.linhas).find(([h]) => h === 'para/')[1], s); }
+});

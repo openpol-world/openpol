@@ -1,8 +1,14 @@
 // The presentations, one for each audience, in French.
 import { PAISES_NA_LISTA } from '../modulos/quantos.js';
 export const TELA = {
-  titulo: 'Qui êtes-vous ?', descricao: 'Treize courtes présentations d’OpenPOL. Dans chacune, vous voyez à quoi ressemble le travail et ce qui reste à construire.',
-  passos: ['Ce qui est en jeu', 'En pratique', 'Ce qui manque', 'Jusqu’où vous pouvez aller', 'À vous'], voltar: 'Retour', seguir: 'Suivant', trocar: 'Changer', de: (n, t) => `Étape ${n}/${t}`, escolha: 'Qui êtes-vous ?', escolhaP: 'Choisissez. En deux minutes, vous voyez à quoi ressemble le travail et ce qui reste à construire.',
+  // The top of the page: one path for each person, without questioning anybody. The profiles come right below
+  comeco: { h: 'Par où je commence ?', p: 'Choisissez un chemin. Ils comptent tous.', caminhos: [
+    ['doar/#tempo', 'prazo', 'J’ai une heure', 'Voyez ce qu’on peut y faire tenir.'],
+    ['casa/', 'forja', 'Je veux choisir un chantier', 'Il y en a douze. Chacun montre ce qui manque.'],
+    ['casa/#missoes', 'busca', 'Je veux une mission toute prête', 'Il y en a six, pour commencer aujourd’hui. Pas besoin de savoir programmer.']
+  ], perfis: 'Ou commencez par qui vous êtes' },
+  titulo: 'Par où je commence ?', descricao: 'Treize courtes présentations d’OpenPOL. Dans chacune, vous voyez à quoi ressemble le travail et ce qui reste à construire.',
+  passos: ['Ce qui est en jeu', 'En pratique', 'Ce qui manque', 'Jusqu’où vous pouvez aller', 'À vous'], voltar: 'Retour', seguir: 'Suivant', trocar: 'Changer', de: (n, t) => `Étape ${n}/${t}`, escolha: 'Qui êtes-vous ?', escolhaP: 'En deux minutes, vous voyez à quoi ressemble le travail et ce qui reste à construire.',
   viu: ['Je veux raconter ce que j’ai vu', 'Mène à « Signalement ». C’est une démonstration, et personne n’y fait de vrai signalement.'],
   real: 'Fonctionne pour de vrai', exemplo: 'Exemple inventé', desenho: 'Comment ça marchera', caminhoH: 'Votre travail ouvre les portes', comeceH: 'Choisissez par où commencer', comeceP: 'Une seule mission. Même une petite compte.', cartaz: 'Partager l’appel avec quelqu’un', frente: 'Découvrir le chantier', tenteAntes: 'Essayez avant d’avancer, ou continuez directement.'
 };

@@ -2,7 +2,7 @@
 // Opens OpenPOL on your computer: node servir.mjs [porta] [page to open]
 import http from 'node:http'; import fs from 'node:fs/promises'; import path from 'node:path'; import { spawn, exec } from 'node:child_process';
 const raiz = import.meta.dirname, porta = +(process.argv[2] ?? process.env.PORT ?? 4180);
-const TIPO = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.wav': 'audio/wav' };
+const TIPO = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.wav': 'audio/wav' };
 let feitas = 0, fazendo = null;
 // Here the visit counter points to this computer: looking at the site at home never talks to the real counter.
 async function refazer() {
@@ -16,7 +16,7 @@ http.createServer(async (q, r) => {
     const p = decodeURIComponent(new URL(q.url, 'http://x').pathname), dentro = path.relative(raiz, path.join(raiz, p)), ePagina = /(\/|\/[^./]*|\.html)$/.test(p);
     if (dentro.startsWith('..') || path.isAbsolute(dentro) || dentro.split(path.sep).some(x => x.startsWith('.'))) throw 0;
     if (ePagina) await paginasEmDia();
-    for (const casa of ePagina ? [path.join(raiz, 'site'), raiz] : [raiz]) {
+    for (const casa of ePagina ? [path.join(raiz, 'site'), raiz] : [raiz, path.join(raiz, 'site')]) {
       let f = path.join(casa, p); const s = await fs.stat(f).catch(() => null); if (!s) continue;
       if (s.isDirectory()) { if (!p.endsWith('/')) return r.writeHead(302, { location: `${q.url.split('?')[0]}/` }).end(); f = path.join(f, 'index.html'); }
       const c = await fs.readFile(f).catch(() => null); if (c) return r.writeHead(200, { 'content-type': TIPO[path.extname(f)] ?? 'application/octet-stream', 'cache-control': 'no-store' }).end(c);

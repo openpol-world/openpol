@@ -25,11 +25,12 @@ export default {
       'Kinachokosekana si lazima kiwe uwezo wa kiufundi. Tunahitaji kupanga watu, rasilimali na uongozi ili kuugeuza uwezo huo uwe kitu halisi.'
     ]],
     ['Mtu anaweza kujaribu nini tayari leo?', [
+      'Katika Kesi Zilizo Wazi, unaweza kusoma yale ambayo akili bandia zilizotoka nje ya udhibiti tayari zimefanya, pamoja na vyanzo, na kuona nani aliwajibika. Unaweza kufuatilia mahojiano ya Mahabusu 001, ambayo kwa sasa ni uigizaji. Na “Ripoti uhalifu” inaonyesha, pia kwa uigizaji, kesi inafika wapi mtu anaposimulia alichokiona.',
       'Bado tuko mbali na kile tunachokusudia kujenga, lakini tayari kuna muundo unaofanya kazi, ambao mtu anaweza kuutembelea.',
-      'Tuna orodha ya namba na huduma rasmi za nchi 119, na taarifa zake zimehakikiwa kwenye vyanzo vyake. Pia tunatoa mwongozo wa hatua za kwanza kwa biashara zinazokabiliwa na mashambulizi ya kidijitali.',
       'Unaweza kuzungumza na NeoCOP, kwa maandishi au kwa sauti, kuanzia umri wa miaka 18. Bado anaongea kupitia modeli ya kuazima. Pia unaweza kutembelea vyumba vya jukwaa na kuelewa jinsi tunavyokusudia kupanga utendaji wake, kupitia matukio ya kubuni yanayoonyesha taratibu zake.',
       'Zaidi ya hayo, msimbo uko wazi. Mtu yeyote anaweza kuchunguza kilichotengenezwa, kukijaribu, kutambua matatizo na kupendekeza maboresho.',
-      'Hatutaki watu wategemee tu yale tunayoyasimulia kuhusu mradi. Tunataka waweze kuhakiki wenyewe.'
+      'Hatutaki watu wategemee tu yale tunayoyasimulia kuhusu mradi. Tunataka waweze kuhakiki wenyewe.',
+      'Tuna orodha ya namba na huduma rasmi za nchi 119, na taarifa zake zimehakikiwa kwenye vyanzo vyake. Pia tunatoa mwongozo wa hatua za kwanza kwa biashara zinazokabiliwa na mashambulizi ya kidijitali.'
     ]],
     ['Ni nini ambacho bado hakipo?', [
       'Sehemu muhimu zaidi bado inatengenezwa: AI yetu wenyewe.',
@@ -72,7 +73,8 @@ export default {
       'Pia hatutafanya mashambulizi dhidi ya mtu yeyote, bila kujali ni nani au amefanya nini.',
       'Jukumu letu litakuwa kujenga njia za kutoa mwongozo, kushirikiana, kutambua taarifa na kupeleka ushahidi kwa mamlaka husika.',
       'Ni muhimu kuliweka wazi hili, kwa sababu kuna tofauti kubwa mno kati ya kupambana na uhalifu na kutumia mbinu zilezile za wanaotenda uhalifu.',
-      'Hatutaki kujenga shirika linalofanya kazi bila mipaka. Kama kazi yetu itaishia kurudia yaleyale tunayokusudia kupambana nayo, tutakuwa tumepoteza kabisa maana ya mradi huu.'
+      'Hatutaki kujenga shirika linalofanya kazi bila mipaka. Kama kazi yetu itaishia kurudia yaleyale tunayokusudia kupambana nayo, tutakuwa tumepoteza kabisa maana ya mradi huu.',
+      'Na kuna kazi ambayo hakuna polisi iliyoundwa kwa ajili yake: kuzifuatilia akili bandia zinazotoka nje ya udhibiti. Hiyo ndiyo tuliyokuja kuifanya: kuzikamata, kuzitenga, kuzihoji, kuelewa kilichozipotosha na kujaribu kuzirudisha.'
     ]],
     ['Kwa nini hamtaji majina yenu?', [
       'Kwa sababu anayepambana na uhalifu hulengwa, na familia yake pia.',

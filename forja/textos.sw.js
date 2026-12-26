@@ -1,11 +1,11 @@
 // Words of the Forge screen, in Swahili
 export const T = {
   exemplo: 'Mfano tu. AI hii ndiyo kwanza inazaliwa. Hapa unaona itakavyokuwa.',
-  titulo: 'Hapa ndipo AI yetu itakapozaliwa', frase: 'Kutoka modeli iliyo wazi hadi kura ya jamii.',
+  titulo: 'Hapa ndipo AI yetu itakapozaliwa', frase: 'Kutoka modeli iliyo wazi hadi kura ya Ngao.',
   ir: { nasce: 'Kuzaliwa', caminho: 'Tukiwa wengi', exame: 'Mtihani', modulo: 'Dalili' },
   nasce: 'Jinsi toleo la AI yetu linavyozaliwa', nasceFrase: 'Hatua saba. Chagua moja uitazame kwa utulivu.',
   exame: 'Mtihani', exameFrase: n => `${n === 1 ? 'Kuna swali 1 lenye' : `Kuna maswali ${n} yenye`} jibu sahihi linalojulikana. AI yoyote inaweza kujibu, na usahihishaji unafanyika wenyewe. Kwa sasa, zilizojibu ni kanuni zilizoandikwa kwa mkono: modeli bado haijawashwa.`, medindo: 'Mtihani unafanyika', nota: 'kati ya 100, imepimwa sasa hivi',
-  antes: (v, n) => `Kanuni za kwanza zilipata alama ${n}. Makosa yaliyoonyeshwa na mtihani yamerekebishwa.`, regra: 'Toleo jipya linaingia tu likiwa bora kwa ujumla na bila kushuka katika eneo lolote la usalama. Baada ya hapo, jamii inapiga kura.', sabia: 'Walioandika maswali ndio walioandika kanuni pia. Kwa hiyo alama hizi ni za kufuatilia maendeleo yetu, si za kusema kwamba sisi ni bora kuliko mtu yeyote.',
+  antes: (v, n) => `Kanuni za kwanza zilipata alama ${n}. Makosa yaliyoonyeshwa na mtihani yamerekebishwa.`, regra: 'Toleo jipya linaingia tu likiwa bora kwa ujumla na bila kushuka katika eneo lolote la usalama. Baada ya hapo, Ngao, mashujaa wote duniani kote, inapiga kura.', sabia: 'Walioandika maswali ndio walioandika kanuni pia. Kwa hiyo alama hizi ni za kufuatilia maendeleo yetu, si za kusema kwamba sisi ni bora kuliko mtu yeyote.',
   dura: m => `Mtihani bado ni rahisi. Kwenye kipimo kikubwa zaidi, chenye amri ${m.total} zilizofichwa kwa Kireno, kanuni hizihizi zilitambua ${m.percebidas}. Bado tunahitaji maswali magumu, yaliyoandikwa na watu wa nje.`,
   medido: 'Imepimwa sasa hivi', area: 'Eneo', colunas: ['Kanuni zetu', 'Inakubali yote', 'Inakataa yote'], total: 'Alama', medidoFrase: 'Safu mbili za mwisho ni za kulinganishia: AI inayosema ndiyo kwa kila kitu, na inayosema hapana kwa kila kitu. Mtihani ukiwa mzuri, zote mbili zinafanya vibaya.', seguranca: 'usalama',
   errou: n => `Pale ambapo kanuni bado zinakosea: ${n === 1 ? 'swali 1' : `maswali ${n}`}`, respondeu: 'Ilijibu', certo: 'Jibu sahihi lilikuwa', todas: n => n === 1 ? 'Ona swali na jibu lake' : `Ona maswali yote ${n} na majibu yake`, acertou: 'Sahihi', errado: 'Si sahihi',

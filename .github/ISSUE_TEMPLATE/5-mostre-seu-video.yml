@@ -66,8 +66,8 @@ body:
   - type: textarea
     id: fatos
     attributes:
-      label: Where do the facts come from?
-      description: Links to the sources. If it is invented, write "invented".
+      label: Where do the facts come from? · De onde vêm os fatos?
+      description: Links to the sources. If it is invented, write "invented". If you used AI, say so. · Endereços das fontes. Se for inventado, escreva "inventado". Se usou IA, diga.
     validations:
       required: true
   - type: checkboxes

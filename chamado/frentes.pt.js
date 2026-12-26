@@ -27,7 +27,8 @@ export const FRENTES = [
   { id: 'central', icone: 'vigia', nome: 'Central', pasta: 'central', faz: 'Onde as pessoas ficam de guarda e entram nos casos.', roda: 'O Turno, o júri sorteado e o relatório, com casos inventados.', falta: 'Funcionar com duas pessoas de verdade ao mesmo tempo.', tarefas: [
     ['ce1', 'Inventar um caso para a Central treinar', 'hora', ['todos', 'voz', 'atacado'], 'Tem começo, prova e solução, e nada aponta para alguém real.'],
     ['ce2', 'Semente pública para o sorteio do júri', 'dia', ['dev'], 'Qualquer pessoa refaz o sorteio e chega ao mesmo resultado.'],
-    ['ce3', 'O Turno com duas pessoas de verdade', 'semana', ['dev'], 'Dois aparelhos veem as mesmas pessoas no mesmo caso.']] },
+    ['ce3', 'O Turno com duas pessoas de verdade', 'semana', ['dev'], 'Dois aparelhos veem as mesmas pessoas no mesmo caso.'],
+    ['ce4', 'Construir o aplicativo do agente', 'semana', ['dev', 'seguranca', 'design'], 'Com uma missão inventada, outra pessoa pega o celular e não descobre que ele é de um agente.']] },
   { id: 'teia', icone: 'teia', nome: 'Inteligência', pasta: 'teia', faz: 'Liga um ataque ao outro e avisa antes do próximo.', roda: 'O mapa das ligações, com o caminho de cada conclusão.', falta: 'Ligar casos e relatos de verdade sem revelar o dado de ninguém.', tarefas: [
     ['te1', 'Um sinal novo de um golpe que você conhece', 'hora', ['todos', 'atacado', 'seguranca'], 'O sinal aparece num caso inventado e não aparece num texto honesto.'],
     ['te2', 'Dez mil casos no mapa, sem travar', 'dia', ['dev', 'design'], 'O mapa continua leve num celular comum.'],
@@ -51,7 +52,8 @@ export const FRENTES = [
   { id: 'voz', icone: 'voz', nome: 'Voz', faz: 'Leva o chamado ao mundo, em todas as línguas.', roda: 'Vídeos, imagens e textos prontos para você publicar, na sua língua.', falta: 'Tradutores, vídeos curtos e alguém em cada país.', tarefas: [
     ['vo1', 'Traduzir a primeira página', 'hora', ['idiomas'], 'Outra pessoa que fala o idioma conferiu.'],
     ['vo2', 'Contar a alguém e anotar o que não ficou claro', 'hora', ['voz', 'todos', 'doar'], 'A frase que confundiu e uma sugestão melhor.'],
-    ['vo3', 'Um vídeo de quinze segundos', 'dia', ['voz', 'design'], 'Quem nunca ouviu falar entende sem som.']] },
+    ['vo3', 'Um vídeo de quinze segundos', 'dia', ['voz', 'design'], 'Quem nunca ouviu falar entende sem som.'],
+    ['vo4', 'Filme uma história nossa', 'semana', ['voz', 'design', 'todos'], 'O filme está publicado com o seu nome e o crédito do roteiro, e já foi mostrado na página de vídeos.']] },
   { id: 'design', icone: 'juri', nome: 'Design', pasta: 'design/guia.html', faz: 'Cuida para que tudo seja claro, bonito e calmo.', roda: 'Um guia com todas as peças em uso.', falta: 'Teste em aparelhos de verdade e com quem não enxerga.', tarefas: [
     ['ds1', 'Abrir a casa no seu celular e contar o que quebrou', 'hora', ['design', 'todos'], 'Uma foto da tela e o modelo do aparelho.'],
     ['ds4', 'Escolher uma tela confusa e desenhar outra', 'hora', ['design'], 'O antes e o depois, lado a lado, com o motivo de cada mudança.'],

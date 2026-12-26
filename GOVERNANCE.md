@@ -13,7 +13,7 @@ The rules of voting, of the Council, of the keys and of the brakes already run a
 | Sentinel | Leave something others can use without you, and swear never to attack anyone | The jury, and a hand on the AI's brake. The vote is the same as every member's |
 | Council | Be elected by your craft, or be drawn by lot | One of the seats: eleven to begin with, one of them the founders’ |
 
-This path is the **initiation**: the time to learn and to help. A master is someone who has walked it. Entering and rising cost nothing. **Minors do not work on cases, but they can ask for help.** Each person says it themselves, and nobody asks for a document. The **founders** are the five people who started OpenPOL. They are anonymous, take the same Trial and have one vote each. On the Council, they keep one seat.
+This path is the **initiation**: the time to learn and to help. A master is someone who has walked it. Entering and rising cost nothing. **Minors do not work on cases, but they can ask for help.** Each person says it themselves, and nobody asks for a document. **Being called to something nearby will be for adults only.** That call does not exist yet. When it does, an agent sees, confirms and tells the police: never approaches, never follows, never arrests. The **founders** are the five people who started OpenPOL. They are anonymous, take the same Trial and have one vote each. On the Council, they keep one seat.
 
 **The five crafts:** Lighthouse (stands beside people), Trail (follows the clues), Forge (builds the tools and the AI), Voice (makes the world listen), Scales (looks after what is fair). All five weigh the same.
 

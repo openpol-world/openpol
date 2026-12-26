@@ -10,7 +10,7 @@ import D from './denuncia.js';
 const ANEIS = 20, GIRA = 7, DURA = 2300, mdc = (a, b) => b ? mdc(b, a % b) : a;
 export const DENUNCIA_ALTO = { caixa: [200, 168], passo: 17, eu: 30, quem: [122, -132], cerco: 150, conta: [0, 130, 34] }, DENUNCIA_BAIXO = { caixa: [184, 112], passo: 16.5, eu: 26, quem: [130, -84], cerco: 104, conta: [-146, 6, 30] };
 const GENTE = 'M0-13a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13ZM-12 15c0-8 5-12 12-12s12 4 12 12Z';
-// What the photo shows in each example: simple lines, with no face and no real place
+// What the file shows in each example: simple lines, no face and no real place
 const FOTO = {
   golpe: '<rect class="cd-escuro" x="44" y="10" width="32" height="58" rx="6"/><rect class="cd-claro" x="48" y="17" width="24" height="38" rx="2"/><path class="cd-risco" d="M36 26c-6 8-6 18 0 26M84 26c6 8 6 18 0 26M28 20c-10 12-10 26 0 38M92 20c10 12 10 26 0 38"/><path class="cd-risco" d="M54 28h12M54 35h12M54 42h7"/>',
   crime: '<path class="cd-escuro" d="M24 22h40v24H24ZM66 29h13l9 10v7H66Z"/><circle class="cd-escuro" cx="37" cy="49" r="5.500"/><circle class="cd-escuro" cx="76" cy="49" r="5.500"/><path class="cd-agua" d="M0 58q10-5 20 0t20 0 20 0 20 0 20 0 20 0v20H0Z"/><path class="cd-mancha" d="M20 40c-8 4-9 12-8 20 4 6 14 6 16 0 1-8 0-14-2-20Z"/>',
@@ -38,10 +38,13 @@ export function criarMundo(lugar, L, caso, calmo) {
   const risco = (l, classe, fecha = true) => `<path class="${classe}" pathLength="1" d="M${l.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L')}${fecha ? 'Z' : ''}"/>`;
   const cantos = [0, 1, 2, 3, 4, 5].map(i => longe[i * LONGE]), viu = (p, i, atraso, classe) => `<path class="cd-viu ${classe}" style="--d:${atraso}ms" d="${hexagono(...p, r * .96)}"/>`;
   const gentinha = ([x, y]) => `<path class="cd-gentinha" d="M${x.toFixed(1)} ${(y - 4.2).toFixed(1)}a1.900 1.900 0 1 0 .01 0ZM${(x - 3.6).toFixed(1)} ${(y + 4).toFixed(1)}c0-2.500 1.500-3.700 3.600-3.700s3.600 1.200 3.600 3.700Z"/>`, [cx, cy, corpo] = L.conta;
+  // The ends of the Network: one light per agent, far from each other and with no face. At the end, all of them reach the fact
+  const agentes = caso.rede ? Math.max(1, caso.rede.length - 1) : 0, pontas = [[-.62, -.5], [.66, -.3], [-.3, .62]].slice(0, agentes).map(([x, y]) => celulas.reduce((a, c) => Math.hypot(c.p[0] - x * X, c.p[1] - y * Y) < Math.hypot(a.p[0] - x * X, a.p[1] - y * Y) ? c : a).p);
   lugar.innerHTML = `<svg viewBox="${-X} ${-Y} ${2 * X} ${2 * Y}">
     <g class="cd-malha">${celulas.map(({ k, i, p }) => `<g data-k="${k}" data-i="${i}" style="--k:${k}"><path d="${hexagono(...p, r)}"/>${k ? gentinha(p) : ''}</g>`).join('')}</g>
     <g class="cd-teia">${risco(perto, 'cd-fio cd-f1')}${cantos.map((p, i) => risco([[0, 0], p], `cd-fio cd-f2 cd-raio`, false).replace('<path', `<path style="--d:${i * 90}ms"`)).join('')}${meio.map(k => risco(aneis[k], 'cd-fio cd-f3')).join('')}${risco(cantos.map((_, i) => longe[(i * LONGE + (LONGE >> 1)) % longe.length]), 'cd-fio cd-f4')}</g>
     <g class="cd-vistos">${perto.map((p, i) => viu(p, i, 500 + ((i * 5 + fora) % 6) * 150, 'cd-v1')).join('')}${pontos.map((p, i) => viu(p, i, Math.round(1900 + ordem(i) * cada), 'cd-v2')).join('')}</g>
+    <g class="cd-rede">${pontas.map(p => `<g class="cd-ponta">${risco([p, [0, 0]], 'cd-laco', false)}<path class="cd-agente" d="${hexagono(...p, r * 1.5)}"/><path class="cd-ouro" d="${hexagono(...p, r * .55)}"/></g>`).join('')}</g>
     <path class="cd-cerco" pathLength="1" d="${hexagono(0, 0, L.cerco, 14)}"/><path class="cd-rota" d="M0 0L${L.quem.join(' ')}"/>
     <g class="cd-fato"><circle class="ce-halo" r="${L.eu * 2}" fill="url(#op-brilho)"/><path class="cd-ouro" d="${hexagono(0, 0, L.eu * .62)}"/><path class="cd-linhas" transform="scale(${(L.eu / 34).toFixed(2)})" d="M-7-5H7M-7 0H7M-7 5H2"/></g>
     <g class="cd-eu"><circle class="ce-halo" r="${L.eu * 1.8}" fill="url(#op-brilho)"/><g class="cd-corpo"><path class="cd-eu-hex" d="${hexagono(0, 0, L.eu)}"/><path class="ce-gente" transform="scale(${(L.eu / 32).toFixed(2)})" d="${GENTE}"/></g></g>
@@ -64,11 +67,13 @@ export function criarMundo(lugar, L, caso, calmo) {
       const caminho = [[0, 0], aneis[1][fora], aneis[2][(fora * 2 + 3) % 12], aneis[3][(fora * 3 + 7) % 18], aneis[4][(fora * 4 + 13) % 24], aneis[casa[0]][casa[1]]];
       anima(acha('.cd-eu'), caminho.map(p => ({ transform: px(p) })), { duration: 2500, delay: 1000, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'both' });
     },
-    foto() { apaga('.cd-malha', 'com-gente'); const f = h('div.cd-foto'); f.innerHTML = `<svg viewBox="0 0 120 78">${FOTO[caso.id] ?? FOTO.crime}</svg>`; sobre(h('div.cd-revela', f, h('div.cd-etiquetas', D.foto.etiquetas.map((t, i) => h('span', n(i), t))))); },
+    foto() { apaga('.cd-malha', 'com-gente'); const f = h('div.cd-foto'); f.innerHTML = `<svg viewBox="0 0 120 78">${FOTO[caso.id] ?? FOTO.crime}</svg>`; sobre(h('div.cd-revela', f, h('div.cd-etiquetas', (caso.limpa?.slice(1) ?? D.foto.etiquetas).map((t, i) => h('span', n(i), t))))); },
     separa() { sobre(h('div.cd-separa', caso.separa.map(([k, t], i) => h(`div.cd-s-${k}`, n(i), h('span', t), h('b', D.separa[k]))))); },
     /** 1, 7 and all of them. The dots light up out of order, and only at the end can one see they were a drawing */
     rastro() { sobre(null); const conta = k => { const [x, y] = ['.cd-n', '.cd-r'].map(acha); if (x) { x.textContent = k; y.textContent = D.relatos(k); } }; acende('.cd-conta'); for (const s of ['.cd-teia', '.cd-vistos']) acende(s); if (calmo()) return conta(total); const t0 = performance.now(); let parei = 0, antes = t0; const anda = t => { if (!lugar.isConnected || !acha('.cd-vistos.aceso')) return; if (parada) parei += t - antes; antes = t; const s = t - t0 - parei; conta(s < 500 ? 1 : s < 1900 ? Math.min(7, 1 + Math.floor((s - 500) / 150)) : Math.min(total, 7 + Math.floor((s - 1900) / cada))); if (s < 4300) requestAnimationFrame(anda); }; requestAnimationFrame(anda); },
-    lacre(codigo) { apaga('.cd-conta'); sobre(h('div.cd-cartao', h('span.cd-lacre'), h('p.cd-codigo', [...codigo].map((c, i) => h('span', n(i), c))), h('p', D.lacre.guarde))); },
+    /** Those who were already there: one light goes on at a time. With the last sentence, the threads reach the center */
+    rede(n) { for (const s of ['.cd-conta', '.cd-teia', '.cd-vistos']) apaga(s); lugar.querySelectorAll('.cd-ponta')[n]?.classList.add('aceso'); if (n === caso.rede.length - 1) acende('.cd-rede', 'junta'); },
+    lacre(codigo) { for (const s of ['.cd-conta', '.cd-rede']) apaga(s); apaga('.cd-rede', 'junta'); lugar.querySelectorAll('.cd-ponta').forEach(e => e.classList.remove('aceso')); sobre(h('div.cd-cartao', h('span.cd-lacre'), h('p.cd-codigo', [...codigo].map((c, i) => h('span', n(i), c))), h('p', D.lacre.guarde))); },
     chega() { sobre(null); for (const s of ['.cd-quem', '.cd-rota']) acende(s); anima(acha('.cd-pacote'), [{ transform: px([0, 0]), opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .85 }, { transform: px(L.quem), opacity: 0 }], { duration: 1500, delay: 500, easing: 'cubic-bezier(.45, 0, .2, 1)' }); },
     volta(codigo) { acende('.cd-quem', 'respondeu'); sobre(h('div.cd-cartao.cd-aberto', h('p.cd-codigo', codigo), h('p.cd-olho', D.volta.olho), h('p.cd-dito', caso.resposta))); },
     /** From what is in plain sight up to whoever profits: the chain climbs, one link at a time, and the light stops at whoever is at the top */

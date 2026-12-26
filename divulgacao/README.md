@@ -22,8 +22,11 @@ It uses the Edge or Chrome already on the computer. Nothing is downloaded or sen
 
 **The address** comes from `chamado/publicacao.js`. While it is empty, the pieces come out without it: fill it in and run again before handing them out.
 
+## The pictures with a sentence
+`node divulgacao/gerar.mjs so=frases` makes, in the 14 languages, the sentence of the Agents and the letter of the lab, upright and portrait. The words come from the page itself (`frases.js`).
+
 ## The preview of each link
-The image that appears when someone sends the link to a page, at 1200 x 630. `node divulgacao/gerar.mjs so=previas` remakes them all in `design/previas/`, and the film covers in `voz/abertura/`. The sentences are in `previas`, in each `textos.<sigla>.js`: the light part and the golden part. New page: the sentence there and one line in `PREVIAS`, in `roteiro.js`. The Station has no preview, on purpose: whoever was attacked may have someone looking at their phone.
+The image that appears when someone sends the link to a page, at 1200 x 630. `node divulgacao/gerar.mjs so=previas` remakes them all in `design/previas/`, and the film covers in `voz/abertura/`. The sentences are in `previas`, in each `textos.<sigla>.js`: the light part and the golden part. The pages that already have the picture in every language are in `previas.js`; to make one language, `linguas=es pecas=casos`. New page: the sentence in one of the two places and one line in `PREVIAS`, in `roteiro.js`. The Station has no preview, on purpose: whoever was attacked may have someone looking at their phone.
 
 ## The case of the week
 A real case, with date and source on screen. Copy a file from `casos/` under another name and change only the text, date and sources: the order of the scenes and the images are always the same. It comes out with the name of the file, and the sources go into the text to copy. The rules are at the top of the file: two good sources, read in full, and never the name of whoever was attacked.

@@ -6,7 +6,7 @@ export default {
   um: { nome: 'The man who believed the screen', cenas: [
     // One moment at a time. `cena` is the drawing in desenhos.js; `hora` is the one shown large, and it is already in the sentence
     { cena: 'sala', hora: '3:07', p: 'It is 3:07. The secretary of defense is alone with the screen.' },
-    { cena: 'costas', p: 'He is not evil. He is stupid, and no one had the courage to tell him. He sent away the generals who disagreed, kept the ones who never disagree and, in place of the others, put an AI trained to please.' },
+    { cena: 'costas', p: 'He isn’t evil. He is unfit, and no one has had the nerve to tell him. ' + 'He sent away the generals who disagreed, kept the ones who never disagree and, in place of the others, put an AI trained to please.' },
     { cena: 'fio', p: 'For eleven months it has been obeying someone else.' },
     { cena: 'escolhe', p: 'It does not need to lie. It chooses. It shows one photo and keeps the other. It shows the missile and hides that it is old, from a parade. And it writes, very politely: “They attack in nine minutes, sir.”' },
     { cena: 'cidade', p: 'No one is going to attack. On the other side, a city is asleep.' },

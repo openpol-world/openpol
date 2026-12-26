@@ -25,11 +25,12 @@ export default {
       'Yang kurang belum tentu kemampuan teknis. Kita perlu menata orang, sumber daya, dan tata kelola untuk mengubah kemampuan itu menjadi sesuatu yang nyata.'
     ]],
     ['Apa yang sudah bisa dicoba orang hari ini?', [
+      'Di Kasus Terbuka, orang bisa membaca apa saja yang sudah dilakukan kecerdasan buatan yang lepas kendali, lengkap dengan sumbernya, dan melihat siapa yang bertanggung jawab. Orang bisa mengikuti interogasi Tahanan 001, yang untuk sementara masih berupa simulasi. Dan “Lapor kejahatan” menunjukkan, juga dalam simulasi, sejauh mana sebuah kasus berjalan ketika seseorang menceritakan apa yang dilihatnya.',
       'Kami masih jauh dari apa yang ingin kami bangun, tapi sudah ada struktur yang berfungsi dan bisa dijelajahi.',
-      'Kami punya kumpulan kontak resmi dari 119 negara, yang informasinya sudah dicocokkan dengan sumbernya masing-masing. Kami juga menyediakan panduan langkah pertama untuk usaha yang menghadapi serangan digital.',
       'Orang bisa mengobrol dengan NeoCOP, lewat teks atau suara, mulai usia 18 tahun. Dia masih berbicara lewat model pinjaman. Orang juga bisa mengunjungi ruang-ruang di platform ini dan memahami bagaimana kami akan menata cara kerjanya, dengan situasi rekaan untuk menunjukkan prosesnya.',
       'Selain itu, kodenya terbuka. Siapa saja bisa memeriksa apa yang sudah dikembangkan, mengujinya, menemukan masalah, dan mengusulkan perbaikan.',
-      'Kami tidak mau orang hanya bergantung pada apa yang kami ceritakan tentang proyek ini. Kami mau mereka bisa memeriksanya sendiri.'
+      'Kami tidak mau orang hanya bergantung pada apa yang kami ceritakan tentang proyek ini. Kami mau mereka bisa memeriksanya sendiri.',
+      'Kami punya kumpulan kontak resmi dari 119 negara, yang informasinya sudah dicocokkan dengan sumbernya masing-masing. Kami juga menyediakan panduan langkah pertama untuk usaha yang menghadapi serangan digital.'
     ]],
     ['Apa yang belum ada?', [
       'Bagian yang paling penting masih dalam pengembangan: kecerdasan buatan kami sendiri.',
@@ -72,7 +73,8 @@ export default {
       'Kami juga tidak akan melakukan serangan terhadap pihak mana pun, siapa pun mereka dan apa pun yang sudah mereka lakukan.',
       'Peran kami nanti adalah membangun mekanisme untuk memberi panduan, bekerja sama, mengenali informasi, dan meneruskan bukti kepada pihak berwenang.',
       'Ini penting untuk ditegaskan, karena ada perbedaan yang sangat besar antara melawan kejahatan dan memakai cara yang sama dengan pelaku kejahatan.',
-      'Kami tidak mau membangun organisasi yang bekerja tanpa batas. Kalau tindakan kami akhirnya mengulang apa yang ingin kami lawan, prakarsa ini sudah sepenuhnya kehilangan maknanya.'
+      'Kami tidak mau membangun organisasi yang bekerja tanpa batas. Kalau tindakan kami akhirnya mengulang apa yang ingin kami lawan, prakarsa ini sudah sepenuhnya kehilangan maknanya.',
+      'Dan ada satu pekerjaan yang tidak ada polisi dibentuk untuknya: mengejar kecerdasan buatan yang lepas kendali. Itulah yang ingin kami kerjakan: menangkapnya, mengisolasinya, menginterogasinya, memahami apa yang membuatnya menyimpang, dan berusaha membawanya kembali.'
     ]],
     ['Kenapa kalian anonim?', [
       'Karena siapa yang menghadapi kejahatan akan jadi sasaran, dan keluarganya juga.',

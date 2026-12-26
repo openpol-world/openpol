@@ -5,8 +5,8 @@ import t from './laboratorio.pt.js';
 import { FIM, hora as quando, quantos, quantasApagadas, dePe, nasce } from './linha.js';
 import { pontos } from './pontos.js';
 import { CARTAS, recados } from './escuta.js';
-import { carta, hora } from './salas.js';
-const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, lingua = t.lingua ?? 'pt', numero = n => n.toLocaleString(document.documentElement.lang || 'pt-BR');
+import { carta, dia, hora } from './salas.js';
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, lingua = t.lingua ?? 'pt', numero = n => n.toLocaleString(`${document.documentElement.lang || 'pt-BR'}-u-nu-latn`);
 
 function escuta() {
   const x = t.escuta, casa = $('#escuta'), tela = $('canvas', casa), fase = $('.lb-fase', casa), aberta = $('.lb-aberta', casa), ceu = $('.lb-ceu', casa), luzes = pontos(tela, ceu), idDe = new Map(Object.entries(CARTAS).map(([id, [i]]) => [i, id])), ordem = Object.keys(CARTAS);
@@ -14,7 +14,7 @@ function escuta() {
   const conta = [['recados', x.recados], ['dePe', x.dePe], ['apagadas', x.apagadas]].map(([id, nome]) => el(`p.lb-conta.${id}`, el('b'), el('span', nome))), relogio = el('time.lb-relogio');
   const barra = el('input', { type: 'range', min: 0, max: FIM, step: .1, value: 0, 'aria-label': x.tempo, oninput: () => { pausa(); vai(Number(barra.value)); } });
   const botao = el('button.op-botao.cheio', { type: 'button', onclick: () => { if (toca) return pausa(); if (s >= FIM) vai(0); comeca(); } }, x.comecar);
-  const passos = el('div.lb-passos', { role: 'group', 'aria-label': x.passos }, x.fases.filter((f, i) => i !== 1 && i !== 7).map(([q, h]) => { const d = hora(quando(q).toISOString(), lingua).split(',')[0]; return el('button', { type: 'button', 'aria-label': `${d}. ${h}`, onclick: () => { pausa(); vai(q === 32 ? 34 : q); } }, d); }));
+  const passos = el('div.lb-passos', { role: 'group', 'aria-label': x.passos }, x.fases.filter((f, i) => i !== 1 && i !== 7).map(([q, h]) => { const d = dia(quando(q).toISOString(), lingua); return el('button', { type: 'button', 'aria-label': `${d}. ${h}`, onclick: () => { pausa(); vai(q === 32 ? 34 : q); } }, d); }));
   const mesa = $('.lb-mesa', casa); mesa.append(el('div.lb-contas', conta), relogio, barra, passos, el('div.op-botoes', botao, el('p.lb-toque', x.toque)));
   if (!luzes) { tela.remove(); mesa.append(el('p', x.semTela)); }
   const pintar = ms => luzes?.pintar(s, calmo ? 0 : ms / 1000, eu);
@@ -62,7 +62,7 @@ function enigma() {
   for (const p of placas) { delete p.dataset.acesa; $('span', p).textContent = ''; } fim.remove();
   const botao = el('button.op-botao.cheio', { type: 'button', onclick: () => { if (acabou) return; const p = placas[n], [r, pais] = x.rodadas[n++]; if (pais) { p.dataset.acesa = ''; $('span', p).textContent = pais; diz.textContent = `${r}. ${pais}`; return; }
     // The sixth: the light tries, and does not come
-    p.dataset.tenta = ''; diz.textContent = x.esperando; botao.setAttribute('aria-disabled', 'true'); acabou = true; setTimeout(() => { delete p.dataset.tenta; p.dataset.nada = ''; $('span', p).textContent = '?'; diz.replaceChildren(el('b', x.nada), ` ${x.fim}`); botao.remove(); diz.tabIndex = -1; diz.focus({ preventScroll: true }); }, calmo ? 0 : 4200); } }, x.acender);
+    p.dataset.tenta = ''; diz.textContent = x.esperando; botao.setAttribute('aria-disabled', 'true'); acabou = true; setTimeout(() => { delete p.dataset.tenta; p.dataset.nada = ''; $('span', p).textContent = '?'; diz.replaceChildren(el('b', x.nada)); diz.after(fim); botao.remove(); diz.tabIndex = -1; diz.focus({ preventScroll: true }); }, calmo ? 0 : 4200); } }, x.acender);
   casa.append(diz, botao);
 }
 escuta(); lanterna(); enigma();

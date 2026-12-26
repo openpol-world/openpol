@@ -4,6 +4,7 @@
 |---|---|---|
 | Code | [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html), full text in `LICENSE`, with the four terms below | Use it, change it, share it, and say it came from OpenPOL. If you put a changed version online, your changes must be open too. That is how nobody can close it. |
 | Lessons, first steps, official contacts, the rules of the house, and every other text and drawing not listed below | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Use and adapt them, say where they came from, and share the result the same way. |
+| The three film scripts in `videos/roteiros/`: “Gate 7”, “The man who believed the screen” and “Listening” | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Film, adapt and translate them. Say the script is by OpenPOL, link to the license and say what you changed. Your film is yours. |
 | The manifesto, “Why we are anonymous”, the soul of NeoCOP, the words of the film and our finished videos | [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/), with the permissions below | Show and share them as they are, and say where they came from. Do not share a changed version. |
 | The names OpenPOL and NeoCOP, the symbol and the face of NeoCOP | Not licensed as a brand. See terms 3 and 4. The press may use them: see [For the press](#for-the-press) | They say who is speaking. |
 | Typefaces in `design/letras/` | SIL Open Font License, texts in the same folder | They belong to their authors. |
@@ -42,6 +43,14 @@ Our rooms show made-up cases. If a picture shows one, please say so.
 
 This is a permission of its own. It changes nothing in the terms above.
 
+### If you film one of the three scripts
+
+CC BY 4.0 covers only those three scripts, in every language of `videos/roteiros/`. Our finished videos stay under CC BY-ND 4.0, and the pages the stories come from keep their own license.
+
+The quoted messages of the AIs in “Listening” are not ours to license: they come from the record kept by the researchers of collusion.wiki. Credit them.
+
+You may write “From the script by OpenPOL” in the credits and in the text of your film. That is credit, not promotion. The rest of terms 2 to 4 still holds: the film is signed by you, it does not speak for OpenPOL, and it does not ask for money in our name.
+
 ### What you may do with the texts that stay as they are
 
 Besides what CC BY-ND allows, we also give everyone permission to:
@@ -62,6 +71,7 @@ Whatever you contribute stays under these licenses, and remains yours. We ask fo
 |---|---|---|
 | Código | [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html), texto inteiro em `LICENSE`, com os quatro termos abaixo | Use, mude e distribua, e diga que veio da OpenPOL. Se você puser no ar uma versão mudada, as suas mudanças também ficam abertas. É assim que ninguém pode fechar. |
 | Lições, primeiros passos, contatos oficiais, as regras da casa e todo texto ou desenho que não está abaixo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br) | Use e adapte, diga de onde veio e distribua o resultado do mesmo jeito. |
+| Os três roteiros de filme em `videos/roteiros/`: “O portão 7”, “O homem que acreditou na tela” e “A escuta” | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br) | Filme, adapte e traduza. Diga que o roteiro é da OpenPOL, ponha o link da licença e conte o que mudou. O seu filme é seu. |
 | O manifesto, “Por que somos anônimos”, a alma do NeoCOP, as palavras do filme e os nossos vídeos prontos | [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/deed.pt-br), com as permissões abaixo | Mostre e compartilhe como são, e diga de onde vieram. Não distribua uma versão mudada. |
 | Os nomes OpenPOL e NeoCOP, o símbolo e o rosto do NeoCOP | Sem licença para usar como marca. Veja os termos 3 e 4. A imprensa pode usar: veja [Para a imprensa](#para-a-imprensa) | Eles dizem quem está falando. |
 | Letras em `design/letras/` | SIL Open Font License, textos na mesma pasta | São dos autores delas. |
@@ -99,6 +109,14 @@ Esta permissão não deixa ninguém:
 As nossas salas mostram casos inventados. Se a foto mostrar um, diga isso, por favor.
 
 É uma permissão à parte. Ela não muda nada nos termos acima.
+
+### Se você filmar um dos três roteiros
+
+A CC BY 4.0 vale só para esses três roteiros, em todas as línguas de `videos/roteiros/`. Os nossos vídeos prontos continuam na CC BY-ND 4.0, e as páginas de onde as histórias vêm ficam com a licença delas.
+
+Os recados das IAs citados em “A escuta” não são nossos para licenciar: vêm do registro guardado pelos pesquisadores do collusion.wiki. Dê o crédito a eles.
+
+Você pode escrever “Do roteiro da OpenPOL” nos créditos e no texto do seu filme. Isso é crédito, não é propaganda. O resto dos termos 2 a 4 continua valendo: quem assina o filme é você, ele não fala pela OpenPOL e não pede dinheiro em nosso nome.
 
 ### O que você pode fazer com os textos que ficam como são
 

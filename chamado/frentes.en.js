@@ -27,7 +27,8 @@ export const FRENTES = [
   { id: 'central', icone: 'vigia', nome: 'Watch', pasta: 'central', faz: 'Where people stand guard and join the cases.', roda: 'The shift, the jury drawn by lot and the report, with made-up cases.', falta: 'Working with two real people at the same time.', tarefas: [
     ['ce1', 'Make up a case for the Central to train on', 'hora', ['todos', 'voz', 'atacado'], 'It has a beginning, evidence and a solution, and nothing points to a real person.'],
     ['ce2', 'A public seed for the jury draw', 'dia', ['dev'], 'Anyone can redo the draw and reach the same result.'],
-    ['ce3', 'The shift with two real people', 'semana', ['dev'], 'Two devices see the same people on the same case.']] },
+    ['ce3', 'The shift with two real people', 'semana', ['dev'], 'Two devices see the same people on the same case.'],
+    ['ce4', 'Build the agent’s app', 'semana', ['dev', 'seguranca', 'design'], 'With a made-up mission, someone else picks up the phone and cannot tell that it belongs to an agent.']] },
   { id: 'teia', icone: 'teia', nome: 'Intelligence', pasta: 'teia', faz: 'Connects one attack to another and warns before the next.', roda: 'The map of connections, with the path to every conclusion.', falta: 'Connecting real cases and reports without revealing anyone’s data.', tarefas: [
     ['te1', 'A new sign of a scam you know', 'hora', ['todos', 'atacado', 'seguranca'], 'The sign shows up in a made-up case and does not show up in an honest text.'],
     ['te2', 'Ten thousand cases on the map, without freezing', 'dia', ['dev', 'design'], 'The map stays light on an ordinary phone.'],
@@ -51,7 +52,8 @@ export const FRENTES = [
   { id: 'voz', icone: 'voz', nome: 'Voice', faz: 'Takes the call to the world, in every language.', roda: 'Videos, images and texts ready for you to post, in your language.', falta: 'Translators, short videos and someone in every country.', tarefas: [
     ['vo1', 'Translate the first page', 'hora', ['idiomas'], 'Another person who speaks the language checked it.'],
     ['vo2', 'Tell someone about it and note what was not clear', 'hora', ['voz', 'todos', 'doar'], 'The sentence that confused them, and a better one.'],
-    ['vo3', 'A fifteen-second video', 'dia', ['voz', 'design'], 'Someone who has never heard of us understands it with the sound off.']] },
+    ['vo3', 'A fifteen-second video', 'dia', ['voz', 'design'], 'Someone who has never heard of us understands it with the sound off.'],
+    ['vo4', 'Film one of our stories', 'semana', ['voz', 'design', 'todos'], 'The film is posted with your name and the credit for the script, and it has been shown on the videos page.']] },
   { id: 'design', icone: 'juri', nome: 'Design', pasta: 'design/guia.html', faz: 'Makes sure everything is clear, beautiful and calm.', roda: 'A guide with every piece in use.', falta: 'Testing on real devices and with people who cannot see.', tarefas: [
     ['ds1', 'Open the house on your phone and tell us what broke', 'hora', ['design', 'todos'], 'A picture of the screen and the phone model.'],
     ['ds4', 'Choose a confusing screen and draw a better one', 'hora', ['design'], 'Before and after, side by side, with the reason for each change.'],

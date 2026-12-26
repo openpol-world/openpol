@@ -1,9 +1,9 @@
 // Everything you read in the new Station, in Russian: the conversation, the cases of the simulation and the guide. All of it is made up.
 const forma = (n, um, dois, cinco) => { const d = n % 10, c = n % 100; return d === 1 && c !== 11 ? um : d > 1 && d < 5 && (c < 12 || c > 14) ? dois : cinco; };
 export default {
-  selo: 'Имитация', real: 'Это по-настоящему и прямо сейчас',
+  selo: 'Симуляция', real: 'Это по-настоящему и прямо сейчас',
   abre: { titulo: 'Что случилось?', frase: 'Расскажите своими словами и посмотрите, как приходит помощь.', exemplos: 'Или нажмите на пример' },
-  guia: { frase: 'Мы пока не готовы принимать обращения. А до тех пор вот что мы можем для вас сделать.', volta: 'Вернуться к имитации', passos: 'Что случилось?', passosFrase: 'Нажмите и посмотрите, что делать сейчас, шаг за шагом.', escrever: 'Написать своими словами' },
+  guia: { frase: 'Мы пока не готовы принимать обращения. А до тех пор вот что мы можем для вас сделать.', volta: 'Вернуться к симуляции', passos: 'Что случилось?', passosFrase: 'Нажмите и посмотрите, что делать сейчас, шаг за шагом.', escrever: 'Написать своими словами' },
   janela: {
     caixa: 'Расскажите, что случилось', convite: 'Пишите здесь', nota: 'Всё остаётся на этом устройстве. Не пишите пароли.', conversa: 'Разговор',
     mais: 'Добавить фото, аудио или документ', gravar: 'Записать аудио', vivo: 'Говорить вживую', enviar: 'Отправить', parar: 'Остановить', cancelar: 'Не сохранять', mandar: 'Отправить аудио', gravando: 'Идёт запись', tirar: n => `Убрать ${n}`, solte: 'Перетащите сюда',
@@ -23,7 +23,7 @@ export default {
     acabou: 'Только вы можете сказать, что всё закончилось. Закончилось?', sim: 'Да, закончилось', nao: 'Ещё нет', fica: 'Тогда никто отсюда не уходит. Дело остаётся открытым, и дозор тоже остаётся.'
   },
   // When the real AI is on. Here the words leave the device: no phrase may say they stay. Files do stay.
-  viva: { selo: 'Разговор с ИИ', conversa: 'Вернуться к разговору', pergunta: 'Хотите поговорить с ИИ?', aceito: 'Соглашаюсь и хочу поговорить', naoAceito: 'Только посмотреть имитацию', nota: 'Не пишите и не называйте имён, номеров документов и паролей.',
+  viva: { selo: 'Разговор с ИИ', conversa: 'Вернуться к разговору', pergunta: 'Хотите поговорить с ИИ?', aceito: 'Соглашаюсь и хочу поговорить', naoAceito: 'Только посмотреть симуляцию', nota: 'Не пишите и не называйте имён, номеров документов и паролей.',
     ver: 'Посмотреть, как будет действовать OpenPOL', volta: 'Что вам удобнее?', telefones: 'Посмотреть телефоны и шаги' },
   // The answer, written or spoken, to "Вы сейчас в опасности?". nao: only a whole, clear no. sim: any sign of yes or of fear.
   // Whatever fits neither does not become a no: the AI asks once more, and then shows the phone numbers.

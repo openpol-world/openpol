@@ -13,8 +13,9 @@ test('o ofício guardado é o do site de agora: quem muda um texto refaz com nod
 test('toda marca do ofício é um lugar da lista fechada, e as páginas de ler estão todas lá', () => {
   const marcas = [...SABER.matchAll(/\[abre: ([^\]]+)\]/g)].map(m => m[1]); assert.ok(marcas.length > 40);
   for (const m of marcas) assert.ok(Object.hasOwn(LUGARES, m), m);
-  for (const lugar of ['inicio', 'manifesto', 'anonimos', 'ia', 'plano', 'cargos', 'casa', 'para', 'doar', 'perguntas', 'oficial', 'privacidade', 'contatos', 'delegacia', 'negocio', 'central', 'academia', 'conselho', 'teia', 'contrainteligencia', 'forja']) assert.ok(marcas.includes(lugar), lugar);
+  for (const lugar of ['inicio', 'manifesto', 'anonimos', 'ia', 'plano', 'cargos', 'casa', 'para', 'doar', 'perguntas', 'oficial', 'privacidade', 'contatos', 'casos', 'amanha', 'entregue', 'agentes', 'carceragem', 'delegacia', 'negocio', 'central', 'academia', 'conselho', 'teia', 'contrainteligencia', 'forja']) assert.ok(marcas.includes(lugar), lugar);
   for (const trecho of ['manifesto#prometemos', 'manifesto#fontes', 'perguntas#policia', 'perguntas#dados', 'ia#donos', 'cargos#pagamento', 'doar#dinheiro']) assert.ok(marcas.includes(trecho), trecho);
+  for (const resposta of ['Foi um técnico', '03h33, “visitante”']) assert.ok(!SABER.includes(resposta), `a resposta do exercício não entra: ${resposta}`);
   assert.ok(SABER.length > 60_000 && SABER.length < 200_000, `${SABER.length} letras: cada resposta paga por elas`);
 });
 

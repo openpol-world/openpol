@@ -2,7 +2,7 @@
 export const TAMANHOS = { minutos: 'Quelques minutes', hora: 'Une heure', dia: 'Une journée', semana: 'Une semaine ou plus' };
 export const FRENTES = [
   { id: 'forja', icone: 'forja', nome: 'Forge', pasta: 'forja', faz: 'Entraîne, examine et attaque notre propre IA.', roda: 'Le chemin d’une version de l’IA, en sept étapes, et un examen qui se corrige tout seul.', falta: 'Brancher le premier modèle ouvert et mesurer combien de réponses justes il donne.', tarefas: [
-    ['fo1', 'Écrire dix leçons inventées', 'hora', ['todos', 'ia', 'cuidado', 'maquina'], 'Deux personnes les ont lues, et aucune leçon ne parle de quelqu’un de réel.'],
+    ['fo1', 'Former notre IA, avec dix conversations inventées', 'hora', ['todos', 'ia', 'cuidado', 'maquina'], 'Chacune contient ce que demanderait une personne qui a peur et la réponse que vous auriez voulu recevoir. Deux personnes les ont lues, et rien ne parle de quelqu’un de réel.'],
     ['fo2', 'Créer dix nouvelles questions pour l’examen', 'dia', ['ia', 'direito', 'cuidado'], 'Les questions viennent de quelqu’un qui n’a pas écrit les règles, et la note est mesurée à nouveau.'],
     ['fo3', 'Brancher un modèle ouvert et mesurer sa note', 'semana', ['ia', 'maquina', 'dev'], 'L’examen tourne avec le modèle, et tout le monde peut le refaire.']] },
   { id: 'nucleo', icone: 'caso', nome: 'Noyau', pasta: 'conselho/#diario', faz: 'C’est le moteur : les cas, les trois clés et le Registre.', roda: 'Les clés, le Registre avec ses sceaux, le tirage au sort vérifiable et le frein, avec des tests.', falta: 'Une vraie identité, et un fonctionnement entre beaucoup d’appareils, sans serveur central.', tarefas: [
@@ -25,15 +25,16 @@ export const FRENTES = [
     ['po4', 'Revoir les premiers gestes pour une clinique dont le système est en panne', 'hora', ['cuidado'], 'Chaque correction est accompagnée du motif, et quelqu’un qui travaille dans la santé l’a lue.'],
     ['po3', 'Un serveur sain pour héberger les sites et les systèmes tombés', 'semana', ['maquina', 'dev'], 'Un plan avec le coût, les limites et la personne qui en répond.']] },
   { id: 'central', icone: 'vigia', nome: 'Salle de veille', pasta: 'central', faz: 'Là où les gens se relaient pour veiller et viennent aider sur les cas.', roda: 'Le tour de garde, le jury tiré au sort et le rapport, avec des cas inventés.', falta: 'Fonctionner avec deux vraies personnes en même temps.', tarefas: [
-    ['ce1', 'Écrire un cas inventé', 'hora', ['todos', 'voz', 'atacado'], 'Il a un début, des preuves et une solution, et rien ne désigne quelqu’un de réel.'],
+    ['ce1', 'Inventer un cas pour entraîner la Salle de veille', 'hora', ['todos', 'voz', 'atacado'], 'Il a un début, des preuves et une solution, et rien ne désigne quelqu’un de réel.'],
     ['ce2', 'Un point de départ public pour tirer le jury au sort', 'dia', ['dev'], 'Tout le monde peut refaire le tirage et arriver au même résultat.'],
-    ['ce3', 'Le tour de garde avec deux vraies personnes', 'semana', ['dev'], 'Deux appareils voient les mêmes personnes sur le même cas.']] },
+    ['ce3', 'Le tour de garde avec deux vraies personnes', 'semana', ['dev'], 'Deux appareils voient les mêmes personnes sur le même cas.'],
+    ['ce4', 'Construire l’application de l’agent', 'semana', ['dev', 'seguranca', 'design'], 'Avec une mission inventée, une autre personne prend le téléphone et ne devine pas que c’est celui d’un agent.']] },
   { id: 'teia', icone: 'teia', nome: 'Service de renseignement', pasta: 'teia', faz: 'Relie une attaque à une autre et prévient avant la suivante.', roda: 'La carte des liens, avec le chemin de chaque conclusion.', falta: 'Relier de vrais cas et de vrais récits sans révéler les données de personne.', tarefas: [
     ['te1', 'Un nouveau signe d’une arnaque que vous connaissez', 'hora', ['todos', 'atacado', 'seguranca'], 'Le signe apparaît dans un cas inventé et n’apparaît pas dans un texte honnête.'],
     ['te2', 'Dix mille cas sur la carte, sans que rien ne se bloque', 'dia', ['dev', 'design'], 'La carte reste légère sur un téléphone ordinaire.'],
     ['te3', 'Relier deux cas sans montrer les données', 'semana', ['ia', 'seguranca', 'dev'], 'Deux côtés découvrent le lien sans se révéler la valeur l’un à l’autre.']] },
   { id: 'guarda', icone: 'guarda', nome: 'Contre-espionnage', pasta: 'contrainteligencia', faz: 'Protège la maison elle-même des infiltrés, des pièges et des imposteurs.', roda: 'Quatre attaques dessinées, couche par couche, et les limites de la garde.', falta: 'Bloquer les pièges qui passent encore. La liste est visible par tous.', tarefas: [
-    ['gu1', 'Écrire une attaque de test qui passe', 'hora', ['seguranca', 'todos'], 'Le texte entre dans la liste des tests, avec votre nom.'],
+    ['gu1', 'Tromper notre IA, avec une attaque de test qui passe', 'hora', ['seguranca', 'todos'], 'Le texte entre dans la liste des tests, avec votre nom.'],
     ['gu2', 'Bloquer un des pièges qui passent encore', 'dia', ['seguranca', 'dev'], 'Le piège est arrêté, et aucun texte honnête ne se met à l’être aussi.'],
     ['gu3', 'Mesurer combien de textes honnêtes sont bloqués', 'dia', ['ia', 'seguranca'], 'Un nombre, et la liste des textes pour que tout le monde puisse refaire la mesure.'],
     ['gu4', 'Dessiner la cellule sécurisée de la salle Cellules', 'semana', ['seguranca', 'dev'], 'Seulement le dessin, sans aucun fichier suspect. Il respecte trois limites : une machine à part et sans internet, ouverte par deux personnes ; ne jamais entrer dans la machine de qui que ce soit ; ne jamais garder d’image de violences sexuelles sur un enfant.']] },
@@ -48,10 +49,11 @@ export const FRENTES = [
     ['co2', 'La forme juridique dans votre pays', 'dia', ['direito'], 'Le chemin pour exister, avec le coût, les délais et les risques.'],
     ['co3', 'Une urne pour des gens éloignés les uns des autres', 'semana', ['dev', 'seguranca'], 'Avant l’élection du Conseil, chaque personne vérifie son propre vote, et personne ne voit celui des autres.'],
     ['co4', 'Le guide des trois clés du coffre', 'dia', ['doar', 'direito', 'seguranca'], 'Quelqu’un qui n’a jamais eu de portefeuille bitcoin crée sa clé, la garde et la récupère, sans rien perdre et sans en parler à personne.']] },
-  { id: 'voz', icone: 'voz', nome: 'Voix', faz: 'Porte l’appel dans le monde entier, dans toutes les langues.', roda: 'Une vidéo et son texte, prêts à publier dans votre langue, et d’autres dans d’autres langues.', falta: 'Des traducteurs, de courtes vidéos et quelqu’un dans chaque pays.', tarefas: [
+  { id: 'voz', icone: 'voz', nome: 'Voix', faz: 'Porte l’appel dans le monde entier, dans toutes les langues.', roda: 'Une vidéo, des images et des textes prêts à publier dans votre langue, et d’autres dans d’autres langues.', falta: 'Des traducteurs, de courtes vidéos et quelqu’un dans chaque pays.', tarefas: [
     ['vo1', 'Traduire la première page', 'hora', ['idiomas'], 'Une autre personne qui parle la langue l’a vérifiée.'],
     ['vo2', 'En parler à quelqu’un et noter ce qui n’était pas clair', 'hora', ['voz', 'todos', 'doar'], 'La phrase qui a semé le doute, et une meilleure proposition.'],
-    ['vo3', 'Une vidéo de quinze secondes', 'dia', ['voz', 'design'], 'Quelqu’un qui n’a jamais entendu parler de nous comprend sans le son.']] },
+    ['vo3', 'Une vidéo de quinze secondes', 'dia', ['voz', 'design'], 'Quelqu’un qui n’a jamais entendu parler de nous comprend sans le son.'],
+    ['vo4', 'Filmez une de nos histoires', 'semana', ['voz', 'design', 'todos'], 'Le film est publié avec votre nom et le crédit du scénario, et vous l’avez déjà montré sur la page des vidéos.']] },
   { id: 'design', icone: 'juri', nome: 'Design', pasta: 'design/guia.html', faz: 'Veille à ce que tout soit clair, beau et calme.', roda: 'Un guide avec toutes les pièces en usage.', falta: 'Des tests sur de vrais appareils et avec des personnes qui ne voient pas.', tarefas: [
     ['ds1', 'Ouvrir la maison sur votre téléphone et dire ce qui a cassé', 'hora', ['design', 'todos'], 'Une photo de l’écran et le modèle du téléphone.'],
     ['ds4', 'Choisir un écran confus et en dessiner un meilleur', 'hora', ['design'], 'L’avant et l’après, côte à côte, avec le motif de chaque changement.'],

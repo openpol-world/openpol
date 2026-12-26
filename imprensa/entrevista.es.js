@@ -25,11 +25,12 @@ export default {
       'Lo que falta no es necesariamente capacidad técnica. Tenemos que organizar personas, recursos y gobernanza para convertir esa capacidad en algo concreto.'
     ]],
     ['¿Qué puede probar ya hoy una persona?', [
+      'En Casos abiertos se puede leer lo que ya hicieron inteligencias artificiales fuera de control, con las fuentes, y ver quién respondió por ello. Se puede seguir el interrogatorio del Detenido 001, que por ahora es una simulación. Y Denuncia muestra, también en simulación, hasta dónde llega un caso cuando alguien cuenta lo que vio.',
       'Todavía estamos lejos de lo que queremos construir, pero ya hay una estructura que funciona y que se puede explorar.',
-      'Tenemos una base con contactos oficiales de 119 países, con información comprobada en las fuentes correspondientes. También ofrecemos orientaciones iniciales para empresas que sufren ataques digitales.',
       'Se puede conversar con NeoCOP, por texto o por voz, a partir de los 18 años. Todavía habla con un modelo prestado. También se pueden conocer los espacios de la plataforma y entender cómo pensamos organizar su funcionamiento, con situaciones ficticias que muestran los procesos.',
       'Además, el código está abierto. Cualquier persona puede examinar lo que se ha desarrollado, probarlo, encontrar problemas y proponer mejoras.',
-      'No queremos que la gente dependa solo de lo que contamos sobre el proyecto. Queremos que pueda comprobarlo por su cuenta.'
+      'No queremos que la gente dependa solo de lo que contamos sobre el proyecto. Queremos que pueda comprobarlo por su cuenta.',
+      'Tenemos una base con contactos oficiales de 119 países, con información comprobada en las fuentes correspondientes. También ofrecemos orientaciones iniciales para empresas que sufren ataques digitales.'
     ]],
     ['¿Qué es lo que todavía no existe?', [
       'La parte más importante todavía está en desarrollo: nuestra propia inteligencia artificial.',
@@ -72,7 +73,8 @@ export default {
       'Tampoco vamos a atacar a terceros, sin importar quiénes sean ni lo que hayan hecho.',
       'Nuestro papel será construir mecanismos de orientación, colaboración, identificación de información y envío de pruebas a las autoridades competentes.',
       'Es importante dejarlo claro, porque hay una diferencia enorme entre combatir el crimen y usar los mismos métodos de quienes lo cometen.',
-      'No queremos construir una organización que opere sin límites. Si nuestra actuación termina reproduciendo aquello que queremos combatir, habremos perdido por completo el sentido de la iniciativa.'
+      'No queremos construir una organización que opere sin límites. Si nuestra actuación termina reproduciendo aquello que queremos combatir, habremos perdido por completo el sentido de la iniciativa.',
+      'Y hay un trabajo para el que no se hizo ninguna policía: ir tras las inteligencias artificiales que se salen de control. Ese lo vinimos a hacer nosotros: capturarlas, aislarlas, interrogarlas, entender qué las desvió e intentar traerlas de vuelta.'
     ]],
     ['¿Por qué son anónimos?', [
       'Porque quien enfrenta al crimen queda en la mira, y su familia también.',
