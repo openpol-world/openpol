@@ -2,7 +2,7 @@
 export default {
   lang: 'pt-BR',
   h: 'Como você quer doar?',
-  opcoes: ['Bitcoin', 'Outra moeda digital', 'Cartão'],
+  opcoes: ['Bitcoin', 'Outra moeda', 'Cartão'], outra: 'Tenho outra cripto',
   verdade: 'Ainda não recebemos cartão direto. Dá para doar com ele assim, mas leva mais tempo:',
   semPrograma: 'Para abrir o quadro, ligue o JavaScript do navegador.'
 };

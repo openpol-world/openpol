@@ -49,3 +49,20 @@
 .sc-convite { padding-top: 1rem; border-top: 1px solid var(--linha); }
 .op-ligar small { overflow-wrap: anywhere; hyphens: auto; } @media (max-width: 44rem) { .sc-urgentes .sc-discar:has(.sc-alcance) { grid-auto-flow: row; } }
 @media (max-width: 400px) { .sc-fixo .op-topo .op-botao { padding-inline: .5rem; } }
+/* ホーム is a single word: it never breaks in the middle */
+.sc-fixo .op-topo a.op-botao:lang(ja) { white-space: nowrap; }
+/* Without knowing the country, on a phone: the first number fits in the first view */
+@media (max-width: 400px) { .sc-duvida.sc-duvida { padding-block: 1rem; } .sc-duvida > .sc-verdade { margin-top: .4rem; font-size: 1rem; line-height: 1.35; } .sc-duvida > .sc-pais { margin-top: .7rem; } .sc-duvida > .sc-pais + * { margin-top: .7rem; } .sc-duvida > div > .op-aviso { padding: .6rem .8rem; font-size: 1rem; line-height: 1.35; } .sc-duvida > .sc-discar { margin-top: .7rem; } .sc-duvida > .sc-discar .op-ligar { align-items: start; padding-block: .7rem; } .sc-duvida > .sc-discar .op-ligar small { font-size: 1rem; line-height: 1.3; } }
+/* The top bar: "I'm in danger", solid red, next to "Quick exit", with space between the two: whoever is shaking misses the button. When room is short, the rest of the bar shrinks, never these two */
+.sc-fixo .op-topo .sc-perigo { flex: none; margin-inline-start: auto; border-color: #ef8b78; background: #bf2f1b; color: #fff; font-weight: 700; } .sc-fixo .op-topo .sc-perigo:hover { background: #a32715; } .sc-perigo[hidden] { display: none !important; }
+.sc-fixo .op-topo #sair { flex: none; margin-inline-start: .5rem; } .sc-fixo .op-topo .sc-perigo[hidden] + #sair { margin-inline-start: auto; }
+.ch-volta .sc-lar { display: none; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+@media (max-width: 52rem) {
+  .sc-fixo .op-topo { flex-wrap: nowrap; } .sc-fixo .op-topo .sc-casa { display: none; } .sc-fixo .op-topo a.ch-volta { display: grid; place-items: center; flex: none; width: 2.75rem; min-width: 0; padding: 0; margin-inline-end: 0; }
+  .ch-volta .sc-lar { display: block; } .ch-volta .sc-lar + span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 480px) { .sc-fixo .op-topo a.op-marca { flex: none; gap: 0; min-width: 2.2rem; min-height: 2.75rem; align-items: center; justify-content: center; font-size: 0; } }
+@media (max-width: 40rem) {
+  .sc-fixo .op-topo :is(.sc-perigo, #sair) { max-width: 7.2rem; padding: .2rem .5rem; font-size: .9375rem; line-height: 1.15; white-space: normal; text-align: center; }
+}
+@media (max-width: 375px) { .sc-fixo .op-topo :is(.sc-perigo, #sair) { max-width: 6.6rem; padding-inline: .4rem; } } @media (max-width: 345px) { .sc-fixo .op-topo :is(.sc-perigo, #sair) { max-width: 6rem; padding-inline: .3rem; } }

@@ -39,11 +39,14 @@ for (const s of siglas) test(`${s}: tarefas, públicos e cenas completos`, async
 });
 const forma = v => typeof v === 'function' ? 'f' : Array.isArray(v) ? v.map(forma) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, forma(x)])) : typeof v;
 const fixos = (v, onde = '') => typeof v === 'string' ? /^[a-z0-9_./#-]+$/.test(v) ? [[onde, v]] : [] : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => fixos(x, `${onde}.${k}`)) : [];
-const usa = (f, n) => { const args = Array.from({ length: Math.max(f.length, n) }, (_, i) => 700 + i); try { const s = JSON.stringify(f(...args)); return args.filter(a => s.replace(/[.,\s]/g, '').includes(String(a))); } catch { return null; } };
+/** The same question to both versions: what goes into the sentence in Portuguese also goes into the other */
+const usa = (f, n) => { const args = Array.from({ length: Math.max(f.length, n) }, (_, i) => 700 + i); for (const quais of [args, args.map(String)]) try { const s = JSON.stringify(f(...quais)); return args.filter(a => s.replace(/[.,\s]/g, '').includes(String(a))); } catch { /* the sentence expected a word, not a number */ } return null; };
+/** The Report account changes order with the language ("Nina, cashier on the lane" or "from the lane, the cashier Nina"). What cannot be missing is each piece that gives the person away */
+const semOrdem = v => Array.isArray(v) ? v.map(semOrdem) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'relato' && Array.isArray(x) ? x.filter(Array.isArray).map(p => { assert.ok(p.length === 2 && p[0].trim(), JSON.stringify(p)); return p[1]; }).sort() : semOrdem(x)])) : v;
 const funcoes = (v, onde = '') => typeof v === 'function' ? [[onde, v]] : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => funcoes(x, `${onde}.${k}`)) : [];
 for (const l of LINGUAS.filter(l => l.sigla !== 'pt')) test(`${l.sigla}: cada tradução tem as mesmas peças que o português`, async () => {
   for (const f of PORTUGUES.filter(f => !faltaNa(l).includes(f) && !f.endsWith('frases.pt.js'))) {
-    const [a, b] = (await Promise.all([f, f.replace('.pt.js', `.${l.sigla}.js`)].map(x => import(`../${x}`)))).map(m => ({ ...m })), certo = new Map(fixos(b)), en = l.sigla === 'en' ? b : { ...await import(`../${f.replace('.pt.js', '.en.js')}`).catch(() => ({})) }, ingles = new Map(fixos(en));
+    const [a, b] = (await Promise.all([f, f.replace('.pt.js', `.${l.sigla}.js`)].map(x => import(`../${x}`)))).map(m => semOrdem({ ...m })), certo = new Map(fixos(b)), en = l.sigla === 'en' ? b : semOrdem({ ...await import(`../${f.replace('.pt.js', '.en.js')}`).catch(() => ({})) }), ingles = new Map(fixos(en));
     assert.deepEqual(forma(b), forma(a), f); assert.doesNotMatch(JSON.stringify(b), /—/, `${f}: sem travessão`);
     for (const [onde, v] of fixos(a)) if (ingles.get(onde) === v || /[/#]/.test(v)) assert.equal(certo.get(onde), v, `${f}${onde}: isto não se traduz`);
     const outras = new Map(funcoes(b)); for (const [onde, x] of funcoes(a)) assert.deepEqual(usa(outras.get(onde), x.length), usa(x, outras.get(onde).length), `${f}${onde}: a frase perdeu um dado`);
@@ -124,8 +127,8 @@ test('nenhuma página nossa abre fora da pilha, a não ser as da lista de exceç
   assert.ok(vistos > 5000, `só ${vistos} links conferidos`);
 });
 test('nenhum programa troca a página por conta própria, a não ser os que estão contados aqui', () => {
-  // The language, the opening, the point on the page itself, the Quick exit, the leading (which goes through the stack when there is one), the link that opens in full the page that did not come in the sheet and, in danger, NeoCOP's way to the Station
-  const PODEM = { 'chamado/abre.js': 1, 'chamado/abriu.js': 1, 'chamado/comum.js': 1, 'chamado/conduzir.js': 1, 'chamado/neocop.js': 1, 'chamado/painel.js': 6, 'conversar/app.js': 1, 'idiomas/escolher.js': 1, 'porta/app.js': 3, 'porta/saida.js': 1 }, achei = {};
+  // The language, the opening, the point on the page itself, the Quick exit (and whoever comes back to it through "forward"), the leading (which goes through the stack when there is one), the link that opens in full the page that did not load in the sheet and, in danger, NeoCOP's way to the Station
+  const PODEM = { 'chamado/abre.js': 1, 'chamado/abriu.js': 1, 'chamado/comum.js': 1, 'chamado/conduzir.js': 1, 'chamado/neocop.js': 1, 'chamado/painel.js': 6, 'conversar/app.js': 1, 'idiomas/escolher.js': 1, 'porta/app.js': 3, 'porta/saida.js': 2 }, achei = {};
   for (const casa of ['chamado', 'idiomas', 'design', 'videos', 'voz', 'modulos', 'contagem', ...SALAS, 'porta', 'ponte', 'conversar']) for (const f of fs.readdirSync(path.join(raiz, casa), { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => f.endsWith('.js') && !f.endsWith('.test.js'))) {
     const n = (fs.readFileSync(path.join(raiz, casa, f), 'utf8').match(/location\.(?:assign|replace)\(|(?<!layout ?\()\blocation(?:\.href)?\s*=[^=>]|window\.open\(|['"]_(?:top|parent)['"]/g) ?? []).length; if (n) achei[`${casa}/${f}`] = n;
   }
@@ -308,4 +311,19 @@ test('a página da alma traz o mesmo texto que o NeoCOP lê, inteiro e na ordem,
     if (PUBLICACAO.casa) for (const f of ['neocop', 'saber', 'atender']) assert.ok(html.includes(`/blob/main/atendente/${f}.js`), f);
   }
   let onde = -1; for (const [nome, p] of ALMA) { const i = INSTRUCOES_NEOCOP.indexOf(`${nome}. ${p}`); assert.ok(i > onde, nome); onde = i; }
+});
+test('cada "Visitar a sala" chega a um lugar que existe, na língua da página, e nenhum volta ao filme de abertura', async () => {
+  const { salaDe, rodaDe, vaiPara } = await import('./salas.js'), { default: lista } = await import('../videos/lista.js');
+  for (const l of LINGUAS) {
+    const { F, P } = await ler(l.sigla); assert.equal(F.length, 11);
+    for (const f of F) for (const videos of [true, false]) {
+      const p = vaiPara(salaDe(f, videos)), [pagina, ponto] = p.split('#'), diz = `${l.sigla} ${f.id}: ${p}`; assert.ok(!p.startsWith('voz/') && pagina, `${diz} leva ao começo`); assert.ok(rodaDe(f, videos, l.sigla)?.length > 5, diz);
+      if (pagina.startsWith('design/')) assert.ok(fs.existsSync(path.join(raiz, pagina)), diz); else if (pagina !== 'videos/') assert.ok(feitas[`${l.pasta}${pagina}index.html`], diz);
+      if (pagina === 'para/') assert.ok(P.PUBLICOS.some(x => x.id === ponto), diz);
+    }
+    const voz = F.find(f => f.id === 'voz'); assert.equal(voz.pasta, undefined, 'a sala da Voz sai de salas.js'); assert.equal(salaDe(voz, true), 'videos'); assert.equal(salaDe(voz, false), 'para/#voz'); assert.notEqual(rodaDe(voz, false, l.sigla), voz.roda);
+    assert.equal(lista[l.sigla].some(v => v.tipo === 'imagem'), ['pt', 'en'].includes(l.sigla), `${l.sigla}: mudou o que há para publicar nesta língua. Acerte a frase da Voz em frentes.${l.sigla}.js`);
+    // It is through the menu that casa.js knows whether the videos page exists
+    for (const p of ['casa/', 'para/']) assert.equal(/<nav id="menu"[^]*?<a href="[^"]*videos\/"[^]*?<\/nav>/.test(feitas[`${l.pasta}${p}index.html`]), Boolean(feitas[`${l.pasta}videos/index.html`]), `${l.sigla} ${p}`);
+  }
 });

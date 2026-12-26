@@ -3,7 +3,7 @@
 import { h } from './tela.js';
 import { LINGUA, fala, tr } from '../idiomas/tr.js';
 import { T, data } from './textos.pt.js';
-import { chegar, juntar, faltam, discavel, semAmbulancia } from '../modulos/indice.js';
+import { cartaoDe, chegar, juntar, faltam, discavel, semAmbulancia } from '../modulos/indice.js';
 import { PAPEIS, SEM_AMBULANCIA, QUAL_PAIS } from '../modulos/papeis.js';
 import { isolar, telefone } from '../modulos/telefone.js';
 import { onde, mudar, nomes, duvida } from '../modulos/onde.js'; import { daRede, FRASE } from '../modulos/pela-rede.js';
@@ -11,7 +11,8 @@ import { fraseGeral } from './falta.js';
 const fora = { target: '_blank', rel: 'noopener noreferrer' }, OUTRO = 'mundo';
 export const vivo = (e, fn) => { e.dataset.pais = ''; e.refazer = () => e.replaceChildren(...[fn()].flat(9).filter(x => x != null && x !== false).map(x => isolar(x))); e.refazer(); return e; };
 let conta = 0;
-const conferencia = c => tr(c.conferido ? `Conferido em ${data(`${c.conferido}T12:00`)}` : 'A conferir');
+/** The day someone read the official page, written in the language of the screen */
+export const conferencia = c => tr(c.conferido ? `Conferido em ${data(`${c.conferido}T12:00`)}` : 'A conferir');
 /** The country changed, by the person's hand or by the network: everything that depends on it is redone */
 export const acertarPais = () => { document.querySelectorAll('.sc-pais select').forEach(s => { s.value = onde(); s.querySelector('[value=""]')?.remove(); }); document.querySelectorAll('[data-pais]').forEach(e => e.refazer?.()); };
 /** "Contacts for: Brazil". It comes already chosen when the device makes the country clear. In doubt, the box itself asks, with the likely ones first */
@@ -22,7 +23,7 @@ export const abreVivo = (titulo, frase) => vivo(h('div.op-abre'), () => [h('h1',
 export const fraseViva = (elemento, frase) => vivo(elemento, () => numeros(frase()));
 
 const comprido = c => c.numero.length > 3 ? '.longo' : '';
-const cartao = c => h('li.op-bloco.sc-contato', h('b', c.nome), h('span.op-suave', c.assuntos.join('. ')),
+export const cartao = c => h('li.op-bloco.sc-contato', h('b', c.nome), h('span.op-suave', c.assuntos.join('. ')),
   c.numero ? h(`a.op-ligar${comprido(c)}`, { href: `tel:${discavel(c.numero)}` }, telefone(h, c.numero), h('small', T.tocar)) : c.link ? h('a.op-botao', { href: c.link, ...fora, 'aria-label': `${T.abrirSite}: ${c.nome}` }, T.abrirSite) : h('p', `${c.contato}.`),
   c.alcance && h('p.sc-alcance', `${c.alcance}.`), c.prazo && h('p.sc-prazo', `${c.prazo}.`), h('p', c.nota), h('p.op-nota', conferencia(c), '. ', h('a', { href: c.fonte, ...fora, 'aria-label': `${T.fonte}: ${c.nome}` }, T.fonte)));
 export const avisoAmbulancia = ids => semAmbulancia(onde(), [ids].flat()) ? fala(...SEM_AMBULANCIA) : null;

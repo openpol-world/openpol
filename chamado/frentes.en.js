@@ -10,11 +10,15 @@ export const FRENTES = [
     ['nu4', 'Run the tests on your machine and send the result', 'hora', ['maquina', 'dev'], 'The result, with the system and the version.'],
     ['nu2', 'Signatures checked by the Gatekeeper itself', 'semana', ['dev', 'seguranca'], 'A request with a swapped signature is refused.'],
     ['nu3', 'The same Log on many devices', 'semana', ['dev', 'maquina'], 'Three devices tell the same story, and a lie from one of them shows.']] },
-  { id: 'delegacia', icone: 'delegacia', nome: 'Station', pasta: 'porta', faz: 'Receives whoever was attacked, protects them and opens the inquiry.', roda: 'The path from the first account to the OpenPOL Record, only on the person’s device.', falta: 'People trained to receive others, and the official contacts of the missing countries.', tarefas: [
+  { id: 'delegacia', icone: 'delegacia', nome: 'Station', pasta: 'porta', faz: 'Receives whoever was attacked or saw a crime, protects them and opens the inquiry.', roda: 'The path from the first account to the OpenPOL Record, only on the person’s device. And “Report a crime”, as a demonstration.', falta: 'People trained to receive others, the official contacts of the missing countries, and a way to take reports without keeping who spoke.', tarefas: [
     ['de1', 'The official contacts of your country', 'minutos', ['idiomas', 'direito', 'todos'], 'Each contact has a source that was read, and the date.'],
     ['de4', 'Review five sentences for people who arrive afraid', 'hora', ['cuidado'], 'Each sentence you change comes with the reason.'],
     ['de2', 'Review the words for people who arrive in crisis', 'dia', ['cuidado'], 'Each changed sentence comes with the reason.'],
-    ['de3', 'Use the Station with a screen reader only', 'dia', ['design', 'dev'], 'A list of what got in the way, step by step.']] },
+    ['de3', 'Use the Station with a screen reader only', 'dia', ['design', 'dev'], 'A list of what got in the way, step by step.'],
+    ['de5', 'Find what still gives the person away in the sample reports', 'hora', ['seguranca', 'todos'], 'A list of what gives them away, with the reason for each item.'],
+    ['de6', 'Stop a report from becoming a weapon against an innocent person', 'dia', ['direito', 'cuidado'], 'Three made-up false reports, and the rule that stops each one.'],
+    ['de7', 'Say who can read a report, and who checks', 'dia', ['direito', 'cuidado'], 'One page with who reads, who checks and what nobody reads alone.'],
+    ['de8', 'Take a report without keeping who spoke', 'semana', ['seguranca', 'dev'], 'Another person tries to find out who wrote it, using everything that was kept, and cannot.']] },
   { id: 'ponte', icone: 'ponte', nome: 'Crisis Room', pasta: 'ponte', faz: 'Keeps any attacked business running, on our infrastructure, while we fight the attack.', roda: 'The first steps for each kind of business, and the emergency page.', falta: 'A clean place to host whoever went down.', tarefas: [
     ['po1', 'The first steps for your line of work', 'hora', ['todos', 'atacado', 'voz'], 'Someone in the same line of work read it and would use it.'],
     ['po2', 'The emergency page in another language', 'hora', ['idiomas'], 'Another person who speaks the language checked it.'],
@@ -24,7 +28,7 @@ export const FRENTES = [
     ['ce1', 'Write a made-up case', 'hora', ['todos', 'voz', 'atacado'], 'It has a beginning, evidence and a solution, and nothing points to a real person.'],
     ['ce2', 'A public seed for the jury draw', 'dia', ['dev'], 'Anyone can redo the draw and reach the same result.'],
     ['ce3', 'The shift with two real people', 'semana', ['dev'], 'Two devices see the same people on the same case.']] },
-  { id: 'teia', icone: 'teia', nome: 'Intelligence', pasta: 'teia', faz: 'Connects one attack to another and warns before the next.', roda: 'The map of connections, with the path to every conclusion.', falta: 'Connecting real cases without revealing anyone’s data.', tarefas: [
+  { id: 'teia', icone: 'teia', nome: 'Intelligence', pasta: 'teia', faz: 'Connects one attack to another and warns before the next.', roda: 'The map of connections, with the path to every conclusion.', falta: 'Connecting real cases and reports without revealing anyone’s data.', tarefas: [
     ['te1', 'A new sign of a scam you know', 'hora', ['todos', 'atacado', 'seguranca'], 'The sign shows up in a made-up case and does not show up in an honest text.'],
     ['te2', 'Ten thousand cases on the map, without freezing', 'dia', ['dev', 'design'], 'The map stays light on an ordinary phone.'],
     ['te3', 'Connect two cases without showing the data', 'semana', ['ia', 'seguranca', 'dev'], 'Two sides discover the connection without revealing the value to each other.']] },
@@ -44,7 +48,7 @@ export const FRENTES = [
     ['co2', 'The legal form in your country', 'dia', ['direito'], 'The path to exist, with cost, time and risk.'],
     ['co3', 'A ballot for people who are far apart', 'semana', ['dev', 'seguranca'], 'Before the Council is elected, each person checks their own vote, and nobody sees anyone else’s.'],
     ['co4', 'The guide to the three keys of the vault', 'dia', ['doar', 'direito', 'seguranca'], 'Someone who never had a bitcoin wallet creates their key, keeps it and recovers it, without losing anything or telling anyone.']] },
-  { id: 'voz', icone: 'voz', nome: 'Voice', pasta: 'voz/abertura', faz: 'Takes the call to the world, in every language.', roda: 'The opening film and the presentations for each audience.', falta: 'Translators, short videos and someone in every country.', tarefas: [
+  { id: 'voz', icone: 'voz', nome: 'Voice', faz: 'Takes the call to the world, in every language.', roda: 'Videos, images and texts ready for you to post, in your language.', falta: 'Translators, short videos and someone in every country.', tarefas: [
     ['vo1', 'Translate the first page', 'hora', ['idiomas'], 'Another person who speaks the language checked it.'],
     ['vo2', 'Tell someone about it and note what was not clear', 'hora', ['voz', 'todos', 'doar'], 'The sentence that confused them, and a better one.'],
     ['vo3', 'A fifteen-second video', 'dia', ['voz', 'design'], 'Someone who has never heard of us understands it with the sound off.']] },

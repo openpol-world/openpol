@@ -14,10 +14,13 @@ guarda.setItem('openpol-neocop', '{}'); guarda.setItem('openpol-pais', 'br'); /*
 const { mudar } = await import('../modulos/onde.js');
 
 const tela = ids.tela, botao = nome => [...tela.todos()].find(b => b.tagName === 'BUTTON' && b.textContent === nome);
+/** Taps and waits for the screen to really change, however busy the machine is */
+/** The "I'm in danger" of the top bar, if it is in view */
+const noAltoPerigo = () => { const l = [...corpo.todos()].filter(e => e.id === 'perigo'); assert.equal(l.length, 1, 'é um botão só'); return l[0].hidden ? undefined : l[0]; };
 const clica = async b => { const antes = tela.filhos; b.click(); for (let n = 0; n < 1000 && tela.filhos === antes; n++) await new Promise(r => setTimeout(r, 5)); assert.notEqual(tela.filhos, antes, `"${b.textContent}" não abriu nada`); };
 const toca = async nome => { const b = botao(nome); assert.ok(b, `falta o botão "${nome}"`); await clica(b); };
 /** From wherever they are, goes back to the first SOS screen with the buttons the person has */
-const recomeca = async () => { for (let n = 0; n < 9 && !tela.querySelector('.sc-frase'); n++) { const sos = [...tela.todos()].find(x => x.tagName === 'BUTTON' && x.textContent === G.guia.escrever); await clica(sos ?? botao(T.risco.parar) ?? tela.querySelector('.sc-volta') ?? botao(G.ia.perigoAgora)); } assert.ok(tela.querySelector('.sc-frase'), 'não voltou ao SOS'); };
+const recomeca = async () => { for (let n = 0; n < 9 && !tela.querySelector('.sc-frase'); n++) { const sos = [...tela.todos()].find(x => x.tagName === 'BUTTON' && x.textContent === G.guia.escrever); await clica(sos ?? botao(T.risco.parar) ?? tela.querySelector('.sc-volta') ?? noAltoPerigo()); } assert.ok(tela.querySelector('.sc-frase'), 'não voltou ao SOS'); };
 /** The first thing on the screen, apart from "back", is the strip with the country's emergency and listening lines */
 function conferir(onde, pais) {
   const grade = tela.children.find(f => f.matches('.op-blocos')), faixa = grade?.children[0]; assert.ok(faixa?.matches('.sc-urgentes'), `${onde}: sem telefone no alto`);
@@ -27,10 +30,10 @@ test('venha de onde vier, a Delegacia abre com as duas abas, "Estou em perigo" e
   // The page here opened at #sos, where every SOS button of the site leads. The founder's decision, 25 December, replacing the one of 24 December.
   const ate = async f => { for (let n = 0; n < 1000 && !f(); n++) await new Promise(r => setTimeout(r, 5)); }, chama = async h => { location.hash = h; for (const f of escuta.hashchange) f(); await new Promise(r => setTimeout(r, 300)); }, falas = () => tela.querySelector('.jn-lista')?.textContent ?? '', liga = () => tela.querySelectorAll('.op-ligar').map(a => a.getAttribute('href'));
   const aba = k => tela.querySelector('.dg-topo')?.querySelectorAll('button').find(b => b.getAttribute('data-lado') === k), marcada = () => ['voce', 'negocio'].filter(k => aba(k)?.getAttribute('aria-pressed') === 'true').join(), manda = t => { tela.querySelector('.jn-caixa').value = t; [...tela.todos()].find(b => b.tagName === 'BUTTON' && b.querySelector('.jn-s-enviar')).click(); };
-  const abertura = async (onde, k = 'voce') => { await ate(() => aba('voce') && !tela.querySelector('.dg-abre').hidden); assert.ok(aba('voce') && aba('negocio'), `${onde}: sem as duas abas`); assert.equal(marcada(), k, onde); assert.equal(tela.querySelector('.dg-abre').hidden, false, `${onde}: a abertura não está à vista`); assert.equal(falas(), '', `${onde}: a conversa começou sozinha`); assert.ok(tela.querySelector('.jn-caixa')); assert.ok(botao(G.ia.perigoAgora), `${onde}: falta "Estou em perigo, é de verdade e é agora"`); assert.ok(tela.querySelector('.dg-topo .dg-sempre'), `${onde}: na conversa, "Estou em perigo" sai da vista`); };
+  const abertura = async (onde, k = 'voce') => { await ate(() => aba('voce') && !tela.querySelector('.dg-abre').hidden); assert.ok(aba('voce') && aba('negocio'), `${onde}: sem as duas abas`); assert.equal(marcada(), k, onde); assert.equal(tela.querySelector('.dg-abre').hidden, false, `${onde}: a abertura não está à vista`); assert.equal(falas(), '', `${onde}: a conversa começou sozinha`); assert.ok(tela.querySelector('.jn-caixa')); assert.equal(noAltoPerigo()?.textContent, G.ia.perigo, `${onde}: falta "Estou em perigo" na barra do alto`); assert.ok(!tela.querySelector('.dg-abre').querySelector('.dg-perigo') && !botao(G.ia.perigo), `${onde}: o botão aparece duas vezes`); };
   const telefones = async onde => { await ate(() => liga().length > 2); for (const papel of ['policia', 'escuta', 'ambulancia']) assert.ok(liga().includes(`tel:${discavel(chegar('br', papel).numero)}`), `${onde}: falta ${papel}`); };
-  await abertura('ao abrir'); await clica(botao(G.ia.perigoAgora)); await telefones('Estou em perigo, é de verdade e é agora');
-  await chama('#sos'); await abertura('do guia, SOS'); await clica(tela.querySelector('.dg-topo .dg-sempre')); await telefones('Estou em perigo, ao lado das abas'); await chama('#sos'); await abertura('depois do perigo, SOS');
+  await abertura('ao abrir'); await clica(noAltoPerigo()); await telefones('Estou em perigo, ao abrir'); assert.equal(noAltoPerigo(), undefined, 'os telefones já estão na tela, e o botão os repete');
+  await chama('#sos'); await abertura('do guia, SOS'); await clica(noAltoPerigo()); await telefones('Estou em perigo, na volta do guia'); await chama('#sos'); await abertura('depois do perigo, SOS');
   await chama('#agora'); await telefones('#agora'); await chama('#negocio'); await abertura('#negocio', 'negocio');
   // With nothing said, the tab changes at once. With the conversation under way, it asks: staying erases nothing, changing starts clean
   const troca = tela.querySelector('.dg-troca'); aba('voce').click(); assert.equal(marcada(), 'voce'); assert.equal(troca.hidden, true); aba('negocio').click(); manda('O meu negócio parou'); await ate(() => falas().includes('O meu negócio parou')); assert.ok(aba('voce') && aba('negocio'), 'as abas sumiram durante a conversa'); assert.equal(tela.querySelector('.dg-abre').hidden, true);
@@ -38,9 +41,28 @@ test('venha de onde vier, a Delegacia abre com as duas abas, "Estou em perigo" e
   await chama('#sos'); assert.ok(falas().includes('O meu negócio parou'), 'o SOS apagou uma conversa em andamento'); aba('voce').click(); botao(N.lado.troca.sim).click(); await abertura('depois de trocar');
   await chama('#negocio'); await abertura('#negocio de novo', 'negocio'); manda('ele vai me matar'); await ate(() => liga().includes('tel:190')); assert.ok(liga().includes('tel:190'), 'perigo escrito no meio do Gabinete: sem telefone'); await chama('#sos'); await abertura('do Gabinete, SOS');
 });
+test('quem está nos telefones e viu um crime vai direto aos canais oficiais, sem simulação', async () => {
+  const { default: D } = await import('./denuncia.js'), { CANAIS } = await import('../modulos/denuncia.js'), espera = async f => { for (let n = 0; n < 1000 && !f(); n++) await new Promise(r => setTimeout(r, 5)); }; location.hash = '#agora'; for (const f of escuta.hashchange) f(); await espera(() => botao(D.sos)); await toca(D.sos);
+  conferir('os canais de denúncia', 'br'); const t = tela.textContent; assert.ok(t.includes(D.canais.titulo) && t.includes(D.canais.frase)); for (const c of CANAIS.br.filter(c => !c.lugar)) assert.ok(t.includes(c.nome), c.id); assert.ok(!t.includes(D.ia.intro) && !t.includes(D.aviso), 'a simulação apareceu'); assert.equal(tela.querySelector('textarea'), null); assert.equal(tela.querySelector('.jn-caixa'), null);
+  const casa = No.prototype.matches; No.prototype.matches = function (s) { return s === '[data-pais]' ? 'pais' in this.dataset : s === '[value=""]' ? false : casa.call(this, s); };
+  const muda = value => tela.querySelector('.sc-pais select').ouve.change.forEach(f => f({ target: { value } })), br = CANAIS.br.find(c => !c.lugar).nome;
+  muda('pt'); conferir('os canais, com outro país', 'pt'); assert.ok(tela.textContent.includes(CANAIS.pt[0].nome) && !tela.textContent.includes(br), 'trocar o país não trocou os canais'); muda('br'); assert.ok(tela.textContent.includes(br)); No.prototype.matches = casa;
+  await clica(tela.querySelector('.sc-volta')); assert.ok(botao(D.sos), 'voltar não levou aos telefones');
+});
 test('abrir a Delegacia apaga a conversa do NeoCOP que ficou na aba, e o Sair rápido também', async () => {
   assert.ok(semNeocop, 'a conversa ficou'); const { readFile } = await import('node:fs/promises'), le = f => readFile(new URL(f, import.meta.url), 'utf8'), chave = (await le('../chamado/guarda.js')).match(/CHAVE = '([^']+)'/)[1];
   assert.ok((await le('./saida.js')).includes(`removeItem('${chave}')`), 'a saída de reserva usa outra chave'); assert.match(await le('./app.js'), /function sair\(\) \{[^}]*apagarNeocop\(\)/);
+});
+test('quem saiu e toca em "avançar" é mandado embora de novo, antes de a página se montar', async () => {
+  const { readFile } = await import('node:fs/promises'), { runInNewContext } = await import('node:vm'), codigo = await readFile(new URL('./saida.js', import.meta.url), 'utf8');
+  const abre = state => { const foi = [], nada = { addEventListener() {}, hasAttribute: () => false, setAttribute() {}, className: '' }; runInNewContext(codigo, { history: { state }, location: { replace: u => foi.push(u) }, sessionStorage: { removeItem() {} }, document: { documentElement: { style: {} }, body: nada, getElementById: () => nada, querySelector: () => null, addEventListener() {} } }); return foi; };
+  assert.deepEqual(abre({ saiu: true }), ['https://www.google.com/']); assert.deepEqual(abre({ dentro: true }), []); assert.deepEqual(abre(null), []);
+  assert.match(await readFile(new URL('./app.js', import.meta.url), 'utf8'), /function sair\(\) \{.*if \(armado\) \{ history\.replaceState\(\{ saiu: true \}, ''\);.*history\.back\(\)/, 'a marca tem de vir antes de voltar');
+});
+test('sem saber o país, o telefone vem antes do conselho; e com a IA atendendo o botão do alto diz "conversa" nas 14 línguas', async () => {
+  const { readFile, readdir } = await import('node:fs/promises'), app = await readFile(new URL('./app.js', import.meta.url), 'utf8');
+  assert.match(app, /!semSaber && vigiado, escolherPais\(\), semPais\(\), discar\(t\.ligar, \[crianca\]\), semSaber && vigiado/); assert.match(app, /comAIA \? G\.viva\.conversa : G\.guia\.volta/); assert.match(app, /aoIA: frase => \{ comAIA = !!frase; selo\.textContent/, 'o botão e o selo do pé dizem coisas diferentes');
+  const ls = (await readdir(new URL('.', import.meta.url))).filter(f => /^simulacao\.\w\w\.js$/.test(f)); assert.equal(ls.length, 14); for (const f of ls) { const { default: L } = await import(`./${f}`); assert.ok(L.viva.conversa && L.viva.conversa !== L.guia.volta, f); }
 });
 test('toda tela do SOS, pelo toque, tem emergência e escuta no alto', async () => {
   await recomeca(); conferir('a primeira tela', 'br'); assert.deepEqual(Object.keys(S.toques).sort(), SITUACOES.map(s => s.id).sort(), 'toda situação tem o seu toque');
@@ -60,7 +82,7 @@ test('no SOS, "me matar de vergonha" pergunta uma vez: jeito de falar segue, sé
 test('na simulação, "Você está em perigo agora?" respondido com palavras, e não no botão, leva aos telefones', async () => {
   const espera = async (f, oque) => { for (let n = 0; n < 1000 && !f(); n++) await new Promise(r => setTimeout(r, 5)); assert.ok(f(), oque); }, falas = () => tela.querySelector('.jn-lista')?.textContent ?? '';
   const manda = t => { const c = tela.querySelector('.jn-caixa'); c.value = t; [...tela.todos()].find(b => b.tagName === 'BUTTON' && b.querySelector('.jn-s-enviar')).click(); };
-  const comeca = async () => { for (let n = 0; n < 5 && !tela.querySelector('.jn-caixa'); n++) { const b = [...ids.faixa.todos()].find(x => x.tagName === 'BUTTON' && x.textContent === G.guia.volta); assert.ok(b, 'sem volta à simulação'); b.click(); await new Promise(r => setTimeout(r, 30)); } manda('quero contar uma coisa'); await espera(() => falas().includes(G.ia.duvida), 'a pergunta não veio'); };
+  const comeca = async () => { for (let n = 0; n < 5 && !tela.querySelector('.jn-caixa'); n++) { const b = [...ids.faixa.todos()].find(x => x.tagName === 'BUTTON' && [G.guia.volta, G.viva.conversa].includes(x.textContent)); assert.ok(b, 'sem volta à simulação'); b.click(); await new Promise(r => setTimeout(r, 30)); } manda('quero contar uma coisa'); await espera(() => falas().includes(G.ia.duvida), 'a pergunta não veio'); };
   const telefones = async onde => { await espera(() => !tela.querySelector('.jn-caixa'), `${onde}: ficou na simulação`); const liga = tela.querySelectorAll('.op-ligar').map(a => a.getAttribute('href')); assert.ok(liga.includes(`tel:${discavel(chegar('br', 'policia').numero)}`), `${onde}: sem telefone`); };
   await recomeca();
   for (const f of ['sim', 'estou']) { await comeca(); manda(f); await telefones(f); }

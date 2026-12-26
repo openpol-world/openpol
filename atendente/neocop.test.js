@@ -61,6 +61,20 @@ test('em perigo ele abre os telefones de verdade: o endereço que a Delegacia ab
   const porta = le('porta/app.js'); assert.match(porta, /para === '#agora'\) return ir\('agora'\)/); assert.match(porta, /ENTRAM = \[[^\]]*'#agora'/);
 });
 
+test('quem viu um crime: ele aponta a Denúncia e os canais oficiais, nunca recebe a denúncia, e o perigo de agora e a criança seguem para os telefones', () => {
+  const t = INSTRUCOES_NEOCOP, regra = t.split('\n').find(l => l.includes('abra denuncia'));
+  assert.equal(LUGARES.denuncia.vai, 'porta/#denuncia'); assert.equal(LUGARES.denuncia.pagina, true); assert.match(LUGARES.denuncia.tem, /canais oficiais/);
+  for (const dito of ['nunca recebe a denúncia', 'nem pede detalhe de quem é a pessoa', 'Acontece agora, ou é contra criança: abra sos', 'canais oficiais para denunciar hoje']) assert.ok(regra.includes(dito), dito);
+  assert.ok(regra.indexOf('abra sos') < regra.indexOf('abra denuncia'), 'o perigo vem antes'); assert.match(t, /Antes de levar a pessoa para sos, delegacia, negocio ou denuncia/);
+  // If the Relief front changes the name of this address, this test warns us
+  const porta = le('porta/app.js'); assert.match(porta, /ENTRAM = \[[^\]]*'#denuncia'/); assert.match(porta, /para === '#denuncia' \? casa\.denuncia\(\)/);
+});
+
+test('quem pede o link: ele projeta a cena que a página escreve, e continua sem escrever endereço nenhum', () => {
+  const t = INSTRUCOES_NEOCOP; assert.ok(NEOCOP.cenas.includes('endereco')); assert.match(CENAS.endereco.mostra, /botão de copiar/); assert.match(CENAS.endereco.cabe, /o link, o site, o GitHub ou como achar de novo/);
+  assert.match(t, /Telefone, link, e-mail e endereço de carteira você nunca escreve nem soletra\..* Se pedirem o link, projete a cena endereco\./); assert.ok(!/https?:|www\.|\.com|\.org/.test(t));
+});
+
 test('achados do fundador (25/12): a hipótese não é ataque, a ajuda é avisada, cena e lugar não chegam juntos, e ele não se apresenta de novo', () => {
   const t = NEOCOP.instrucoes;
   for (const dito of ['Pergunta no "se" não é ataque nem perigo.', 'projete o pacto. Não abra delegacia nem sos.', 'que vai levá-la até a ajuda, que lá você não aparece, e que ela pode voltar quando quiser', 'os telefones vêm primeiro', 'Cena e lugar nunca chegam juntos. Primeiro a cena', 'ele vem só na última frase da resposta', 'você não se apresenta de novo nem repete que é uma IA', 'Se perguntarem quem é você ou se é uma IA, diga']) assert.ok(t.includes(dito), dito);

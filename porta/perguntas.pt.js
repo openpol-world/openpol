@@ -1,4 +1,5 @@
-// The questions everyone asks, in Portuguese. Nineteen at most, up to three sentences each, except the one about the queue. Only what is true today.
+// Questions everyone asks. At most twenty-one, with up to three sentences in each answer. Only the one about the queue has five, because that text is the approved one. Only what is true today gets in.
+// `aberto` replaces the answer on the day the vault opens (chamado/publicacao.js). `liga` is the address for knowing more.
 import { PAISES_NA_LISTA } from '../modulos/quantos.js';
 export default {
   titulo: 'Perguntas', descricao: 'O que é a OpenPOL, quem faz, o que já funciona e o que ainda falta.', h: 'Perguntas', p: 'Respostas curtas, inclusive sobre o que ainda falta.',
@@ -6,6 +7,7 @@ export default {
     { id: 'oque', q: 'O que é a OpenPOL?', r: 'A maior IA do mundo deve ser de todos. A OpenPOL é gente comum se juntando para construir essa IA: aberta, sem dono e feita para o que cada pessoa precisar. Começamos pelo mais urgente: proteger uns aos outros. Atacou um, atacou todos.' },
     { id: 'policia', q: 'Isto é polícia?', r: 'Somos a polícia digital da comunidade. Não somos autoridade e não substituímos a polícia do seu país. Não podemos prender nem obrigar ninguém.' },
     { id: 'agora', q: 'Fui atacado agora. O que faço?', r: `A OpenPOL ainda não atende casos. Em perigo, ligue para a emergência do seu país; se envolve dinheiro, ligue já para o seu banco. Aqui estão os contatos oficiais de ${PAISES_NA_LISTA} países.`, liga: ['contatos/', 'Ver os contatos oficiais'] },
+    { id: 'denuncia', q: 'Posso denunciar um crime aqui?', r: 'Ainda não: a Denúncia é demonstração, e ninguém denuncia de verdade ali. Nada do que você escreve ali sai do seu aparelho, então ninguém daqui sabe o que você contou. E denúncia não é prova: ninguém é culpado porque alguém falou.', liga: ['porta/#denuncia', 'Ver a Denúncia e os canais oficiais'] },
     { id: 'funciona', q: 'Já funciona?', r: 'Em parte: os contatos oficiais e os textos prontos já servem hoje. O resto é demonstração, com casos inventados. A nossa IA ainda está nascendo.', liga: ['plano/', 'Ver o plano'] },
     { id: 'portas', q: 'Quando vocês começam a atender?', r: 'Ainda não há data. A casa abre inteira, quando houver gente treinada pela própria comunidade, junto com a IA. Quem decide é a cúpula eleita.', liga: ['plano/#7', 'Ver a última etapa do plano'] },
     { id: 'fila', q: 'Quando as portas abrirem, quem é atendido primeiro?', r: 'A fila segue a gravidade: risco de vida e crianças primeiro, depois ataque acontecendo agora, depois o resto. No empate, quem chegou primeiro. Doar não passa ninguém na frente. Empresa que precisa de garantia pode rodar a própria cópia, com as próprias máquinas. Empresa que doa aumenta a capacidade para todos.', liga: ['doar/#fila', 'Ver a fila na página Doar'] },

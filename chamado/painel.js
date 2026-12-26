@@ -91,7 +91,7 @@ function fora() {
   /** A sheet in view takes taps, even half of it. Covered, only its spine does */
   function assentar() { medirFitas(); for (const p of pilha) p.corpo.inert = p !== aberta() && p.d.classList.contains('fita'); medir(); desviar(); }
   /** The × lives at the foot of the spine. Where NeoCOP's face is, the foot goes up: one never covers the other */
-  function desviar() { const r = pe()?.getBoundingClientRect(); for (const p of pilha) { const f = p.d.firstElementChild, l = f.getBoundingClientRect(); f.style.paddingBlockEnd = r?.width && r.left < l.right && r.right > l.left && r.top < l.bottom ? `${Math.round(l.bottom - r.top) + 10}px` : ''; } }
+  function desviar() { const r = pe()?.getBoundingClientRect(); for (const p of pilha) { const f = p.d.firstElementChild, l = f.getBoundingClientRect(); f.style.paddingBlockEnd = r?.width && r.left < l.right && r.right > l.left && r.top < l.bottom && r.top > l.top + l.height / 2 ? `${Math.round(l.bottom - r.top) + 10}px` : ''; } }
   /** Every change of the stack goes through here: the sheet the person was seeing stays where it is on the screen, the sum is done again, and the track slides from there to the open sheet */
   function trocar(nova, qual) {
     const era = aberta() ?? null, primeira = !pilha.length; if (primeira) mostrarPalco(); for (const d of trilho.querySelectorAll('.saindo')) d.remove();
@@ -244,7 +244,7 @@ function fora() {
   });
   // What the page inside, and NeoCOP, ask of the one underneath
   window.openpolPainel = {
-    minha, raiz: raizDaqui, abrir, mostrar, fechar: fecharTudo, janela: () => aberta()?.f.contentWindow, folhas: () => pilha.map((p, i) => ({ url: p.url, aberta: i === ativo })), leva: peca => { if (!peca) return; viaja = peca; peca.popover = 'manual'; peca.inert = false; levar(); desviar(); }, voltar: umPasso, umPasso, estado: () => estado,
+    minha, raiz: raizDaqui, abrir, mostrar, fechar: fecharTudo, janela: () => aberta()?.f.contentWindow, folhas: () => pilha.map((p, i) => ({ url: p.url, aberta: i === ativo })), leva: peca => { if (!peca) return; viaja = peca; peca.popover = 'manual'; peca.inert = false; peca.addEventListener('nc-lugar', desviar); levar(); desviar(); }, voltar: umPasso, umPasso, estado: () => estado,
     mudar: quer => { if (!pilha.length) return false; medir(); if (estado === quer) return true; if (aberta().cresce.hidden) return false; mudar(); return true; }, eMinha: u => u.pathname === minha, pronto: w => { const p = pilha.find(p => p.f.contentWindow === w); if (p && vestir(p)) revelar(p); }, mudou
   };
 }

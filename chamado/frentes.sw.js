@@ -10,11 +10,15 @@ export const FRENTES = [
     ['nu4', 'Kuendesha majaribio kwenye mashine yako na kutuma matokeo', 'hora', ['maquina', 'dev'], 'Matokeo, pamoja na mfumo na toleo lake.'],
     ['nu2', 'Saini inayokaguliwa na Bawabu mwenyewe', 'semana', ['dev', 'seguranca'], 'Ombi lenye saini iliyobadilishwa linakataliwa.'],
     ['nu3', 'Daftari lilelile kwenye vifaa vingi', 'semana', ['dev', 'maquina'], 'Vifaa vitatu vinasimulia hadithi ileile, na kimoja kikidanganya kinaonekana.']] },
-  { id: 'delegacia', icone: 'delegacia', nome: 'Kituo cha Polisi', pasta: 'porta', faz: 'Kitawapokea walioshambuliwa, kuwalinda na kufungua faili la kesi. Bado hakijaanza kufanya kazi.', roda: 'Njia ya kuanzia simulizi ya mtu hadi Hati ya OpenPOL, kwenye kifaa chake tu.', falta: 'Watu waliofunzwa kupokea wengine, na namba na huduma rasmi za nchi zilizobaki.', tarefas: [
+  { id: 'delegacia', icone: 'delegacia', nome: 'Kituo cha Polisi', pasta: 'porta', faz: 'Kitawapokea walioshambuliwa au walioona uhalifu, kuwalinda na kufungua faili la kesi. Bado hakijaanza kufanya kazi.', roda: 'Njia ya kuanzia simulizi ya mtu hadi Hati ya OpenPOL, kwenye kifaa chake tu. Na “Ripoti uhalifu”, kama mfano.', falta: 'Watu waliofunzwa kupokea wengine, namba na huduma rasmi za nchi zilizobaki, na njia ya kupokea ripoti bila kuhifadhi ni nani aliyesema.', tarefas: [
     ['de1', 'Namba na huduma rasmi za nchi yako', 'minutos', ['idiomas', 'direito', 'todos'], 'Kila moja ina chanzo kilichosomwa na tarehe.'],
     ['de4', 'Kupitia upya sentensi tano kwa anayefika akiwa na hofu', 'hora', ['cuidado'], 'Kila sentensi iliyobadilishwa ina sababu yake.'],
     ['de2', 'Kupitia upya maneno kwa anayefika akiwa kwenye hali ngumu', 'dia', ['cuidado'], 'Kila sentensi iliyobadilishwa ina sababu yake.'],
-    ['de3', 'Kutumia Kituo cha Polisi cha OpenPOL kwa kisoma skrini tu', 'dia', ['design', 'dev'], 'Orodha ya vilivyokwamisha, hatua kwa hatua.']] },
+    ['de3', 'Kutumia Kituo cha Polisi cha OpenPOL kwa kisoma skrini tu', 'dia', ['design', 'dev'], 'Orodha ya vilivyokwamisha, hatua kwa hatua.'],
+    ['de5', 'Kutafuta kile ambacho bado kinamfichua mtu kwenye simulizi za mfano', 'hora', ['seguranca', 'todos'], 'Orodha ya vinavyomfichua, na sababu ya kila kimoja.'],
+    ['de6', 'Kuzuia ripoti isigeuke silaha dhidi ya mtu asiye na hatia', 'dia', ['direito', 'cuidado'], 'Ripoti tatu za uongo za kubuni, na sheria inayozuia kila moja.'],
+    ['de7', 'Kusema ni nani anaweza kusoma ripoti, na ni nani anahakiki', 'dia', ['direito', 'cuidado'], 'Ukurasa mmoja: nani anasoma, nani anahakiki, na kile ambacho hakuna anayekisoma peke yake.'],
+    ['de8', 'Kupokea ripoti bila kuhifadhi ni nani aliyesema', 'semana', ['seguranca', 'dev'], 'Mtu mwingine anajaribu kugundua ni nani aliyeandika, kwa kutumia kila kilichohifadhiwa, na hawezi.']] },
   { id: 'ponte', icone: 'ponte', nome: 'Kamati ya Dharura', pasta: 'ponte', faz: 'Itaiwezesha biashara yoyote iliyoshambuliwa kuendelea kufanya kazi kwenye mifumo yetu, huku tukipambana na shambulio.', roda: 'Hatua za kwanza kwa kila aina ya biashara, na ukurasa wa dharura.', falta: 'Mahali salama pa kuweka mifumo ya walioangushwa.', tarefas: [
     ['po1', 'Hatua za kwanza kwa aina yako ya kazi', 'hora', ['todos', 'atacado', 'voz'], 'Mtu wa kazi kama hiyo amesoma, na angezitumia.'],
     ['po2', 'Ukurasa wa dharura kwa lugha nyingine', 'hora', ['idiomas'], 'Mtu mwingine anayeongea lugha hiyo ameukagua.'],
@@ -24,7 +28,7 @@ export const FRENTES = [
     ['ce1', 'Kutunga kesi ya mfano', 'hora', ['todos', 'voz', 'atacado'], 'Ina mwanzo, ushahidi na suluhisho, na hakuna kinachomwelekea mtu halisi.'],
     ['ce2', 'Namba ya wazi ya kuanzishia droo ya jopo', 'dia', ['dev'], 'Mtu yeyote anaweza kurudia droo na kupata matokeo yaleyale.'],
     ['ce3', 'Zamu yenye watu wawili halisi', 'semana', ['dev'], 'Vifaa viwili vinaona watu walewale kwenye kesi ileile.']] },
-  { id: 'teia', icone: 'teia', nome: 'Vidokezo', pasta: 'teia', faz: 'Vinakusanya pamoja dalili za kesi mbalimbali ili kumpata mhalifu yuleyule. Vinatumika ndani ya OpenPOL tu.', roda: 'Ramani ya miunganisho, ikionyesha njia ya kufikia kila hitimisho.', falta: 'Kuunganisha kesi za kweli bila kufichua taarifa za mtu yeyote.', tarefas: [
+  { id: 'teia', icone: 'teia', nome: 'Vidokezo', pasta: 'teia', faz: 'Vinakusanya pamoja dalili za kesi mbalimbali ili kumpata mhalifu yuleyule. Vinatumika ndani ya OpenPOL tu.', roda: 'Ramani ya miunganisho, ikionyesha njia ya kufikia kila hitimisho.', falta: 'Kuunganisha kesi na simulizi za kweli bila kufichua taarifa za mtu yeyote.', tarefas: [
     ['te1', 'Dalili mpya ya utapeli unaoujua', 'hora', ['todos', 'atacado', 'seguranca'], 'Dalili inaonekana kwenye kesi ya mfano, na haionekani kwenye maandishi yasiyo na hila.'],
     ['te2', 'Kesi elfu kumi kwenye ramani, bila kukwama', 'dia', ['dev', 'design'], 'Ramani inabaki nyepesi kwenye simu ya kawaida.'],
     ['te3', 'Kuunganisha kesi mbili bila kuonyesha taarifa', 'semana', ['ia', 'seguranca', 'dev'], 'Pande mbili zinagundua uhusiano bila kuonyeshana taarifa yenyewe.']] },
@@ -44,7 +48,7 @@ export const FRENTES = [
     ['co2', 'Muundo wa kisheria katika nchi yako', 'dia', ['direito'], 'Njia ya kuanzishwa kisheria, pamoja na gharama, muda na hatari.'],
     ['co3', 'Sanduku la kura kwa watu walio mbali', 'semana', ['dev', 'seguranca'], 'Kabla Baraza halijachaguliwa, kila mtu anakagua kura yake mwenyewe, na hakuna anayeona ya wengine.'],
     ['co4', 'Mwongozo wa funguo tatu za sefu', 'dia', ['doar', 'direito', 'seguranca'], 'Mtu ambaye hajawahi kuwa na pochi ya bitcoin anatengeneza ufunguo wake, anautunza na kuurejesha, bila kupoteza chochote wala kumwambia mtu.']] },
-  { id: 'voz', icone: 'voz', nome: 'Sauti', pasta: 'voz/abertura', faz: 'Inaupeleka wito duniani, kwa lugha zote.', roda: 'Filamu ya ufunguzi na maelezo mafupi kwa kila kundi la watu.', falta: 'Watafsiri, video fupi na mtu katika kila nchi.', tarefas: [
+  { id: 'voz', icone: 'voz', nome: 'Sauti', faz: 'Inaupeleka wito duniani, kwa lugha zote.', roda: 'Video moja na maandishi yake kwa lugha yako, tayari kuchapishwa, na nyingine zaidi kwa lugha nyingine.', falta: 'Watafsiri, video fupi na mtu katika kila nchi.', tarefas: [
     ['vo1', 'Kutafsiri ukurasa wa kwanza', 'hora', ['idiomas'], 'Mtu mwingine anayeongea lugha hiyo ameukagua.'],
     ['vo2', 'Kumwelezea mtu na kuandika asichokielewa', 'hora', ['voz', 'todos', 'doar'], 'Sentensi iliyomchanganya, na pendekezo la iliyo bora.'],
     ['vo3', 'Video ya sekunde kumi na tano', 'dia', ['voz', 'design'], 'Mtu ambaye hajawahi kutusikia anaielewa bila sauti.']] },

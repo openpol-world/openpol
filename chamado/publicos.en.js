@@ -3,6 +3,7 @@ import { PAISES_NA_LISTA } from '../modulos/quantos.js';
 export const TELA = {
   titulo: 'Who are you?', descricao: 'Twelve short presentations of OpenPOL. In each one you see what the work is like and what is left to build.',
   passos: ['What is at stake', 'In practice', 'What is missing', 'How far you can go', 'Start'], voltar: 'Back', seguir: 'Continue', trocar: 'Change audience', de: (n, t) => `Step ${n} of ${t}`, escolha: 'Who are you?', escolhaP: 'Choose. In two minutes you see what the work is like and what is left to build.',
+  viu: ['I want to tell what I saw', 'This takes you to “Report a crime”. It is a demonstration, and nobody really reports anything there.'],
   real: 'Really works', exemplo: 'Made-up example', desenho: 'How it will work', caminhoH: 'Your work opens the doors', comeceH: 'Choose where to start', comeceP: 'Just one mission. A small one counts.', cartaz: 'Pass the call on to someone', frente: 'Meet the front', tenteAntes: 'Try it before moving on, or just continue.'
 };
 export const PUBLICOS = [

@@ -15,12 +15,13 @@ const tipoDe = f => f.type.startsWith('image/') ? 'foto' : f.type.startsWith('au
  *   aoEnviar({ texto, arquivos, audio })  the person sent it. arquivos: [File]; audio: { blob, segundos, ondas }
  *   aoParar()                             they tapped stop
  *   aoVivo(sim)                           they want to speak, or to stop speaking
- *   podeGravar()                         false: the button to record a message does not appear
- *   ateSegundos()                         the longest a recorded message may be
- *   topo                                  what always stays in view at the top of the window: the Station's tabs
+ *   podeGravar()                         false: the button to record audio does not appear
+ *   ateSegundos()                         the longest a recorded audio may be
+ *   topo                                  what is always in view at the top of the window: the Station's tabs
+ *   podeJuntar()                          false: no file gets in, neither pasted nor dragged
  *   podeVoz()                             false: the button to speak live no longer appears
  */
-export function criarJanela({ aoEnviar, aoParar, aoVivo, podeVoz = () => true, ateSegundos = () => 300, podeGravar = () => true, abertura, topo = null, quemSomos = '' }) {
+export function criarJanela({ aoEnviar, aoParar, aoVivo, podeVoz = () => true, podeJuntar = () => true, ateSegundos = () => 300, podeGravar = () => true, abertura, topo = null, quemSomos = '' }) {
   let escondido = [], arquivos = [], gravando = null, ocupada = false, enderecos = [], respostas = null;
   const endereco = b => { const u = URL.createObjectURL(b); enderecos.push(u); return u; };
 
@@ -43,7 +44,7 @@ export function criarJanela({ aoEnviar, aoParar, aoVivo, podeVoz = () => true, a
   const aviso = h('p.jn-aviso', { role: 'status' }), avisar = (t = '') => { aviso.textContent = t; };
   const juntos = h('ul.jn-juntos', { hidden: true });
   const verJuntos = () => { juntos.hidden = !arquivos.length; juntos.replaceChildren(...arquivos.map(f => deArquivo(f, () => { arquivos = arquivos.filter(x => x !== f); verJuntos(); arrumar(); caixa.focus(); }))); };
-  function juntar(novos) { avisar(); for (const f of novos) { if (f.size > LIMITE) avisar(J.grande); else if (arquivos.length >= QUANTOS) avisar(J.muitos); else arquivos.push(f); } verJuntos(); arrumar(); }
+  function juntar(novos) { if (!podeJuntar()) return; avisar(); for (const f of novos) { if (f.size > LIMITE) avisar(J.grande); else if (arquivos.length >= QUANTOS) avisar(J.muitos); else arquivos.push(f); } verJuntos(); arrumar(); }
   const entrada = (accept, extra) => h('input', { type: 'file', accept, hidden: true, tabindex: '-1', onchange: ev => { juntar([...ev.target.files]); ev.target.value = ''; menu(false); caixa.focus(); }, ...extra });
   const portas = { foto: entrada('image/*,video/*', { multiple: true }), camera: entrada('image/*', { capture: 'environment' }), som: entrada('audio/*', { multiple: true }), documento: entrada('.pdf,.txt,.doc,.docx,.xls,.xlsx,.csv,.eml,.html,.zip', { multiple: true }) };
   const opcoesMenu = h('div.jn-menu', { hidden: true, role: 'group', 'aria-label': J.mais }, Object.entries(portas).map(([id, e]) => h('button', { type: 'button', onclick: () => e.click() }, simbolo(id), h('span', J.juntar[id]))), h('p', J.juntarNota));
@@ -63,12 +64,12 @@ export function criarJanela({ aoEnviar, aoParar, aoVivo, podeVoz = () => true, a
   function enviar() { const texto = caixa.value.trim(); if (!texto && !arquivos.length) return caixa.focus(); const l = arquivos; arquivos = []; caixa.value = ''; crescer(); verJuntos(); avisar(); menu(false); arrumar(); aoEnviar({ texto, arquivos: l, audio: null }); }
   // Speaking live: the field becomes the voice, and the conversation and the scene stay in view
   const estadoVoz = h('p.jn-estado', { role: 'status' }), ditado = h('p.jn-ditado'), bCalar = redondo('mudo', J.aoVivo.calar, () => voz.aoCalar?.()), voz = { aoCalar: null, aoTocar: null }, bola = h('span.jn-bola', { 'aria-hidden': 'true' }, h('i'), h('i'), h('i')), vivo = h('div.jn-vivo', { hidden: true, role: 'group', 'aria-label': J.vivo }, bola, h('div.jn-fala', estadoVoz, ditado), bCalar, redondo('fechar', J.aoVivo.fim, () => aoVivo(false), '.jn-escuro'));
-  function arrumar() { const tem = !!caixa.value.trim() || arquivos.length > 0; bEnviar.hidden = !tem; bVivo.hidden = tem || ocupada || !podeVoz(); bGravar.hidden = !podeGravar(); bParar.hidden = tem || !ocupada; }
+  function arrumar() { const tem = !!caixa.value.trim() || arquivos.length > 0; bEnviar.hidden = !tem; bVivo.hidden = tem || ocupada || !podeVoz(); bGravar.hidden = !podeGravar(); bMais.hidden = !podeJuntar(); bParar.hidden = tem || !ocupada; }
 
   const nota = h('p.jn-nota', J.nota), pe = h('div.jn-pe', opcoesMenu, aviso, campo, faixa, vivo, nota, quemSomos && h('p.jn-quem', ...[quemSomos].flat())), el = h(`section.jn${topo ? '.jn-com-topo' : ''}`, { 'aria-label': J.conversa }, topo, rolo, pe, h('div.jn-solte', { 'aria-hidden': 'true' }, J.solte));
   // Pasting an image, or dragging a file here
-  el.addEventListener('paste', ev => { const l = [...ev.clipboardData?.files ?? []]; if (l.length) { ev.preventDefault(); juntar(l); } });
-  let dentro = 0; const temArquivo = ev => [...ev.dataTransfer?.types ?? []].includes('Files');
+  el.addEventListener('paste', ev => { const l = [...ev.clipboardData?.files ?? []]; if (l.length) { ev.preventDefault(); juntar(l); } }); // where no file gets in, juntar() does nothing
+  let dentro = 0; const temArquivo = ev => podeJuntar() && [...ev.dataTransfer?.types ?? []].includes('Files');
   el.addEventListener('dragenter', ev => { if (temArquivo(ev)) { ev.preventDefault(); dentro++; el.classList.add('jn-recebe'); } }); el.addEventListener('dragover', ev => { if (temArquivo(ev)) ev.preventDefault(); }); el.addEventListener('dragleave', () => { if (--dentro <= 0) { dentro = 0; el.classList.remove('jn-recebe'); } });
   el.addEventListener('drop', ev => { if (!temArquivo(ev)) return; ev.preventDefault(); dentro = 0; el.classList.remove('jn-recebe'); juntar([...ev.dataTransfer.files]); });
   el.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !opcoesMenu.hidden) { ev.stopPropagation(); menu(false); bMais.focus(); } }); el.addEventListener('pointerdown', ev => { if (!opcoesMenu.hidden && !opcoesMenu.contains(ev.target) && !bMais.contains(ev.target)) menu(false); });
@@ -76,7 +77,7 @@ export function criarJanela({ aoEnviar, aoParar, aoVivo, podeVoz = () => true, a
 
   let falas = 0;
   const jan = {
-    el, descer, avisar,
+    el, descer, avisar, /** Without the browser's spell checker, which on some devices sends the text out */ corretor(sim) { caixa.setAttribute('spellcheck', String(sim)); caixa.setAttribute('autocorrect', sim ? 'on' : 'off'); },
     /** The line under the field says where the person's words go. If the voice leaves the device, it changes at once. */
     nota(t) { nota.textContent = t || J.nota; },
     pessoa({ texto, arquivos: l = [], audio }) { jan.semOpcoes(); return entra(h('div.jn-pessoa', h('span.so-leitor', `${J.voce}: `), l.length > 0 && h('ul.jn-juntos', l.map(f => deArquivo(f))), audio && deAudio(audio), texto && h('p', texto))); },
@@ -86,6 +87,9 @@ export function criarJanela({ aoEnviar, aoParar, aoVivo, podeVoz = () => true, a
     fato({ ico, titulo, texto, classe = '', dentro }) { return entra(h(`div.jn-fato${classe}`, icone(ico), h('div', h('b', titulo), texto && h('p', texto), dentro))); },
     divisa(texto) { return entra(h('p.jn-divisa', h('span', texto))); },
     por: entra,
+    /** Scrolls only the conversation to the start of this. The page does not move, and "Quick exit" never leaves the view */
+    ate(e) { setTimeout(() => { if (e.isConnected && e.getBoundingClientRect) rolo.scrollTop += e.getBoundingClientRect().top - rolo.getBoundingClientRect().top - 12; }, 80); },
+    /** Answer buttons. A tap removes the buttons and says which one it was */
     opcoes(l, aoEscolher) { jan.semOpcoes(); respostas = entra(h('div.jn-opcoes', { role: 'group' }, l.map(([k, nome, cheio]) => botao(nome, () => { jan.semOpcoes(); aoEscolher(k, nome); }, cheio, { 'data-nao-cobrir': '' })))); return respostas; },
     /** Whoever answered with the keyboard does not lose their place: the button goes away, and focus returns to the field */
     semOpcoes() { const estava = respostas?.contains?.(document.activeElement); respostas?.remove(); respostas = null; if (estava) jan.foco(); },

@@ -5,6 +5,7 @@ import { icone } from '../design/pecas/icones.js';
 import { pegarTarefa, noProjeto } from './publicacao.js';
 import { num } from '../idiomas/tr.js';
 import H from './horas.pt.js';
+import { salaDe, rodaDe, vaiPara } from './salas.js';
 export { el, $, calmo, icone, noProjeto, num };
 const h = document.documentElement;
 export const noPainel = window.name === 'openpol-painel' && window.parent !== window; if (noPainel) h.dataset.painel = window.parent.openpolPainel?.estado() ?? 'recolhido';
@@ -13,7 +14,9 @@ export const lingua = h.lang.slice(0, 2), { base, raiz } = h.dataset;
 export const T = (await import(`./textos.${lingua}.js`)).default;
 export const { FRENTES } = await import(`./frentes.${lingua}.js`);
 export const frente = id => FRENTES.find(f => f.id === id);
-export const sala = f => (f.pasta.startsWith('design/') ? raiz : base) + f.pasta + (/\.html|\/#/.test(f.pasta) ? '' : '/');
+/** The menu, written by the generator, only brings the videos page when it exists */
+const temVideos = Boolean($('#menu a[href$="videos/"]'));
+export const sala = f => { const p = salaDe(f, temVideos); return (p.startsWith('design/') ? raiz : base) + vaiPara(p); }, roda = f => rodaDe(f, temVideos, lingua);
 export const botao = (texto, onclick, classe = '') => el(`button.op-botao${classe}`, { type: 'button', onclick }, texto);
 export const fora = (texto, href) => el('a', { href, target: '_blank', rel: 'noreferrer noopener' }, texto, el('span.so-leitor', ` (${T.comum.nova})`));
 export const MOMENTOS = {

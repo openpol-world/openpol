@@ -13,6 +13,9 @@ export const PUBLICACAO = {
   outraMoeda: 'https://nowpayments.io/embeds/donation-widget?api_key=577372b3-7e04-4689-acea-2015afdd969b',
 };
 const casa = () => PUBLICACAO.casa.replace(/\/+$/, '');
+/** The address of the pages as it is read and dictated: without the https:// and without the final slash */
+export const comoSeLe = site => site.replace(/^https?:\/\/|\/+$/g, '');
+/** An address inside the project, or null while it is not published */
 export const noProjeto = (caminho = '') => casa() ? casa() + caminho : null;
 export const avisarDoacao = (final, horas) => noProjeto(`/issues/new?template=4-quero-ser-membro.yml&title=${encodeURIComponent(`[member] ${final}`)}&final=${final}&horas=${horas}`);
 export const pegarTarefa = (id, titulo) => noProjeto(`/issues/new?template=1-quero-esta-tarefa.yml&title=${encodeURIComponent(`[${id}] ${titulo}`)}`);

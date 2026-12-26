@@ -30,8 +30,8 @@ test('a lista é fechada: duas falas, as 14 línguas, só texto, e nada que a vo
     assert.deepEqual(Object.keys(FALAS[f]).sort(), Object.keys(DADOS.linguas).sort(), f);
     for (const [l, lista] of Object.entries(FALAS[f])) { assert.ok(Array.isArray(lista) && lista.length >= 1 && lista.length <= 2, `${f} ${l}`); for (const t of lista) { n++; assert.equal(typeof t, 'string'); assert.ok(t.length > 40 && t.length < 400, `${f} ${l}: ${t.length} letras`); assert.doesNotMatch(t, /[[\]{}<>\n]|https?:|www\./, `${f} ${l}`); } }
   }
-  assert.ok(n <= GRAVAR.vezes, 'a conta de vezes dá para gravar tudo uma vez'); assert.equal(n, 44); // 32 have already been used on the first two: 28 are left, and the greeting asks for 14
-  assert.ok(GRAVAR.vezes <= 60);
+  assert.ok(n <= GRAVAR.vezes, 'a conta de vezes dá para gravar tudo uma vez'); assert.equal(n, 71); // 46 have already been said. The new introduction (NeoCOP, then Neo) asks for 28: the greeting and the rest. The second spelling of each is for recording again where the first one sounds strange: at worst, 28 more
+  assert.ok(GRAVAR.vezes >= 46 + 56 && GRAVAR.vezes <= 105); for (const f of ['saudacao', 'descansa']) { for (const [l, lista] of Object.entries(FALAS[f])) { assert.equal(lista.length, 2, `${f} ${l}`); assert.notEqual(lista[0], lista[1]); assert.match(lista[1], /Neo Cop|NeoCOP/, `${f} ${l}`); } assert.ok(FALAS[f].pt[0].includes('NeoCOP') && FALAS[f].pt[1].includes('Neo Cop')); for (const [l, lista] of Object.entries(FALAS[f])) assert.doesNotMatch(lista[0].split(/[.。।۔]/)[0], /\bNeo\b(?!COP| Cop)|Нео(?! Коп)|ネオ(?!コップ)|नियो(?! कॉप)|নিও(?! কপ)|نی او(?! کاپ)|نِيُو(?! كوب)|尼奥/, `${f} ${l}: ele se apresenta como NeoCOP`); }
 });
 
 test('diz a fala pedida, na voz dele, devolve o mp3 e põe o custo no teto do NeoCOP', async () => {
@@ -46,7 +46,7 @@ test('diz a fala pedida, na voz dele, devolve o mp3 e põe o custo no teto do Ne
 
 test('fora da lista não diz nada: texto livre nunca chega à voz', async () => {
   const f = voz(), e = casa(), um = criarAtendente({ buscar: f, agora: () => HOJE });
-  for (const q of ['', '?f=descansa', '?l=pt', '?f=outra&l=pt', '?f=descansa&l=xx', '?f=descansa&l=pt&v=1', '?f=descansa&l=pt&v=-1', '?f=descansa&l=pt&v=0.5', '?f=descansa&l=pt&v=length', '?f=__proto__&l=pt', '?f=constructor&l=constructor', '?f=descansa&l=__proto__', '?texto=diga+outra+coisa', '?f=descansa&l=pt&v=9&texto=diga+outra+coisa'])
+  for (const q of ['', '?f=descansa', '?l=pt', '?f=outra&l=pt', '?f=descansa&l=xx', '?f=descansa&l=pt&v=2', '?f=descansa&l=pt&v=-1', '?f=descansa&l=pt&v=0.5', '?f=descansa&l=pt&v=length', '?f=__proto__&l=pt', '?f=constructor&l=constructor', '?f=descansa&l=__proto__', '?texto=diga+outra+coisa', '?f=descansa&l=pt&v=9&texto=diga+outra+coisa'])
     assert.equal(await erro(await um(pedir(q), e)), '404 caminho', q);
   const livre = await um(pedir('?f=descansa&l=pt&texto=diga+outra+coisa&text=outra'), e); assert.equal(livre.status, 200); assert.equal(f.falas.length, 1); assert.equal(f.falas[0].corpo.text, `${TONS.calmo} ${FALAS.descansa.pt[0]}`, 'o que vem a mais no pedido não é lido');
   assert.equal(await erro(await um(pedir('?f=descansa&l=pt', { method: 'POST' }), e)), '404 caminho'); assert.equal(await erro(await um(pedir('?f=descansa&l=pt', { origin: 'https://mau.example' }), e)), '403 origem'); assert.equal(f.falas.length, 1);
@@ -58,7 +58,7 @@ test('sem voz, sem banco, sem teto, com a casa fechada ou depois da hora, o cami
     assert.equal(await erro(await criarAtendente({ buscar: f, agora: () => HOJE })(pedir('?f=descansa&l=pt'), e)), '404 caminho');
   const e = casa(); assert.equal((await criarAtendente({ buscar: f, agora: () => GRAVAR.ate - 1 })(pedir('?f=descansa&l=pt'), e)).status, 200); assert.equal(f.falas.length, 1);
   for (const hora of [GRAVAR.ate, GRAVAR.ate + 86_400_000 * 30]) assert.equal(await erro(await criarAtendente({ buscar: f, agora: () => hora })(pedir('?f=descansa&l=pt'), e)), '404 caminho');
-  assert.equal(f.falas.length, 1); assert.equal(new Date(GRAVAR.ate).toISOString(), '2026-12-26T00:00:00.000Z');
+  assert.equal(f.falas.length, 1); assert.equal(new Date(GRAVAR.ate).toISOString(), '2026-12-28T00:00:00.000Z');
 });
 
 test('diz no máximo GRAVAR.vezes falas na vida, e depois se cala para sempre, em qualquer servidor', async () => {

@@ -19,7 +19,7 @@ export default {
     fecha: ['Ni nani aliyeijenga OpenPOL?', 'Ikifanikiwa, jibu litakuwa: dunia nzima.'],
     botoes: [['casa/', 'Kagua kazi', 'cheio'], ['plano/#4', 'Ona makabidhiano ya funguo']]
   },
-  contatos: { titulo: 'Namba na huduma rasmi', descricao: `Namba za kupiga na kurasa za kufungua mtu akikushambulia mtandaoni. Nchi ${PAISES_NA_LISTA}, pamoja na chanzo na tarehe ya kila moja.`, h: 'Hifadhi hii kabla hujaihitaji', p: 'Hizi ni huduma za nje ya OpenPOL, na tayari zinafanya kazi. Kila moja ilisomwa kwenye ukurasa wake rasmi.' },
+  contatos: { titulo: 'Namba na huduma rasmi', descricao: `Namba za kupiga na kurasa za kufungua mtu akikushambulia mtandaoni. Nchi ${PAISES_NA_LISTA}, pamoja na chanzo na tarehe ya kila moja.`, h: 'Hifadhi hii kabla hujaihitaji', p: 'Hizi ni huduma za nje ya OpenPOL, na tayari zinafanya kazi. Kila moja ilisomwa kwenye ukurasa wake rasmi.', site: 'Anwani ya tovuti ya OpenPOL' },
   levar: {
     h: 'Mpelekee mtu mmoja', p: 'Ujumbe mmoja kwa mtu sahihi una thamani kuliko chapisho kwa watu wengi.', campo: 'Ujumbe wako. Ubadilishe upendavyo.', mandar: 'Mtumie mtu', copiar: 'Nakili', copiado: 'Imenakiliwa. Sasa ibandike kwenye mazungumzo yako na mtu huyo.', mais: 'Zaidi', semEndereco: 'Kiungo cha mradi kitawekwa hapa siku utakapochapishwa.', nova: 'inafunguka kwenye ukurasa mwingine',
     contatos: ['Hifadhi hii kabla hujaihitaji', 'Mtumie mtu namba na huduma rasmi. Hizo tu: ulichoandika kwenye chumba hiki kinabaki kwako.'],

@@ -6,7 +6,7 @@
 // Whoever talks with NeoCOP does not call this file: they call projetor.js
 // Rule: never call it with someone who is telling of an attack or is in danger. The caller decides.
 
-import pacto from './cena-pacto.js';
+import pacto from './cena-pacto.js'; import { vaga } from './lugar.js';
 const FP = `#version 300 es
 precision mediump float; in vec4 cor; out vec4 sai; void main() { float d = length(gl_PointCoord - .5) * 2.; sai = vec4(cor.rgb * (exp(-d * d * 3.2) - .04), 0.); }`;
 const FL = `#version 300 es
@@ -33,7 +33,7 @@ export function projetar(peca, { nome, fechar: rotulo, repetir = '', aoFechar = 
   const camada = document.createElement('div'), tela = document.createElement('canvas'), x = document.createElement('button'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, g = cena && tela.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'low-power' }); if (cena && !g) return null;
   camada.className = 'pj'; tela.setAttribute('role', 'img'); tela.setAttribute('aria-label', nome); x.type = 'button'; x.className = 'pj-fecha'; x.setAttribute('aria-label', rotulo); 
   const leve = Math.min(innerWidth, innerHeight) < 600, faz = (v, f) => { const p = g.createProgram(); for (const [t, s] of [[g.VERTEX_SHADER, v], [g.FRAGMENT_SHADER, f]]) { const h = g.createShader(t); g.shaderSource(h, s); g.compileShader(h); if (!g.getShaderParameter(h, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(h)); g.attachShader(p, h); } g.bindAttribLocation(p, 0, 'p'); g.bindAttribLocation(p, 1, 's'); g.linkProgram(p); return { p, u: Array.from({ length: g.getProgramParameter(p, g.ACTIVE_UNIFORMS) }, (_, i) => { const { name, size } = g.getActiveUniform(p, i); return [name.replace('[0]', ''), g.getUniformLocation(p, name), size]; }) }; };
-  let desenha = () => {}; const muda = () => { mede(); pede(); };
+  let desenha = () => {}, anda = 0; const muda = () => { mede(); anda = performance.now() + 700; pede(); };
   if (cena) {
   const feita = cena.monta(leve, dados), fundo = faz(VF, cena.fundo), luzes = faz(cena.luzes, FP), fios = cena.fios && faz(cena.fios, FL), junta = l => { const d = new Float32Array(l); const v = g.createVertexArray(); g.bindVertexArray(v); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, d, g.STATIC_DRAW); for (const i of [0, 1]) { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, 3, g.FLOAT, false, 24, i * 12); } return { v, n: d.length / 6 }; }, M = junta(feita.luzes), L = fios && junta(feita.fios), vazio = g.createVertexArray();
   desenha = () => {
@@ -50,9 +50,17 @@ export function projetar(peca, { nome, fechar: rotulo, repetir = '', aoFechar = 
   const VOLTA = 1300; let seguir = false, T = em ?? (quieto ? cena?.parada ?? 9 : -ESPERA), saindo = false, antes = 0, quadro = 0, onde = null, partes = null; peca.append(camada);
   /** The screen sits in the middle of the page, above him. The beam is born at the top of the circle. With the phone lying down one does not fit above the other: the scene goes beside the caption, and what is read or tapped takes its place */
   function mede() {
-    const L = camada.clientWidth, H = camada.clientHeight, c = peca.querySelector('.nc-rosto').getBoundingClientRect(), k = peca.hasAttribute('data-aberta') ? peca.querySelector('.nc-fala').getBoundingClientRect().top : c.top, deitado = H < 480 && L > H, doOutroLado = c.x > L / 2, lado = doOutroLado ? L - c.x : c.right, espaco = deitado ? H - 16 : Math.max(110, Math.min(c.top, k) - 84), forma = L < 700 ? 1 : 4 / 3, pede = medida?.({ largo: deitado ? L - 2 * lado : L, alto: H, espaco });
-    const l = pede?.l ?? (deitado ? Math.min(H - 66, 240) : Math.min(L * .88, 620, espaco * forma)), a = pede?.a ?? (deitado ? l : l / forma), d = Math.min(devicePixelRatio || 1, 2), m = { x: deitado && !conteudo ? (doOutroLado ? 10 : L - l - 10) : (L - l) / 2, y: deitado && !conteudo ? 56 : Math.max(8, (deitado ? 8 : 54) + (espaco - a) / 2), l, a, fx: c.x + c.width / 2, fy: c.top + 4, boca: c.width * .094 }; for (const [n, v] of Object.entries(m)) camada.style.setProperty(`--${n}`, `${v.toFixed(1)}px`);
-    camada.classList.toggle('baixa', deitado || m.y < 54); camada.classList.toggle('deitada', deitado); const lt = (conteudo && tela.clientWidth) || l, at = (conteudo && tela.clientHeight) || a; tela.width = Math.round(lt * d); tela.height = Math.round(at * d); const raio = Math.min(lt, at) * d; onde = { centro: [tela.width / 2, tela.height / 2], fonte: [tela.width / 2, tela.height * 1.02], raio: raio * (cena?.raio ?? .46), m, px: d * Math.max(.95, Math.min(1.5, raio * .39 / d / 190)) };
+    const L = camada.clientWidth, H = camada.clientHeight, c = peca.querySelector('.nc-rosto').getBoundingClientRect(), movido = peca.hasAttribute('data-movido'); camada.classList.toggle('movida', movido); if (movido) return medeMovido(L, H, c); camada.classList.remove('apertada'); camada.style.setProperty('--pe', 1); const k = peca.hasAttribute('data-aberta') ? peca.querySelector('.nc-fala').getBoundingClientRect().top : c.top, deitado = H < 480 && L > H, doOutroLado = c.x > L / 2, lado = doOutroLado ? L - c.x : c.right, espaco = deitado ? H - 16 : Math.max(110, Math.min(c.top, k) - 84), forma = L < 700 ? 1 : 4 / 3, pede = medida?.({ largo: deitado ? L - 2 * lado : L, alto: H, espaco });
+    const l = pede?.l ?? (deitado ? Math.min(H - 66, 240) : Math.min(L * .88, 620, espaco * forma)), a = pede?.a ?? (deitado ? l : l / forma), d = Math.min(devicePixelRatio || 1, 2), m = { x: deitado && !conteudo ? (doOutroLado ? 10 : L - l - 10) : (L - l) / 2, y: deitado && !conteudo ? 56 : Math.max(8, (deitado ? 8 : 54) + (espaco - a) / 2), l, a, fx: c.x + c.width / 2, fy: c.top + 4, boca: c.width * .094 }; camada.classList.toggle('baixa', deitado || m.y < 54); camada.classList.toggle('deitada', deitado); poe(m, d);
+  }
+  /** He changed place (chamado/mover.js): the screen opens where there is room, and the light leaves from the side of the circle that faces it */
+  function medeMovido(L, H, c) {
+    const f = peca.hasAttribute('data-aberta') || peca.dataset.estado !== 'parado' ? peca.querySelector('.nc-fala').getBoundingClientRect() : null, d = Math.min(devicePixelRatio || 1, 2);
+    const v = vaga({ L, A: H, rosto: c, fala: f?.width > 2 ? f : null, minimo: conteudo ? 230 : 200, quer: ({ largo, espaco }) => { const forma = largo < 700 ? 1 : 4 / 3, l = Math.min(largo * .88, 620, espaco * forma); return medida?.({ largo, alto: H, espaco }) ?? { l, a: l / forma }; } }), perto = { cima: [c.x + c.width / 2, c.top + 4], baixo: [c.x + c.width / 2, c.bottom - 4], esquerda: [c.left + 4, c.y + c.height / 2], direita: [c.right - 4, c.y + c.height / 2] }[v.onde];
+    camada.style.setProperty('--pe', v.onde === 'baixo' ? 0 : 1); camada.classList.toggle('baixa', v.baixa); camada.classList.remove('deitada'); camada.classList.toggle('apertada', v.apertada); poe({ x: v.x, y: v.y, l: v.l, a: v.a, fx: perto[0], fy: perto[1], boca: c.width * .094 }, d, v.onde === 'baixo' ? -.02 : 1.02);
+  }
+  function poe(m, d, nasce = 1.02) {
+    const { l, a } = m; for (const [n, v] of Object.entries(m)) camada.style.setProperty(`--${n}`, `${v.toFixed(1)}px`); const lt = (conteudo && tela.clientWidth) || l, at = (conteudo && tela.clientHeight) || a, larga = Math.round(lt * d), alta = Math.round(at * d); if (tela.width !== larga) tela.width = larga; if (tela.height !== alta) tela.height = alta; const raio = Math.min(lt, at) * d; onde = { centro: [tela.width / 2, tela.height / 2], fonte: [tela.width / 2, tela.height * nasce], raio: raio * (cena?.raio ?? .46), m, px: d * Math.max(.95, Math.min(1.5, raio * .39 / d / 190)) };
   }
   // Quatro marcas nos cantos dizem onde o quadro está agora, enquanto ele se levanta e flutua. A luz vai atrás
   const marcas = [[0, 0], [100, 0], [100, 100], [0, 100]].map(([a, b]) => { const i = document.createElement('i'); i.style.cssText = `position: absolute; left: ${a}%; top: ${b}%`; quadroDeLuz.append(i); return i; });
@@ -64,10 +72,10 @@ export function projetar(peca, { nome, fechar: rotulo, repetir = '', aoFechar = 
   function pinta(ms = 0) {
     quadro = 0; const passo = Math.min(.05, (ms - antes) / 1000 || 0); antes = ms; if (em == null && !quieto) T += passo;
     ilumina(); desenha();
-    if (!quieto && em == null && !document.hidden && (cena || T < 2.5 || seguir)) pede();
+    if (!quieto && em == null && !document.hidden && (cena || T < 2.5 || seguir)) pede(); else if (ms < anda && !saindo) pede();
   }
   const pede = () => { if (!quadro) quadro = requestAnimationFrame(pinta); }, tecla = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); fechar(); } };
-  function tira() { cancelAnimationFrame(quadro); olho.disconnect(); removeEventListener('resize', muda); removeEventListener('keydown', tecla, true); document.removeEventListener('visibilitychange', pede); g?.getExtension('WEBGL_lose_context')?.loseContext(); camada.remove(); aoFechar(); }
+  function tira() { cancelAnimationFrame(quadro); olho.disconnect(); removeEventListener('resize', muda); peca.removeEventListener('nc-lugar', muda); removeEventListener('keydown', tecla, true); document.removeEventListener('visibilitychange', pede); g?.getExtension('WEBGL_lose_context')?.loseContext(); camada.remove(); aoFechar(); }
   /** Closing is immediate: the screen goes out where it is. `volta`: the scene ended by itself, and the light goes down the beam to the circle before leaving */
   function fechar({ volta = false } = {}) {
     if (saindo) return; saindo = true; camada.style.pointerEvents = 'none'; if (!camada.classList.contains('acesa')) volta = false;
@@ -76,7 +84,7 @@ export function projetar(peca, { nome, fechar: rotulo, repetir = '', aoFechar = 
   // The circle grows and the caption changes height: the screen follows
   const olho = new ResizeObserver(muda); for (const e of [peca.querySelector('.nc-rosto'), peca.querySelector('.nc-fala')]) olho.observe(e);
   camada.addEventListener('click', e => { if (!conteudo?.contains(e.target)) fechar(); }); tela.addEventListener('webglcontextlost', fechar); // the graphics card gave up: the conversation goes on without the scene
-  addEventListener('resize', muda); addEventListener('keydown', tecla, true); document.addEventListener('visibilitychange', pede); muda();
+  addEventListener('resize', muda); peca.addEventListener('nc-lugar', muda); addEventListener('keydown', tecla, true); document.addEventListener('visibilitychange', pede); muda();
   if (em == null) setTimeout(() => { if (!saindo) camada.classList.add('acesa'); }, quieto ? 0 : ABRE);
   /** Goes to the best frame without racing through the scene, which would flicker: the screen darkens, changes and lights up. In seconds of the scene's time; returns when it is already there */
   async function salta(t) { const some = tela.animate({ opacity: [1, 0] }, { duration: 250, easing: 'ease-in', fill: 'forwards' }); await some.finished.catch(() => {}); T = t; pede(); tela.animate({ opacity: [0, 1] }, { duration: 400, easing: 'ease-out' }); some.cancel(); await new Promise(ok => setTimeout(ok, 700)); }

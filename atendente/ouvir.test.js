@@ -1,7 +1,7 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
 // The server's ear (/ouvir): the person's voice becomes text through ElevenLabs. Here the company, the database and the clock are fake: nothing leaves the computer.
 import test from 'node:test'; import assert from 'node:assert/strict'; import { DatabaseSync } from 'node:sqlite';
-import { criarAtendente, LIMITES, tetoOuvir } from './atender.js';
+import { criarAtendente, GRAVAR, LIMITES, tetoOuvir } from './atender.js';
 
 const SITE = 'https://openpol-world.github.io', SEGREDO = 'segredo-da-voz-que-nunca-sai', DIA25 = Date.UTC(2026, 11, 25, 15), MIN = 60_000;
 function banco() { // Cloudflare D1's way, in memory
@@ -41,7 +41,7 @@ test('a medida da oficina: o número de créditos que a empresa diz chega num ca
   const e = painel(), um = criarAtendente({ buscar: com, agora: () => hora }), r = await um(pede(), e);
   assert.equal(r.status, 200); assert.equal(r.headers.get('x-ouvir-creditos'), '42'); assert.equal(r.headers.get('x-ouvir-modelo'), 'scribe_v2'); assert.equal(r.headers.get('x-ouvir-segundos'), '8'); assert.equal(r.headers.get('request-id'), null); assert.equal(r.headers.get('character-cost'), null);
   const sem = await criarAtendente({ buscar: empresa(OUVIU), agora: () => hora })(pede(), painel()); assert.equal(sem.headers.get('x-ouvir-creditos'), null, 'sem o número deles, sem o cabeçalho');
-  hora = Date.UTC(2026, 11, 26, 0, 0, 1); const depois = await um(pede(), e); assert.equal(depois.status, 200); for (const c of ['x-ouvir-creditos', 'x-ouvir-modelo', 'x-ouvir-segundos']) assert.equal(depois.headers.get(c), null, `${c} depois da estreia`);
+  hora = GRAVAR.ate + 1000; const depois = await um(pede(), e); assert.equal(depois.status, 200); for (const c of ['x-ouvir-creditos', 'x-ouvir-modelo', 'x-ouvir-segundos']) assert.equal(depois.headers.get(c), null, `${c} depois da estreia`);
 });
 
 test('as cercas: fora do site, tipo estranho, som grande, vazio, forma errada ou casa fechada, nada vai à empresa', async () => {

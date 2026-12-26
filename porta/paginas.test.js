@@ -6,8 +6,8 @@ const liga = h => `../${h}`, vazia = { casa: '', site: '', cofre: null }, cheia 
 const P = {}, O = {}; for (const s of ['pt', 'en']) { P[s] = (await import(`./perguntas.${s}.js`)).default; O[s] = (await import(`./oficial.${s}.js`)).default; }
 const frases = t => t.replace(/OpenPol\.org|B\.O\./g, 'x').split(/[.!?](?:\s|$)/).filter(x => x.trim()).length;
 
-test('no máximo vinte perguntas, cada resposta com até três frases (a da fila, cinco; a de quem doa e a primeira, quatro), sem travessão', () => {
-  for (const s of ['pt', 'en']) { assert.ok(P[s].itens.length <= 20); for (const x of P[s].itens) for (const r of [x.r, x.aberto].filter(Boolean)) assert.ok(frases(r) <= ({ fila: 5, doador: 4, oque: 4 }[x.id] ?? 3), `${s} ${x.id}: ${frases(r)} frases`); assert.doesNotMatch(JSON.stringify([P[s], O[s]]), /—/); }
+test('no máximo vinte e uma perguntas, cada resposta com até três frases (a da fila, cinco; a de quem doa e a primeira, quatro), sem travessão', () => {
+  for (const s of ['pt', 'en']) { assert.ok(P[s].itens.length <= 21); for (const x of P[s].itens) for (const r of [x.r, x.aberto].filter(Boolean)) assert.ok(frases(r) <= ({ fila: 5, doador: 4, oque: 4 }[x.id] ?? 3), `${s} ${x.id}: ${frases(r)} frases`); assert.doesNotMatch(JSON.stringify([P[s], O[s]]), /—/); }
 });
 test('as duas línguas têm as mesmas perguntas, na mesma ordem, com os mesmos caminhos', () => {
   const osso = t => t.itens.map(x => [x.id, x.liga?.[0], !!x.aberto]); assert.deepEqual(osso(P.en), osso(P.pt)); assert.equal(new Set(P.pt.itens.map(x => x.id)).size, P.pt.itens.length);

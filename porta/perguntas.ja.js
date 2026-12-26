@@ -1,4 +1,5 @@
-// The questions everyone asks, in Japanese. Nineteen at most, up to three sentences each, except the one about the queue. Only what is true today.
+// Questions everyone asks, in Japanese. At most twenty-one, with up to three sentences in each answer. Only the one about the queue has five, because that text is the approved one. Only what is true today gets in.
+// `aberto` replaces the answer on the day the vault opens (chamado/publicacao.js). `liga` is the address for knowing more.
 import { PAISES_NA_LISTA } from '../modulos/quantos.js';
 export default {
   titulo: '質問', descricao: 'OpenPOLとは何か。誰が作っているのか。もう動いているもの、まだ足りないもの。', h: '質問', p: '短い答えです。まだ足りないもののことも、書いています。',
@@ -6,6 +7,7 @@ export default {
     { id: 'oque', q: 'OpenPOLとは何ですか？', r: '世界一のAIは、みんなのものであるべきだ。OpenPOLは、ふつうの人たちが集まって、そのAIをつくる場です。めざすのは、開かれていて、持ち主がいない、一人ひとりの必要に応えるAIです。いちばん急ぐことから始めます。おたがいを守ることです。一人への攻撃は、みんなへの攻撃。' },
     { id: 'policia', q: 'これは警察ですか？', r: '私たちは、みんなの手で作るデジタル警察です。公的な権限はなく、あなたの国の警察の代わりにもなりません。誰かを逮捕することも、何かを強制することもできません。' },
     { id: 'agora', q: '今、攻撃されました。どうすればいいですか？', r: `OpenPOLは、まだ相談を受け付けていません。身の危険があるときは、今いる国の緊急番号に電話し、お金が関わっているときは、すぐに自分の銀行に電話してください。こちらで、${PAISES_NA_LISTA}か国の公式の連絡先を見られます。`, liga: ['contatos/', '公式の連絡先を見る'] },
+    { id: 'denuncia', q: 'ここで犯罪を通報できますか？', r: 'まだできません。「通報」は見本で、本当の通報はできず、書いたことも端末の外に出ないので、私たちには届きません。通報は証拠ではなく、通報されただけで、その人が有罪と決まるわけではありません。', liga: ['porta/#denuncia', '「通報」と公式の窓口を見る'] },
     { id: 'funciona', q: 'もう動いていますか？', r: '一部だけですが、公式の連絡先と、そのまま使える文章は、今日から役に立ちます。残りは見本で、出てくるケースは作り話です。私たちのAIは、まだ生まれようとしているところです。', liga: ['plano/', '計画を見る'] },
     { id: 'portas', q: 'いつから相談を受けるのですか？', r: '日付は、まだ決まっていません。みんなの手とAIの力で育った人がそろったら、家の扉を、全部いっぺんに開きます。決めるのは、選ばれた評議会です。', liga: ['plano/#7', '計画の最後の段階を見る'] },
     { id: 'fila', q: '扉が開いたら、誰から先に対応しますか？', r: '順番は深刻さで決まり、最初は命の危険がある人と子ども、次に今まさに攻撃されている人、そのあとがほかの人です。同じくらい深刻なら、先に来た人からです。寄付をしても、順番が早くなる人は一人もいません。確実な対応が必要な会社は、OpenPOLの自社専用コピーを、自社の機械で動かせます。会社が寄付をすると、みんなのために対応できる数が増えます。', liga: ['doar/#fila', '「力を貸す」のページで順番を見る'] },

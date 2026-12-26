@@ -3,6 +3,7 @@ import { PAISES_NA_LISTA } from '../modulos/quantos.js';
 export const TELA = {
   titulo: 'Siapa kamu?', descricao: 'Dua belas presentasi singkat tentang OpenPOL. Di setiap presentasi, kamu melihat seperti apa pekerjaannya dan apa yang masih harus dibangun.',
   passos: ['Apa yang dipertaruhkan', 'Praktiknya', 'Yang masih kurang', 'Sejauh mana kamu bisa melangkah', 'Mulai'], voltar: 'Kembali', seguir: 'Lanjut', trocar: 'Ganti', de: (n, t) => `${n} dari ${t}`, escolha: 'Siapa kamu?', escolhaP: 'Pilih satu. Dalam dua menit kamu bisa melihat seperti apa pekerjaannya dan apa yang masih harus dibangun.',
+  viu: ['Aku mau menceritakan yang kulihat', 'Ini membawamu ke “Lapor kejahatan”. Ini hanya contoh, dan tidak ada yang benar-benar melapor di sana.'],
   real: 'Benar-benar berfungsi', exemplo: 'Contoh karangan', desenho: 'Cara kerjanya nanti', caminhoH: 'Kerjamu yang membuka pintu', comeceH: 'Pilih mau mulai dari mana', comeceP: 'Satu misi saja. Yang kecil pun berguna.', cartaz: 'Sampaikan ajakan ini ke seseorang', frente: 'Kenali timnya', tenteAntes: 'Coba dulu sebelum lanjut, atau langsung saja.'
 };
 export const PUBLICOS = [

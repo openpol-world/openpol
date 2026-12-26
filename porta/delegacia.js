@@ -5,34 +5,46 @@ import { h, botao } from './tela.js';
 import { icone } from '../design/pecas/icones.js';
 import { criarJanela } from './janela.js';
 import { criarCena } from './cena.js';
-import { roteiro, roteiroNegocio, andar, liso, casoDoNegocio, negocioDe, graveDe, GRAVES, emPerigo, respostaDe } from './simulacao.js';
+import { DENUNCIA, denunciaDe, roteiroDenuncia, roteiro, roteiroNegocio, andar, liso, casoDoNegocio, negocioDe, graveDe, GRAVES, emPerigo, respostaDe } from './simulacao.js';
 import { criarVoz } from '../atendente/voz.js'; import { dupla } from './duplo.js'; import { jeito, foiJeito } from './figura.js';
 import { SIGLA, num, virgulas } from '../idiomas/tr.js';
 import S from './simulacao.pt.js';
 import N from './negocio.pt.js';
+import D from './denuncia.js';
 
 const PT = SIGLA === 'pt', naFrase = t => PT ? t.toLowerCase() : t, QUEM = { plantao: 'pessoa', detetive: 'busca', pericia: 'pericia', cartorio: 'documento', inteligencia: 'teia', guarda: 'guarda', relogio: 'prazo' };
 const seloDe = async f => [...new Uint8Array(await crypto.subtle.digest('SHA-256', await f.arrayBuffer()))].slice(0, 6).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase().replace(/(.{4})(?=.)/g, '$1 ');
 
-/** ler(texto): the risks in the sentence, in app.js order; empty means nothing was found. The danger reading always comes before anything else. */
+/**
+ * criarDelegacia({ ler, reconhecer, aoPerigo })
+ *   ler(texto)         the risks in the sentence, in the order of app.js. Empty means nothing was found
+ *   reconhecer(texto)  the closest situation, or null
+ *   aoLado(lado)       'voce' or 'negocio': the top of the page and the real button change together
+ *   contatos(tipo)     the phone numbers shown before a serious case: 'crianca', 'mulher', 'intima' or 'perigo'
+ *   canais()           the country's official channels, for whoever wants to report today
+ *   aoPerigo(riscos, texto)  the simulation has already stopped: show the contacts
+ */
 /** comIA: whoever builds the real AI (porta/ia.js), or nothing: then the Station answers with the rehearsal, and nothing leaves the device. */
 /** crianca.vista: the page has marked a child's case. From then on nothing written here goes to the AI, not even after a touch, until the page closes. */
 /** ouvir: our ear, { tem(), global(aoEnviar), texto(som), nota }, from app.js, or nothing: then the browser is the one listening, and the record button does not appear, because nobody would hear it */
 /** neocop: NeoCOP's face and voice (porta/neocop.js), or nothing: then the live talk uses the browser's voice */
-export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => null, aoLado = () => {}, aoGuia = () => {}, aoIA = () => {}, comIA = null, ouvir = null, neocop = null, quemSomos = '', crianca = { vista: false } }) {
+export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => null, aoLado = () => {}, aoGuia = () => {}, aoIA = () => {}, comIA = null, ouvir = null, neocop = null, quemSomos = '', canais = () => null, crianca = { vista: false } }) {
   let sim = null, pergunta = null, provas = [], perguntou = false, voz = null, negada = null, porFalar = '', soEscrita = false, perguntando = false, eraMudo = false, lado = 'voce', ia = null, temNosso = null, vozNossa = false;
   const A = S.abre, titulo = h('h1'), frase = h('p'), exemplos = h('div.jn-exemplos', { role: 'group', 'aria-label': A.exemplos }), graves = GRAVES && h('details.dg-graves');
-  const LADOS = ['voce', 'negocio'], lados = LADOS.map(k => h('button', { type: 'button', 'data-lado': k, onclick: () => trocar(k) }, N.lado[k])), troca = h('div.dg-troca', { hidden: true });
+  const LADOS = ['voce', 'negocio', ...(DENUNCIA ? ['denuncia'] : [])], lados = LADOS.map(k => h('button', { type: 'button', 'data-lado': k, onclick: () => trocar(k) }, N.lado[k] ?? D.aba)), troca = h('div.dg-troca', { hidden: true });
   // The tabs live at the top of the window, outside the opening: they stay in view during the conversation too (the founder's decision, 25 December)
-  const topo = h('div.dg-topo', h('div.dg-lado', { role: 'group', 'aria-labelledby': 'dg-lado' }, h('p', { id: 'dg-lado' }, N.lado.pergunta), h('div', lados)), h('button.dg-perigo.dg-sempre', { type: 'button', onclick: () => aoGuia() }, S.ia.perigo), troca),
-    emPerigoJa = h('button.dg-perigo', { type: 'button', 'data-nao-cobrir': '', onclick: () => aoGuia() }, S.ia.perigoAgora); // a single button, in place of "I'm in danger" and "It's real and it's now" (the founder, December 25). In the conversation it stays beside the tabs: the phones are never out of sight
-  const abertura = h('div.dg-abre', titulo, frase, emPerigoJa, h('p.dg-olho', A.exemplos), exemplos, graves);
+  // Two options in the switch, and Report in a button of its own, on the right (the founder, December 25). With it open, neither of the two is marked
+  if (DENUNCIA) lados[2].classList.add('dg-denuncia'); const quem = h('p', { id: 'dg-lado' }, N.lado.pergunta);
+  const topo = DENUNCIA ? h('div.dg-topo.dg-mais', quem, h('div.dg-lado', { role: 'group', 'aria-labelledby': 'dg-lado' }, h('div', lados.slice(0, 2))), lados[2], troca) : h('div.dg-topo', h('div.dg-lado', { role: 'group', 'aria-labelledby': 'dg-lado' }, quem, h('div', lados)), troca);
+  // The Report tab: everything happens on this device. While it is open, the AI, the voice, the microphone and the files stay out, even with the server on
+  const soAqui = () => lado === 'denuncia', simula = h('p.dg-simula', { hidden: true }, D.aviso), daDenuncia = h('div.dg-hoje', { hidden: true }, h('button.op-botao', { type: 'button', 'data-nao-cobrir': '', onclick: () => hoje() }, D.hoje)), olho = h('p.dg-olho', A.exemplos);
+  const abertura = h('div.dg-abre', simula, titulo, frase, daDenuncia, olho, exemplos, graves);
   /** With the person or with their business: the same conversation, with other examples and another scene */
   function virar(k) {
-    lado = k; desistir(); const deNegocio = k === 'negocio', a = deNegocio ? N.abre : A, casos = deNegocio ? N.casos : S.casos; titulo.textContent = a.titulo; frase.textContent = a.frase; lados.forEach((b, i) => b.setAttribute('aria-pressed', String(LADOS[i] === k)));
-    exemplos.replaceChildren(...Object.entries(deNegocio ? N.toques : S.toques).filter(([id]) => casos[id] && id !== 'outro').map(([id, nome]) => h('button', { type: 'button', onclick: () => comecar(id, casos[id].exemplo) }, nome)));
-    graves?.replaceChildren(h('summary', GRAVES.botao), h('p', GRAVES.frase), h('div.jn-exemplos', { role: 'group', 'aria-label': GRAVES.titulo }, Object.entries(GRAVES[k].toques).map(([id, nome]) => h('button', { type: 'button', onclick: () => abrir(id) }, nome))));
-    cena.vestir(deNegocio ? N.casos.geral : null); cena.limpar(); aoLado(k);
+    lado = k; desistir(); if (soAqui() && voz) vivo(false); const deNegocio = k === 'negocio', a = soAqui() ? D.abre : deNegocio ? N.abre : A, casos = soAqui() ? D.casos : deNegocio ? N.casos : S.casos; simula.hidden = daDenuncia.hidden = !soAqui(); olho.textContent = a.exemplos ?? A.exemplos; if (graves) graves.hidden = soAqui(); jan.corretor(!soAqui()); titulo.textContent = a.titulo; frase.textContent = a.frase; lados.forEach((b, i) => b.setAttribute('aria-pressed', String(LADOS[i] === k)));
+    exemplos.replaceChildren(...Object.entries(soAqui() ? D.toques : deNegocio ? N.toques : S.toques).filter(([id]) => casos[id] && id !== 'outro').map(([id, nome]) => h('button', { type: 'button', onclick: () => soAqui() ? denunciar(id, nome) : comecar(id, casos[id].exemplo) }, nome)));
+    if (!soAqui()) graves?.replaceChildren(h('summary', GRAVES.botao), h('p', GRAVES.frase), h('div.jn-exemplos', { role: 'group', 'aria-label': GRAVES.titulo }, Object.entries(GRAVES[k].toques).map(([id, nome]) => h('button', { type: 'button', onclick: () => abrir(id) }, nome))));
+    cena.vestir(soAqui() ? daCena('crime') : deNegocio ? N.casos.geral : null); cena.limpar(); aoLado(k); rotular(); jan.rever();
   }
   /** The person tapped the other tab. With the conversation under way, changing erases what they told: the screen asks first */
   function trocar(k) {
@@ -42,10 +54,9 @@ export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => nul
     troca.hidden = false; troca.querySelector('button').focus();
   }
   function desistir() { troca.hidden = true; troca.replaceChildren(); }
-  const jan = criarJanela({ topo, abertura, quemSomos, aoEnviar: recebeu, aoParar: pausar, aoVivo: vivo, ateSegundos: () => ouvir?.segundos?.() ?? 300, podeGravar: () => !!ouvir && temNosso !== false && !(crianca.vista || soEscrita || perguntando), podeVoz: () => !(crianca.vista || soEscrita || perguntando) }), cena = criarCena({ aoPausar: () => sim?.pausado ? continuar() : pausar(), aoAdiantar: () => sim?.adiantar() });
+  const jan = criarJanela({ topo, abertura, quemSomos, aoEnviar: recebeu, aoParar: pausar, aoVivo: vivo, ateSegundos: () => ouvir?.segundos?.() ?? 300, podeJuntar: () => !soAqui(), podeGravar: () => !soAqui() && !!ouvir && temNosso !== false && !(crianca.vista || soEscrita || perguntando), podeVoz: () => !soAqui() && !(crianca.vista || soEscrita || perguntando) }), cena = criarCena({ aoPausar: () => sim?.pausado ? continuar() : pausar(), aoAdiantar: () => sim?.adiantar() });
   const el = h('div.dg', h('div.dg-cena', cena.el), h('div.dg-conversa', h('h1.so-leitor', S.janela.conversa), jan.el)); // the title is only for whoever listens to the page
 
-  virar('voce');
 
   /** The live voice, if it is on right now */
   const vozViva = () => voz && voz.estado !== 'parada' ? voz : null, emVoz = t => { vozViva()?.chegou(`${t} `); };
@@ -55,12 +66,14 @@ export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => nul
 
   // ---------- the real AI, when there is one ----------
   /** What the screen says about itself changes with who answers: simulation with a case under way or without the AI; conversation with the AI the rest of the time, since before the first word */
-  const rotular = () => { const ha = !!ia?.atende(), viva = ha && !sim; el.classList.toggle('dg-viva', viva); aoIA(viva && ia.selo); jan.nota(ha && ia.nota); };
+  const rotular = () => { const ha = !soAqui() && !!ia?.atende(), viva = ha && !sim; el.classList.toggle('dg-viva', viva); aoIA(viva && ia.selo); jan.nota(soAqui() ? D.nota : ha && ia.nota); };
+  virar('voce');
   const pronta = comIA && comIA({ jan, perguntar, escutar, aoGuia, aoMudar: () => rotular(), aoPerigo: (r, t) => sinal(r, t, 'ia'), aoEnsaio: t => ensaio(t), aoVer: (id, t) => id === 'sistema-parado' ? doNegocio(t) : (lado !== 'voce' && virar('voce'), comecar(id)),
     pedaco: (t, antes) => { const f = antes ?? jan.ia(); f.mais(t); return f; }, vozViva, vozDele: !!neocop?.criarVoz }).then(x => { ia = x; rotular(); }, () => { /* without it, the rehearsal */ });
 
   // ---------- what the person sends ----------
   async function recebeu({ texto, arquivos, audio, quadro = null }) {
+    if (soAqui() && (audio || arquivos.length)) { if (!texto) return; audio = null; arquivos = []; } // only what was written gets in here
     if (audio && !texto && !quadro && ouvir && temNosso !== false && !crianca.vista && !soEscrita && !perguntando) return doAudio(audio);
     abertura.hidden = true; el.classList.add('dg-comecou');
     // Danger is read before anything else. If found, the simulation stops here, and what was attached leaves the memory.
@@ -80,12 +93,15 @@ export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => nul
   async function doAudio(audio) {
     abertura.hidden = true; el.classList.add('dg-comecou'); const quadro = jan.pessoa({ texto: '', arquivos: [], audio }), aberto = pergunta, segue = texto => recebeu({ texto, arquivos: [], audio, quadro }); if (aberto) jan.opcoes(aberto.lista, aberto.responde);
     await pronta; if (!ia?.pedir || !await nossoAberto()) return segue('');
-    const manda = async () => { if (!quadro.parentElement || crianca.vista || soEscrita || perguntando) return; jan.avisar(S.janela.aoVivo.pensando); let texto = ''; try { texto = await ouvir.texto(audio.blob); } catch { /* no text: the person writes */ } if (!quadro.parentElement || crianca.vista || soEscrita || perguntando) return; jan.avisar(); if (texto) quadro.append(h('p', texto)); return segue(texto); };
+    const manda = async () => { if (!quadro.parentElement || soAqui() || crianca.vista || soEscrita || perguntando) return; jan.avisar(S.janela.aoVivo.pensando); let texto = ''; try { texto = await ouvir.texto(audio.blob); } catch { /* no text: the person writes */ } if (!quadro.parentElement || soAqui() || crianca.vista || soEscrita || perguntando) return; jan.avisar(); if (texto) quadro.append(h('p', texto)); return segue(texto); };
     return ia.pedir(manda);
   }
   const nossoAberto = async () => !!ouvir && (temNosso ??= await ouvir.tem().catch(() => false).then(x => { if (!x) setTimeout(jan.rever); return x; }));
-  async function contou(texto, novos, audio) { await pronta; return texto && !crianca.vista && ia?.atende() ? ia.recebeu(texto) : ensaio(texto, novos, audio); }
+  async function contou(texto, novos, audio) { if (soAqui()) return ensaio(texto); await pronta; if (soAqui()) return; // changed tabs while the AI was loading: what was said does not go
+    return texto && !crianca.vista && ia?.atende() ? ia.recebeu(texto) : ensaio(texto, novos, audio); }
+  /** The rehearsed answers: everything on this device, without AI */
   function ensaio(texto, novos = [], audio = null) {
+    if (soAqui()) return denunciar(denunciaDe(texto));
     if (texto && texto === negada && [null, undefined, 'outro', 'perseguicao'].includes(reconhecer(texto))) return parece(S.ia.parece); // they said there is no danger: nobody gets a made-up case about the threat they told of
     const g = texto && lado === 'voce' && graveDe(texto); if (g) return abrir(g, null);
     const id = texto && reconhecer(texto); if (id === 'perseguicao') return sinal(['perigo'], texto, 'ensaio'); // stalking has no light story: straight to the phone numbers
@@ -101,14 +117,14 @@ export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => nul
     Object.assign(pergunta, { perigo: true, denovo: dito => vez > 1 ? perigo(['duvida'], texto) : duvidar(texto, outra, vez + 1, dito && ![null, 'outro'].includes(reconhecer(dito)) ? dito : '') });
   }
   /** Wherever they come from (SOS, menu, Neo, link), the person sees the opening: both tabs, “I am in danger”, the examples and the field. A conversation under way goes on from where it is. The founder's decision, 25 December */
-  function atender(k = 'voce') { if (sim || pergunta || !jan.vazia) return k === 'negocio' ? trocar(k) : undefined; abertura.hidden = false; el.classList.remove('dg-comecou'); if (lado !== k) virar(k); }
+  function atender(k = 'voce') { if (sim || pergunta || !jan.vazia) return k !== 'voce' ? trocar(k) : undefined; abertura.hidden = false; el.classList.remove('dg-comecou'); if (lado !== k) virar(k); }
   /** They have seen the phone numbers and said that was not it. What they told goes back to the conversation, and help starts from there */
   function seguir(texto) { cenaNova(); abertura.hidden = true; el.classList.add('dg-comecou'); perguntou = true; jan.pessoa({ texto }); return contou(texto); }
   const parece = texto => perguntar(texto, Object.entries({ ...(lado === 'negocio' ? { ...N.toques, geral: S.toques.outro } : S.toques), ...(GRAVES && { graves: GRAVES.botao }) }), k => k === 'graves' ? osGraves() : k === 'sistema-parado' ? doNegocio('') : comecar(k));
   const osGraves = () => { const outro = lado === 'voce' ? 'negocio' : 'voce'; perguntar(GRAVES.frase, [...Object.entries(GRAVES[lado].toques), [outro, N.lado[outro]]], id => { if (id !== outro) return abrir(id); virar(outro); osGraves(); }); };
   /** A serious case. If its danger may be real, the phone numbers come before the story, and it only starts if the person asks. */
   function abrir(id, dito = GRAVES[lado].casos[id].exemplo) {
-    const { antes } = GRAVES[lado].casos[id], V = GRAVES.antes; if (!antes) return comecar(id, dito); if (antes === 'crianca') { crianca.vista = true; ia?.esquecer(); } abertura.hidden = true; el.classList.add('dg-comecou'); if (dito) jan.pessoa({ texto: dito });
+    const { antes } = (soAqui() ? D : GRAVES[lado]).casos[id], V = soAqui() ? D.antes : GRAVES.antes; if (!antes) return comecar(id, dito); if (antes === 'crianca') { crianca.vista = true; ia?.esquecer(); } abertura.hidden = true; el.classList.add('dg-comecou'); if (dito) jan.pessoa({ texto: dito });
     const fala = V[antes] ?? V.perigo, riscos = [antes === 'crianca' ? 'crianca' : 'duvida']; falar(fala); const fones = contatos(antes); const quadro = h('div.jn-antes', fones); if (fones) jan.por(quadro);
     perguntar('', [['perigo', V.agora, true], ['nao', V.ver]], k => { document.body.removeAttribute('data-sem-contribuir'); return k === 'perigo' ? perigo(riscos, '') : comecar(id, null, !dito); }); document.body.setAttribute('data-sem-contribuir', '');
     Object.assign(pergunta, { perigo: true, denovo: () => perigo(riscos, '') }); setTimeout(() => quadro.scrollIntoView?.({ block: 'nearest' }), 80);
@@ -119,7 +135,7 @@ export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => nul
   const resposta = texto => pergunta ? pergunta.lista.find(([, nome]) => igual(nome) === igual(texto))?.[0] ?? respostaDe(texto, pergunta.lista.map(([k]) => k), pergunta.fecha) : null;
   async function noMeio(texto, novos) {
     const k = texto && resposta(texto); if (k) return pergunta.responde(k);
-    falar(novos.length && !texto ? S.ia.provas(novos.length) : S.ia.anotei); if (novos.length) await selar(novos); const l = pergunta; if (l) { jan.opcoes(l.lista, l.responde); escutar(); }
+    falar(soAqui() ? D.ia.meio : novos.length && !texto ? S.ia.provas(novos.length) : S.ia.anotei); if (novos.length) await selar(novos); const l = pergunta; if (l) { jan.opcoes(l.lista, l.responde); escutar(); }
   }
   async function selar(l) { for (const f of l) { let s; try { s = await seloDe(f); } catch { continue; } if (!sim) return; jan.fato({ ico: 'pericia', titulo: S.equipes.pericia, texto: S.selado(f.name, s) }); } }
   // ---------- danger ----------
@@ -146,27 +162,35 @@ export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => nul
   }
   /** The “No” only holds until the next sign. The conversation comes back into view and goes on in writing, with the emergency line and the listening line pinned at its top. The voice only comes back if the person turns it on again */
   function seguePorEscrito(texto, de) {
-    perguntando = false; negada = texto; jan.mostrar(); jan.fixar(null); // said they are not in danger: the phones step out of the way (the founder, December 25). "I'm in danger" stays beside the tabs
+    perguntando = false; negada = texto; jan.mostrar(); jan.fixar(null); // said they are not in danger: the phone numbers get out of the way (the founder, December 25). "I'm in danger" stays in the top bar
     if (de === 'lista') jan.pessoa({ texto }); jan.ia(S.calei.volta); if (de !== 'ia') return contou(texto); // the AI's was already answered, and the answer came back into view
   }
   function perigo(riscos, texto, escrita = false) { perguntando = false; if (riscos.includes('crianca')) crianca.vista = true; if (soEscrita) document.body.setAttribute('data-sem-contribuir', ''); else document.body.removeAttribute('data-sem-contribuir'); if (voz) vivo(false); parar(); jan.apagar(); abertura.hidden = true; provas = []; perguntou = false; negada = null; porFalar = ''; ia?.esquecer(); aoPerigo(riscos, texto, escrita); }
 
   function comecar(id, dito, meu = !dito) {
     const guardadas = provas; parar(); provas = guardadas; perguntou = false; abertura.hidden = true; el.classList.add('dg-comecou'); if (dito) jan.pessoa({ texto: dito });
-    const deNegocio = lado === 'negocio'; cena.vestir(deNegocio ? negocioDe(id) : null); cena.limpar(); cena.comecar(); jan.ocupar(true); jan.foco(); const eu = sim = andar({ passos: meu ? avisado(deNegocio ? roteiroNegocio(id) : roteiro(id)) : deNegocio ? roteiroNegocio(id) : roteiro(id), aoPasso: passo, porLetra: voz ? 68 : 42 }); eu.caso = id; rotular();
+    const deNegocio = lado === 'negocio'; cena.vestir(soAqui() ? daCena(id) : deNegocio ? negocioDe(id) : null); cena.limpar(); cena.comecar(); jan.ocupar(true); jan.foco(); const eu = sim = andar({ passos: soAqui() ? roteiroDenuncia(id) : meu ? avisado(deNegocio ? roteiroNegocio(id) : roteiro(id)) : deNegocio ? roteiroNegocio(id) : roteiro(id), aoPasso: passo, porLetra: voz ? 68 : 42 }); eu.caso = id; rotular();
     return eu.pronto.then(inteiro => { if (inteiro && sim === eu) { sim = null; jan.ocupar(false); rotular(); } });
   }
+  // ---------- the Report ----------
+  const daCena = id => ({ id, ...D.casos[id] });
+  /** An example, tapped or picked by the sentence. If someone may be in danger right now, the phone numbers come first */
+  const denunciar = (id, dito) => D.casos[id].antes ? abrir(id, dito ?? null) : comecar(id, dito);
+  /** Whoever wants to report for real does not need to watch the simulation */
+  const osCanais = () => [h('h3', D.canais.titulo), h('p', D.canais.frase), canais()];
+  function hoje() { abertura.hidden = true; el.classList.add('dg-comecou'); const quadro = jan.por(h('section.jn-fim.jn-canais', h('p.dg-simula', D.aviso), osCanais(), h('div.op-botoes', botao(D.canais.ver, () => cenaNova(), true)))); jan.ate(quadro); }
   const avisado = l => { const n = l.findIndex(p => p.t === 'ia'); return [...l.slice(0, n), { t: 'ia', texto: S.ia.parecido }, ...l.slice(n)]; };
   const passo = (p, sinal) => PASSOS[p.t]?.(p, sinal);
   let diaDe = 0;
   const PASSOS = {
-    quando({ dia, hora }) { cena.quando(dia, hora); if (dia !== diaDe && dia > 1) jan.divisa(`${S.cena.dia(dia)}, ${hora}`); diaDe = dia; },
+    quando({ dia, hora }) { cena.quando(dia, hora); if (dia !== diaDe && dia > 1) jan.divisa(hora ? `${S.cena.dia(dia)}, ${hora}` : S.cena.dia(dia)); diaDe = dia; },
     etapa: ({ n }) => cena.etapa(n),
     ia: ({ texto }) => { falar(texto); },
     ocorrencia({ numero, titulo, hora }) { const O = S.ocorrencia; jan.fato({ ico: 'caso', titulo: O.titulo, classe: '.jn-ficha', dentro: h('dl', [[O.numero, numero], [O.caso, titulo], [O.hora, hora]].map(([a, b]) => h('div', h('dt', a), h('dd', b)))) }); },
     equipe({ qual, texto }) { cena.equipe(qual); jan.fato({ ico: QUEM[qual], titulo: S.equipes[qual], texto }); },
     provas: () => provas.length ? selar(provas) : undefined,
-    pergunta: ({ qual, pedidos }, sinal) => new Promise(ok => { sinal.addEventListener('abort', () => ok(), { once: true }); jan.ocupar(false); const segue = () => { if (sim?.pausado) { cena.pausada(false); sim.continuar(); } jan.ocupar(true); ok(); }; PERGUNTAS[qual](segue, pedidos); }),
+    pergunta: ({ qual, pedidos, caso }, sinal) => new Promise(ok => { sinal.addEventListener('abort', () => ok(), { once: true }); jan.ocupar(false); const segue = () => { if (sim?.pausado) { cena.pausada(false); sim.continuar(); } jan.ocupar(true); ok(); }; PERGUNTAS[qual](segue, pedidos ?? caso); }),
+    // The business: what went down, what is lent and the way back home
     async caem({ pecas, texto }) { jan.fato({ ico: 'prazo', titulo: `${N.parou}: ${virgulas(...pecas.map(q => naFrase(N.pecas[q])))}`, texto, classe: '.jn-parou' }); await cena.caem(pecas); },
     limpo: () => { jan.fato({ ico: 'pericia', ...N.limpo }); },
     async empresta({ qual, texto }) { jan.fato({ ico: 'sabemos', titulo: N.emprestado(N.pecas[qual]), texto, classe: '.jn-resposta' }); await cena.empresta(qual); },
@@ -179,8 +203,14 @@ export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => nul
     diligencia: ({ texto }) => { jan.fato({ ico: 'busca', titulo: S.equipes.diligencia, texto }); return cena.diligencia(); },
     ronda: ({ texto }) => { jan.fato({ ico: 'vigia', titulo: S.equipes.ronda, texto }); return cena.ronda(); },
     gente: ({ n }) => cena.gente(n),
+    denuncia({ qual, texto, tirou, fato, codigo, destino }) {
+      cena.denuncia(qual, codigo);
+      ({ relato: () => jan.fato({ ico: 'documento', titulo: D.tirou.titulo, texto: D.tirou.texto(new Intl.ListFormat(SIGLA).format(tirou), fato) }), some: () => falar(texto), guarda: () => jan.fato({ ico: QUEM.guarda, titulo: S.equipes.guarda, texto }), foto: () => jan.fato({ ico: QUEM.pericia, titulo: S.equipes.pericia, texto }), separa: () => jan.fato({ ico: QUEM.detetive, titulo: S.equipes.detetive, texto, dentro: h('ul.jn-separa', D.casos[sim?.caso]?.separa.map(([k, t]) => h('li', h('b', `${D.separa[k]}: `), t))) }), rastro: () => jan.fato({ ico: QUEM.inteligencia, titulo: S.equipes.inteligencia, texto }),
+        lacre: () => jan.fato({ ico: QUEM.cartorio, titulo: S.equipes.cartorio, texto }), chega: () => jan.fato({ ico: 'sabemos', titulo: destino, texto, classe: '.jn-resposta' }), volta: () => jan.fato({ ico: 'sabemos', titulo: D.volta.titulo, texto, classe: '.jn-resposta' }) })[qual]();
+    },
     fim(p) {
-      cena.fechar(); const F = S.fim, B = N.fim, numero = (n, nome) => h('li', h('b', num(n)), ' ', nome);
+      cena.fechar(); if (p.denuncia) { const fecho = jan.por(h('section.jn-fim.jn-canais', h('h2', D.fim.titulo), h('p.dg-simula', D.fim.verdade), osCanais(), h('div.op-botoes', botao(D.fim.outro, () => cenaNova(), true), h('a.op-botao', { href: '../casa/' }, D.fim.ajudar)))); return jan.ate(fecho); }
+      const F = S.fim, B = N.fim, numero = (n, nome) => h('li', h('b', num(n)), ' ', nome);
       jan.por(h('section.jn-fim', h('h2', F.titulo), h('ul', p.negocio ? [numero(p.minutos, B.minutos), numero(p.pecas, B.pecas), numero(p.dia, B.dias), numero(p.gente, B.gente)] : [numero(p.dia, F.dias(p.dia)), numero(p.equipes, F.equipes), numero(p.pedidos, F.pedidos(p.pedidos)), numero(p.gente, F.gente)]), h('div.op-botoes', botao(F.outro, () => cenaNova(), true), h('a.op-botao', { href: '../casa/' }, F.ajudar))));
     }
   };
@@ -201,7 +231,15 @@ export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => nul
     }); pede(I.emprestar, lista);
   }
   const devolver = segue => perguntar(N.ia.devolver, [['sim', N.ia.sim, true], ['nao', N.ia.ainda]], k => { if (k === 'sim') return segue(); falar(N.ia.fica); setTimeout(() => { if (sim) devolver(segue); }, 2600); });
-  const PERGUNTAS = { mandar: (segue, pedidos) => mandar(pedidos, segue), acabou: segue => acabou(segue), emprestar, devolver };
+  /** In the simulation too, nothing moves without the person's yes */
+  function entregar(segue, caso) {
+    const I = D.ia, lista = [['pode', I.pode, true], ['ler', I.ler], ['nao', I.nao]], pede = (texto, l) => perguntar(texto, l, k => {
+      if (k === 'pode') return segue();
+      if (k === 'ler') { jan.por(h('div.jn-ler', h('p', caso.fato), caso.separa.filter(([q]) => q !== 'opiniao').map(([q, t]) => h('p', h('b', `${D.separa[q]}: `), t)))); return pede('', [lista[0], lista[2]]); }
+      pede(I.semSim, [lista[0], lista[1]]);
+    }); pede(I.entregar, lista);
+  }
+  const PERGUNTAS = { entregar, mandar: (segue, pedidos) => mandar(pedidos, segue), acabou: segue => acabou(segue), emprestar, devolver };
   function pausar() { if (!sim && ia?.ocupada) return ia.parar(); if (!sim || sim.pausado) return; sim.pausar(); cena.pausada(true); jan.ocupar(false); if (!pergunta) perguntar(S.ia.parou, [['continuar', S.ia.continuar, true]], () => continuar()); }
   function continuar() { if (!sim?.pausado) return; if (pergunta?.lista[0][0] === 'continuar') { pergunta = null; jan.semOpcoes(); } cena.pausada(false); jan.ocupar(true); sim.continuar(); }
   function parar() { if (ia?.ocupada) ia.parar(); sim?.parar(); sim = pergunta = null; diaDe = 0; jan.semOpcoes(); jan.ocupar(false); cena.pausada(false); }
@@ -212,9 +250,10 @@ export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => nul
   // With the AI, a tap on the microphone is enough: the voice goes to our server or, if it fails, to the browser. The Privacy page speaks of both.
   // Without the AI, the browser does the listening, and if the sound is to leave the device the screen says where it goes and asks first.
   async function vivo(liga, licenca = false, trocou = false) { // switched: only who is listening changed, and the conversation goes on
-    if (liga && (crianca.vista || soEscrita || perguntando)) return; // about a child, confirmed danger or a question without an answer: the voice does not come back
-    if (liga && pronta && !ia) { await pronta; if (crianca.vista || soEscrita || perguntando) return; } // the AI was still loading: without it here, the rehearsal would be the one answering
-    if (liga && ia?.pedir) { const vendo = nossoAberto(); if (!ia.ligada) return ia.pedir(() => vivo(true)); if (ouvir && temNosso === null) { jan.avisar(S.janela.aoVivo.pensando); await vendo; jan.avisar(); if (crianca.vista || soEscrita || perguntando) return; } licenca = true; }
+    // In the Report no one listens. A child's case, confirmed danger or an unanswered question: the voice does not come back. Look again after each wait: the person may have changed tabs
+    const naoPode = () => soAqui() || crianca.vista || soEscrita || perguntando; if (liga && naoPode()) return;
+    if (liga && pronta && !ia) { await pronta; if (naoPode()) return; } // the AI was still loading: without it here, the rehearsal would be the one answering
+    if (liga && ia?.pedir) { const vendo = nossoAberto(); if (!ia.ligada) return ia.pedir(() => vivo(true)); if (ouvir && temNosso === null) { jan.avisar(S.janela.aoVivo.pensando); await vendo; jan.avisar(); if (naoPode()) return; } licenca = true; }
     const nosso = !!(ouvir && temNosso && ia?.ligada); vozNossa = nosso;
     if (!liga) { voz?.parar(); voz = null; jan.aoVivo(false); rotular(); return; }
     if (neocop) jan.vestirVoz(neocop.rosto)?.som(() => voz?.nivel?.() ?? .5);
@@ -229,7 +268,7 @@ export function criarDelegacia({ ler, reconhecer, aoPerigo, contatos = () => nul
   }
 
   return {
-    el, comecar, parar, virar, atender, seguir, /** The business was attacked: the same opening, with the second tab selected */ negocio: () => atender('negocio'), get lado() { return lado; }, foco: () => jan.foco(),
+    el, comecar, parar, virar, atender, seguir, /** The business was attacked: the same opening, with the second tab selected */ negocio: () => atender('negocio'), /** The Report tab, or the first one, in a language that does not have it yet */ denuncia: () => atender(DENUNCIA ? 'denuncia' : 'voce'), get lado() { return lado; }, foco: () => jan.foco(),
     /** Left this screen: the voice and the microphone go silent, and the simulation waits */
     descansar() { voz?.parar(); if (voz) { voz = null; jan.aoVivo(false); rotular(); } jan.calar(); if (ia?.ocupada) ia.parar(); if (sim && !sim.pausado) pausar(); },
     voltar() { if (!sim && !jan.el.querySelector('.jn-lista')?.children.length) cenaNova(); },

@@ -22,7 +22,7 @@ export default {
     acabou: 'Only you can say it is over. Is it over?', sim: 'Yes, it is over', nao: 'Not yet', fica: 'Then nobody leaves. The case stays open, and so does the watch.'
   },
   // When the real AI is on. Here the words leave the device: no phrase may say they stay. Files do stay.
-  viva: { selo: 'Conversation with AI', pergunta: 'Do you want to talk to the AI?', aceito: 'I agree, let’s talk', naoAceito: 'Just show the simulation', nota: 'Do not write or say names, ID numbers or passwords.',
+  viva: { selo: 'Conversation with AI', conversa: 'Back to the conversation', pergunta: 'Do you want to talk to the AI?', aceito: 'I agree, let’s talk', naoAceito: 'Just show the simulation', nota: 'Do not write or say names, ID numbers or passwords.',
     ver: 'See how OpenPOL will act', volta: 'Which do you prefer?', telefones: 'See phone numbers and steps' },
   // The answer, written or spoken, to "Are you in danger now?". nao: only a whole, clear no. sim: any sign of yes or of fear.
   // Whatever fits neither does not become a no: the AI asks once more, and then shows the phone numbers. "I don't know" is not a no.

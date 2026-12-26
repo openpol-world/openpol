@@ -22,7 +22,7 @@ export default {
     acabou: 'Hanya kamu yang bisa mengatakan ini sudah berakhir. Sudah berakhir?', sim: 'Sudah berakhir', nao: 'Belum', fica: 'Kalau begitu, tidak ada yang pergi dari sini. Kasusnya tetap terbuka, dan tim jaga tetap berjaga.'
   },
   // When the real AI is on. Here the words leave the device: no phrase may say they stay. Files do stay.
-  viva: { selo: 'Percakapan dengan AI', pergunta: 'Mau bicara dengan AI?', aceito: 'Aku setuju dan mau bicara', naoAceito: 'Lihat simulasinya saja', nota: 'Jangan tulis atau sebut nama, nomor identitas, atau kata sandi.',
+  viva: { selo: 'Percakapan dengan AI', conversa: 'Kembali ke percakapan', pergunta: 'Mau bicara dengan AI?', aceito: 'Aku setuju dan mau bicara', naoAceito: 'Lihat simulasinya saja', nota: 'Jangan tulis atau sebut nama, nomor identitas, atau kata sandi.',
     ver: 'Lihat bagaimana OpenPOL akan bertindak', volta: 'Kamu pilih yang mana?', telefones: 'Lihat nomor telepon dan langkahnya' },
   // The answer, written or spoken, to "Are you in danger now?". nao: only a whole, clear no. sim: any sign of yes or of fear.
   // Whatever fits neither does not become a no: the AI asks once more, and then shows the phone numbers. "Belum" is not a no, and "tidak aman" means yes.

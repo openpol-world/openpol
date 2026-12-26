@@ -4,10 +4,16 @@ import S from './simulacao.pt.js';
 import N from './negocio.pt.js';
 import G from './graves.pt.js';
 import V from './voz-textos.pt.js';
+import D, { relatosDe } from './denuncia.js';
+export { relatosDe };
 import { SIGLA } from '../idiomas/tr.js';
 
 export const GRAVES = G.sigla === SIGLA ? G : null;
 export const VOZ = V.sigla === SIGLA ? V : null;
+/** The Report tab, when it already exists in the person's language. Without a translation, the tab does not appear */
+export const DENUNCIA = D.sigla === SIGLA ? D : null;
+/** The example closest to what the person wrote. It only picks the scene: their text goes nowhere */
+export const denunciaDe = texto => { const t = liso(texto); return D.le.find(([, r]) => r.test(t))?.[0] ?? 'crime'; };
 export const casoDe = id => S.casos[id] ?? GRAVES?.voce.casos[id] ?? S.casos.outro;
 export const negocioDe = id => N.casos[id] ?? GRAVES?.negocio.casos[id] ?? N.casos.geral;
 export const graveDe = (texto, lado = 'voce') => { const t = liso(texto); return GRAVES?.[lado].le.find(([, r]) => r.test(t))?.[0] ?? null; };
@@ -52,7 +58,17 @@ export function roteiroNegocio(id, numero = `DEMO-${1000 + Math.floor(Math.rando
   quando(c.dia, c.hora); l.push({ t: 'pergunta', qual: 'devolver' }); etapa(6); for (const [qual] of c.pecas) l.push({ t: 'volta', qual }); l.push({ t: 'recolhe' }, { t: 'ia', texto: c.fim }, { t: 'ronda', texto: c.ronda }, { t: 'fim', negocio: true, minutos: c.minutos, pecas: c.pecas.length, dia: c.dia, gente: c.gente });
   return l;
 }
+/** The Report: the person loses their face, the fact stays, the drawing appears, and nothing reaches anyone without their yes. codigo is an example, and says so */
+export function roteiroDenuncia(id, codigo = `DEMO-${Array.from({ length: 4 }, () => '23456789ACEFHJKMNPRTUVXY'[Math.floor(Math.random() * 24)]).join('')}`) {
+  const c = D.casos[id] ?? D.casos.crime, tirou = [...new Set(c.relato.filter(Array.isArray).map(p => D.sai[p[1]]))], etapa = n => ({ t: 'etapa', n }), cena = (qual, texto, mais) => ({ t: 'denuncia', qual, texto, ...mais });
+  return [{ t: 'ia', texto: D.ia.intro }, { t: 'quando', dia: 1, hora: '' }, etapa(0), cena('relato', '', { tirou, fato: c.fato }), etapa(1), cena('some', D.ia.some), etapa(2), cena('foto', D.foto.texto), etapa(3), cena('separa', c.detetive), { t: 'ia', texto: D.separa.regra },
+    etapa(4), cena('rastro', c.inteligencia), { t: 'ia', texto: D.ia.voz(relatosDe(c)) }, etapa(5), cena('lacre', D.lacre.texto(codigo), { codigo }), { t: 'pergunta', qual: 'entregar', caso: c }, etapa(6), cena('chega', c.entrega, { destino: c.destino }),
+    { t: 'quando', dia: c.dia, hora: '' }, cena('volta', c.resposta, { codigo }), cena('guarda', D.ia.todos), { t: 'fim', denuncia: true }];
+}
+/** How long to leave for reading: a little per letter, with a floor and a ceiling */
 export const leitura = (texto = '', porLetra = 42) => Math.min(6500, Math.max(1100, 500 + texto.length * porLetra));
+/** How long each step of the Report takes: the whole animation, and never less than it takes to read */
+const DA_DENUNCIA = { relato: 7600, some: 5200, foto: 5200, separa: 5600, rastro: 6200, lacre: 4600, chega: 4200, volta: 5200, guarda: 4600 };
 const DEPOIS = { quando: 500, etapa: 0, ocorrencia: 1900, pedido: 1500, gente: 1500, provas: 300, atraso: 2300, caem: 2600, limpo: 2600, empresta: 2000, volta: 350, recolhe: 2600 };
 
 export function andar({ passos, aoPasso, ritmo = 1, porLetra = 42 }) {
@@ -62,7 +78,7 @@ export function andar({ passos, aoPasso, ritmo = 1, porLetra = 42 }) {
     for (const p of passos) {
       while (parado && !sinal.aborted) await parado; if (sinal.aborted) return false;
       await aoPasso(p, sinal); if (sinal.aborted) return false;
-      if (p.t !== 'pergunta' && p.t !== 'fim') await espera(DEPOIS[p.t] ?? leitura(p.texto, porLetra) + (p.t === 'virada' ? 1800 : 0)); if (sinal.aborted) return false;
+      if (p.t !== 'pergunta' && p.t !== 'fim') await espera(p.t === 'denuncia' ? Math.max(DA_DENUNCIA[p.qual], leitura(p.texto, porLetra)) : DEPOIS[p.t] ?? leitura(p.texto, porLetra) + (p.t === 'virada' ? 1800 : 0)); if (sinal.aborted) return false;
     }
     return true;
   })();

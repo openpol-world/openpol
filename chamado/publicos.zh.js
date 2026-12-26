@@ -3,6 +3,7 @@ import { PAISES_NA_LISTA } from '../modulos/quantos.js';
 export const TELA = {
   titulo: '你是谁？', descricao: 'OpenPOL的十二份简短介绍。每一份都让你看到要做些什么，还缺些什么。',
   passos: ['关系到什么', '动手试试', '还缺什么', '你能走多远', '开始'], voltar: '返回', seguir: '继续', trocar: '换一个身份', de: (n, t) => `第${n}步，共${t}步`, escolha: '你是谁？', escolhaP: '选一个。两分钟，你就能看到要做些什么，还缺些什么。',
+  viu: ['我想说出我看到的事', '会带你到“举报犯罪”。那里只是演示，没有人真的在那里举报。'],
   real: '真的能用', exemplo: '编出来的例子', desenho: '以后会这样运行', caminhoH: '门，靠你做的事打开', comeceH: '选一个地方开始', comeceP: '一项任务就够。小任务也算数。', cartaz: '把邀请带给一个人', frente: '了解这个小组', tenteAntes: '可以先试一试，也可以直接继续。'
 };
 export const PUBLICOS = [

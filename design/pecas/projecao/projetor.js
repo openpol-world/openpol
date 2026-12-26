@@ -5,12 +5,15 @@
 //   await luz.clipe({ aoFechar })                   the official clip, in the YouTube player. While it plays, luz.aberta is 'clipe': NeoCOP neither speaks nor listens
 //   await luz.convite({ casa, aoFechar })           after "I already gave": the star on GitHub and the steps for the account. `casa` is the address of the project
 //   await luz.pausa({ contatos, doar, aoFechar })   the day's resources ran out. Without `doar`, there is no invitation at all
+//   await luz.cena('endereco')                      the OpenPOL address, with the copy button. The page writes it (chamado/site.js), never the AI. Without a published site, it does not open
 //   await luz.terminar()                            before changing the page: the scene goes to its best frame, the light returns to him, and the promise ends, in 3 seconds. With nothing open, at once
 //   luz.fechar()  luz.aberta  await luz.frases()
 // They all return true if they opened and false if it was not possible: the conversation goes on with no scene and no error. Only one at a time: the new one closes the one that was open.
 // Rule: with someone telling of an attack, in danger, at SOS, at the Station and on the child's path, the caller does not project, and closes whatever is open with fechar(), which is immediate.
 import { projetar } from './projecao.js'; import { CLIPE, TOCADOR } from '../../../voz/abertura/telao.js';
 export const CENAS = { pacto: () => import('./cena-pacto.js'), semente: () => import('./cena-semente.js'), lugar: () => import('./cena-lugar.js'), voto: () => import('./cena-voto.js'), teia: () => import('./cena-teia.js'), caixa: () => import('./cena-caixa.js'), fronteira: () => import('./cena-fronteira.js') };
+/** What the AI calls as a scene and is not a drawing: it is a card, with something to read and tap. It stays until the person closes it */
+export const CARTOES = ['endereco'];
 const SEM_RESPOSTA = 15000;
 const el = (nome, props = {}, ...dentro) => { const e = Object.assign(document.createElement(nome), props); e.append(...dentro.filter(Boolean)); return e; };
 /** The whole clip fits in the space above him. YouTube asks for 200 by 200 or more: it does not shrink below that. `moldura` and `legenda` add up around it */
@@ -33,7 +36,8 @@ export function projetor({ peca, lingua, raiz = '/' }) {
       let relogio = 0, foco = null, solta; const acabou = new Promise(ok => { solta = ok; }), p = projetar(peca, { ...x, aoFechar() { clearTimeout(relogio); x.aoTirar?.(); if (agora?.p === p) agora = null; if (foco?.isConnected && !peca.querySelector('.pj')) foco.focus({ preventScroll: true }); solta(); aoFechar(); } });
       if (!p) return false; agora = { nome, p, auge, acabou }; if (dura) relogio = setTimeout(() => devolve(p), dura * 1000);
       // What has a button inside receives the keyboard, and gives it back when it closes. The scenes of light take nobody out of the writing field
-      if (x.conteudo) { foco = document.activeElement; peca.querySelector('.pj-fecha').focus({ preventScroll: true }); }
+      // Whoever is in the middle of a sentence stays in the field
+      if (x.conteudo && !document.activeElement?.value) { foco = document.activeElement; peca.querySelector('.pj-fecha').focus({ preventScroll: true }); }
       aoAbrir(p); return true;
     } catch (erro) { peca.querySelectorAll('.pj').forEach(c => { if (!agora) c.remove(); }); console.info('A cena não abriu:', erro?.message ?? erro); return false; }
   }
@@ -47,7 +51,7 @@ export function projetor({ peca, lingua, raiz = '/' }) {
   }
   function fechar(troca = false) { if (!troca) vez++; agora?.p.fechar(); agora = null; }
 
-  const cena = (nome, { dito = [], aoFechar } = {}) => (Object.hasOwn(CENAS, nome) ? abre(nome, async () => {
+  const cena = (nome, { dito = [], aoFechar } = {}) => (nome === 'endereco' ? endereco({ aoFechar }) : Object.hasOwn(CENAS, nome) ? abre(nome, async () => {
     const [c, frases, t] = await Promise.all([CENAS[nome](), traz(`./cenas.frases.${lingua}.js`), textos()]); let dados = {};
     // Without knowing the country, the light would be born in the wrong place: better not to project
     if (nome === 'lugar') { const onde = (await import('./paises.js')).paisEm(dito, lingua); if (!onde) throw new Error('a pessoa não disse o país'); dados = { onde }; }
@@ -72,6 +76,10 @@ export function projetor({ peca, lingua, raiz = '/' }) {
   const convite = ({ casa, aoFechar } = {}) => abre('convite', async () => {
     const [c, t, S] = await Promise.all([import('./cena-estrela.js'), textos(), traz(`../../../chamado/sem-conta.${lingua}.js`)]), C = S.criar;
     return { cena: c.default, nome: '', fechar: t.fechar, aoFechar, medida: cartaz, conteudo: papel(t.convite.h, el('p', {}, S.doar), casa && el('div', { className: 'pj-botoes' }, vai(C.projeto, casa, true, true)), el('details', {}, el('summary', {}, C.h), el('p', {}, `${C.p} ${C.idade}`), el('ol', {}, ...C.passos.map(x => el('li', {}, x))), vai(C.botao, 'https://github.com/signup', false, true))) };
+  });
+  const endereco = ({ aoFechar } = {}) => abre('endereco', async () => {
+    const [c, t, P, M, X] = await Promise.all([import('./cena-estrela.js'), textos(), import('../../../chamado/site.js'), traz(`../../../chamado/mais.${lingua}.js`), traz(`../../../chamado/contribuir.${lingua}.js`)]), nosso = P.endereco(X); if (!nosso) throw new Error('o site ainda não tem endereço');
+    return { cena: c.default, nome: '', fechar: t.fechar, aoFechar, medida: ({ largo, espaco }) => ({ l: Math.min(largo - 24, 560), a: Math.max(230, Math.min(espaco, 400)) }), conteudo: papel(M.contatos.site, nosso) };
   });
   // Whoever was attacked comes before the invitation: on a small screen, the end of the text stays hidden
   const pausa = ({ contatos, doar, aoFechar } = {}) => abre('pausa', async () => {

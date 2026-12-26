@@ -17,3 +17,7 @@ test('em Doar, antes do toque em "Já doei" só o botão está na página', () =
   assert.match(le('doar.js'), /\$\('#membro'\)\?\.before\(jaDoei\(\)\)/); assert.doesNotMatch(le('doar.js'), /semConta/);
   assert.match(programa, /export const jaDoei = \(\) => el\('div\.op-botoes\.ch-ja-doei', fala\(S\), botao\(S\.jaDoei, e => \{/, 'o agradecimento, a estrela e o bloco só nascem dentro do toque');
 });
+test('todo texto que se manda leva o endereço da casa dentro dele: entregue à parte, muitos aplicativos o perdem', () => {
+  for (const f of ['levar.js', 'sem-conta.js', 'videos.js', 'cartaz.js', '../voz/abertura/roteiro.js']) { const p = fs.readFileSync(new URL(f, import.meta.url), 'utf8'); assert.match(p, /navigator\.share/, f); assert.doesNotMatch(p, /navigator\.share\(\{[^\n]*?(\burl:|, url \})/, `${f}: o endereço vai no texto, e não em url`); }
+  const semConta = fs.readFileSync(new URL('sem-conta.js', import.meta.url), 'utf8'); assert.match(semConta, /recado = \[P\.mensagem, site\]/);
+});

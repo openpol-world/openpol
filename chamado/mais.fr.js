@@ -19,7 +19,7 @@ export default {
     fecha: ['Qui a fait OpenPOL ?', 'Si ça marche, la réponse sera : le monde entier.'],
     botoes: [['casa/', 'Vérifier le travail', 'cheio'], ['plano/#4', 'Voir la remise des clés']]
   },
-  contatos: { titulo: 'Contacts officiels', descricao: `Qui appeler et quelle page ouvrir si on vous attaque sur internet. ${PAISES_NA_LISTA} pays, avec la source et la date de chaque contact.`, h: 'Enregistrez ces contacts avant d’en avoir besoin', p: 'Ces services sont extérieurs à OpenPOL, et ils fonctionnent déjà. Chaque contact a été relevé sur la page officielle du service.' },
+  contatos: { titulo: 'Contacts officiels', descricao: `Qui appeler et quelle page ouvrir si on vous attaque sur internet. ${PAISES_NA_LISTA} pays, avec la source et la date de chaque contact.`, h: 'Enregistrez ces contacts avant d’en avoir besoin', p: 'Ces services sont extérieurs à OpenPOL, et ils fonctionnent déjà. Chaque contact a été relevé sur la page officielle du service.', site: 'L’adresse du site OpenPOL' },
   levar: {
     h: 'Partagez ceci avec une personne', p: 'Un message à la bonne personne vaut mieux qu’une publication.', campo: 'Votre message. Changez-le comme vous voulez.', mandar: 'Envoyer à quelqu’un', copiar: 'Copier', copiado: 'Copié. Maintenant, collez-le dans votre conversation avec cette personne.', mais: 'Plus d’options', semEndereco: 'Le lien du projet sera ici le jour de sa publication.', nova: 's’ouvre dans un nouvel onglet',
     contatos: ['Enregistrez ces contacts avant d’en avoir besoin', 'Envoyez les contacts officiels à quelqu’un. Seulement les contacts : ce que vous avez écrit dans cette salle reste avec vous.'],

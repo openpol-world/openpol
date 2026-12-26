@@ -4,14 +4,15 @@ import { el, lingua, botao, fora, noProjeto, janela } from './comum.js';
 import { escolha } from './passos.js';
 import S from './sem-conta.pt.js';
 import MAIS from './mais.pt.js';
+import { PUBLICACAO } from './publicacao.js';
 const fala = x => x.lang.slice(0, 2) === lingua ? {} : { lang: x.lang, dir: 'ltr' };
 const abre = (rotulo, href, classe = '') => { const a = fora(rotulo, href); a.className = `op-botao${classe}`; return a; };
 /** nivel: the heading of the block inside the page, 'h2' or 'h3' */
 export function semConta(nivel = 'h2') {
-  const { criar: C, pedir: P } = S, L = MAIS.levar, casa = noProjeto(), sub = nivel === 'h2' ? 'h3' : 'h4', diz = el('p.op-suave', { role: 'status', ...fala(MAIS) }), recado = [P.mensagem, casa].filter(Boolean).join('\n');
-  const texto = el('p.ch-recado', { tabindex: '-1' }, P.mensagem, casa && [el('br'), el('bdi', casa)]);
+  const { criar: C, pedir: P } = S, L = MAIS.levar, casa = noProjeto(), sub = nivel === 'h2' ? 'h3' : 'h4', diz = el('p.op-suave', { role: 'status', ...fala(MAIS) }), site = PUBLICACAO.site, recado = [P.mensagem, site].filter(Boolean).join('\n');
+  const texto = el('p.ch-recado', { tabindex: '-1' }, P.mensagem, site && [el('br'), el('bdi', site)]);
   const copiar = async () => { try { await navigator.clipboard.writeText(recado); diz.textContent = L.copiado; } catch { getSelection().selectAllChildren(texto); } };
-  const mandar = async () => { if (!navigator.share) return copiar(); try { await navigator.share({ text: P.mensagem, ...(casa && { url: casa }) }); } catch { /* the person gave up */ } };
+  const mandar = async () => { if (!navigator.share) return copiar(); try { await navigator.share({ text: recado }); } catch { /* the person gave up */ } };
   return el('section.op-bloco.ch-sem-conta', { id: 'sem-conta', tabindex: '-1', ...fala(S) }, el(nivel, S.h), el('p.op-suave', S.p), el('div.op-blocos',
     el('div.op-bloco', { style: '--l:6' }, el(sub, C.h), el('p.op-suave', C.p), el('p.op-suave', C.idade), el('details.ch-redes', el('summary', C.abrir), el('ol', C.passos.map(x => el('li', x))),
       el('div.op-botoes', abre(C.botao, 'https://github.com/signup', ' cheio'), casa && abre(C.projeto, casa)))),

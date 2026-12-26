@@ -58,9 +58,10 @@ export function neocop({ textos, aoTocar = () => {}, aoParar = () => {}, aoDizer
     // The phone keyboard covers the foot of the screen: the conversation rises with it
     const v = window.visualViewport, sobe = () => peca.style.setProperty('--teclado', `${Math.max(0, Math.round(innerHeight - v.height - v.offsetTop))}px`); v?.addEventListener('resize', sobe); v?.addEventListener('scroll', sobe);
   }
+  // Only the circle loose on the page steps away. When the person chooses his place, chamado/mover.js does it. Held inside a screen, or projecting a scene, he does not move
   let subiu = 0, olho = 0;
   const olhar = () => {
-    olho = 0; if (!peca.isConnected || peca.querySelector('.pj') || getComputedStyle(peca).position !== 'fixed') return;
+    olho = 0; if (peca.hasAttribute('data-movido')) { if (subiu) peca.style.setProperty('--desvia', '0px'); subiu = 0; return; } if (!peca.isConnected || peca.querySelector('.pj') || getComputedStyle(peca).position !== 'fixed') return;
     const partes = [botao, fala].map(e => e.getBoundingClientRect()).filter(q => q.width), folga = botao.offsetWidth * .16; if (!partes.length) return;
     const lugar = { esquerda: Math.min(...partes.map(q => q.left)) - folga, direita: Math.max(...partes.map(q => q.right)), topo: Math.min(...partes.map(q => q.top)) + subiu - folga, pe: Math.max(...partes.map(q => q.bottom)) + subiu };
     const novo = desvio(lugar, [...document.querySelectorAll(NUMEROS)].filter(e => !peca.contains(e)).map(e => e.getBoundingClientRect()).filter(q => q.width && q.bottom > 0 && q.top < innerHeight)); if (Math.abs(novo - subiu) < 2) return;

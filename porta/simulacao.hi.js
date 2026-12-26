@@ -62,7 +62,7 @@ export default {
     acabou: 'मामला खत्म हुआ या नहीं, यह फ़ैसला सिर्फ़ आपका है। क्या यह खत्म हो गया?', sim: 'हाँ, खत्म हो गया', nao: 'अभी नहीं', fica: 'तो यहाँ से कोई नहीं जाएगा। केस खुला रहेगा, और पहरा भी जारी रहेगा।'
   },
   // When the real AI is on. Here the words leave the device: no phrase may say they stay. Files do stay.
-  viva: { selo: 'AI से बातचीत', pergunta: 'क्या आपको AI से बात करनी है?', aceito: 'मंज़ूर है, बात करनी है', naoAceito: 'सिर्फ़ अभ्यास देखना है', nota: 'नाम, पहचान पत्र का नंबर या पासवर्ड न लिखें, न बोलें।',
+  viva: { selo: 'AI से बातचीत', conversa: 'बातचीत पर वापस जाएँ', pergunta: 'क्या आपको AI से बात करनी है?', aceito: 'मंज़ूर है, बात करनी है', naoAceito: 'सिर्फ़ अभ्यास देखना है', nota: 'नाम, पहचान पत्र का नंबर या पासवर्ड न लिखें, न बोलें।',
     ver: 'देखें, OpenPOL क्या करेगा', volta: 'आपको क्या बेहतर लगता है?', telefones: 'फ़ोन नंबर और कदम देखें' },
   // The answer, written or spoken, to "are you in danger now?". What fits neither does not become a no: the AI asks again, once, and then shows the phone numbers.
   // The live talk found a sign of danger: he stops speaking and asks in writing

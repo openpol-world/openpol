@@ -50,9 +50,9 @@
 @media (prefers-reduced-transparency: reduce) { .nc-fala { background: #060b1c; backdrop-filter: none; } }
 @media (forced-colors: active) { .nc button:not(.nc-rosto)::before { background: ButtonText; forced-color-adjust: none; } .nc-rosto, .nc-fala { border: 1px solid; } }
 @property --nc-vai { syntax: '<percentage>'; inherits: true; initial-value: 100%; }
-.nc-arco { --ouro-arco: 233 207 114; --de-nc: 0%; position: fixed; z-index: -1; inset: 0; display: none; pointer-events: none; mask: radial-gradient(farthest-side at var(--de-nc) 100%, #000 calc(var(--nc-vai) * 1.9 - 30%), transparent calc(var(--nc-vai) * 1.9)); } .nc[data-conduz] .nc-arco { display: block; animation: nc-nasce 1.1s cubic-bezier(.3, .7, .3, 1); }
-[dir=rtl] .nc-arco { --de-nc: 100%; } .op-porta.dia .nc-arco { --ouro-arco: 138 96 12; }
-.nc-arco::before, .nc-arco::after { content: ''; position: absolute; inset: 0; border-radius: .9rem; } .nc-arco::before { padding: 2px; background: radial-gradient(farthest-corner at var(--de-nc) 100%, rgb(var(--ouro-arco)), rgb(var(--ouro-arco) / .6)); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); } .nc-arco::after { box-shadow: inset 0 0 1.1rem rgb(var(--ouro-arco) / .28); }
+.nc { --de-nc: 0%; --pe-nc: 100%; } .nc-arco { --ouro-arco: 233 207 114; position: fixed; z-index: -1; inset: 0; display: none; pointer-events: none; mask: radial-gradient(farthest-side at var(--de-nc) var(--pe-nc), #000 calc(var(--nc-vai) * 1.9 - 30%), transparent calc(var(--nc-vai) * 1.9)); } .nc[data-conduz] .nc-arco { display: block; animation: nc-nasce 1.1s cubic-bezier(.3, .7, .3, 1); }
+[dir=rtl] .nc { --de-nc: 100%; } .op-porta.dia .nc-arco { --ouro-arco: 138 96 12; }
+.nc-arco::before, .nc-arco::after { content: ''; position: absolute; inset: 0; border-radius: .9rem; } .nc-arco::before { padding: 2px; background: radial-gradient(farthest-corner at var(--de-nc) var(--pe-nc), rgb(var(--ouro-arco)), rgb(var(--ouro-arco) / .6)); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); } .nc-arco::after { box-shadow: inset 0 0 1.1rem rgb(var(--ouro-arco) / .28); }
 @keyframes nc-nasce { from { --nc-vai: 0%; } }
 @media (prefers-reduced-motion: reduce) { .nc .nc-arco { animation: none; } }
 @media print { .nc { display: none; } }

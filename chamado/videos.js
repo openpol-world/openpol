@@ -22,11 +22,14 @@ async function busca(d, conta) {
 async function compartilhar(f, b) {
   const d = f.dataset, diz = f.querySelector('.vd-diz'), url = `${location.origin}${location.pathname}#${f.id}`;
   if (!navigator.share) { diz.textContent = await copia(url) ? t.linkCopiado : ''; return; }
-  if (!podeArquivo(d.tipo)) { try { await navigator.share({ title: d.titulo, url }); } catch { } return; }
+  if (!podeArquivo(d.tipo)) { try { await navigator.share({ text: `${d.titulo}\n${url}` }); } catch { /* gave up */ } return; }
+  // The device only opens the list of apps right after a tap. That is why there are two: one fetches the file, the other chooses where it goes
   if (!guardados.has(d.arquivo)) {
     b.disabled = true; try { guardados.set(d.arquivo, await busca(d, n => { b.textContent = t.buscando(n); })); b.textContent = t.escolher; b.classList.add('cheio'); } catch { b.textContent = t.compartilhar; diz.textContent = t.falhou; } b.disabled = false; b.focus({ preventScroll: true }); return;
   }
-  try { await navigator.share({ files: [guardados.get(d.arquivo)] }); } catch { }
+  // The text carries the address of the house. An app that does not take both together receives only the file
+  const files = [guardados.get(d.arquivo)], junto = { files, text: f.querySelector('.vd-texto p').textContent };
+  try { await navigator.share(navigator.canShare(junto) ? junto : { files }); } catch { /* gave up */ }
 }
 tela.addEventListener('click', async ev => {
   const f = ev.target.closest('.vd-ficha'), capa = ev.target.closest('.vd-capa'), b = ev.target.closest('[data-faz]'); if (!f) return;

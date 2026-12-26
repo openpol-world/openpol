@@ -1,7 +1,7 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
 // The poster for carrying the call: drawn on the device, it leaves only if the person wants.
 import { el, T, botao, janela } from './comum.js';
-import { PUBLICACAO } from './publicacao.js';
+import { PUBLICACAO, comoSeLe } from './publicacao.js';
 import { LETRA, linhas as emLinhas } from '../idiomas/palavras.js';
 const R3 = Math.sqrt(3) / 2, t = T.cartaz, escrita = /^(ar|ur|hi|bn|zh|ja)/.test(document.documentElement.lang), SALTO = /^(ar|ur|hi|bn)/.test(document.documentElement.lang) ? 1.34 : escrita ? 1.16 : 1.02, vira = document.dir === 'rtl', noHex = (x, y, r) => Math.max(Math.abs(x), Math.abs(x) * .5 + Math.abs(y) * R3) <= r * R3;
 function gente(g, cx, cy, R) {
@@ -21,7 +21,7 @@ export async function desenhar(c, frase, w, h) {
   const area = largo ? w - margem * 3 - R * 1.75 : w - margem * 2, teto = largo ? h * .66 : h - margem * 3.3 - R * 2.05; let corpo = Math.min(w, h) * (largo ? .17 : .15), l;
   do { corpo *= .95; g.font = `800 ${corpo}px ${LETRA}`; l = linhas(g, frase, area); } while (l.length * corpo * SALTO > teto || l.some(x => g.measureText(x).width > area)); l = repartir(g, frase, area);
   g.letterSpacing = escrita ? '0px' : `${-corpo * .03}px`; g.textAlign = vira ? 'right' : 'left'; const x0 = vira ? w - margem : margem; g.fillStyle = '#f4f1ea'; g.textBaseline = 'alphabetic'; const alto = l.length * corpo * SALTO, y0 = largo ? (h - alto) / 2 + corpo * .72 : h - margem * 2.1 - alto + corpo * .8; l.forEach((x, i) => g.fillText(x, x0, y0 + i * corpo * SALTO));
-  g.letterSpacing = '0px'; const pe = Math.min(w, h) * .04; g.font = `600 ${pe}px ${LETRA}`; g.fillStyle = '#e9cf72'; g.fillText(PUBLICACAO.site ? PUBLICACAO.site.replace(/^https?:\/\/|\/$/g, '') : t.pe, x0, h - margem * .85); c.setAttribute('aria-label', t.imagem(frase));
+  g.letterSpacing = '0px'; const pe = Math.min(w, h) * .04; g.font = `600 ${pe}px ${LETRA}`; g.fillStyle = '#e9cf72'; g.fillText(PUBLICACAO.site ? comoSeLe(PUBLICACAO.site) : t.pe, x0, h - margem * .85); c.setAttribute('aria-label', t.imagem(frase));
 }
 export function cartaz() {
   let frase = t.frases[0], formato = t.formatos[0]; const c = el('canvas', { role: 'img' }), pinta = () => { c.style.aspectRatio = `${formato[1]} / ${formato[2]}`; return desenhar(c, frase, formato[1], formato[2]); };
@@ -29,5 +29,5 @@ export function cartaz() {
   const arquivo = () => new Promise(ok => c.toBlob(b => ok(new File([b], 'openpol.png', { type: 'image/png' })), 'image/png'));
   const baixar = async () => { const u = URL.createObjectURL(await arquivo()), a = el('a', { href: u, download: 'openpol.png' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); };
   const pode = navigator.canShare?.({ files: [new File([''], 'x.png', { type: 'image/png' })] });
-  janela(t.h, el('p.op-suave', t.p), el('div.ch-cartaz', el('div', c), el('div', grupo(t.frase, t.frases, x => x, x => { frase = x; }), grupo(t.formato, t.formatos, x => x[0], x => { formato = x; }), el('div.op-botoes', botao(t.baixar, baixar, '.cheio'), pode && botao(t.compartilhar, async () => { try { await navigator.share({ files: [await arquivo()] }); } catch { } }))))); pinta();
+  janela(t.h, el('p.op-suave', t.p), el('div.ch-cartaz', el('div', c), el('div', grupo(t.frase, t.frases, x => x, x => { frase = x; }), grupo(t.formato, t.formatos, x => x[0], x => { formato = x; }), el('div.op-botoes', botao(t.baixar, baixar, '.cheio'), pode && botao(t.compartilhar, async () => { try { const files = [await arquivo()], junto = { files, text: [frase, PUBLICACAO.site].filter(Boolean).join('\n') }; await navigator.share(navigator.canShare(junto) ? junto : { files }); } catch { /* the person gave up */ } }))))); pinta();
 }

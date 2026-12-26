@@ -1,6 +1,6 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
 // The house by work groups: what can be seen already, what is missing and where to start. The address (#forja) goes straight there.
-import { $, el, T, FRENTES, icone, sala, cartao, calmo, juntarGente, lingua, noPainel, botao, janela, noProjeto, perguntaAntes } from './comum.js';
+import { $, el, T, FRENTES, icone, sala, roda, cartao, calmo, juntarGente, lingua, noPainel, botao, janela, noProjeto, perguntaAntes } from './comum.js';
 import R from './recursos.pt.js';
 import { QUEM } from './quem.js';
 import { convidaPais } from './convida.js';
@@ -16,7 +16,7 @@ const irmas = f => { const g = grupo(f.id, lingua, FRENTES); return g && g.abas.
 const abas = f => { const g = irmas(f); return g ? [el('p.ch-verbo', g.verbo), el(`nav.ch-abas`, { 'aria-label': g.nome, style: `--n:${g.abas.length}` }, g.abas.map(irma))] : ''; }, outras = f => { const g = irmas(f); return g ? el('p.ch-tambem', el('span', g.tambem), g.abas.filter(a => !a.aberta).map(irma)) : ''; };
 $('#tela').append(el('div.op-abre', el('h1', t.h), el('p', t.p), document.documentElement.dataset.salas && el('p.op-nota', T.comum.salas)), nav, ...(noPainel ? [] : aoRedor), ...FRENTES.map(f => el('section.op-bloco.ch-frente', { id: f.id, tabindex: '-1' }, abas(f),
   el('div.op-bloco-topo', icone(f.icone), el('h2', f.nome), el('span.op-etiqueta', { 'data-tom': 'exemplo' }, t.selo), el('p', f.faz)),
-  el('div.op-blocos', el('div.op-bloco', { style: '--l:6' }, el('h3', t.roda), el('p', f.roda), el('div.op-botoes', el('a.op-botao', { href: sala(f) }, T.comum.entrar))), el('div.op-bloco', { style: '--l:6' }, el('h3', t.falta), el('p', f.falta))),
+  el('div.op-blocos', el('div.op-bloco', { style: '--l:6' }, el('h3', t.roda), el('p', roda(f)), el('div.op-botoes', el('a.op-botao', { href: sala(f) }, T.comum.entrar))), el('div.op-bloco', { style: '--l:6' }, el('h3', t.falta), el('p', f.falta))),
   el('h3', t.comece), el('ul.ch-tarefas', todas([f]).map(x => { const c = cartao(x); c.id = x.id; return c; })), outras(f))),
   I ? el('section.op-bloco.ch-frente', { id: 'ideia', tabindex: '-1' }, el('h2', I.h), el('p', I.p), el('div.op-botoes', contar())) : '', ...(noPainel ? aoRedor : []));
 /** The ideas form lives on GitHub. Before publication, it tells the truth */

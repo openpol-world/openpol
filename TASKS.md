@@ -1,7 +1,7 @@
 <!-- This list comes from chamado/frentes.en.js. Change it there and run: node chamado/gerar.mjs -->
 # Missions
 
-These 41 missions are really missing. Choose one, say you want it and start. A small one counts.
+These 45 missions are really missing. Choose one, say you want it and start. A small one counts.
 
 These are suggestions. You can also propose what you know how to do: the team agrees beforehand how many hours it is worth, and someone else accepts it. With 12 accepted hours, you have one vote, for a year. Repeating the same mission counts for 6 hours at most.
 
@@ -9,9 +9,9 @@ These are suggestions. You can also propose what you know how to do: the team ag
 
 ## Station
 
-Receives whoever was attacked, protects them and opens the inquiry.
+Receives whoever was attacked or saw a crime, protects them and opens the inquiry.
 
-**What is missing:** People trained to receive others, and the official contacts of the missing countries.
+**What is missing:** People trained to receive others, the official contacts of the missing countries, and a way to take reports without keeping who spoke.
 
 | Mission | Where | Size | Done when | Hours |
 | --- | --- | --- | --- | --- |
@@ -19,6 +19,10 @@ Receives whoever was attacked, protects them and opens the inquiry.
 | `de4` [Review five sentences for people who arrive afraid](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bde4%5D%20Review%20five%20sentences%20for%20people%20who%20arrive%20afraid) | `porta/textos.<language>.js` | One hour | Each sentence you change comes with the reason. | 1 |
 | `de2` [Review the words for people who arrive in crisis](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bde2%5D%20Review%20the%20words%20for%20people%20who%20arrive%20in%20crisis) | `porta/situacoes.<language>.js` | One day | Each changed sentence comes with the reason. | 6 |
 | `de3` [Use the Station with a screen reader only](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bde3%5D%20Use%20the%20Station%20with%20a%20screen%20reader%20only) | In the form | One day | A list of what got in the way, step by step. | 6 |
+| `de5` [Find what still gives the person away in the sample reports](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bde5%5D%20Find%20what%20still%20gives%20the%20person%20away%20in%20the%20sample%20reports) | In the form | One hour | A list of what gives them away, with the reason for each item. | 1 |
+| `de6` [Stop a report from becoming a weapon against an innocent person](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bde6%5D%20Stop%20a%20report%20from%20becoming%20a%20weapon%20against%20an%20innocent%20person) | In the form | One day | Three made-up false reports, and the rule that stops each one. | 6 |
+| `de7` [Say who can read a report, and who checks](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bde7%5D%20Say%20who%20can%20read%20a%20report%2C%20and%20who%20checks) | In the form | One day | One page with who reads, who checks and what nobody reads alone. | 6 |
+| `de8` [Take a report without keeping who spoke](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bde8%5D%20Take%20a%20report%20without%20keeping%20who%20spoke) | In the form | A week or more | Another person tries to find out who wrote it, using everything that was kept, and cannot. | To be agreed |
 
 ### Crisis Room
 
@@ -49,7 +53,7 @@ Where people stand guard and join the cases.
 
 Connects one attack to another and warns before the next.
 
-**What is missing:** Connecting real cases without revealing anyone’s data.
+**What is missing:** Connecting real cases and reports without revealing anyone’s data.
 
 | Mission | Where | Size | Done when | Hours |
 | --- | --- | --- | --- | --- |

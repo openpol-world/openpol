@@ -9,11 +9,13 @@ import { porDia } from '../design/pecas/historia.js';
 import { duvida } from '../modulos/onde.js'; import { pelaRede } from '../modulos/pela-rede.js';
 import { NEOCOP } from './neocop.js';
 import { acertarPais, contatos, discar, doPasso, porAssunto, socorroReal, escolherPais, semPais, oQueFalta, numeros, abreVivo, fraseViva } from './cartoes.js';
+import { paraDenunciar } from './canais.js';
 import { icone } from '../design/pecas/icones.js';
 import { PALAVRAS } from './frases.pt.js';
 import { Cofre } from './cofre.js';
 import { Inquerito, DEMO } from './inquerito.js';
 import { pedir, agindo, juntarVoz, calarVoz } from './sos.js';
+import DENUNCIA from './denuncia.js';
 import { abrirCaminho } from './caminho.js';
 import C from './caminho.pt.js';
 import { abrirAcionar } from './acionar.js';
@@ -55,7 +57,7 @@ const recuarTela = () => history.state?.dentro ? history.back() : voltar();
 addEventListener('popstate', () => { if (saindo) return location.replace(FORA); if (!armado) return; armado = false; if (dentro?.recuar()) return armar(); voltar(); });
 const linkVoltar = () => h('button.sc-link.sc-volta', { type: 'button', onclick: recuarTela }, T.voltar);
 
-function sair() { saindo = true; calarVoz(); apagarNeocop(); casa?.apagar(); document.body.hidden = true; alvo.replaceChildren(); alto.replaceChildren(); esquecerRascunho(); largar(); e = novo(); if (armado) { history.back(); setTimeout(() => location.replace(FORA), 200); } else location.replace(FORA); }
+function sair() { saindo = true; calarVoz(); apagarNeocop(); casa?.apagar(); document.body.hidden = true; alvo.replaceChildren(); alto.replaceChildren(); esquecerRascunho(); largar(); e = novo(); if (armado) { history.replaceState({ saiu: true }, ''); /* "forward" lands here, and saida.js sends the person away again */ history.back(); setTimeout(() => location.replace(FORA), 200); } else location.replace(FORA); }
 document.getElementById('sair').addEventListener('click', sair); document.getElementById('sair').dataset.pronto = ''; document.getElementById('sair').title = T.sairDica;
 let shifts = 0, relogioShift; addEventListener('keydown', ev => { if (ev.repeat) return; if (ev.key !== 'Shift') { shifts = 0; return; } clearTimeout(relogioShift); if (++shifts >= 3) return sair(); relogioShift = setTimeout(() => { shifts = 0; }, 1200); });
 // If the browser kept this page for "back", it must start again locked.
@@ -109,14 +111,21 @@ const segueDaqui = () => e.riscos.length === 1 && e.riscos[0] === 'perigo' && co
 const crianca = { vista: false }, aosPassos = () => { const id = e.riscos.length === 1 ? conhecido() : null; e.riscos = []; e.depois = null; return id && !['chantagem', 'video-falso'].includes(id) ? assumir(id) : ir('agora'); };
 const parar = segue => botoes(botao(T.risco.parar, doComeco), botao(segue, async () => { if (NOVA && e.depois === 'inicio' && e.riscos.includes('crianca')) return aosPassos(); const t = e.depois ?? (e.situacao ? 'agindo' : 'sos'), dito = NOVA && t === 'inicio' && segueDaqui(); e.depois = null; await ir(t); if (dito) { e.palavras = ''; casa.seguir(dito); } }));
 
+/** The official channels for whoever saw a crime, at the Station and in SOS */
+const osCanais = () => paraDenunciar({ ...DENUNCIA.canais, mais: DENUNCIA.mais });
 const TELAS = {
   // The guide, for whoever taps "I'm in danger, it's real and it's now": who answers today, and what to do, one step at a time
   agora() {
-    const t = T.inicio, g = G.guia, crianca = h('button.op-ligar', { type: 'button', onclick: () => { e.riscos = ['crianca']; e.palavras = ''; ir('cuidado'); } }, icone('pessoa'), h('small', t.crianca));
-    return [h('section.op-bloco.chama', h('h1', t.titulo), h('p.sc-verdade', g.frase), h('p.op-aviso.atencao', t.vigiado), escolherPais(), semPais(), discar(t.ligar, [crianca]), oQueFalta()),
+    // Without knowing the country, the screen gains a question and a notice: so the number comes before the advice, to fit in the first view on a phone
+    const t = T.inicio, g = G.guia, vigiado = h('p.op-aviso.atencao', t.vigiado), semSaber = duvida(), crianca = h('button.op-ligar', { type: 'button', onclick: () => { e.riscos = ['crianca']; e.palavras = ''; ir('cuidado'); } }, icone('pessoa'), h('small', t.crianca));
+    return [h(`section.op-bloco.chama${semSaber ? '.sc-duvida' : ''}`, h('h1', t.titulo), h('p.sc-verdade', g.frase), !semSaber && vigiado, escolherPais(), semPais(), discar(t.ligar, [crianca]), semSaber && vigiado, oQueFalta()),
+      h('section.sc-vi', botoes(botao(DENUNCIA.sos, () => ir('denunciar')))),
       h('section.sc-metade', h('h2', g.passos), h('p.op-suave', g.passosFrase), h('div.op-escolhas.sc-toques', Object.entries(S.toques).map(([k, n]) => h('button', { type: 'button', onclick: () => assumir(k) }, n))), botoes(botao(g.escrever, () => ir('sos')), casa?.lado === 'negocio' && h('a.op-botao', { href: '../ponte/' }, T.minutos.ponte))),
       h('section.sc-metade', h('h2', t.assuntosTitulo), h('p.op-suave', t.assuntosFrase), porAssunto(t.assuntos), botoes(botao(t.jaAbri, () => ir('trancado'))))];
   },
+  // Whoever saw a crime and wants to report it: the emergency at the top, as on every SOS screen, and the official channels. No simulation and no field
+  denunciar() { const c = DENUNCIA.canais; return [linkVoltar(), noAlto(), h('section.op-bloco.sc-oficiais', h('h1', { tabindex: '-1' }, c.titulo), h('p', c.frase), escolherPais(), osCanais())]; },
+  // The first screen has no field: first what this is and who can help right now, then the demonstration.
   inicio() {
     const t = T.inicio, crianca = h('button.op-ligar', { type: 'button', onclick: () => { e.riscos = ['crianca']; e.palavras = ''; ir('cuidado'); } }, icone('pessoa'), h('small', t.crianca));
     return [socorroReal(t, crianca), convite(),
@@ -301,41 +310,49 @@ function sairExemplo() { ({ inq, sessao } = meuCaso ?? { inq: null, sessao: null
 const IA = NOVA && ENDERECO && G.viva ? (await import('./ia.js')).criarIA : null, selo = NOVA && h('b.dg-selo', `(${G.selo})`);
 // Our ear: only with the OUVIDO key on. Without it, the browser does the listening
 const ESCUTA = NOVA && ENDERECO && CHAVES.OUVIDO === true ? (await import('../chamado/escuta.pt.js')).default : null, OUVIR = ESCUTA && { ...(await import('./ouvir.js')).daPagina({ endereco: ENDERECO, sala: 'conversa', lingua: SIGLA }), nota: ESCUTA.nota };
-let vez = 0, primeira = true; const nomeDaCasa = document.querySelector('.sc-casa') ?? {}, DE_CASA = nomeDaCasa.textContent, NEGOCIO = NOVA && (await import('./negocio.pt.js')).default.casa;
+/** Is the AI the one answering now? It comes from the same signal as the badge: with the AI closed, or for whoever chose only to see the simulation, it is no */
+// "I'm in danger" lives in the top bar, next to Quick exit, and there is only one (the founder, December 25). Where the phone numbers are already on the screen, it leaves: it does not repeat what the person is looking at
+const botaoSair = document.getElementById('sair'), perigo = NOVA && h('button.op-botao.sc-perigo', { id: 'perigo', type: 'button', title: G.ia.perigoAgora, onclick: () => ir('agora') }, G.ia.perigo); if (perigo) botaoSair.before(perigo);
+// On a phone, "Home" becomes a drawing, and the two buttons fit in full
+const lar = perigo && document.querySelector('.ch-volta'); if (lar) { const nome = h('span', lar.textContent), casinha = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), traco = document.createElementNS('http://www.w3.org/2000/svg', 'path'); casinha.setAttribute('class', 'sc-lar'); casinha.setAttribute('viewBox', '0 0 24 24'); casinha.setAttribute('aria-hidden', 'true'); traco.setAttribute('d', 'M3 11.5 12 4l9 7.5M5.5 10v10h13V10'); casinha.append(traco); lar.replaceChildren(casinha, nome); }
+const comTelefones = () => !!alvo.querySelector('.sc-urgentes, .sc-discar'), daCrianca = () => h('button.op-ligar', { type: 'button', onclick: () => { e.riscos = ['crianca']; e.palavras = ''; ir('cuidado'); } }, icone('pessoa'), h('small', T.inicio.crianca));
+let comAIA = false, vez = 0, primeira = true; const nomeDaCasa = document.querySelector('.sc-casa') ?? {}, DE_CASA = nomeDaCasa.textContent, NEGOCIO = NOVA && (await import('./negocio.pt.js')).default.casa;
+/** The conversation fills the whole screen and stays alive while the person looks at the guide. Leaving erases everything */
 function verCasa() {
-  casa ??= criarDelegacia({ crianca, quemSomos: [h('span', T.comunidade.match(/^.+?[.。।۔]/)[0]), ' ', selo], comIA: IA && (p => IA({ endereco: ENDERECO, ...p })), aoIA: frase => { selo.textContent = `(${frase || G.selo})`; }, ouvir: OUVIR, neocop: NEOCOP, aoGuia: () => ir('agora'), contatos: antesDaHistoria, ler: lidos, reconhecer: sugerir, aoLado: k => { nomeDaCasa.textContent = k === 'negocio' ? NEGOCIO : DE_CASA; }, aoPerigo: (riscos, texto, escrita) => { e.escrita = escrita; e.palavras = texto; e.depois = 'inicio'; if (riscos[0] === 'duvida') { e.riscos = riscos; return ir('cuidado'); } assumir(null, riscos); e.depois = 'inicio'; } });
+  casa ??= criarDelegacia({ crianca, quemSomos: [h('span', T.comunidade.match(/^.+?[.。।۔]/)[0]), ' ', selo], comIA: IA && (p => IA({ endereco: ENDERECO, ...p })), aoIA: frase => { comAIA = !!frase; selo.textContent = `(${frase || G.selo})`; }, ouvir: OUVIR, neocop: NEOCOP, aoGuia: () => ir('agora'), contatos: antesDaHistoria, canais: () => [escolherPais(), semPais(), discar({ policia: DENUNCIA.canais.agora }, daCrianca()), osCanais()], ler: lidos, reconhecer: sugerir, aoLado: k => { nomeDaCasa.textContent = k === 'negocio' ? NEGOCIO : DE_CASA; }, aoPerigo: (riscos, texto, escrita) => { e.escrita = escrita; e.palavras = texto; e.depois = 'inicio'; if (riscos[0] === 'duvida') { e.riscos = riscos; return ir('cuidado'); } assumir(null, riscos); e.depois = 'inicio'; } });
   document.title = T.aba; document.body.classList.add('dg-corpo', 'sc-calma'); alto.hidden = true; alto.replaceChildren(); alvo.classList.remove('sc-estreita', 'sc-entrada'); faixa.hidden = true; faixa.replaceChildren();
-  if (casa.el.parentElement !== alvo) alvo.replaceChildren(casa.el); casa.voltar(); primeira = false;
+  if (casa.el.parentElement !== alvo) alvo.replaceChildren(casa.el); casa.voltar(); primeira = false; perigo.hidden = false;
 }
 async function desenhar() {
   calarVoz(); if (e.riscos.includes('crianca')) crianca.vista = true; dentro = null; const minha = ++vez; if (NOVA && e.tela === 'inicio') return verCasa(); casa?.descansar(); document.body.classList.remove('dg-corpo'); if (SO_ABERTO.has(e.tela) && !inq) e.tela = 'trancado';
   const partes = await TELAS[e.tela](); if (minha !== vez || saindo) return;
-  document.title = T.aba; if (sessao || meuCaso?.sessao) { try { guarda('sessionStorage')?.setItem(RASCUNHO, JSON.stringify({ quando: Date.now(), tela: 'trancado' })); } catch { } }
-  const exemplo = !!inq?.ehExemplo, comContatos = ['inicio', 'agora', 'falar', 'cuidado', 'sos', 'caminho', 'acionar'].includes(e.tela);
-  faixa.hidden = false; faixa.replaceChildren(...(NOVA && !exemplo && comContatos ? [] : [h('span', exemplo ? T.exemplo : T.demo.faixa)]), ...(NOVA && !exemplo && comContatos ? [h('button.sc-link', { type: 'button', onclick: () => { pilha.length = 0; e = novo(); rascunhar(); desenhar(); } }, G.guia.volta)] : []), ...(comContatos ? [] : [h('button.sc-link', { type: 'button', onclick: () => ir('falar') }, T.demo.ver)]));
+  document.title = T.aba; if (sessao || meuCaso?.sessao) { try { guarda('sessionStorage')?.setItem(RASCUNHO, JSON.stringify({ quando: Date.now(), tela: 'trancado' })); } catch { /* no place */ } }
+  const exemplo = !!inq?.ehExemplo, comContatos = ['inicio', 'agora', 'denunciar', 'falar', 'cuidado', 'sos', 'caminho', 'acionar'].includes(e.tela);
+  faixa.hidden = false; faixa.replaceChildren(...(NOVA && !exemplo && comContatos ? [] : [h('span', exemplo ? T.exemplo : T.demo.faixa)]), ...(NOVA && !exemplo && comContatos ? [h('button.sc-link', { type: 'button', onclick: () => { pilha.length = 0; e = novo(); rascunhar(); desenhar(); } }, comAIA ? G.viva.conversa : G.guia.volta)] : []), ...(comContatos ? [] : [h('button.sc-link', { type: 'button', onclick: () => ir('falar') }, T.demo.ver)]));
+  // The invitation to build stays at the entrance and in the examples. Whoever is in the middle of a step, or reading an emergency contact, is not interrupted.
   document.body.classList.toggle('sc-calma', !(exemplo || e.tela === 'inicio')); alto.hidden = e.tela !== 'meu'; if (alto.hidden) alto.replaceChildren(); alvo.classList.toggle('sc-estreita', alto.hidden && !['inicio', 'agora', 'agindo'].includes(e.tela)); alvo.classList.toggle('sc-entrada', ['inicio', 'agora', 'agindo'].includes(e.tela));
-  mostrar(alvo, emBlocos(partes), !primeira); primeira = false;
+  mostrar(alvo, emBlocos(partes), !primeira); primeira = false; if (perigo) perigo.hidden = comTelefones();
 }
 
 history.scrollRestoration = 'manual';
 // The founder's decision, 25 December, replacing the one of 24 December: wherever the person comes from, the Station opens with both tabs in view. #negocio opens with the second one selected.
 // Only #agora, for those who have already said it is real, opens the phone numbers directly. #caminho is the child's.
-const ENTRAM = ['', '#sos', '#agora', '#negocio', '#caminho'], limpaEndereco = () => history.replaceState(history.state, '', location.pathname + location.search);
+const ENTRAM = ['', '#sos', '#agora', '#negocio', '#denuncia', '#caminho'], limpaEndereco = () => history.replaceState(history.state, '', location.pathname + location.search);
 /** NeoCOP read that this is about a child and brought the person straight to their path */
 const abrirCrianca = () => { crianca.vista = true; e.riscos = ['crianca']; e.palavras = ''; return ir('caminho'); };
 // In doubt about the country, and only then, our server gives its short code, and the phones set themselves right
 if (NOVA) pelaRede().then(achou => { if (achou) acertarPais(); });
-const receber = para => para === '#negocio' ? casa.negocio() : casa.atender();
+const receber = para => para === '#negocio' ? casa.negocio() : para === '#denuncia' ? casa.denuncia() : casa.atender();
 if (NOVA) addEventListener('hashchange', () => { const para = location.hash; if (inq || !para || !ENTRAM.includes(para)) return; limpaEndereco(); if (para === '#agora') return ir('agora'); if (para === '#caminho') return abrirCrianca(); if (e.tela !== 'inicio') ir('inicio'); receber(para); });
 /** The browser reloaded the page by itself, or the person came back to it: whoever was seeing the phone numbers still sees them. */
 const recarregada = () => ['reload', 'back_forward'].includes(performance.getEntriesByType?.('navigation')[0]?.type);
 lembrar(); // before anything else: if there was a child's case in this tab, the AI stays out
 if (['#exemplo', '#resolvido'].includes(location.hash)) await verExemplo(location.hash === '#resolvido');
 else if (location.hash === '#sos' && !NOVA) { history.replaceState(history.state, '', location.pathname + location.search); ir('sos'); } // whoever taps SOS wants SOS, and not the draft from before
-else if (NOVA && ENTRAM.includes(location.hash) && (location.hash || ['agora', 'sos', 'inicio', undefined].includes(lembrar()?.tela) || (!recarregada() && ['cuidado', 'falar', 'agindo'].includes(lembrar()?.tela)))) { const para = location.hash; if (para === '#agora' || (!para && lembrar()?.tela === 'agora' && recarregada())) { pilha.push('inicio'); e.tela = 'agora'; armar(); } if (para) limpaEndereco(); if (para === '#caminho') { crianca.vista = true; e.riscos = ['crianca']; e.tela = 'caminho'; pilha.push('inicio'); armar(); rascunhar(); /* reloading stays on their path, and Neo's microphone does not come back on this visit */ } await desenhar(); if (e.tela === 'inicio') receber(para); }
+else if (NOVA && ENTRAM.includes(location.hash) && (location.hash || ['agora', 'sos', 'inicio', undefined].includes(lembrar()?.tela) || (!recarregada() && ['cuidado', 'falar', 'agindo', 'denunciar'].includes(lembrar()?.tela)))) { const para = location.hash; if (para === '#agora' || (!para && lembrar()?.tela === 'agora' && recarregada())) { pilha.push('inicio'); e.tela = 'agora'; armar(); } if (para) limpaEndereco(); if (para === '#caminho') { crianca.vista = true; e.riscos = ['crianca']; e.tela = 'caminho'; pilha.push('inicio'); armar(); rascunhar(); /* reloading stays on their path, and Neo's microphone does not come back on this visit */ } await desenhar(); if (e.tela === 'inicio') receber(para); }
 else {
   const r = lembrar();
-  if (r) { Object.assign(e, r); delete e.quando; if (e.tela === 'frase') e.tela = 'reservado'; e.recarregou = e.tela === 'reservado'; pilha.push(...{ sos: ['inicio'], falar: ['inicio'], cuidado: ['inicio', 'sos'], caminho: ['inicio', 'sos', 'cuidado'], acionar: ['inicio', 'sos', 'agindo'], agindo: ['inicio', 'sos'], abrir: ['inicio', 'sos', 'agindo'], reservado: ['inicio', 'sos', 'agindo', 'abrir'], trancado: ['inicio'] }[e.tela] ?? []); }
+  if (r) { Object.assign(e, r); delete e.quando; if (e.tela === 'frase') e.tela = 'reservado'; e.recarregou = e.tela === 'reservado'; pilha.push(...{ sos: ['inicio'], falar: ['inicio'], denunciar: ['inicio', 'agora'], cuidado: ['inicio', 'sos'], caminho: ['inicio', 'sos', 'cuidado'], acionar: ['inicio', 'sos', 'agindo'], agindo: ['inicio', 'sos'], abrir: ['inicio', 'sos', 'agindo'], reservado: ['inicio', 'sos', 'agindo', 'abrir'], trancado: ['inicio'] }[e.tela] ?? []); }
   else if (location.hash === '#parou') { e.situacao = 'sistema-parado'; e.tela = 'agindo'; pilha.push('inicio'); }
   else if (location.hash === '#meu') { e.tela = 'trancado'; pilha.push('inicio'); }
   if (pilha.length) armar();

@@ -23,7 +23,7 @@ export default {
     acabou: 'Só você pode dizer que acabou. Acabou?', sim: 'Acabou', nao: 'Ainda não', fica: 'Então ninguém sai daqui. O caso segue aberto, e a guarda também.'
   },
   // When the real AI is on. Here the words leave the device: none of these sentences may say that they stay.
-  viva: { selo: 'Conversa com IA', pergunta: 'Quer conversar com a IA?', aceito: 'Concordo e quero conversar', naoAceito: 'Só ver a simulação', nota: 'Não escreva nem diga nome, documento ou senha.',
+  viva: { selo: 'Conversa com IA', conversa: 'Voltar à conversa', pergunta: 'Quer conversar com a IA?', aceito: 'Concordo e quero conversar', naoAceito: 'Só ver a simulação', nota: 'Não escreva nem diga nome, documento ou senha.',
     ver: 'Ver como a OpenPOL vai agir', volta: 'O que você prefere?', telefones: 'Ver telefones e passos' },
   // The answer, written or spoken, to "Are you in danger now?". nao: only a whole, clear no. sim: any sign of yes or of fear.
   // "Agora não", "não..." and "não quero contar" may mean "I can't talk now": they are doubt.

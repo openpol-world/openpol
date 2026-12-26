@@ -3,6 +3,7 @@ import { PAISES_NA_LISTA } from '../modulos/quantos.js';
 export const TELA = {
   titulo: 'あなたは、どんな人？', descricao: 'OpenPOLの短い紹介が12あります。どんなことをするのか、これから何を作るのかがわかります。',
   passos: ['なぜ大事か', 'やってみる', '足りないもの', 'どこまで行けるか', '始める'], voltar: '戻る', seguir: '次へ', trocar: '選びなおす', de: (n, t) => `ステップ${n}／${t}`, escolha: 'あなたは、どんな人？', escolhaP: 'ひとつ選んでください。どんなことをするのか、何が足りないのか、2分でわかります。',
+  viu: ['見たことを話したい', '「通報」に移ります。これは見本で、そこで本当に通報する人はいません。'],
   real: '本当に動きます', exemplo: '作り話の例', desenho: 'こう動く予定です', caminhoH: '手を動かした人に、扉は開く', comeceH: 'どこから始めますか', comeceP: 'ひとつだけで大丈夫。小さなものでも十分です。', cartaz: '誰かに呼びかけを届ける', frente: 'チームを見る', tenteAntes: '先に試してみても、そのまま次へ進んでもかまいません。'
 };
 export const PUBLICOS = [

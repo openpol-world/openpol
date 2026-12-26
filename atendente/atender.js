@@ -139,7 +139,8 @@ async function atender(pedido, env, buscar, ritmo) {
 // It lets the workshop record the files once, on opening day. After that the page plays the files, and nothing more is spent.
 // It closes by itself: it works only until GRAVAR.ate, by universal time, and says at most GRAVAR.vezes lines in its life, counted in the database. Each one comes out of NeoCOP's limit.
 // With no database, no limit, no voice, outside the list or after the time, it answers as a path that does not exist.
-export const GRAVAR = Object.freeze({ ate: Date.UTC(2026, 11, 26), vezes: 60, tom: { descansa: 'calmo', jaDoei: 'aceso', saudacao: 'calmo' } });
+// 46 have already been said (the three lines, once). The new introduction asks for 28 more, and up to another 28 with the second spelling, where the first one sounds strange
+export const GRAVAR = Object.freeze({ ate: Date.UTC(2026, 11, 28), vezes: 105, tom: { descansa: 'calmo', jaDoei: 'aceso', saudacao: 'calmo' } });
 async function gravar(q, pedido, env, buscar, ritmo, diz, comum) {
   const sala = SALAS['/neocop'], voz = vozDe(env), f = q.get('f') ?? '', l = q.get('l') ?? '', v = Number(q.get('v') ?? 0);
   const texto = Object.hasOwn(FALAS, f) && Object.hasOwn(FALAS[f], l) && Number.isInteger(v) ? FALAS[f][l][v] : null;

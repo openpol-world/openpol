@@ -10,11 +10,15 @@ export const FRENTES = [
     ['nu4', 'Rodar os testes na sua máquina e mandar o resultado', 'hora', ['maquina', 'dev'], 'O resultado, com o sistema e a versão.'],
     ['nu2', 'Assinatura conferida pelo próprio Porteiro', 'semana', ['dev', 'seguranca'], 'Um pedido com assinatura trocada é recusado.'],
     ['nu3', 'O mesmo Diário em muitos aparelhos', 'semana', ['dev', 'maquina'], 'Três aparelhos contam a mesma história, e a mentira de um deles aparece.']] },
-  { id: 'delegacia', icone: 'delegacia', nome: 'Delegacia', pasta: 'porta', faz: 'Recebe quem foi atacado, protege e abre o inquérito.', roda: 'O caminho do relato até o Registro OpenPOL, só no aparelho da pessoa.', falta: 'Gente treinada para atender, e os contatos oficiais dos países que faltam.', tarefas: [
+  { id: 'delegacia', icone: 'delegacia', nome: 'Delegacia', pasta: 'porta', faz: 'Recebe quem foi atacado ou viu um crime, protege e abre o inquérito.', roda: 'O caminho do relato até o Registro OpenPOL, só no aparelho da pessoa. E a Denúncia, em demonstração.', falta: 'Gente treinada para atender, os contatos oficiais dos países que faltam e um jeito de receber denúncia sem guardar quem falou.', tarefas: [
     ['de1', 'Os contatos oficiais do seu país', 'minutos', ['idiomas', 'direito', 'todos'], 'Cada contato tem a fonte lida e a data.'],
     ['de4', 'Rever cinco frases para quem chega com medo', 'hora', ['cuidado'], 'Cada frase trocada vem com o motivo.'],
     ['de2', 'Rever as frases para quem chega em crise', 'dia', ['cuidado'], 'Cada frase trocada vem com o motivo.'],
-    ['de3', 'Usar a Delegacia só com leitor de tela', 'dia', ['design', 'dev'], 'Uma lista do que travou, passo a passo.']] },
+    ['de3', 'Usar a Delegacia só com leitor de tela', 'dia', ['design', 'dev'], 'Uma lista do que travou, passo a passo.'],
+    ['de5', 'Achar o que ainda entrega a pessoa nos relatos de exemplo', 'hora', ['seguranca', 'todos'], 'Uma lista do que entrega, com o motivo de cada item.'],
+    ['de6', 'Impedir que uma denúncia vire arma contra um inocente', 'dia', ['direito', 'cuidado'], 'Três denúncias falsas inventadas, e a regra que barra cada uma.'],
+    ['de7', 'Dizer quem pode ler uma denúncia, e quem confere', 'dia', ['direito', 'cuidado'], 'Uma página com quem lê, quem confere e o que ninguém lê sozinho.'],
+    ['de8', 'Receber uma denúncia sem guardar quem falou', 'semana', ['seguranca', 'dev'], 'Outra pessoa tenta descobrir quem escreveu, com tudo o que ficou guardado, e não consegue.']] },
   { id: 'ponte', icone: 'ponte', nome: 'Gabinete de Crise', pasta: 'ponte', faz: 'Mantém de pé qualquer negócio atacado, na nossa estrutura, enquanto combatemos o ataque.', roda: 'Os primeiros passos por tipo de negócio e a página de emergência.', falta: 'Um lugar limpo para hospedar quem caiu.', tarefas: [
     ['po1', 'Os primeiros passos do seu ramo', 'hora', ['todos', 'atacado', 'voz'], 'Alguém do mesmo ramo leu e usaria.'],
     ['po2', 'A página de emergência em outro idioma', 'hora', ['idiomas'], 'Outra pessoa que fala o idioma conferiu.'],
@@ -24,7 +28,7 @@ export const FRENTES = [
     ['ce1', 'Escrever um caso inventado', 'hora', ['todos', 'voz', 'atacado'], 'Tem começo, prova e solução, e nada aponta para alguém real.'],
     ['ce2', 'Semente pública para o sorteio do júri', 'dia', ['dev'], 'Qualquer pessoa refaz o sorteio e chega ao mesmo resultado.'],
     ['ce3', 'O Turno com duas pessoas de verdade', 'semana', ['dev'], 'Dois aparelhos veem as mesmas pessoas no mesmo caso.']] },
-  { id: 'teia', icone: 'teia', nome: 'Inteligência', pasta: 'teia', faz: 'Liga um ataque ao outro e avisa antes do próximo.', roda: 'O mapa das ligações, com o caminho de cada conclusão.', falta: 'Ligar casos de verdade sem revelar o dado de ninguém.', tarefas: [
+  { id: 'teia', icone: 'teia', nome: 'Inteligência', pasta: 'teia', faz: 'Liga um ataque ao outro e avisa antes do próximo.', roda: 'O mapa das ligações, com o caminho de cada conclusão.', falta: 'Ligar casos e relatos de verdade sem revelar o dado de ninguém.', tarefas: [
     ['te1', 'Um sinal novo de um golpe que você conhece', 'hora', ['todos', 'atacado', 'seguranca'], 'O sinal aparece num caso inventado e não aparece num texto honesto.'],
     ['te2', 'Dez mil casos no mapa, sem travar', 'dia', ['dev', 'design'], 'O mapa continua leve num celular comum.'],
     ['te3', 'Ligar dois casos sem mostrar o dado', 'semana', ['ia', 'seguranca', 'dev'], 'Dois lados descobrem a ligação sem revelar o valor um ao outro.']] },
@@ -44,7 +48,7 @@ export const FRENTES = [
     ['co2', 'A forma legal no seu país', 'dia', ['direito'], 'O caminho para existir, com custo, prazo e risco.'],
     ['co3', 'Uma urna para gente que está longe', 'semana', ['dev', 'seguranca'], 'Antes de a cúpula ser eleita, cada um confere o próprio voto, e ninguém vê o dos outros.'],
     ['co4', 'O guia das três chaves do cofre', 'dia', ['doar', 'direito', 'seguranca'], 'Quem nunca teve uma carteira de bitcoin cria a sua chave, guarda e recupera, sem perder nada e sem contar a ninguém.']] },
-  { id: 'voz', icone: 'voz', nome: 'Voz', pasta: 'voz/abertura', faz: 'Leva o chamado ao mundo, em todas as línguas.', roda: 'A abertura e as apresentações para cada público.', falta: 'Tradutores, vídeos curtos e alguém em cada país.', tarefas: [
+  { id: 'voz', icone: 'voz', nome: 'Voz', faz: 'Leva o chamado ao mundo, em todas as línguas.', roda: 'Vídeos, imagens e textos prontos para você publicar, na sua língua.', falta: 'Tradutores, vídeos curtos e alguém em cada país.', tarefas: [
     ['vo1', 'Traduzir a primeira página', 'hora', ['idiomas'], 'Outra pessoa que fala o idioma conferiu.'],
     ['vo2', 'Contar a alguém e anotar o que não ficou claro', 'hora', ['voz', 'todos', 'doar'], 'A frase que confundiu e uma sugestão melhor.'],
     ['vo3', 'Um vídeo de quinze segundos', 'dia', ['voz', 'design'], 'Quem nunca ouviu falar entende sem som.']] },

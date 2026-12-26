@@ -24,7 +24,7 @@ export default {
     acabou: 'لا أحد غيرك يستطيع أن يقول إن الأمر انتهى. هل انتهى؟', sim: 'نعم، انتهى', nao: 'ليس بعد', fica: 'إذن لن يغادر أحد. القضية ما زالت مفتوحة، والحراسة مستمرة.'
   },
   // When the real AI is on. Here the words leave the device: no phrase may say they stay. Files do stay.
-  viva: { selo: 'محادثة مع الذكاء الاصطناعي', pergunta: 'هل لديك رغبة في التحدث مع الذكاء الاصطناعي؟', aceito: 'أوافق وأريد التحدث', naoAceito: 'عرض المحاكاة فقط', nota: 'الرجاء عدم كتابة أو ذكر أسماء أو أرقام وثائق أو كلمات سر.',
+  viva: { selo: 'محادثة مع الذكاء الاصطناعي', conversa: 'العودة إلى المحادثة', pergunta: 'هل لديك رغبة في التحدث مع الذكاء الاصطناعي؟', aceito: 'أوافق وأريد التحدث', naoAceito: 'عرض المحاكاة فقط', nota: 'الرجاء عدم كتابة أو ذكر أسماء أو أرقام وثائق أو كلمات سر.',
     ver: 'عرض ما ستفعله OpenPOL', volta: 'ما الأنسب لك؟', telefones: 'عرض أرقام الهاتف والخطوات' },
   // The answer, written or spoken, to "Are you in danger now?". nao: only a whole, clear no. sim: any sign of yes or of fear.
   // Whatever fits neither does not become a no: the AI asks once more, and then shows the phone numbers. لا أعرف is not a no.

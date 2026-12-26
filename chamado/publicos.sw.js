@@ -3,6 +3,7 @@ import { PAISES_NA_LISTA } from '../modulos/quantos.js';
 export const TELA = {
   titulo: 'Wewe ni nani?', descricao: 'Maelezo mafupi kumi na mawili kuhusu OpenPOL. Katika kila moja, unaona kazi ilivyo na kile ambacho bado hakijajengwa.',
   passos: ['Kwa nini ni muhimu', 'Kwa vitendo', 'Kinachokosekana', 'Unaweza kufika wapi', 'Anza'], voltar: 'Rudi', seguir: 'Endelea', trocar: 'Badilisha', de: (n, t) => `Hatua ${n} kati ya ${t}`, escolha: 'Wewe ni nani?', escolhaP: 'Chagua. Ndani ya dakika mbili utaona kazi ilivyo na kile ambacho bado hakijajengwa.',
+  viu: ['Nataka kusimulia nilichoona', 'Inakupeleka kwenye “Ripoti uhalifu”. Ni mfano tu, na hakuna anayeripoti kweli hapo.'],
   real: 'Inafanya kazi kweli', exemplo: 'Mfano wa kubuni', desenho: 'Jinsi itakavyofanya kazi', caminhoH: 'Kazi yako ndiyo inayofungua milango', comeceH: 'Chagua pa kuanzia', comeceP: 'Kazi maalumu moja tu. Hata ndogo inasaidia.', cartaz: 'Mpelekee mtu wito huu', frente: 'Ifahamu timu', tenteAntes: 'Jaribu kabla ya kusonga mbele, au endelea tu.'
 };
 export const PUBLICOS = [

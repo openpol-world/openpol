@@ -7,7 +7,7 @@ import { criarConversa, estaAberta } from '../atendente/conversa.js';
 import { ENDERECO_NEOCOP as endereco } from '../atendente/endereco.js'; import * as CHAVES from '../atendente/endereco.js';
 import { riscosDe } from '../conversar/regras.js'; import { grau } from './grau.js';
 import { conduz } from './conduzir.js'; import { compasso } from './compasso.js'; import { olhos } from './olhos.js';
-import { cobre, espera } from './canto.js'; import { ler, guardar, apagar, prazo } from './guarda.js'; import { LUGARES } from '../atendente/neocop.js'; import { avisoDoTeto, convidar, leitura } from './teto.js'; import { luz } from './luz.js'; import { gravada } from './gravada.js'; import { ouvido, podeOuvir } from './ouvido.js'; import { daPagina } from '../porta/ouvir.js';
+import { cobre, espera } from './canto.js'; import { mover } from './mover.js'; import { ler, guardar, apagar, prazo } from './guarda.js'; import { LUGARES } from '../atendente/neocop.js'; import { avisoDoTeto, convidar, leitura } from './teto.js'; import { luz } from './luz.js'; import { gravada } from './gravada.js'; import { ouvido, podeOuvir } from './ouvido.js'; import { daPagina } from '../porta/ouvir.js';
 import R from '../design/pecas/neocop.pt.js'; import T from './neocop.pt.js';
 
 const casa = document.documentElement, lingua = casa.lang.slice(0, 2), noPainel = window.name === 'openpol-painel' && window.parent !== window;
@@ -25,12 +25,13 @@ function comecar() {
   const fala = gravada({ som, lingua, mostrar: t => { if (!n.peca.hasAttribute('data-le')) n.ia(t); }, aoComecar() { n.estado('falando'); }, aoAcabar: () => n.estado('parado') });
   const recolhe = () => { fala.parar(); if (abriu && !sim && !abrindo && !n.peca.querySelector('.nc-campo input').value) { n.recolher(); som.fechar(); } abriu = false; };
   n.peca.classList.add('espera'); document.body.append(n.peca); // starts hidden, and appears if the place is free
+  const lugar = mover({ peca: n.peca, nome: R.mover });
   const mao = conduz({ peca: n.peca, aoVer: doc => { vista.ver(doc); doc.addEventListener('click', noSos, true); }, aoSoltar: () => { ritmo?.largar(); n.conduzindo(false); } }); n.som(som.nivel);
 
   // The buttons of the page come first: while the circle would cover one at the top of the page, or on the first screen of the home page, it waits (canto.js)
   const primeira = document.querySelector('.ch-cena:first-child'), rosto = n.peca.querySelector('.nc-rosto'); let pedido = 0;
   const olhar = () => {
-    pedido = 0; const c = rosto.getBoundingClientRect(), solto = getComputedStyle(n.peca).position === 'fixed' && n.peca.dataset.estado === 'parado' && !n.peca.hasAttribute('data-aberta');
+    pedido = 0; const c = rosto.getBoundingClientRect(), solto = !lugar.movido && getComputedStyle(n.peca).position === 'fixed' && /* where the person put him, he stays in sight */ n.peca.dataset.estado === 'parado' && !n.peca.hasAttribute('data-aberta');
     n.peca.classList.toggle('espera', solto && (espera(c, '.nc, .ct') || Boolean(primeira) && !primeira.closest('[inert]') && cobre(c, [...primeira.querySelectorAll('a, button')].map(b => b.getBoundingClientRect()))));
   };
   const pede = () => { pedido ||= requestAnimationFrame(olhar); }; olhar(); for (const g of ['scroll', 'resize', 'load', 'toggle']) addEventListener(g, pede, { capture: true, passive: true });

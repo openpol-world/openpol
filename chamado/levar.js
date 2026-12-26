@@ -30,7 +30,9 @@ export function levar(pagina, { titulo = [t.h, t.p], mensagem } = {}) {
   const link = nome => el('a.op-botao', { target: '_blank', rel: 'noreferrer noopener' }, nome, el('span.so-leitor', ` (${t.nova})`));
   const zap = link('WhatsApp'), redes = REDES.map(([nome, faz]) => [link(nome), faz]);
 
+  const vai = el('bdi.op-nota.ch-vai'); // the address that goes along, in plain sight
   function ligar() {
+    vai.textContent = endereco(quais());
     zap.href = `https://wa.me/?text=${encodeURIComponent(inteira())}`;
     for (const [a, faz] of redes) a.href = faz(encodeURIComponent(campo.value.trim()), encodeURIComponent(endereco(quais())));
   }
@@ -41,8 +43,8 @@ export function levar(pagina, { titulo = [t.h, t.p], mensagem } = {}) {
   }
   async function mandar() {
     if (!navigator.share) return copiar();
-    const u = endereco(quais());
-    try { await navigator.share({ text: campo.value.trim(), ...(u && { url: u }) }); } catch { }
+    // The address goes inside the text: handed over separately, many apps keep only one of the two
+    try { await navigator.share({ text: inteira() }); } catch { /* the person gave up */ }
   }
 
   campo.addEventListener('input', ligar);
@@ -51,7 +53,7 @@ export function levar(pagina, { titulo = [t.h, t.p], mensagem } = {}) {
   const fala = MAIS.lang.slice(0, 2) === document.documentElement.lang.slice(0, 2) ? {} : { lang: MAIS.lang, dir: 'ltr' };
   return el('section.op-pagina.ch-levar', { 'aria-labelledby': 'ch-levar-t', ...fala }, el('div.op-bloco',
     el('div', el('h2', { id: 'ch-levar-t' }, titulo[0]), el('p.op-suave', titulo[1])),
-    el('div', el('div.op-campo', el('label', { for: 'ch-mensagem' }, t.campo), campo, !PUBLICACAO.site && el('small', t.semEndereco)),
+    el('div', el('div.op-campo', el('label', { for: 'ch-mensagem' }, t.campo), campo, vai, !PUBLICACAO.site && el('small', t.semEndereco)),
       el('div.op-botoes', el('button.op-botao.cheio', { type: 'button', onclick: mandar }, t.mandar), zap, el('button.op-botao', { type: 'button', onclick: copiar }, t.copiar)),
       el('details.ch-redes', el('summary', t.mais), el('div.op-botoes', redes.map(([a]) => a))), diz)));
 }

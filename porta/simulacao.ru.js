@@ -23,7 +23,7 @@ export default {
     acabou: 'Только вы можете сказать, что всё закончилось. Закончилось?', sim: 'Да, закончилось', nao: 'Ещё нет', fica: 'Тогда никто отсюда не уходит. Дело остаётся открытым, и дозор тоже остаётся.'
   },
   // When the real AI is on. Here the words leave the device: no phrase may say they stay. Files do stay.
-  viva: { selo: 'Разговор с ИИ', pergunta: 'Хотите поговорить с ИИ?', aceito: 'Соглашаюсь и хочу поговорить', naoAceito: 'Только посмотреть имитацию', nota: 'Не пишите и не называйте имён, номеров документов и паролей.',
+  viva: { selo: 'Разговор с ИИ', conversa: 'Вернуться к разговору', pergunta: 'Хотите поговорить с ИИ?', aceito: 'Соглашаюсь и хочу поговорить', naoAceito: 'Только посмотреть имитацию', nota: 'Не пишите и не называйте имён, номеров документов и паролей.',
     ver: 'Посмотреть, как будет действовать OpenPOL', volta: 'Что вам удобнее?', telefones: 'Посмотреть телефоны и шаги' },
   // The answer, written or spoken, to "Вы сейчас в опасности?". nao: only a whole, clear no. sim: any sign of yes or of fear.
   // Whatever fits neither does not become a no: the AI asks once more, and then shows the phone numbers.

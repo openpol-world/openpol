@@ -22,7 +22,7 @@ export default {
     acabou: '終わったと言えるのは、あなただけです。終わりましたか？', sim: 'はい、終わりました', nao: 'まだです', fica: 'それなら、誰もここを離れません。ケースは開いたまま、見守りも続きます。'
   },
   // When the real AI is on. Here the words leave the device: no phrase may say they stay. Files do stay.
-  viva: { selo: 'AIとの会話', pergunta: 'AIと話しますか？', aceito: '同意して話す', naoAceito: 'シミュレーションだけ見る', nota: '名前、身分証の番号、パスワードは、書いたり言ったりしないでください。',
+  viva: { selo: 'AIとの会話', conversa: '会話に戻る', pergunta: 'AIと話しますか？', aceito: '同意して話す', naoAceito: 'シミュレーションだけ見る', nota: '名前、身分証の番号、パスワードは、書いたり言ったりしないでください。',
     ver: 'OpenPOLが将来どう動くかを見る', volta: 'どちらがいいですか？', telefones: '電話番号と手順を見る' },
   // The answer, written or spoken, to "Are you in danger now?". nao: only a whole, clear no. sim: any sign of yes or of fear.
   // Whatever fits neither does not become a no: the AI asks once more, and then shows the phone numbers. わからない is not a no.
@@ -43,7 +43,7 @@ export default {
   pedido: { para: n => `${n}への依頼`, saiu: '送りました', respondeu: '返事が来ました', resposta: n => `返事：${n}` },
   selado: (nome, selo) => `${nome}：しるしは${selo}。この端末の中で計算しました。1文字でも変わると、しるしも変わります。`,
   comum: { plantao: 'ひとりの人が、あなたの話を読みました。最後まで、あなたのそばにいます。', cartorio: '依頼を書き、期限を数えています。', atraso: n => `${n}の返事が、期限を過ぎました。遅れている証拠をつけて、もう一度依頼を出しました。`, todos: '一人への攻撃は、みんなへの攻撃。' },
-  fim: { titulo: 'これからは、こうなります。', dias: n => '日', equipes: 'チーム', pedidos: n => '件の依頼', gente: '人が見守り中', outro: 'ほかのケースを見る', ajudar: '一緒に作る' },
+  fim: { titulo: 'このような仕組みになります。', dias: n => '日', equipes: 'チーム', pedidos: n => '件の依頼', gente: '人が見守り中', outro: 'ほかのケースを見る', ajudar: '一緒に作る' },
   toques: { pagamento: '詐欺にお金を払った', 'conta-tomada': 'アカウントを乗っ取られた', chantagem: '脅されている', 'video-falso': '自分の画像を使われた', aparelho: 'スマホを盗られた', 'odio-coordenado': '差別で攻撃されている', 'sistema-parado': '店や会社が止まった', outro: 'ほかのこと' },
   casos: {
     pagamento: { exemplo: 'ネットの店に1,800送ったら、店が消えました。', titulo: 'にせの店', entende: 'わかりました。お金を払ったのに、店が消えたのですね。悪いのは、だました側です。これから被害届を作り、チームを呼びます。',

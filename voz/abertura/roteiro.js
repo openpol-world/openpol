@@ -188,8 +188,8 @@ function filme() {
   $('#entrar').addEventListener('click', () => comecar(true));
   $('#de-novo').addEventListener('click', () => comecar(false));
   $('#levar')?.addEventListener('click', async ev => {
-    const b = ev.currentTarget, { texto, link, copiado } = b.dataset;
-    try { if (navigator.share) await navigator.share({ text: texto, ...(link && { url: link }) }); else { await navigator.clipboard.writeText([texto, link].filter(Boolean).join('\n')); b.textContent = copiado; } } catch { }
+    const b = ev.currentTarget, { texto, link, copiado } = b.dataset, tudo = [texto, link].filter(Boolean).join('\n');
+    try { if (navigator.share) await navigator.share({ text: tudo }); else { await navigator.clipboard.writeText(tudo); b.textContent = copiado; } } catch { /* the person gave up */ }
   });
   $('#pular').addEventListener('click', pular);
 

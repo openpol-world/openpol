@@ -19,7 +19,7 @@ export default {
     fecha: ['Siapa yang membuat OpenPOL?', 'Kalau ini berhasil, jawabannya: dunia.'],
     botoes: [['casa/', 'Periksa hasil kerjanya', 'cheio'], ['plano/#4', 'Lihat serah terima kuncinya']]
   },
-  contatos: { titulo: 'Kontak resmi', descricao: `Siapa yang bisa dihubungi dan apa yang bisa dibuka kalau ada yang menyerangmu lewat internet. ${PAISES_NA_LISTA} negara, dengan sumber dan tanggal setiap kontak.`, h: 'Simpan ini sebelum kamu membutuhkannya', p: 'Ini layanan di luar OpenPOL, dan sudah bisa dipakai. Setiap kontak dibaca langsung di halaman resminya.' },
+  contatos: { titulo: 'Kontak resmi', descricao: `Siapa yang bisa dihubungi dan apa yang bisa dibuka kalau ada yang menyerangmu lewat internet. ${PAISES_NA_LISTA} negara, dengan sumber dan tanggal setiap kontak.`, h: 'Simpan ini sebelum kamu membutuhkannya', p: 'Ini layanan di luar OpenPOL, dan sudah bisa dipakai. Setiap kontak dibaca langsung di halaman resminya.', site: 'Alamat situs OpenPOL' },
   levar: {
     h: 'Kirim ini ke satu orang', p: 'Satu pesan untuk orang yang tepat lebih berarti daripada satu postingan.', campo: 'Pesanmu. Ubah sesukamu.', mandar: 'Kirim ke seseorang', copiar: 'Salin', copiado: 'Tersalin. Sekarang tempel di obrolanmu dengan orang itu.', mais: 'Lainnya', semEndereco: 'Tautan proyek ini akan muncul di sini pada hari proyeknya terbit.', nova: 'terbuka di tab baru',
     contatos: ['Simpan ini sebelum kamu membutuhkannya', 'Kirim kontak resmi ke seseorang. Hanya kontaknya: yang kamu tulis di ruang ini tidak ikut terkirim.'],

@@ -10,11 +10,15 @@ export const FRENTES = [
     ['nu4', 'Ejecutar las pruebas en tu máquina y enviar el resultado', 'hora', ['maquina', 'dev'], 'El resultado, con el sistema y la versión.'],
     ['nu2', 'Que el propio Portero revise las firmas', 'semana', ['dev', 'seguranca'], 'Se rechaza un pedido con la firma cambiada.'],
     ['nu3', 'La misma Bitácora en muchos dispositivos', 'semana', ['dev', 'maquina'], 'Tres dispositivos cuentan la misma historia, y si uno miente, se nota.']] },
-  { id: 'delegacia', icone: 'delegacia', nome: 'Comisaría', pasta: 'porta', faz: 'Recibe a quien sufrió un ataque, lo protege y abre el expediente.', roda: 'El camino desde el relato hasta el documento, el Registro OpenPOL, solo en el dispositivo de la persona.', falta: 'Gente preparada para atender, y los contactos oficiales de los países que faltan.', tarefas: [
+  { id: 'delegacia', icone: 'delegacia', nome: 'Comisaría', pasta: 'porta', faz: 'Recibe a quien sufrió un ataque o vio un delito, lo protege y abre el expediente.', roda: 'El camino desde el relato hasta el documento, el Registro OpenPOL, solo en el dispositivo de la persona. Y “Denuncia”, como demostración.', falta: 'Gente preparada para atender, los contactos oficiales de los países que faltan y una forma de recibir denuncias sin guardar quién habló.', tarefas: [
     ['de1', 'Los contactos oficiales de tu país', 'minutos', ['idiomas', 'direito', 'todos'], 'Cada contacto tiene la fuente leída y la fecha.'],
     ['de4', 'Revisar cinco frases para quien llega con miedo', 'hora', ['cuidado'], 'Cada frase cambiada viene con el motivo.'],
     ['de2', 'Revisar las frases para quien llega en crisis', 'dia', ['cuidado'], 'Cada frase cambiada viene con el motivo.'],
-    ['de3', 'Usar la Comisaría solo con lector de pantalla', 'dia', ['design', 'dev'], 'Una lista de lo que se trabó, paso a paso.']] },
+    ['de3', 'Usar la Comisaría solo con lector de pantalla', 'dia', ['design', 'dev'], 'Una lista de lo que se trabó, paso a paso.'],
+    ['de5', 'Encontrar lo que todavía permite reconocer a la persona en los relatos de ejemplo', 'hora', ['seguranca', 'todos'], 'Una lista de lo que permite reconocerla, con el motivo de cada punto.'],
+    ['de6', 'Impedir que una denuncia se use como arma contra una persona inocente', 'dia', ['direito', 'cuidado'], 'Tres denuncias falsas inventadas, y la regla que frena cada una.'],
+    ['de7', 'Decir quién puede leer una denuncia, y quién revisa', 'dia', ['direito', 'cuidado'], 'Una página con quién lee, quién revisa y lo que nadie lee a solas.'],
+    ['de8', 'Recibir una denuncia sin guardar quién habló', 'semana', ['seguranca', 'dev'], 'Otra persona intenta descubrir quién escribió, con todo lo que quedó guardado, y no lo logra.']] },
   { id: 'ponte', icone: 'ponte', nome: 'Sala de crisis', pasta: 'ponte', faz: 'Mantiene en marcha cualquier negocio atacado, en nuestra infraestructura, mientras combatimos el ataque.', roda: 'Los primeros pasos según el tipo de negocio y la página de emergencia.', falta: 'Un lugar limpio para alojar a quien se quedó sin sistema.', tarefas: [
     ['po1', 'Los primeros pasos para tu tipo de negocio', 'hora', ['todos', 'atacado', 'voz'], 'Alguien del mismo rubro lo leyó y lo usaría.'],
     ['po2', 'La página de emergencia en otro idioma', 'hora', ['idiomas'], 'La revisó otra persona que habla el idioma.'],
@@ -24,7 +28,7 @@ export const FRENTES = [
     ['ce1', 'Escribir un caso inventado', 'hora', ['todos', 'voz', 'atacado'], 'Tiene comienzo, pruebas y solución, y nada apunta a alguien real.'],
     ['ce2', 'Una semilla pública para el sorteo del jurado', 'dia', ['dev'], 'Cualquier persona repite el sorteo y llega al mismo resultado.'],
     ['ce3', 'El Turno con dos personas de verdad', 'semana', ['dev'], 'Dos dispositivos ven a las mismas personas en el mismo caso.']] },
-  { id: 'teia', icone: 'teia', nome: 'Inteligencia', pasta: 'teia', faz: 'Relaciona un ataque con otro y avisa antes del próximo.', roda: 'El mapa de las conexiones, con el camino de cada conclusión.', falta: 'Relacionar casos de verdad sin revelar los datos de nadie.', tarefas: [
+  { id: 'teia', icone: 'teia', nome: 'Inteligencia', pasta: 'teia', faz: 'Relaciona un ataque con otro y avisa antes del próximo.', roda: 'El mapa de las conexiones, con el camino de cada conclusión.', falta: 'Relacionar casos y relatos de verdad sin revelar los datos de nadie.', tarefas: [
     ['te1', 'Una señal nueva de una estafa que conoces', 'hora', ['todos', 'atacado', 'seguranca'], 'La señal aparece en un caso inventado y no aparece en un texto honesto.'],
     ['te2', 'Diez mil casos en el mapa, sin que se trabe', 'dia', ['dev', 'design'], 'El mapa sigue siendo liviano en un celular común.'],
     ['te3', 'Relacionar dos casos sin mostrar los datos', 'semana', ['ia', 'seguranca', 'dev'], 'Dos partes descubren la conexión sin revelarse el dato una a la otra.']] },
@@ -44,7 +48,7 @@ export const FRENTES = [
     ['co2', 'La forma legal en tu país', 'dia', ['direito'], 'El camino para existir, con costo, plazo y riesgo.'],
     ['co3', 'Una urna para gente que está lejos', 'semana', ['dev', 'seguranca'], 'Antes de que se elija al Consejo, cada quien comprueba su propio voto, y nadie ve el de los demás.'],
     ['co4', 'La guía de las tres llaves de la caja fuerte', 'dia', ['doar', 'direito', 'seguranca'], 'Alguien que nunca tuvo una billetera de bitcoin crea su llave, la guarda y la recupera, sin perder nada y sin contárselo a nadie.']] },
-  { id: 'voz', icone: 'voz', nome: 'Voz', pasta: 'voz/abertura', faz: 'Lleva el llamado al mundo, en todos los idiomas.', roda: 'La película de apertura y las presentaciones para cada público.', falta: 'Traductores, videos cortos y alguien en cada país.', tarefas: [
+  { id: 'voz', icone: 'voz', nome: 'Voz', faz: 'Lleva el llamado al mundo, en todos los idiomas.', roda: 'Un video con su texto, listos para que los publiques en tu idioma, y más en otros idiomas.', falta: 'Traductores, videos cortos y alguien en cada país.', tarefas: [
     ['vo1', 'Traducir la primera página', 'hora', ['idiomas'], 'La revisó otra persona que habla el idioma.'],
     ['vo2', 'Contárselo a alguien y anotar lo que no quedó claro', 'hora', ['voz', 'todos', 'doar'], 'La frase que confundió y una sugerencia mejor.'],
     ['vo3', 'Un video de quince segundos', 'dia', ['voz', 'design'], 'Quien nunca oyó hablar de esto lo entiende sin sonido.']] },

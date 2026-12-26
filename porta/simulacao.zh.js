@@ -22,7 +22,7 @@ export default {
     acabou: '只有你能说事情结束了。结束了吗？', sim: '结束了', nao: '还没有', fica: '那就谁也不走。案子继续开着，守望也继续。'
   },
   // When the real AI is on. Here the words leave the device: no phrase may say they stay. Files do stay.
-  viva: { selo: '与AI对话', pergunta: '想和AI聊聊吗？', aceito: '我同意，想聊聊', naoAceito: '只看模拟', nota: '不要写出或说出姓名、证件号码或密码。',
+  viva: { selo: '与AI对话', conversa: '回到对话', pergunta: '想和AI聊聊吗？', aceito: '我同意，想聊聊', naoAceito: '只看模拟', nota: '不要写出或说出姓名、证件号码或密码。',
     ver: '看看OpenPOL以后会怎么做', volta: '你想选哪个？', telefones: '看电话和步骤' },
   // The answer, written or spoken, to "Are you in danger now?". nao: only a whole, clear no. sim: any sign of yes or of fear.
   // Whatever fits neither does not become a no: the AI asks once more, and then shows the phone numbers. 不知道 is not a no.

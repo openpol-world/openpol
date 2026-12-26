@@ -19,7 +19,7 @@ export default {
     fecha: ['¿Quién hizo OpenPOL?', 'Si sale bien, la respuesta va a ser: el mundo.'],
     botoes: [['casa/', 'Revisar el trabajo', 'cheio'], ['plano/#4', 'Ver la entrega de las llaves']]
   },
-  contatos: { titulo: 'Contactos oficiales', descricao: `A dónde llamar y qué abrir si alguien te ataca por internet. ${PAISES_NA_LISTA} países, con la fuente y la fecha de cada contacto.`, h: 'Guarda esto antes de necesitarlo', p: 'Son servicios de fuera de OpenPOL, y ya funcionan. Cada contacto se leyó en su página oficial.' },
+  contatos: { titulo: 'Contactos oficiales', descricao: `A dónde llamar y qué abrir si alguien te ataca por internet. ${PAISES_NA_LISTA} países, con la fuente y la fecha de cada contacto.`, h: 'Guarda esto antes de necesitarlo', p: 'Son servicios de fuera de OpenPOL, y ya funcionan. Cada contacto se leyó en su página oficial.', site: 'La dirección web de OpenPOL' },
   levar: {
     h: 'Llévale esto a una persona', p: 'Un mensaje a la persona indicada vale más que una publicación.', campo: 'Tu mensaje. Cámbialo como quieras.', mandar: 'Mandárselo a alguien', copiar: 'Copiar', copiado: 'Copiado. Ahora pégalo en tu chat con esa persona.', mais: 'Más', semEndereco: 'El enlace va aquí el día en que se publique el proyecto.', nova: 'se abre en otra pestaña',
     contatos: ['Guarda esto antes de necesitarlo', 'Mándale los contactos oficiales a alguien. Solo eso: lo que escribiste en esta sala se queda contigo.'],

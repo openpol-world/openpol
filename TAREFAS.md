@@ -1,7 +1,7 @@
 <!-- Esta lista sai de chamado/frentes.pt.js. Mude lá e rode: node chamado/gerar.mjs -->
 # Missões
 
-São 41 missões que faltam de verdade. Escolha uma, diga que quer e comece. Pequena já serve.
+São 45 missões que faltam de verdade. Escolha uma, diga que quer e comece. Pequena já serve.
 
 Estas são sugestões. Você também pode propor o que sabe fazer: a equipe combina antes quantas horas vale, e outra pessoa aceita. Com 12 horas aceitas, você tem um voto, por um ano. Da mesma missão repetida, contam 6 horas no máximo.
 
@@ -9,9 +9,9 @@ Estas são sugestões. Você também pode propor o que sabe fazer: a equipe comb
 
 ## Delegacia
 
-Recebe quem foi atacado, protege e abre o inquérito.
+Recebe quem foi atacado ou viu um crime, protege e abre o inquérito.
 
-**O que falta:** Gente treinada para atender, e os contatos oficiais dos países que faltam.
+**O que falta:** Gente treinada para atender, os contatos oficiais dos países que faltam e um jeito de receber denúncia sem guardar quem falou.
 
 | Missão | Onde | Tamanho | Pronto quando | Horas |
 | --- | --- | --- | --- | --- |
@@ -19,6 +19,10 @@ Recebe quem foi atacado, protege e abre o inquérito.
 | `de4` [Rever cinco frases para quem chega com medo](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bde4%5D%20Rever%20cinco%20frases%20para%20quem%20chega%20com%20medo) | `porta/textos.<língua>.js` | Uma hora | Cada frase trocada vem com o motivo. | 1 |
 | `de2` [Rever as frases para quem chega em crise](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bde2%5D%20Rever%20as%20frases%20para%20quem%20chega%20em%20crise) | `porta/situacoes.<língua>.js` | Um dia | Cada frase trocada vem com o motivo. | 6 |
 | `de3` [Usar a Delegacia só com leitor de tela](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bde3%5D%20Usar%20a%20Delegacia%20s%C3%B3%20com%20leitor%20de%20tela) | Na ficha | Um dia | Uma lista do que travou, passo a passo. | 6 |
+| `de5` [Achar o que ainda entrega a pessoa nos relatos de exemplo](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bde5%5D%20Achar%20o%20que%20ainda%20entrega%20a%20pessoa%20nos%20relatos%20de%20exemplo) | Na ficha | Uma hora | Uma lista do que entrega, com o motivo de cada item. | 1 |
+| `de6` [Impedir que uma denúncia vire arma contra um inocente](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bde6%5D%20Impedir%20que%20uma%20den%C3%BAncia%20vire%20arma%20contra%20um%20inocente) | Na ficha | Um dia | Três denúncias falsas inventadas, e a regra que barra cada uma. | 6 |
+| `de7` [Dizer quem pode ler uma denúncia, e quem confere](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bde7%5D%20Dizer%20quem%20pode%20ler%20uma%20den%C3%BAncia%2C%20e%20quem%20confere) | Na ficha | Um dia | Uma página com quem lê, quem confere e o que ninguém lê sozinho. | 6 |
+| `de8` [Receber uma denúncia sem guardar quem falou](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bde8%5D%20Receber%20uma%20den%C3%BAncia%20sem%20guardar%20quem%20falou) | Na ficha | Uma semana ou mais | Outra pessoa tenta descobrir quem escreveu, com tudo o que ficou guardado, e não consegue. | A combinar |
 
 ### Gabinete de Crise
 
@@ -49,7 +53,7 @@ Onde as pessoas ficam de guarda e entram nos casos.
 
 Liga um ataque ao outro e avisa antes do próximo.
 
-**O que falta:** Ligar casos de verdade sem revelar o dado de ninguém.
+**O que falta:** Ligar casos e relatos de verdade sem revelar o dado de ninguém.
 
 | Missão | Onde | Tamanho | Pronto quando | Horas |
 | --- | --- | --- | --- | --- |

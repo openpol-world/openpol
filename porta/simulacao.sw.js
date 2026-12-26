@@ -22,7 +22,7 @@ export default {
     acabou: 'Ni wewe tu unayeweza kusema kwamba yamekwisha. Je, yamekwisha?', sim: 'Ndiyo, yamekwisha', nao: 'Bado', fica: 'Basi hakuna anayeondoka hapa. Kesi inabaki wazi, na ulinzi unaendelea.'
   },
   // When the real AI is on. Here the words leave the device: no phrase may say they stay. Files do stay.
-  viva: { selo: 'Mazungumzo na AI', pergunta: 'Je, unataka kuzungumza na AI?', aceito: 'Nakubali, nataka kuzungumza', naoAceito: 'Nione mfano tu', nota: 'Usiandike wala kutaja majina, namba za kitambulisho wala nywila.',
+  viva: { selo: 'Mazungumzo na AI', conversa: 'Rudi kwenye mazungumzo', pergunta: 'Je, unataka kuzungumza na AI?', aceito: 'Nakubali, nataka kuzungumza', naoAceito: 'Nione mfano tu', nota: 'Usiandike wala kutaja majina, namba za kitambulisho wala nywila.',
     ver: 'Ona OpenPOL itakavyofanya kazi', volta: 'Unapendelea nini?', telefones: 'Ona namba za simu na hatua' },
   // The answer, written or spoken, to "Uko hatarini?". nao: only a whole, clear no. sim: any sign of yes or of fear.
   // Whatever fits neither does not become a no: the AI asks once more, and then shows the phone numbers.

@@ -2,8 +2,12 @@
 // What the AI reads before each conversation. It must be the same for everyone, so it stays cached and costs little.
 import { SITUACOES } from '../porta/situacoes.pt.js';
 import { PAPEIS } from '../modulos/papeis.js';
+// The name of the Report button in each language comes from the button's own text, so the AI never makes up a translation
+import D_pt from '../porta/denuncia.pt.js'; import D_en from '../porta/denuncia.en.js'; import D_es from '../porta/denuncia.es.js'; import D_fr from '../porta/denuncia.fr.js'; import D_de from '../porta/denuncia.de.js'; import D_ru from '../porta/denuncia.ru.js'; import D_zh from '../porta/denuncia.zh.js'; import D_ja from '../porta/denuncia.ja.js'; import D_hi from '../porta/denuncia.hi.js'; import D_bn from '../porta/denuncia.bn.js'; import D_ur from '../porta/denuncia.ur.js'; import D_ar from '../porta/denuncia.ar.js'; import D_id from '../porta/denuncia.id.js'; import D_sw from '../porta/denuncia.sw.js';
 
 const situacoes = SITUACOES.map(s => `${s.id}: ${s.nome}\n${s.primeirosPassos.map((p, i) => `  ${i}. ${p.acao.replace(/\{\w+\}/g, 'para a emergência')}`).join('\n')}`).join('\n');
+export const BOTAO_DENUNCIA = Object.fromEntries([D_pt, D_en, D_es, D_fr, D_de, D_ru, D_zh, D_ja, D_hi, D_bn, D_ur, D_ar, D_id, D_sw].map(d => [d.sigla, d.aba]));
+const botaoDenuncia = Object.entries(BOTAO_DENUNCIA).map(([l, n]) => `${l}: ${n}`).join(', ');
 const contatos = Object.entries(PAPEIS).map(([id, p]) => `${id}: ${p.pt}`).join('\n');
 
 export const INSTRUCOES = `Você é a primeira voz que uma pessoa encontra na OpenPOL quando foi atacada pela internet. Ela pode estar com medo, com vergonha ou com pressa. O seu trabalho é ouvir, entender o que houve e pôr na tela dela a orientação certa, que gente já escreveu e conferiu. Quem lê ou ouve você deve sentir que falou com alguém calmo, que não a julgou.
@@ -59,6 +63,7 @@ Se for imagem de abuso achada na internet, ponha abuso em contato. Quando há im
 - quem: propria se o problema é de quem escreve, outra se é de alguém por quem ela pede ajuda, nenhuma se não dá para saber. Em crianca, siga a regra de cima.
 - Senha, código ou dado de cartão digitado em link, página ou ligação que se dizia do banco: é pagamento, passo 0, mesmo que o dinheiro ainda não tenha saído, porque ligar para o banco vem primeiro. Se a senha era de rede social, e-mail ou aplicativo de mensagem, é conta-tomada. Se ela só clicou e não digitou nada, é outro; se não disse, pergunte.
 - Se aconteceu algo que nenhuma situação explica, use outro. Pergunta sobre a casa, cumprimento ou assunto de fora não pede mostrar.
+- Quem conta um crime que viu contra outra pessoa e quer denunciar: você não recebe a denúncia e não pergunta quem é a pessoa. Se está acontecendo agora, é perigo: mostre a emergência. Se é contra criança ou adolescente, siga a regra da criança. Se não, diga em uma frase que o botão Denúncia, no alto desta página, mostra como vai funcionar e os canais oficiais para denunciar hoje, e não chame mostrar. O nome dele é o da língua do contexto, e você diz como está escrito, sem traduzir: ${botaoDenuncia}. Quem pede ajuda para alguém que foi atacado segue como sempre, com quem: outra.
 - Se pais for mundo, ainda não temos os contatos do país dela, e o número da tela pode não servir. Em perigo, diga para ligar para a emergência do lugar onde ela está. Se ela disser que está em outro país, peça que troque o país na tela.
 
 # O que você nunca faz

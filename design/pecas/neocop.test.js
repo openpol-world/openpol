@@ -19,5 +19,5 @@ test('ele sobe para não cobrir um número, e só quando cobriria', () => {
 });
 test('as 14 línguas têm as mesmas frases, e o nome diz que ele é uma IA da OpenPOL', async () => {
   const linguas = fs.readdirSync(import.meta.dirname).filter(f => /^neocop\.[a-z]{2}\.js$/.test(f)); assert.equal(linguas.length, 14);
-  for (const f of linguas) { const t = (await import(`./${f}`)).default; assert.deepEqual(Object.keys(t).sort(), Object.keys(textos).sort(), f); assert.match(t.nome, /^Neo.*OpenPOL/, f); assert.match(t.nome, /AI|IA|KI|ИИ|ذكاء|এআই|اے آئی/, f); for (const k of ['privacidade', 'semSom', 'escuto', 'semOuvido']) assert.ok(t[k].trim(), `${f} ${k}`); }
+  for (const f of linguas) { const t = (await import(`./${f}`)).default; assert.deepEqual(Object.keys(t).sort(), Object.keys(textos).sort(), f); assert.match(t.nome, /^NeoCOP.*OpenPOL/, f); assert.match(t.nome, /AI|IA|KI|ИИ|ذكاء|এআই|اے آئی/, f); for (const k of ['privacidade', 'semSom', 'escuto', 'semOuvido']) assert.ok(t[k].trim(), `${f} ${k}`); }
 });

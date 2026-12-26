@@ -184,6 +184,13 @@ test('as instruções dizem o que não pode faltar, sem número, link nem traves
   for (const r of [/inteligência artificial/, /Claude, da Anthropic/, /Ninguém aqui recebe casos ainda/, /Não é a polícia do governo/, /Não falamos sobre quem somos/, /página Doar/, /menos de 18 anos/, /atacar de volta/, /nunca ordem/, /duas frases curtas/, /gênero/, /Uma pergunta por vez/, /não pode servir|pode não servir/, /não fotografar/, /na dúvida, propria/i, /JSON/]) assert.match(INSTRUCOES, r);
   assert.doesNotMatch(INSTRUCOES, /—|https?:|\{\w+\}|\bbc1/); assert.doesNotMatch(INSTRUCOES, /\p{Nd}{3}/u); for (const id of [...Object.keys(PASSOS), ...CONTATOS]) assert.ok(INSTRUCOES.includes(`\n${id}: `), id);
 });
+test('quem viu um crime contra outra pessoa: a IA da Delegacia aponta o botão Denúncia, não recebe a denúncia, e o perigo de agora e a criança vêm antes', async () => {
+  const regra = INSTRUCOES.split('\n').find(l => l.includes('botão Denúncia')); assert.ok(regra);
+  for (const dito of ['não recebe a denúncia', 'não pergunta quem é a pessoa', 'canais oficiais para denunciar hoje', 'não chame mostrar', 'segue como sempre, com quem: outra']) assert.ok(regra.includes(dito), dito);
+  const { BOTAO_DENUNCIA } = await import('./instrucoes.js'); assert.deepEqual(Object.keys(BOTAO_DENUNCIA), Object.keys(DADOS.linguas));
+  for (const [l, nome] of Object.entries(BOTAO_DENUNCIA)) { assert.equal(nome, (await import(`../porta/denuncia.${l}.js`)).default.aba, l); assert.ok(regra.includes(`${l}: ${nome}`), l); }
+  assert.ok(regra.indexOf('mostre a emergência') < regra.indexOf('botão Denúncia')); assert.ok(regra.indexOf('regra da criança') < regra.indexOf('botão Denúncia'));
+});
 test('o servidor exporta só a entrada, que é o que a Cloudflare espera', () => assert.deepEqual(Object.keys(entrada), ['default']));
 test('o arquivo único faz o mesmo que o original, e só ele basta', async t => {
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'openpol-')); t.after(() => fs.rmSync(pasta, { recursive: true, force: true })); const alvo = escrever(path.join(pasta, 'worker.mjs')), texto = juntar();
@@ -296,7 +303,7 @@ test('a cena de luz: só se a página sabe projetar, só da lista, uma por respo
   const sos = { lugar: 'sos', vai: 'porta/#agora', pagina: true }, h = api(COM_CENA), l3 = await tudo(await criarAtendente({ buscar: h })(pede({ cenas: true }, [pessoa('ele vai me matar'), { de: 'ia', texto: 'Os telefones estão na tela.', tela: sos }, pessoa('e o pacto?')]), e)); assert.ok(!l3.some(x => 'cena' in x)); assert.ok(!('projetar' in ctxDe(h)));
   const l4 = await tudo(await criarAtendente({ buscar: api([...fala('Ligue agora. ', '[abre: sos] ', '[cena: pacto] Estou aqui.'), ...parou('end_turn')]) })(pede({ cenas: true, passos: true }), e)); assert.ok(!l4.some(x => 'cena' in x));
   // only the ones Design has already drawn, and the clip. The other five wait off the list: asked for, they do not reach the page
-  assert.deepEqual(NEOCOP.cenas, ['pacto', 'semente', 'lugar', 'teia', 'fronteira', 'voto', 'caixa', 'clipe']);
+  assert.deepEqual(NEOCOP.cenas, ['pacto', 'semente', 'lugar', 'teia', 'fronteira', 'voto', 'caixa', 'endereco', 'clipe']);
   const l5 = await tudo(await criarAtendente({ buscar: api([...fala('[cena: freio] Uma mão levanta. ', '[cena: chaves] E as chaves mudam de mão.'), ...parou('end_turn')]) })(pede({ cenas: true }), e)); assert.ok(!l5.some(x => 'cena' in x), 'cena sem desenho não vai'); assert.equal(dito(l5).trim(), 'Uma mão levanta. E as chaves mudam de mão.');
   // the clip comes before the last sentence, and arrives with it: the page opens it when the sentence ends
   const l6 = await tudo(await criarAtendente({ buscar: api([...fala('Serve para ninguém ficar só. ', '[cena: clipe] O resto, a canção diz melhor.'), ...parou('end_turn')]) })(pede({ cenas: true }), e)); assert.deepEqual(l6.filter(x => x.tipo === 'texto').map(x => [x.texto.trim(), x.cena]), [['Serve para ninguém ficar só.', undefined], ['O resto, a canção diz melhor.', 'clipe']]); assert.doesNotMatch(dito(l6), /cena|\[/);

@@ -5,8 +5,10 @@ import { hexagono } from '../design/pecas/hex.js';
 import { prepararLuz } from '../design/pecas/escudo.js';
 import { simbolo } from './simbolos.js';
 import { NEGOCIO_ALTO, NEGOCIO_BAIXO, desenharNegocio, ondeFica } from './cena-negocio.js';
+import { DENUNCIA_ALTO, DENUNCIA_BAIXO, criarMundo } from './cena-denuncia.js';
 import S from './simulacao.pt.js';
 import N from './negocio.pt.js';
+import Q from './denuncia.js';
 
 const ALTO = { caixa: [200, 168], r: 22, eu: 32, passo: 17, vazio: 122, cerco: 138, equipes: { plantao: [0, -86], detetive: [75, -43], cartorio: [75, 43], guarda: [0, 86], inteligencia: [-75, 43], pericia: [-75, -43] }, fora: [[158, 0], [150, -122], [150, 122]], ataque: [-158, 0], nomes: true, rua: [64, -148], volta: [0, 0, 120, 138] };
 const BAIXO = { caixa: [200, 92], r: 15.5, eu: 24, passo: 15, vazio: 86, cerco: 88, equipes: { plantao: [-34, -50], detetive: [34, -50], cartorio: [68, 0], guarda: [34, 50], inteligencia: [-34, 50], pericia: [-68, 0] }, fora: [[158, -12], [128, -66], [128, 48]], ataque: [-150, -14], nomes: false, rua: [70, -84], volta: [0, 0, 110, 80] };
@@ -17,9 +19,9 @@ const calmo = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function criarCena({ aoPausar, aoAdiantar }) {
   prepararLuz(); const C = S.cena, svg = h('div.ce-desenho', { 'aria-hidden': 'true' });
-  let L = ALTO, LUZES = [], negocio = null, pecas = new Map();
+  let L = ALTO, LUZES = [], negocio = null, pecas = new Map(), denuncia = null, mundo = null;
   const no = (classe, [x, y], nome, dentro = '', r = L.r) => `<g class="ce-no ${classe}" transform="translate(${x} ${y})"><path class="ce-hex" d="${hexagono(0, 0, r)}"/><g transform="scale(${(r / 22).toFixed(2)})">${dentro}</g>${nome ? `<text y="${r + 14}">${nome}</text>` : ''}</g>`;
-  const pintar = () => { const baixo = matchMedia('(max-width: 60rem)').matches; L = negocio ? (baixo ? NEGOCIO_BAIXO : NEGOCIO_ALTO) : baixo ? BAIXO : ALTO; LUZES = negocio ? aoLado(L) : luzes(L); const [X, Y] = L.caixa, A = L.ataque, chao = `<g class="ce-luzes">${LUZES.map(([x, y]) => `<path d="${hexagono(x, y, L.passo * .4)}"/>`).join('')}</g>`;
+  const pintar = () => { const baixo = matchMedia('(max-width: 60rem)').matches; svg.classList.remove('cd-coberto'); if (denuncia) { mundo = criarMundo(svg, baixo ? DENUNCIA_BAIXO : DENUNCIA_ALTO, denuncia, calmo); return; } mundo = null; L = negocio ? (baixo ? NEGOCIO_BAIXO : NEGOCIO_ALTO) : baixo ? BAIXO : ALTO; LUZES = negocio ? aoLado(L) : luzes(L); const [X, Y] = L.caixa, A = L.ataque, chao = `<g class="ce-luzes">${LUZES.map(([x, y]) => `<path d="${hexagono(x, y, L.passo * .4)}"/>`).join('')}</g>`;
     if (negocio) { pecas = ondeFica(L, negocio); svg.innerHTML = `<svg viewBox="${-X} ${-Y} ${2 * X} ${2 * Y}">${chao}${desenharNegocio(L, negocio, no)}${Object.entries(L.equipes).map(([id, p]) => no(`ce-equipe ce-e-${id}`, p, '', `<path class="ce-traco" d="${D[id]}"/>`, L.re)).join('')}<g class="ce-voos"></g></svg>`; return; }
     svg.innerHTML = `<svg viewBox="${-X} ${-Y} ${2 * X} ${2 * Y}">${chao}
     <path class="ce-cerco" pathLength="1" d="${hexagono(0, 0, L.cerco, 14)}"/><path class="ce-fio" d="M${A[0] + L.r} ${A[1]}L${-L.eu} 0"/><g class="ce-rotas"></g><g class="ce-linhas">${Object.entries(L.equipes).map(([id, [x, y]]) => `<path class="ce-l-${id}" d="M0 0L${x} ${y}"/>`).join('')}</g><g class="ce-fora"></g>${no('ce-ataque', A, C.ataque, '<path class="ce-traco" d="M-6-6L6 6M6-6L-6 6"/>', L.r * .9)}
@@ -36,10 +38,13 @@ export function criarCena({ aoPausar, aoAdiantar }) {
   const cena = {
     el,
     limpar() { destinos = new Map(); cancelAnimationFrame(contando); conta = 0; pintar(); el.dataset.estado = 'antes'; dia.textContent = hora.textContent = ''; mostrarGente(0); etapa.textContent = ''; [...trilho.children].forEach(i => { i.className = ''; }); comandos.hidden = true; cena.pausada(false); },
-    vestir(caso) { negocio = caso; el.classList.toggle('ce-do-negocio', !!caso); },
-    comecar() { el.dataset.estado = 'andando'; comandos.hidden = false; acende('.ce-ataque'); acende('.ce-fio'); if (!negocio) abrirLugar(L.ataque); cena.etapa(0); },
+    /** Which drawing: null is the person; a business case changes the whole scene */
+    vestir(caso) { denuncia = caso?.relato ? caso : null; negocio = denuncia ? null : caso; el.classList.toggle('ce-do-negocio', !!negocio); el.classList.toggle('ce-da-denuncia', !!denuncia); },
+    /** One step of the Report (cena-denuncia.js) */
+    denuncia(passo, ...a) { mundo?.[passo](...a); },
+    comecar() { el.dataset.estado = 'andando'; comandos.hidden = false; acende('.ce-ataque'); acende('.ce-fio'); if (!negocio && !denuncia) abrirLugar(L.ataque); cena.etapa(0); },
     quando(d, hh) { dia.textContent = C.dia(d); hora.textContent = hh; },
-    etapa(n) { etapa.textContent = (negocio ? N : C).etapas[n]; [...trilho.children].forEach((i, k) => { i.className = k < n ? 'foi' : k === n ? 'agora' : ''; }); },
+    etapa(n) { etapa.textContent = (denuncia ? Q : negocio ? N : C).etapas[n]; [...trilho.children].forEach((i, k) => { i.className = k < n ? 'foi' : k === n ? 'agora' : ''; }); },
     equipe(id) { acende(`.ce-e-${id}`); acende(`.ce-l-${id}`); },
     pedido(para) {
       if (!destinos.has(para)) { const p = L.fora[destinos.size % L.fora.length], [a, b] = L.centro ?? [0, 0]; destinos.set(para, p); if (!negocio) abrirLugar(p); acha('.ce-rotas')?.insertAdjacentHTML('beforeend', `<path class="ce-rota ce-r-${para}" d="M${a} ${b}L${p[0]} ${p[1]}"/>`); acha('.ce-fora')?.insertAdjacentHTML('beforeend', no(`ce-destino ce-d-${para}`, p, (!negocio || L.nomes) && S.destinos[para], '<path class="ce-traco ce-espera" d="M-5 0h.1M0 0h.1M5 0h.1"/><path class="ce-traco ce-ok" d="M-7 0l5 5L7-6"/>', L.rf ?? L.r)); }
@@ -61,7 +66,7 @@ export function criarCena({ aoPausar, aoAdiantar }) {
       const passo = t => { const p = Math.min(1, Math.max(0, (t - t0) / dura)); mostrarGente(Math.round(de + (n - de) * p)); luzes.forEach((l, i) => l.classList.toggle('aceso', i < luzes.length * p)); if (p < 1) contando = requestAnimationFrame(passo); }; passo(t0 + (calmo() ? 1 : 0));
     },
     fechar() { el.dataset.estado = 'resolvido'; comandos.hidden = true; acha('.ce-fio')?.classList.add('cortado'); acende('.ce-ataque', 'preso'); cena.etapa(C.etapas.length - 1); trilho.lastChild.className = 'foi'; },
-    pausada(sim) { const nome = sim ? C.continuar : C.pausar; pausa.setAttribute('aria-label', nome); pausa.title = nome; pausa.replaceChildren(simbolo(sim ? 'tocar' : 'pausa')); el.classList.toggle('ce-parada', sim); pula.disabled = sim; }
+    pausada(sim) { const nome = sim ? C.continuar : C.pausar; pausa.setAttribute('aria-label', nome); pausa.title = nome; pausa.replaceChildren(simbolo(sim ? 'tocar' : 'pausa')); el.classList.toggle('ce-parada', sim); mundo?.pausada(sim); pula.disabled = sim; }
   };
   cena.limpar(); matchMedia('(max-width: 60rem)').addEventListener?.('change', () => { if (el.dataset.estado === 'antes') pintar(); }); return cena;
 }

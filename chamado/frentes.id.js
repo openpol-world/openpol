@@ -10,11 +10,15 @@ export const FRENTES = [
     ['nu4', 'Menjalankan tes di komputermu dan mengirim hasilnya', 'hora', ['maquina', 'dev'], 'Hasilnya, dengan nama sistem dan versinya.'],
     ['nu2', 'Tanda tangan diperiksa langsung oleh Pemeriksa Kunci', 'semana', ['dev', 'seguranca'], 'Permintaan dengan tanda tangan yang ditukar ditolak.'],
     ['nu3', 'Jurnal yang sama di banyak perangkat', 'semana', ['dev', 'maquina'], 'Tiga perangkat menceritakan kisah yang sama, dan kalau salah satunya bohong, langsung ketahuan.']] },
-  { id: 'delegacia', icone: 'delegacia', nome: 'Kantor Polisi', pasta: 'porta', faz: 'Di sini nanti orang yang diserang akan diterima dan dilindungi, lalu kasusnya mulai ditelusuri.', roda: 'Jalan dari cerita pertama sampai menjadi Catatan OpenPOL, hanya di perangkat orang itu.', falta: 'Orang yang terlatih untuk menerima, dan kontak resmi dari negara yang belum ada.', tarefas: [
+  { id: 'delegacia', icone: 'delegacia', nome: 'Kantor Polisi', pasta: 'porta', faz: 'Di sini nanti orang yang diserang atau melihat kejahatan akan diterima dan dilindungi, lalu kasusnya mulai ditelusuri.', roda: 'Jalan dari cerita pertama sampai menjadi Catatan OpenPOL, hanya di perangkat orang itu. Dan “Lapor kejahatan”, sebagai contoh.', falta: 'Orang yang terlatih untuk menerima, kontak resmi dari negara yang belum ada, dan cara menerima laporan tanpa menyimpan siapa yang bicara.', tarefas: [
     ['de1', 'Kontak resmi di negaramu', 'minutos', ['idiomas', 'direito', 'todos'], 'Setiap kontak punya sumber yang sudah dibaca dan tanggalnya.'],
     ['de4', 'Meninjau lima kalimat untuk orang yang datang dengan rasa takut', 'hora', ['cuidado'], 'Setiap kalimat yang diganti disertai alasannya.'],
     ['de2', 'Meninjau kalimat untuk orang yang datang dalam keadaan krisis', 'dia', ['cuidado'], 'Setiap kalimat yang diganti disertai alasannya.'],
-    ['de3', 'Memakai Kantor Polisi OpenPOL hanya dengan pembaca layar', 'dia', ['design', 'dev'], 'Daftar bagian yang macet, langkah demi langkah.']] },
+    ['de3', 'Memakai Kantor Polisi OpenPOL hanya dengan pembaca layar', 'dia', ['design', 'dev'], 'Daftar bagian yang macet, langkah demi langkah.'],
+    ['de5', 'Menemukan apa yang masih membuka identitas orang dalam cerita contoh', 'hora', ['seguranca', 'todos'], 'Daftar hal yang membuka identitasnya, dengan alasan untuk setiap hal.'],
+    ['de6', 'Mencegah laporan menjadi senjata terhadap orang yang tidak bersalah', 'dia', ['direito', 'cuidado'], 'Tiga laporan palsu karangan, dan aturan yang menghentikan masing-masing.'],
+    ['de7', 'Menjelaskan siapa yang boleh membaca laporan, dan siapa yang memeriksa', 'dia', ['direito', 'cuidado'], 'Satu halaman: siapa yang membaca, siapa yang memeriksa, dan apa yang tidak dibaca seorang diri.'],
+    ['de8', 'Menerima laporan tanpa menyimpan siapa yang bicara', 'semana', ['seguranca', 'dev'], 'Orang lain mencoba mencari tahu siapa yang menulis, dengan semua yang tersimpan, dan tidak bisa.']] },
   { id: 'ponte', icone: 'ponte', nome: 'Ruang Krisis', pasta: 'ponte', faz: 'Menjaga usaha apa pun yang diserang tetap berjalan, di infrastruktur kami, selagi kami melawan serangannya.', roda: 'Langkah-langkah pertama untuk tiap jenis usaha, dan halaman darurat.', falta: 'Tempat yang bersih untuk menampung sistem yang tumbang.', tarefas: [
     ['po1', 'Langkah-langkah pertama untuk bidang usahamu', 'hora', ['todos', 'atacado', 'voz'], 'Seseorang dari bidang yang sama sudah membacanya dan mau memakainya.'],
     ['po2', 'Halaman darurat dalam bahasa lain', 'hora', ['idiomas'], 'Sudah diperiksa orang lain yang menguasai bahasa itu.'],
@@ -24,7 +28,7 @@ export const FRENTES = [
     ['ce1', 'Menulis satu kasus karangan', 'hora', ['todos', 'voz', 'atacado'], 'Ada awal, bukti, dan penyelesaiannya, dan tidak ada yang mengarah ke orang nyata.'],
     ['ce2', 'Angka awal yang terbuka untuk undian juri', 'dia', ['dev'], 'Siapa saja bisa mengulang undiannya dan mendapat hasil yang sama.'],
     ['ce3', 'Giliran tugas dengan dua orang sungguhan', 'semana', ['dev'], 'Dua perangkat melihat orang-orang yang sama di kasus yang sama.']] },
-  { id: 'teia', icone: 'teia', nome: 'Intelijen', pasta: 'teia', faz: 'Menghubungkan satu serangan dengan serangan lain, dan memberi peringatan sebelum yang berikutnya.', roda: 'Peta hubungan antarserangan, dengan jalan menuju setiap kesimpulan.', falta: 'Menghubungkan kasus nyata tanpa membuka data siapa pun.', tarefas: [
+  { id: 'teia', icone: 'teia', nome: 'Intelijen', pasta: 'teia', faz: 'Menghubungkan satu serangan dengan serangan lain, dan memberi peringatan sebelum yang berikutnya.', roda: 'Peta hubungan antarserangan, dengan jalan menuju setiap kesimpulan.', falta: 'Menghubungkan kasus dan cerita nyata tanpa membuka data siapa pun.', tarefas: [
     ['te1', 'Satu tanda baru dari penipuan yang kamu tahu', 'hora', ['todos', 'atacado', 'seguranca'], 'Tandanya muncul di kasus karangan dan tidak muncul di pesan yang jujur.'],
     ['te2', 'Sepuluh ribu kasus di peta, tanpa macet', 'dia', ['dev', 'design'], 'Petanya tetap ringan di HP biasa.'],
     ['te3', 'Menghubungkan dua kasus tanpa memperlihatkan datanya', 'semana', ['ia', 'seguranca', 'dev'], 'Dua pihak menemukan hubungannya tanpa saling membuka nilainya.']] },
@@ -44,7 +48,7 @@ export const FRENTES = [
     ['co2', 'Bentuk badan hukum di negaramu', 'dia', ['direito'], 'Jalan untuk berdiri secara sah, dengan biaya, waktu, dan risikonya.'],
     ['co3', 'Kotak suara untuk orang yang saling berjauhan', 'semana', ['dev', 'seguranca'], 'Sebelum Pengurus dipilih, setiap orang bisa memeriksa suaranya sendiri, dan tidak ada yang melihat suara orang lain.'],
     ['co4', 'Panduan tiga kunci brankas', 'dia', ['doar', 'direito', 'seguranca'], 'Orang yang belum pernah punya dompet bitcoin bisa membuat kuncinya, menyimpannya, dan memulihkannya, tanpa kehilangan apa pun dan tanpa memberi tahu siapa pun.']] },
-  { id: 'voz', icone: 'voz', nome: 'Gema', pasta: 'voz/abertura', faz: 'Membawa ajakan ini ke seluruh dunia, dalam semua bahasa.', roda: 'Film pembuka dan presentasi untuk tiap jenis orang.', falta: 'Penerjemah, video pendek, dan satu orang di setiap negara.', tarefas: [
+  { id: 'voz', icone: 'voz', nome: 'Gema', faz: 'Membawa ajakan ini ke seluruh dunia, dalam semua bahasa.', roda: 'Satu video beserta teksnya dalam bahasamu, siap diposting, dan lebih banyak lagi dalam bahasa lain.', falta: 'Penerjemah, video pendek, dan satu orang di setiap negara.', tarefas: [
     ['vo1', 'Menerjemahkan halaman pertama', 'hora', ['idiomas'], 'Sudah diperiksa orang lain yang menguasai bahasa itu.'],
     ['vo2', 'Menceritakan ini ke seseorang dan mencatat apa yang tidak jelas', 'hora', ['voz', 'todos', 'doar'], 'Kalimat yang membingungkan dan usul kalimat yang lebih baik.'],
     ['vo3', 'Video lima belas detik', 'dia', ['voz', 'design'], 'Orang yang belum pernah dengar tentang kita bisa mengerti tanpa suara.']] },

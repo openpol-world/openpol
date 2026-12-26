@@ -3,7 +3,7 @@ import { test } from 'node:test'; import assert from 'node:assert/strict'; impor
 import lista from './lista.js'; import { COMUNIDADE, LICENCAS, erros } from './comunidade.js'; import { legenda } from './pagina.js'; import pt from './textos/pt.js';
 import { IDIOMAS } from '../idiomas/lista.js'; import { LINGUAS } from '../chamado/gerar.mjs';
 const aqui = import.meta.dirname, raiz = path.join(aqui, '..'), siglas = IDIOMAS.map(i => i.sigla);
-const paginasCom = onde => JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', "import { paginas } from './chamado/gerar.mjs'; const f = await paginas(); console.log(JSON.stringify(Object.fromEntries(Object.entries(f).filter(([k]) => /(^|\\/)(videos|doar)\\/index\\.html$/.test(k)))));"], { cwd: raiz, env: { ...process.env, OPENPOL_VIDEOS: onde, OPENPOL_CONTAGEM: '', OPENPOL_NEOCOP: '', OPENPOL_CONVERSA: '' }, maxBuffer: 1e8 }));
+const paginasCom = onde => JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', "import { paginas } from './chamado/gerar.mjs'; const f = await paginas(); console.log(JSON.stringify(Object.fromEntries(Object.entries(f).filter(([k]) => /(^|\\/)(videos|doar|casa|para)\\/index\\.html$/.test(k)))));"], { cwd: raiz, env: { ...process.env, OPENPOL_VIDEOS: onde, OPENPOL_CONTAGEM: '', OPENPOL_NEOCOP: '', OPENPOL_CONVERSA: '' }, maxBuffer: 1e8 }));
 const com = paginasCom('https://exemplo.example/videos/|https://github.com/exemplo/videos/releases/download/v1/');
 
 test('sem endereço dos vídeos, a página não nasce e ninguém a menciona', () => { const f = paginasCom(''); assert.ok(f['pt/doar/index.html']); for (const [k, h] of Object.entries(f)) assert.ok(!k.includes('videos/') && !h.includes('videos/'), k); });

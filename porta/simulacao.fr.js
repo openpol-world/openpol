@@ -22,7 +22,7 @@ export default {
     acabou: 'C’est à vous de dire si c’est terminé, à personne d’autre. C’est terminé ?', sim: 'Oui, c’est terminé', nao: 'Pas encore', fica: 'Alors personne ne s’en va. Le cas reste ouvert, et la garde reste là.'
   },
   // When the real AI is on. Here the words leave the device: no phrase may say they stay. Files do stay.
-  viva: { selo: 'Conversation avec l’IA', pergunta: 'Voulez-vous parler avec l’IA ?', aceito: 'J’accepte et je veux parler', naoAceito: 'Voir seulement la simulation', nota: 'N’écrivez pas et ne dites pas de nom, de numéro de pièce d’identité ni de mot de passe.',
+  viva: { selo: 'Conversation avec l’IA', conversa: 'Revenir à la conversation', pergunta: 'Voulez-vous parler avec l’IA ?', aceito: 'J’accepte et je veux parler', naoAceito: 'Voir seulement la simulation', nota: 'N’écrivez pas et ne dites pas de nom, de numéro de pièce d’identité ni de mot de passe.',
     ver: 'Voir comment OpenPOL agira', volta: 'Que préférez-vous ?', telefones: 'Voir les numéros de téléphone et les étapes' },
   // The answer, written or spoken, to "Are you in danger now?". nao: only a whole, clear no. sim: any sign of yes or of fear.
   // Whatever fits neither does not become a no: the AI asks once more, and then shows the phone numbers. « Pas en sécurité » is a yes.

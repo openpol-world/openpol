@@ -1,4 +1,4 @@
-// The questions everyone asks, in Simplified Chinese. Nineteen at most, up to three sentences each, except the one about the queue. Only what is true today.
+// Questions everyone asks, in Simplified Chinese. At most twenty-one, with up to three sentences in each answer. Only the one about who is helped first is longer. Only what is true today gets in.
 import { PAISES_NA_LISTA } from '../modulos/quantos.js';
 export default {
   titulo: '问答', descricao: 'OpenPOL是什么，谁在做，哪些已经能用，还缺什么。', h: '问答', p: '回答都很短，还缺什么也照实说。',
@@ -6,6 +6,7 @@ export default {
     { id: 'oque', q: 'OpenPOL是什么？', r: '世界上最强的AI，应该属于每一个人。OpenPOL就是普通人聚在一起，共同打造这样的AI：开放，没有老板，每个人需要什么，它就能帮上什么。我们从最紧急的事开始：互相保护。伤一人，就是伤众人。' },
     { id: 'policia', q: '这是警察吗？', r: '我们是民间的数字警察，由普通人自己组成。我们没有执法权，也不能代替你所在国家的警察。我们不能抓人，也不能强迫任何人。' },
     { id: 'agora', q: '我刚刚受到攻击，该怎么办？', r: `OpenPOL现在还不能处理案子。如果有危险，请拨打你所在国家的紧急电话；如果牵涉到钱，马上给你的银行打电话。这里有${PAISES_NA_LISTA}个国家的官方联系方式。`, liga: ['contatos/', '查看官方联系方式'] },
+    { id: 'denuncia', q: '我可以在这里举报犯罪吗？', r: '现在还不行：“举报犯罪”只是演示，没有人真的在那里举报。你在那里写的任何内容都不会离开你的设备，所以我们这里没有人知道你说了什么。而且举报不是证据：不能因为有人这么说，就认定谁有罪。', liga: ['porta/#denuncia', '查看“举报犯罪”和官方渠道'] },
     { id: 'funciona', q: '现在能用了吗？', r: '能用一部分：官方联系方式和写好的文字，今天就能用。其他的都是演示，里面的案子是编的。我们的AI还在诞生当中。', liga: ['plano/', '查看计划'] },
     { id: 'portas', q: '你们什么时候开始帮人？', r: '还没有日期。等有了大家自己和AI一起培养出来的人，整个家会一次全部开放。什么时候开，由选出来的议事会决定。', liga: ['plano/#7', '查看计划的最后一个阶段'] },
     { id: 'fila', q: '等门打开了，先帮谁？', r: '先后顺序看严重程度：有生命危险的和涉及孩子的最先，然后是正在发生的攻击，再然后是其他的。一样严重的，谁先来就先帮谁。谁也不能靠捐赠插队。需要服务有保障的公司，可以用自己的机器，运行自己的一份副本。公司捐赠，增加的是帮助所有人的能力。', liga: ['doar/#fila', '到“出一份力”页面看先后顺序'] },

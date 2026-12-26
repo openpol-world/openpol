@@ -21,7 +21,7 @@ const ADIANTE = document.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight'; let atual =
 function abrir(foco) {
   const [id, n] = location.hash.slice(1).split('/'), p = PUBLICOS.find(x => x.id === id), i = Math.min(4, Math.max(0, (+n || 1) - 1)); atual = id;
   document.body.dataset.passo = p ? i + 1 : 0; desenho?.ir(p ? i : 0); momento();
-  if (!p) { document.title = `${t.titulo} · OpenPOL`; tela.replaceChildren(el('div.op-abre', el('h1', { tabindex: '-1' }, t.escolha), el('p', t.escolhaP)), lista()); }
+  if (!p) { document.title = `${t.titulo} · OpenPOL`; tela.replaceChildren(el('div.op-abre', el('h1', { tabindex: '-1' }, t.escolha), el('p', t.escolhaP)), lista(), t.viu && el('p.op-nota', el('a.op-botao', { href: `${base}porta/#denuncia` }, t.viu[0]), ' ', t.viu[1])); }
   else {
     document.title = `${p.nome}: ${t.passos[i]} · OpenPOL`; const vai = k => { irPara(`${p.id}/${k + 1}`); };
     tela.replaceChildren(

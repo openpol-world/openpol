@@ -10,11 +10,15 @@ export const FRENTES = [
     ['nu4', 'Lancer les tests sur votre machine et envoyer le résultat', 'hora', ['maquina', 'dev'], 'Le résultat, avec le système et la version.'],
     ['nu2', 'Une signature vérifiée par le Portier lui-même', 'semana', ['dev', 'seguranca'], 'Une demande dont la signature a été changée est refusée.'],
     ['nu3', 'Le même Registre sur beaucoup d’appareils', 'semana', ['dev', 'maquina'], 'Trois appareils racontent la même histoire, et si l’un d’eux ment, cela se voit.']] },
-  { id: 'delegacia', icone: 'delegacia', nome: 'Commissariat', pasta: 'porta', faz: 'Reçoit les personnes attaquées, les protège et ouvre le dossier.', roda: 'Le chemin des premiers mots jusqu’au Document OpenPOL, seulement sur l’appareil de la personne.', falta: 'Des gens formés pour accueillir, et les contacts officiels des pays qui manquent.', tarefas: [
+  { id: 'delegacia', icone: 'delegacia', nome: 'Commissariat', pasta: 'porta', faz: 'Reçoit les personnes attaquées ou qui ont vu un crime, les protège et ouvre le dossier.', roda: 'Le chemin des premiers mots jusqu’au Document OpenPOL, seulement sur l’appareil de la personne. Et « Signalement », en démonstration.', falta: 'Des gens formés pour accueillir, les contacts officiels des pays qui manquent et un moyen de recevoir un signalement sans garder qui a parlé.', tarefas: [
     ['de1', 'Les contacts officiels de votre pays', 'minutos', ['idiomas', 'direito', 'todos'], 'Chaque contact a une source qui a été lue, et la date.'],
     ['de4', 'Revoir cinq phrases pour les personnes qui ont peur en arrivant', 'hora', ['cuidado'], 'Chaque phrase changée est accompagnée du motif.'],
     ['de2', 'Revoir les phrases pour les personnes en détresse', 'dia', ['cuidado'], 'Chaque phrase changée est accompagnée du motif.'],
-    ['de3', 'Utiliser le Commissariat seulement avec un lecteur d’écran', 'dia', ['design', 'dev'], 'Une liste de ce qui a bloqué, étape par étape.']] },
+    ['de3', 'Utiliser le Commissariat seulement avec un lecteur d’écran', 'dia', ['design', 'dev'], 'Une liste de ce qui a bloqué, étape par étape.'],
+    ['de5', 'Trouver ce qui permet encore de reconnaître la personne dans les récits d’exemple', 'hora', ['seguranca', 'todos'], 'Une liste de ce qui permet de la reconnaître, avec le motif de chaque point.'],
+    ['de6', 'Empêcher qu’un signalement devienne une arme contre une personne innocente', 'dia', ['direito', 'cuidado'], 'Trois faux signalements inventés, et la règle qui bloque chacun.'],
+    ['de7', 'Dire qui peut lire un signalement, et qui vérifie', 'dia', ['direito', 'cuidado'], 'Une page qui dit qui lit, qui vérifie et ce que personne ne lit seul.'],
+    ['de8', 'Recevoir un signalement sans garder qui a parlé', 'semana', ['seguranca', 'dev'], 'Une autre personne essaie de découvrir qui a écrit, avec tout ce qui a été gardé, et n’y arrive pas.']] },
   { id: 'ponte', icone: 'ponte', nome: 'Cellule de crise', pasta: 'ponte', faz: 'Permet à toute activité attaquée de continuer, sur notre infrastructure, pendant que nous combattons l’attaque.', roda: 'Les premiers gestes pour chaque type d’activité, et la page de secours.', falta: 'Un serveur sain pour héberger les sites et les systèmes tombés.', tarefas: [
     ['po1', 'Les premiers gestes dans votre activité', 'hora', ['todos', 'atacado', 'voz'], 'Quelqu’un de la même activité les a lus et s’en servirait.'],
     ['po2', 'La page de secours dans une autre langue', 'hora', ['idiomas'], 'Une autre personne qui parle la langue l’a vérifiée.'],
@@ -24,7 +28,7 @@ export const FRENTES = [
     ['ce1', 'Écrire un cas inventé', 'hora', ['todos', 'voz', 'atacado'], 'Il a un début, des preuves et une solution, et rien ne désigne quelqu’un de réel.'],
     ['ce2', 'Un point de départ public pour tirer le jury au sort', 'dia', ['dev'], 'Tout le monde peut refaire le tirage et arriver au même résultat.'],
     ['ce3', 'Le tour de garde avec deux vraies personnes', 'semana', ['dev'], 'Deux appareils voient les mêmes personnes sur le même cas.']] },
-  { id: 'teia', icone: 'teia', nome: 'Service de renseignement', pasta: 'teia', faz: 'Relie une attaque à une autre et prévient avant la suivante.', roda: 'La carte des liens, avec le chemin de chaque conclusion.', falta: 'Relier de vrais cas sans révéler les données de personne.', tarefas: [
+  { id: 'teia', icone: 'teia', nome: 'Service de renseignement', pasta: 'teia', faz: 'Relie une attaque à une autre et prévient avant la suivante.', roda: 'La carte des liens, avec le chemin de chaque conclusion.', falta: 'Relier de vrais cas et de vrais récits sans révéler les données de personne.', tarefas: [
     ['te1', 'Un nouveau signe d’une arnaque que vous connaissez', 'hora', ['todos', 'atacado', 'seguranca'], 'Le signe apparaît dans un cas inventé et n’apparaît pas dans un texte honnête.'],
     ['te2', 'Dix mille cas sur la carte, sans que rien ne se bloque', 'dia', ['dev', 'design'], 'La carte reste légère sur un téléphone ordinaire.'],
     ['te3', 'Relier deux cas sans montrer les données', 'semana', ['ia', 'seguranca', 'dev'], 'Deux côtés découvrent le lien sans se révéler la valeur l’un à l’autre.']] },
@@ -44,7 +48,7 @@ export const FRENTES = [
     ['co2', 'La forme juridique dans votre pays', 'dia', ['direito'], 'Le chemin pour exister, avec le coût, les délais et les risques.'],
     ['co3', 'Une urne pour des gens éloignés les uns des autres', 'semana', ['dev', 'seguranca'], 'Avant l’élection du Conseil, chaque personne vérifie son propre vote, et personne ne voit celui des autres.'],
     ['co4', 'Le guide des trois clés du coffre', 'dia', ['doar', 'direito', 'seguranca'], 'Quelqu’un qui n’a jamais eu de portefeuille bitcoin crée sa clé, la garde et la récupère, sans rien perdre et sans en parler à personne.']] },
-  { id: 'voz', icone: 'voz', nome: 'Voix', pasta: 'voz/abertura', faz: 'Porte l’appel dans le monde entier, dans toutes les langues.', roda: 'Le film d’ouverture et les présentations pour chaque public.', falta: 'Des traducteurs, de courtes vidéos et quelqu’un dans chaque pays.', tarefas: [
+  { id: 'voz', icone: 'voz', nome: 'Voix', faz: 'Porte l’appel dans le monde entier, dans toutes les langues.', roda: 'Une vidéo et son texte, prêts à publier dans votre langue, et d’autres dans d’autres langues.', falta: 'Des traducteurs, de courtes vidéos et quelqu’un dans chaque pays.', tarefas: [
     ['vo1', 'Traduire la première page', 'hora', ['idiomas'], 'Une autre personne qui parle la langue l’a vérifiée.'],
     ['vo2', 'En parler à quelqu’un et noter ce qui n’était pas clair', 'hora', ['voz', 'todos', 'doar'], 'La phrase qui a semé le doute, et une meilleure proposition.'],
     ['vo3', 'Une vidéo de quinze secondes', 'dia', ['voz', 'design'], 'Quelqu’un qui n’a jamais entendu parler de nous comprend sans le son.']] },
