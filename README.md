@@ -63,7 +63,7 @@ Nobody here shows their face. So check:
 - **The tests.** Run them. Our first filter catches 16 of 118 hidden orders. If that number were wrong, they would fail.
 - **The accounts.** Everything that enters and leaves the vault is in the [public accounts](https://openpol-world.github.io/openpol/doar/#caixa). It has three keys, and every expense takes two.
 - **The official address.** [The official page](https://openpol-world.github.io/openpol/oficial/) lists what is ours and what we never do.
-- **No coin, no token.** OpenPOL has none. If someone offers you one in our name, it is a scam.
+- **No coin, no token, ever.** OpenPOL has none and will never issue one. If someone offers you one in our name, it is a scam.
 
 You can also [give money](https://openpol-world.github.io/openpol/doar/#dinheiro), in bitcoin. Use only the address on that page, and check it before you send: money sent by mistake does not come back. An address that reaches you by message, video or profile is a scam.
 

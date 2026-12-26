@@ -63,7 +63,7 @@ Ninguém aqui mostra o rosto. Por isso, confira:
 - **Os testes.** Rode todos. O nosso primeiro filtro pega 16 de 118 ordens escondidas. Se esse número estivesse errado, eles falhariam.
 - **As contas.** Tudo o que entra e sai do cofre está nas [contas públicas](https://openpol-world.github.io/openpol/pt/doar/#caixa). Ele tem três chaves, e cada gasto precisa de duas.
 - **O endereço oficial.** [A página oficial](https://openpol-world.github.io/openpol/pt/oficial/) mostra o que é nosso e o que nunca fazemos.
-- **Moeda e token.** A OpenPOL não tem. Se alguém oferecer um em nosso nome, é golpe.
+- **Moeda e token, nunca.** A OpenPOL não tem e nunca vai lançar. Se alguém oferecer um em nosso nome, é golpe.
 
 Você também pode [doar dinheiro](https://openpol-world.github.io/openpol/pt/doar/#dinheiro), em bitcoin. Use só o endereço que está nessa página, e confira antes de enviar: um envio errado não volta. Endereço que chegar por mensagem, vídeo ou perfil é golpe.
 
