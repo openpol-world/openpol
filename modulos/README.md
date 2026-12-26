@@ -27,7 +27,7 @@ The countries in `paises/conferidos.js` come from the phone number research. Nob
 1. `node modulos/lotes/juntar.mjs <telefones-do-mundo.json>`
 2. If there is a new sentence about reach or a new note, the program writes nothing and shows which ones they are. Read each one and put in `lotes/textos.mjs` what the screen should say, in Portuguese and in English.
 3. A number read by hand goes in `A_MAO`, in the same file, with the official page and the day you opened it.
-4. Run it again, and then `node --test`. The number of countries changes by itself in the texts and documents.
+4. Run it again. Then run `node emergency-numbers/build.mjs`, which writes the package in English for programmers, and `node --test`. The number of countries changes by itself in the texts and documents.
 
 Only numbers "checked by text" get in. What is "to be confirmed" stays out, and so does a country with no police number and no single number.
 

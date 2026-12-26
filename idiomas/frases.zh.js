@@ -1191,5 +1191,6 @@ export const FRASES = {
   'Segunda a sexta, das 8h às 20h. Sábado e domingo, das 9h às 19h. De graça': '周一到周五，8点到20点。周六和周日，9点到19点。免费',
   'Se o 111 não completar, pela operadora Vodafone, a antiga TVL': '如果111打不通，Vodafone（原TVL）的用户请打这个号码',
   'Ambulância do hospital': '医院的救护车',
-  'Segundo o governo britânico': '根据英国政府的信息'
+  'Segundo o governo britânico': '根据英国政府的信息',
+  'Ajuda psicológica de graça, para toda a população.': '免费的心理援助，面向所有人。'
 };

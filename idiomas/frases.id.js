@@ -1192,5 +1192,6 @@ export const FRASES = {
   'Segunda a sexta, das 8h às 20h. Sábado e domingo, das 9h às 19h. De graça': 'Senin sampai Jumat, jam 8 sampai jam 20. Sabtu dan Minggu, jam 9 sampai jam 19. Gratis',
   'Se o 111 não completar, pela operadora Vodafone, a antiga TVL': 'Kalau 111 tidak tersambung, lewat operator Vodafone, dulu bernama TVL',
   'Ambulância do hospital': 'Ambulans rumah sakit',
-  'Segundo o governo britânico': 'Menurut pemerintah Inggris'
+  'Segundo o governo britânico': 'Menurut pemerintah Inggris',
+  'Ajuda psicológica de graça, para toda a população.': 'Bantuan psikologis gratis, untuk semua orang.'
 };

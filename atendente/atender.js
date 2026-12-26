@@ -95,8 +95,8 @@ const SALAS = {
   },
   '/neocop': {
     dia: 'n', minuto: 'k', casa: 'neocop', marca: 'n', seTeto: 'teto', porCasa: LIMITES.porNeocop, aberta: neocopAberto, teto: tetoNeocop, instrucoes: NEOCOP.instrucoes, ferramenta: NEOCOP.ferramenta, voz: true, tom: 'calmo', cala: tela => tela?.lugar === 'sos', despede: 'contatos', inteira: true,
-    // The trade: everything the site says, made by saber.mjs. And the numbers the site writes, which it may repeat
-    saber: `# O seu ofício: o que o site diz\n\n${SABER}`, pode: new Set(NUMEROS), passos: true,
+    // The trade: everything the site says, made by saber.mjs. And the numbers and the house e-mail the site writes, which he may repeat
+    saber: `# O seu ofício: o que o site diz\n\n${SABER}`, pode: new Set([...NUMEROS, ...(SABER.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/) ?? [])]), passos: true,
     tela: pedida => lugarDe(pedida?.lugar),
     contexto: ({ lingua, voz, passos, cenas, aqui }, tela, modelo, env) => ({ lingua: DADOS.linguas[lingua], modelo: MODELOS[modelo].nome, voz: voz && vozDe(env) ? 'feita pela ElevenLabs, uma empresa. Emprestada, como o modelo' : 'nesta conversa você só escreve', na_tela: tela?.lugar ?? 'nada', ...(passos && { conduzir: 'passo a passo' }), ...(cenas && tela?.lugar !== 'sos' && { projetar: 'pode' }), ...(aqui && { a_pessoa: aqui }) })
   }

@@ -874,5 +874,6 @@ export const FRASES = {
   'Segunda a sexta, das 8h às 20h. Sábado e domingo, das 9h às 19h. De graça': '月曜から金曜、8時から20時。土曜と日曜、9時から19時。無料',
   'Se o 111 não completar, pela operadora Vodafone, a antiga TVL': '111につながらないとき。携帯会社がVodafone（元のTVL）の人の番号です',
   'Ambulância do hospital': '病院の救急車',
-  'Segundo o governo britânico': 'イギリス政府によると'
+  'Segundo o governo britânico': 'イギリス政府によると',
+  'Ajuda psicológica de graça, para toda a população.': '無料の心理相談です。だれでも利用できます。'
 };

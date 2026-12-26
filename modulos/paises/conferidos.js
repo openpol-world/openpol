@@ -122,7 +122,7 @@ export default [
 ]},
 {"tipo":"pais","id":"do","nome":"República Dominicana","idiomas":["es"],"fusos":["America/Santo_Domingo"],"portas":[
   {"id":"unico","numero":"911","nome":"Número de emergência","alcance":"Não funciona em todo o país","como":"Polícia, bombeiros e ambulância no mesmo número.","en":{"nome":"Emergency number","alcance":"Does not work in the whole country","como":"Police, fire and ambulance on the same number."},"fonte":"https://mip.gob.do/noticias/ninos-de-campamento-diversion-segura-del-mip-reciben-entrenamiento-en-primeros-auxilios-en-la-daeh/","conferido":"2026-12-24"},
-  {"id":"crianca","numero":"809 636 3507","nome":"Línea Familiar","como":"Para crianças em dificuldade ou em risco.","en":{"nome":"Línea Familiar","como":"For children in distress or at risk."},"fonte":"https://lineafamiliar.do/","conferido":"2026-12-24"}
+  {"id":"ajuda","numero":"809 636 3507","nome":"Línea Familiar","como":"Ajuda psicológica de graça, para toda a população.","en":{"nome":"Línea Familiar","como":"Free psychological help, for everyone."},"fonte":"https://lineafamiliar.do/","conferido":"2026-12-26"}
 ]},
 {"tipo":"pais","id":"ec","nome":"Equador","idiomas":["es"],"fusos":["America/Guayaquil","Pacific/Galapagos"],"portas":[
   {"id":"unico","numero":"911","nome":"Número de emergência","como":"Polícia, bombeiros e ambulância no mesmo número.","en":{"nome":"Emergency number","como":"Police, fire and ambulance on the same number."},"fonte":"https://www.ecu911.gob.ec/numeros-de-atencion-de-emergencia-diferentes-al-9-1-1-quedaran-inhabilitados-definitivamente/","conferido":"2026-12-24"}

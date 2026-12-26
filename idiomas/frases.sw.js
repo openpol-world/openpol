@@ -1191,5 +1191,6 @@ export const FRASES = {
   'Segunda a sexta, das 8h às 20h. Sábado e domingo, das 9h às 19h. De graça': 'Jumatatu hadi Ijumaa, 8:00 hadi 20:00. Jumamosi na Jumapili, 9:00 hadi 19:00. Bure',
   'Se o 111 não completar, pela operadora Vodafone, a antiga TVL': 'Ikiwa 111 haiunganishi, kwa mtandao wa Vodafone, zamani TVL',
   'Ambulância do hospital': 'Ambulensi ya hospitali',
-  'Segundo o governo britânico': 'Kulingana na serikali ya Uingereza'
+  'Segundo o governo britânico': 'Kulingana na serikali ya Uingereza',
+  'Ajuda psicológica de graça, para toda a população.': 'Msaada wa kisaikolojia bila malipo, kwa watu wote.'
 };

@@ -26,7 +26,16 @@ const NUMERO = /[+(]*\p{Nd}(?:[\p{Nd}\s.()/–-]*\p{Nd})?/gu;
 const ND = /\p{Nd}/u;
 const algarismos = n => [...n].filter(c => ND.test(c)).map(c => { const p = c.codePointAt(0); let v = 0; while (v < 9 && ND.test(String.fromCodePoint(p - v - 1))) v++; return v; }).join('');
 export const numerosDe = texto => [...new Set((texto.match(NUMERO) ?? []).map(algarismos).filter(d => d.length > 2))];
+/** What, stuck to an e-mail, makes it the mailbox of someone else. Chinese and Japanese are written without spaces, so their letters may touch it */
+const COLA = '(?:(?![\\p{Script=Han}\\p{Script=Hiragana}\\p{Script=Katakana}ー])[\\p{L}\\p{M}]|[\\p{N}_@+%&=~^#$/-]|(?<!\\s)\\.(?=[\\p{L}\\p{N}]))';
+/**
+ * Phone numbers, laws, links and addresses only come from the reviewed list. If the AI writes one, it becomes an ellipsis before it reaches the person.
+ * `pode`: the numbers the site itself writes (a Set of digits) and the house e-mail. Only NeoCOP uses it, to say a year, a sum or the e-mail that is on the page.
+ * The e-mail only passes whole and identical. With one letter changed it would be the mailbox of someone else, and it becomes an ellipsis.
+ */
 export function peneirar(texto, pode = null) {
+  const correio = [...(pode ?? [])].find(x => x.includes('@'));
+  if (correio) { const partes = texto.split(new RegExp(`(?<!${COLA}\\p{Cf}*)${correio.replace(/[.+]/g, '\\$&')}(?!\\p{Cf}*(?:${COLA}|\\.\\p{Cf}*[\\p{L}\\p{N}]))`, 'giu')); if (partes.length > 1) { const so = new Set([...pode].filter(x => x !== correio)), r = partes.map(p => peneirar(p, so)); return { limpo: r.map(x => x.limpo).join(correio), cortes: r.reduce((n, x) => n + x.cortes, 0) }; } }
   let cortes = 0; const corta = () => { cortes++; return '…'; };
   const limpo = texto.replace(LINK, corta).replace(NUMERO, n => { const d = algarismos(n); return d.length > 2 && !pode?.has(d) ? corta() : n; });
   return { limpo, cortes };

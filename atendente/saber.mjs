@@ -66,17 +66,20 @@ function frases(x, saida = [], fora = [], onde = '') {
 const liso = s => solta(s.replace(/<[^>]+>/g, ' ')).replace(/\*\*|__/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\{[^}]*\}/g, ' ').replace(/\s+/g, ' ').trim();
 const chave = s => liso(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
+/** About the package of phone numbers, which lives only in the code, he knows this. No counts: they change, and he does not say a number that is also a phone number */
+const PACOTE = fs.existsSync(path.join(casa, 'emergency-numbers/numbers.json')) ? '\nA lista de telefones também é um pacote aberto, para qualquer programador pôr no próprio aplicativo: os telefones de cada país em JSON e em CSV, cada um com a página oficial de onde saiu e o dia em que foi lido. Fica no código do projeto, na pasta emergency-numbers.' : '';
 /** From the contacts page come the explanation and the country names. The phone numbers stay on the screen: NeoCOP never says one. */
 function semTelefones(texto) {
   const linhas = texto.split('\n'), i = linhas.findIndex(l => l.startsWith('- ')), paises = linhas.filter(l => l.startsWith('- ')).map(l => l.slice(2).trim());
-  return i < 0 ? texto : `${linhas.slice(0, i).join('\n').trim()}\n\nA página traz, país por país, os telefones de perigo, de ambulância e de apoio, e onde denunciar golpe. Os números só aparecem na tela.\nPaíses que já têm contato conferido: ${paises.join(', ')}.`;
+  return i < 0 ? texto : `${linhas.slice(0, i).join('\n').trim()}\n\nA página traz, país por país, os telefones de perigo, de ambulância e de apoio, e onde denunciar golpe. Os números só aparecem na tela.\nPaíses que já têm contato conferido: ${paises.join(', ')}.${PACOTE}${linhas.filter(l => l.includes('@')).map(l => `\n${l.trim()}`).join('')}`;
 }
 
 export async function saber(prontas) {
   const feitas = prontas ?? await (await import(pathToFileURL(path.join(casa, 'chamado/gerar.mjs')))).paginas(['pt']), partes = [], lido = [], contas = [];
   // Wallet addresses stay out: NeoCOP never dictates one, and one wrong letter costs someone their money
   // Site addresses stay out too: once published, the pages show the ones of the site and of the code, and any link the AI writes becomes an ellipsis before it reaches the person. NeoCOP opens the page, and the person reads it there
-  const guarda = (titulo, cru) => { const texto = cru.replace(/(?<![\p{L}\p{N}])(?:bc1|0x)[a-z0-9]{8,}/giu, '(o endereço só aparece na tela)').replace(/https?:\/\/\S+/g, '(o endereço só aparece na tela)').replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, '(o endereço só aparece na tela)'); if (texto.trim()) { partes.push(`${titulo}\n${texto.trim()}`); lido.push(chave(texto)); } };
+  // The only house e-mail goes in: he answers whoever asks how to talk to us, and the server only lets this one pass, identical (pecas.js)
+  const { CORREIO } = await traz('chamado/publicacao.js'), guarda = (titulo, cru) => { const texto = cru.replace(/(?<![\p{L}\p{N}])(?:bc1|0x)[a-z0-9]{8,}/giu, '(o endereço só aparece na tela)').replace(/https?:\/\/\S+/g, '(o endereço só aparece na tela)').replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, e => e === CORREIO ? e : '(o endereço só aparece na tela)'); if (texto.trim()) { partes.push(`${titulo}\n${texto.trim()}`); lido.push(chave(texto)); } };
   let telefones = [];
   for (const [pasta, lugar] of PAGINAS) {
     const html = feitas[`pt/${pasta}index.html`]; if (!html) continue; let texto = lerPagina(html, lugar);

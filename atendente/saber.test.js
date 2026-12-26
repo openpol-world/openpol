@@ -1,7 +1,7 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
 // NeoCOP's trade: what he knows is what the site says today, and each passage points to a place that exists.
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { saber, lerPagina, arquivo } from './saber.mjs'; import { SABER, NUMEROS } from './saber.js'; import { LUGARES } from './neocop.js'; import { numerosDe } from './pecas.js';
+import { saber, lerPagina, arquivo } from './saber.mjs'; import { SABER, NUMEROS } from './saber.js'; import { LUGARES } from './neocop.js'; import { numerosDe } from './pecas.js'; import { CORREIO } from '../chamado/publicacao.js';
 
 test('o ofício guardado é o do site de agora: quem muda um texto refaz com node atendente/saber.mjs', async t => {
   const s = await saber(); assert.match(arquivo(s), /^\/\/ Made by atendente\/saber\.mjs/); assert.ok(s.texto.length > 60_000);
@@ -19,7 +19,7 @@ test('toda marca do ofício é um lugar da lista fechada, e as páginas de ler e
 test('o ofício não leva telefone, link, programa nem resto de página', () => {
   const contatos = SABER.slice(SABER.indexOf('## Página contatos/'), SABER.indexOf('## Página voz/abertura/')); assert.match(contatos, /Países que já têm contato conferido: .*Brasil/);
   assert.ok(numerosDe(contatos).length <= 2, 'a lista de telefones ficou de fora'); assert.ok(!NUMEROS.some(n => numerosDe(contatos).includes(n)));
-  assert.doesNotMatch(SABER, /<\/?[a-z][^>]*>|&[a-z]+;|https?:\/\/|function\s*\(|=>/); assert.doesNotMatch(SABER, /\b(bc1|0x)[a-z0-9]{8,}/i, 'endereço de carteira'); assert.doesNotMatch(SABER, /[\w.+-]+@[\w-]+\.\w/, 'e-mail');
+  assert.doesNotMatch(SABER, /<\/?[a-z][^>]*>|&[a-z]+;|https?:\/\/|function\s*\(|=>/); assert.doesNotMatch(SABER, /\b(bc1|0x)[a-z0-9]{8,}/i, 'endereço de carteira'); assert.deepEqual([...new Set(SABER.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g))], [CORREIO], 'nenhum e-mail além do da casa');
   assert.match(SABER, /Atacou um, atacou todos/); assert.match(SABER, /casos inventados/);
 });
 
@@ -31,4 +31,10 @@ test('ler uma página: fica o que a pessoa lê, e a marca do trecho que tem ende
 
 test('o ofício não leva a tela antiga da Delegacia, que dizia que nada é enviado', () => {
   assert.doesNotMatch(SABER, /Nada é enviado, e ninguém recebe|veja o que a nossa IA fará um dia/); assert.doesNotMatch(SABER, /Nada foi enviado, e ninguém recebeu|Uma frase basta\. Fica só neste aparelho|Escrevendo, nada sai deste aparelho|simulação do pedido de ajuda/); assert.match(SABER, /Os primeiros passos em cada situação/); assert.match(SABER, /Ninguém recebeu este registro/, 'o carimbo do Registro continua verdadeiro e fica'); assert.match(SABER, /A Delegacia/);
+});
+
+test('ele sabe a frase do e-mail da casa, igual à de Contatos, e que os telefones são um pacote aberto', async () => {
+  const { correio } = (await import('../chamado/mais.pt.js')).default, contatos = SABER.slice(SABER.indexOf('## Página contatos/')).split('\n## ')[0];
+  assert.ok(contatos.includes(correio.replace('{email}', CORREIO)), 'a frase inteira, na página Contatos');
+  const pacote = contatos.split('\n').find(l => l.includes('pacote aberto')); assert.match(pacote, /para qualquer programador.*JSON e em CSV.*pasta emergency-numbers/); assert.doesNotMatch(pacote, /numbers\.json|\d/, 'sem link e sem conta');
 });

@@ -1191,5 +1191,6 @@ export const FRASES = {
   'Segunda a sexta, das 8h às 20h. Sábado e domingo, das 9h às 19h. De graça': 'С понедельника по пятницу, с 8 до 20 часов. В субботу и воскресенье, с 9 до 19 часов. Бесплатно',
   'Se o 111 não completar, pela operadora Vodafone, a antiga TVL': 'Если не удаётся дозвониться по номеру 111: для абонентов Vodafone, раньше TVL',
   'Ambulância do hospital': 'Скорая помощь больницы',
-  'Segundo o governo britânico': 'По данным правительства Великобритании'
+  'Segundo o governo britânico': 'По данным правительства Великобритании',
+  'Ajuda psicológica de graça, para toda a população.': 'Бесплатная психологическая помощь для всех.'
 };

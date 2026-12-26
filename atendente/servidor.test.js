@@ -385,6 +385,15 @@ test('o NeoCOP recebe o ofício inteiro depois das instruções, guardado por um
   assert.equal(s[1].text, `# O seu ofício: o que o site diz\n\n${SABER}`); assert.deepEqual(s[1].cache_control, { type: 'ephemeral', ttl: '1h' });
   await (await um(pedir(corpo()), e)).text(); const d = f.pedidos[1].corpo.system; assert.equal(d.length, 1); assert.deepEqual(d[0].cache_control, { type: 'ephemeral' }); assert.ok(!JSON.stringify(d).includes('O seu ofício'));
 });
+test('o e-mail da casa passa pelo NeoCOP, igual e só ele; com uma letra trocada, ou na Delegacia, é cortado', async () => {
+  const casa = SABER.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/)[0], pode = new Set([...NUMEROS, casa]), [nome, onde] = casa.split('@');
+  for (const f of [`O nosso único e-mail é ${casa}. Nunca pedimos dinheiro.`, `我们唯一的邮箱是${casa}。我们绝不会`, `私たちのメールアドレスは、${casa}だけです。`, `ہماری واحد ای میل ${casa} ہے۔`, `بريدنا هو \u2066${casa}\u2069. لا نطلب`, `“${casa}”.`, `(${casa})`, `<${casa}>`, `**${casa}**`, `E-mail: ${casa}`, `Adresse:${casa}, danke`, `É ${casa}...`]) assert.deepEqual(peneirar(f, pode), { limpo: f, cortes: 0 });
+  assert.equal(peneirar(`Escreva para ${casa.toLowerCase()}!`, pode).limpo, `Escreva para ${casa}!`);
+  for (const falso of [`${nome}s@${onde}`, `x${casa}`, `x.${casa}`, `x_${casa}`, `x-${casa}`, `x+${casa}`, `_${casa}`, `x\u200b${casa}`, `x_\u200b${casa}`, `почта${casa}`, `${casa}_`, `${casa}а`, `${casa}\u200b.br`, `${casa}.\u200bbr`, `${casa}\u200bn`, `${casa}/x`, `${casa}.br`, `${casa}n`, `${nome}@${onde.replace('.', '-')}.com`, ['suporte', onde].join('@')]) { const r = peneirar(`É ${falso} agora`, pode); assert.ok(r.cortes > 0 && !r.limpo.includes('@'), `${falso}: ${r.limpo}`); }
+  assert.equal(peneirar(`É ${casa}. Ligue 190.`, pode).limpo, `É ${casa}. Ligue ….`); assert.equal(peneirar(`É ${casa} agora`).limpo, 'É … agora');
+  const diz = `O nosso único e-mail é ${casa}. Nunca pedimos dinheiro, senha nem código por mensagem.`, f = api([...fala(diz), ...parou('end_turn')]), e = env({ CONTA: banco(), TETO_NEOCOP: '1' }), um = criarAtendente({ buscar: f });
+  assert.equal(dito(await tudo(await um(neo(), e))), diz); const l = []; for await (const v of eventos((await um(pedir(corpo()), e)).body)) l.push(v); assert.ok(!dito(l).includes('@'), 'na Delegacia nada muda');
+});
 test('ano e conta que o site escreve passam pelo NeoCOP; telefone e número de fora continuam cortados, em qualquer escrita', async () => {
   const pode = new Set(NUMEROS), ano = NUMEROS.find(n => /^20\d\d$/.test(n)); assert.ok(ano, 'o site escreve pelo menos um ano'); assert.ok(NUMEROS.length > 5 && NUMEROS.every(n => /^\d{3,}$/.test(n)));
   for (const fone of ['190', '188', '911', '112', '0800567567']) assert.ok(!pode.has(fone), fone);

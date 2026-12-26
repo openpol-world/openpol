@@ -1153,5 +1153,6 @@ export const FRASES = {
   'Segunda a sexta, das 8h às 20h. Sábado e domingo, das 9h às 19h. De graça': 'সোম থেকে শুক্র, সকাল 8টা থেকে রাত 8টা। শনি আর রবিবার, সকাল 9টা থেকে সন্ধ্যা 7টা। ফ্রি',
   'Se o 111 não completar, pela operadora Vodafone, a antiga TVL': '111 নম্বরে ফোন না গেলে, Vodafone-এর নেটওয়ার্কে, আগে নাম ছিল TVL',
   'Ambulância do hospital': 'হাসপাতালের অ্যাম্বুলেন্স',
-  'Segundo o governo britânico': 'ব্রিটিশ সরকারের তথ্য অনুযায়ী'
+  'Segundo o governo britânico': 'ব্রিটিশ সরকারের তথ্য অনুযায়ী',
+  'Ajuda psicológica de graça, para toda a população.': 'বিনামূল্যে মানসিক সহায়তা, সবার জন্য।'
 };

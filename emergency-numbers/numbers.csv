@@ -1,0 +1,361 @@
+﻿country,country_name,type,order,number,name,hours,scope,note,source,source_note,read_on
+AD,Andorra,police,1,110,Police,,,"If a life is at risk, call before anything else.",https://www.policia.ad/,,2026-12-24
+AD,Andorra,ambulance,1,116,Ambulance,,,Say where the person is and what happened.,https://www.policia.ad/,,2026-12-26
+AE,United Arab Emirates,police,1,999,Police,,,"If a life is at risk, call before anything else.",https://u.ae/en/information-and-services/justice-safety-and-the-law/safety/handling-emergencies,,2026-12-24
+AE,United Arab Emirates,ambulance,1,998,Ambulance,,,Say where the person is and what happened.,https://u.ae/en/information-and-services/justice-safety-and-the-law/safety/handling-emergencies,,2026-12-24
+AE,United Arab Emirates,child-protection,1,116111,Child Protection Centre (Ministry of Interior),,,For children in distress or at risk.,https://u.ae/en/information-and-services/justice-safety-and-the-law/Safety/children-safety,,2026-12-24
+AG,Antigua & Barbuda,police,1,911,Police,,,"If a life is at risk, call before anything else.",https://police.gov.ag/,,2026-12-24
+AR,Argentina,emergency,1,911,Emergency centre,,,To call the police or an ambulance.,https://www.argentina.gob.ar/tema/emergencias,,2026-12-26
+AR,Argentina,ambulance,1,107,"SAME, ambulance",,Only in the city of Buenos Aires and in part of the province,Say where the person is and what happened.,https://www.argentina.gob.ar/tema/emergencias,,2026-12-26
+AR,Argentina,crisis,1,0800 345 1435,Suicide support centre,8 am to midnight,,"Works in the whole country. In danger now, call 911.",https://www.asistenciaalsuicida.org.ar/horarios-de-atencion,,2026-12-26
+AR,Argentina,crisis,2,135,Suicide support centre,"8 am to midnight, free",Only from the city of Buenos Aires and its surroundings,"In danger now, call 911.",https://www.asistenciaalsuicida.org.ar/horarios-de-atencion,,2026-12-26
+AR,Argentina,violence-against-women,1,144,Line 144,"Open 24 hours, free, in the whole country",,"Not for emergencies: in danger now, call 911.",https://www.argentina.gob.ar/linea144,,2026-12-26
+AR,Argentina,violence-against-women,2,137,Line 137,"Open 24 hours, every day",,"For family or sexual violence, also against children. Choose option 1. In danger now, call 911.",https://www.argentina.gob.ar/justicia/violencia-familiar-sexual,,2026-12-26
+AR,Argentina,online-crime,1,(+54 11) 5071-0040,"UFECI, from the Public Prosecutor",,,Deals with crime online. Also by e-mail: denunciasufeci@mpf.gov.ar.,https://www.mpf.gob.ar/ufeci/,,2026-12-23
+AT,Austria,ambulance,1,144,Ambulance,,,Say where the person is and what happened.,https://www.oesterreich.gv.at/themen/notfaelle_unfaelle_und_kriminalitaet/notrufnummern.html,,2026-12-24
+AT,Austria,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.oesterreich.gv.at/themen/notfaelle_unfaelle_und_kriminalitaet/notrufnummern.html,,2026-12-24
+AT,Austria,crisis,1,142,TelefonSeelsorge,,,Talk to someone when it gets too heavy.,https://www.telefonseelsorge.at/,,2026-12-24
+AT,Austria,child-protection,1,147,Rat auf Draht,,,For children in distress or at risk.,https://www.rataufdraht.at/,,2026-12-24
+AU,Australia,emergency,1,000,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.betterhealth.vic.gov.au/health/servicesandsupport/who-to-call-in-a-crisis,,2026-12-24
+AU,Australia,crisis,1,13 11 14,Lifeline,Open 24 hours,,Talk to someone when it gets too heavy.,https://www.lifeline.org.au/,,2026-12-24
+AU,Australia,child-protection,1,1800 55 1800,Kids Helpline,Open 24 hours,Ages 5 to 25,For children in distress or at risk.,https://kidshelpline.com.au/,,2026-12-24
+AZ,Azerbaijan,police,1,102,Police,,,"If a life is at risk, call before anything else.",https://www.mia.gov.az/en/,,2026-12-24
+AZ,Azerbaijan,ambulance,1,103,Ambulance,,,Say where the person is and what happened.,https://tabib.gov.az/media/xeberler/439,,2026-12-24
+AZ,Azerbaijan,child-protection,1,116 111,Azerbaijan Child Helpline,,,For children in distress or at risk.,https://childhelpline.az/,,2026-12-24
+BA,Bosnia & Herzegovina,police,1,122,Police,,,"If a life is at risk, call before anything else.",https://www.sipa.gov.ba/en/contact,,2026-12-24
+BD,Bangladesh,emergency,1,999,Emergency number,"Open 24 hours, free",,"Police, fire and ambulance on the same number.",https://bangladesh.gov.bd/site/page/aaebba14-f52a-4a3d-98fd-a3f8b911d3d9,,2026-12-24
+BD,Bangladesh,crisis,1,09612 119911,Kaan Pete Roi,"Every day, 12 hours a day",,Talk to someone when it gets too heavy.,https://kaanpeteroi.org/bn/?p=16,,2026-12-24
+BD,Bangladesh,child-protection,1,1098,Child Helpline 1098,"Open 24 hours, free",,For children in distress or at risk.,https://bangladesh.gov.bd/site/page/aaebba14-f52a-4a3d-98fd-a3f8b911d3d9,,2026-12-24
+BE,Belgium,police,1,101,Police,,,"If a life is at risk, call before anything else.",https://www.police.be/5912/contact/numeros-durgence,,2026-12-24
+BE,Belgium,emergency,1,112,Emergency number,,"Ambulance and fire. For the police, 101 is faster",,https://112.be/en/who-and-how-call,,2026-12-24
+BE,Belgium,crisis,1,0800 32 123,Suicide Prevention Centre,,,Talk to someone when it gets too heavy.,https://www.preventionsuicide.be/,,2026-12-24
+BE,Belgium,child-protection,1,102,Awel,Free,The helpline’s website is in Dutch,For children in distress or at risk.,https://www.awel.be/contact,,2026-12-24
+BF,Burkina Faso,police,1,17,Police,,"Outside Ouagadougou, the UK government warns that an answer is unlikely","If a life is at risk, call before anything else.",https://police.gov.bf/index.php/a-votre-service/police-secours,,2026-12-24
+BG,Bulgaria,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://digital-strategy.ec.europa.eu/en/policies/112,,2026-12-24
+BG,Bulgaria,child-protection,1,116 111,National helpline for children,"Open 24 hours, free",,For children in distress or at risk.,https://sacp.government.bg/,,2026-12-24
+BI,Burundi,police,1,112,Police,,,"If a life is at risk, call before anything else.",https://www.gov.uk/foreign-travel-advice/burundi/getting-help,"The sources do not agree: the UK government gives 112, Canada gives 113 and France gives 117",2026-12-26
+BI,Burundi,police,2,113,Police,,,"If a life is at risk, call before anything else.",https://travel.gc.ca/destinations/burundi,"The sources do not agree: the UK government gives 112, Canada gives 113 and France gives 117",2026-12-26
+BI,Burundi,police,3,117,Police,,,"If a life is at risk, call before anything else.",https://www.diplomatie.gouv.fr/fr/information-par-pays/burundi/conseils-aux-voyageurs-contacts-utiles,"The sources do not agree: the UK government gives 112, Canada gives 113 and France gives 117",2026-12-26
+BI,Burundi,child-protection,1,116,Yaga Ndakumva (child protection),,,For children in distress or at risk.,https://arct.gov.bi/ressources-attribuees-2/,,2026-12-24
+BI,Burundi,ambulance,1,112,Ambulance,,,Say where the person is and what happened.,https://www.gov.uk/foreign-travel-advice/burundi/getting-help,"From the government of the UK, in its advice for travellers",2026-12-26
+BN,Brunei,police,1,993,Police,,,"If a life is at risk, call before anything else.",https://moh.gov.bn/services/hospital-services/,,2026-12-24
+BN,Brunei,ambulance,1,991,Ambulance,,,Say where the person is and what happened.,https://moh.gov.bn/services/hospital-services/,,2026-12-24
+BR,Brazil,police,1,190,"Polícia Militar, the emergency police",,,"If a life is at risk, call before anything else.",https://www.gov.br/mulheres/pt-br/canais_atendimento/ligue-180,,2026-12-23
+BR,Brazil,ambulance,1,192,Ambulance (SAMU),"Open 24 hours, every day, free",,Say where the person is and what happened.,https://www.gov.br/saude/pt-br/composicao/saes/samu-192,,2026-12-23
+BR,Brazil,crisis,1,188,"CVV, emotional support","Open 24 hours, every day, free",,"A volunteer listens to you, anywhere in the country. It is not psychological treatment.",https://cvv.org.br/ligue-188/,,2026-12-23
+BR,Brazil,violence-against-women,1,180,Ligue 180,"Open 24 hours, every day, free",,"Listens, advises and forwards the report. In danger now, call 190.",https://www.gov.br/mulheres/pt-br/canais_atendimento/ligue-180,,2026-12-23
+BR,Brazil,child-protection,1,100,"Disque 100, human rights line","Open 24 hours, every day, free",,"Takes reports of violence against children and teenagers. In danger now, call 190.",https://www.gov.br/pt-br/servicos/denunciar-violacao-de-direitos-humanos,,2026-12-23
+BR,Brazil,rights,1,100,"Disque 100, human rights line","Open 24 hours, every day, free",,"For racism, discrimination and violence against older people and other groups.",https://www.gov.br/pt-br/servicos/denunciar-violacao-de-direitos-humanos,,2026-12-23
+BR,Brazil,child-abuse-images,1,100,"Disque 100, human rights line","Open 24 hours, every day, free",,"Do not open, save or send the image. Call.",https://www.gov.br/pt-br/servicos/denunciar-violacao-de-direitos-humanos,,2026-12-23
+BS,Bahamas,emergency,1,911,Emergency number,,,"Police, fire and ambulance. 919 works too.",https://www.royalbahamaspolice.org/crimeprevention/emergencynumbers.html,,2026-12-24
+BT,Bhutan,police,1,113,Police,,,"If a life is at risk, call before anything else.",https://rbp.gov.bt/?p=9641,,2026-12-24
+BW,Botswana,police,1,999,Police,,,"If a life is at risk, call before anything else.",https://police.gov.bw/,,2026-12-24
+BW,Botswana,child-protection,1,11611,Childline Botswana,,,For children in distress or at risk.,https://www.childlinebotswana.org.bw/,,2026-12-24
+BY,Belarus,police,1,102,Police,,,"If a life is at risk, call before anything else.",https://bobruisk-rik.gov.by/section/spravochnaya-informatsiya/telefonnyy-spravochnik-rayona/,,2026-12-24
+BY,Belarus,ambulance,1,103,Ambulance,,,Say where the person is and what happened.,https://brest-region.gov.by/ru/telefony-pervoj-neobkhodimosti-6395/,,2026-12-24
+BY,Belarus,fire,1,112,Fire and rescue,,"The fire and rescue service answers. For the police, call 102. For an ambulance, 103",,https://mchs.gov.by/,,2026-12-26
+BY,Belarus,crisis,1,133,Emergency psychological help line,,,Talk to someone when it gets too heavy.,https://verkhnedvinsk.vitebsk-region.gov.by/novosti-regiona-item-7722-v-belarusi-rabotaet-kruglosutochnaya-liniya-ekstrennoj-psikhologicheskoj-pomoshchi/en,,2026-12-24
+BY,Belarus,child-protection,1,8 801 100 1611,Children's Helpline,,,For children in distress or at risk.,https://med.rechitsa.gov.by/index.php/informatsiya/profilaktika-suitsidov,,2026-12-24
+CA,Canada,emergency,1,911,Emergency number,,,"Police, fire and ambulance on the same number.",https://parks.canada.ca/voyage-travel/securite-safety/urgence-emergency,,2026-12-24
+CA,Canada,child-protection,1,1 800 668 6868,Kids Help Phone,Open 24 hours,,For children in distress or at risk.,https://kidshelpphone.ca/,,2026-12-24
+CA,Canada,crisis,1,988,9-8-8: Suicide Crisis Helpline,Open 24 hours,,Call or text. It answers in English and French.,https://988.ca/,,2026-12-26
+CA,Canada,scam,1,1-888-495-8501,Canadian Anti-Fraud Centre,"Monday to Friday, 10 am to 4:45 pm, Eastern time. Closed on holidays",,Takes reports of scams. Tell your bank too.,https://antifraudcentre-centreantifraude.ca/report-signalez-eng.htm,,2026-12-26
+CH,Switzerland,police,1,117,Police,,,"If a life is at risk, call before anything else.",https://www.ch.ch/en/police,,2026-12-24
+CH,Switzerland,ambulance,1,144,Ambulance,,,Say where the person is and what happened.,https://bern.ch/en/topics/health-age-social-well-being/emergency,,2026-12-24
+CH,Switzerland,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.ch.ch/en/police,,2026-12-24
+CH,Switzerland,crisis,1,143,"Die Dargebotene Hand, La Main Tendue, Telefono Amico (143)",Open 24 hours. Your phone company may charge for the call,,Talk to someone when it gets too heavy.,https://www.143.ch/,,2026-12-24
+CH,Switzerland,child-protection,1,147,Pro Juventute 147,,,For children in distress or at risk.,https://www.147.ch/de/,,2026-12-24
+CL,Chile,police,1,133,Police,,,"If a life is at risk, call before anything else.",https://www.consulado.gob.cl/emergencias-en-chile,,2026-12-24
+CL,Chile,ambulance,1,131,Ambulance,,,Say where the person is and what happened.,https://www.consulado.gob.cl/emergencias-en-chile,,2026-12-24
+CN,China,police,1,110,Police,,,"If a life is at risk, call before anything else.",https://en.nhc.gov.cn/2019-03/05/c_74520.htm,,2026-12-24
+CN,China,ambulance,1,120,Ambulance,,,Say where the person is and what happened.,https://en.nhc.gov.cn/2019-03/05/c_74520.htm,,2026-12-24
+CN,China,crisis,1,12356,12356 national psychological assistance hotline,At least 18 hours a day,,Talk to someone when it gets too heavy.,https://www.gov.cn/zhengce/zhengceku/202412/content_6994470.htm,,2026-12-24
+CN,China,scam,1,96110,Police line against scams,The official page does not give the hours,,"For questions and reports about scams. If you have already lost money, call 110. Tell your bank too.",https://www.gz.gov.cn/xw/zwlb/bmdt/content/post_7808186.html,,2026-12-26
+CO,Colombia,police,1,123,Emergency,,,The emergency line on the National Police page.,https://www.policia.gov.co/,,2026-12-23
+CO,Colombia,ambulance,1,123,Emergency,,Checked only for Bogotá,Say where the person is and what happened.,https://bogota.gov.co/servicios/linea-123,,2026-12-24
+CO,Colombia,crisis,1,106,Line 106,"Open 24 hours, every day, free",,"Talk to someone when it gets too heavy. In danger now, call 123.",https://minsalud.gov.co/salud/publica/salud-mental/Paginas/linea-106.aspx,,2026-12-23
+CO,Colombia,violence-against-women,1,155,Line 155,,,"The line for women on the National Police page. In danger now, call 123.",https://www.policia.gov.co/,,2026-12-23
+CO,Colombia,child-protection,1,141,"Line 141, from ICBF","Open 24 hours, free",,ICBF is the government body that protects children.,https://www.icbf.gov.co/,,2026-12-23
+CO,Colombia,scam,1,018000 120 100,Superintendencia Financiera,"Free, in the whole country",,Tell your bank first. This is the government body that oversees banks.,https://www.superfinanciera.gov.co/,,2026-12-23
+CU,Cuba,police,1,106,Police,,,"If a life is at risk, call before anything else.",https://temas.sld.cu/vigilanciaensalud/2020/09/18/como-se-garantiza-la-seguridad-en-la-ciudad-mas-poblada-de-cuba/,,2026-12-24
+CU,Cuba,ambulance,1,104,Ambulance,,,Say where the person is and what happened.,https://www.cuba.travel/en/useful-information/communications,,2026-12-24
+CY,Cyprus,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://digital-strategy.ec.europa.eu/en/policies/112,,2026-12-24
+CY,Cyprus,child-protection,1,116111,European helpline for children and adolescents,,,For children in distress or at risk.,https://uncrcpc.org.cy/en/,,2026-12-24
+CZ,Czechia,police,1,158,Police,"Open 24 hours, free",,"If a life is at risk, call before anything else.",https://portal.gov.cz/en/sluzby-vs/emergency-calls-S2824,,2026-12-24
+CZ,Czechia,ambulance,1,155,Ambulance,"Open 24 hours, free",,Say where the person is and what happened.,https://portal.gov.cz/en/sluzby-vs/emergency-calls-S2824,,2026-12-24
+CZ,Czechia,emergency,1,112,Emergency number,"Open 24 hours, free",,"Police, fire and ambulance on the same number.",https://portal.gov.cz/en/sluzby-vs/emergency-calls-S2824,,2026-12-24
+CZ,Czechia,crisis,1,116 123,First Psychological Aid Line,Open 24 hours,For adults,Talk to someone when it gets too heavy.,https://linkapsychickepomoci.cz/,,2026-12-24
+DE,Germany,police,1,110,Police,,,"If a life is at risk, call before anything else.",https://www.berlin.de/bevoelkerungsschutz/service/wichtige-rufnummern/wichtige-rufnummern-1279430.php,,2026-12-23
+DE,Germany,ambulance,1,112,Fire and ambulance,Free,,Say where the person is and what happened.,https://www.bbk.bund.de/DE/Warnung-Vorsorge/Vorsorge/Gesundheit-und-Hygiene/Erste-Hilfe-und-Notruf/erste-hilfe-und-notruf_node.html,,2026-12-23
+DE,Germany,crisis,1,0800 1110111,Telefonseelsorge,"Open 24 hours, free",,"Or call 0800 1110222, or 116 123.",https://www.telefonseelsorge.de/,,2026-12-23
+DE,Germany,violence-against-women,1,116 016,"Hilfetelefon, violence against women","Open 24 hours, every day",,"It also answers online. In danger now, call 110.",https://www.hilfetelefon.de/,,2026-12-23
+DE,Germany,child-protection,1,116 111,Nummer gegen Kummer,"Monday to Saturday, 2 pm to 8 pm, free",,"For children and young people to talk, in secret. In danger now, call 110.",https://www.nummergegenkummer.de/,,2026-12-23
+DE,Germany,child-protection,2,0800 111 0550,Elterntelefon,"Monday, Wednesday and Friday, 9 am to 5 pm. Tuesday and Thursday, 9 am to 7 pm. Free",For parents and carers,For adults worried about a child.,https://www.nummergegenkummer.de/,,2026-12-26
+DE,Germany,scam,1,116 116,Sperr-Notruf,"Open 24 hours, every day",,Blocks your cards at once. Free only from a landline.,https://www.sperr-notruf.de/,,2026-12-23
+DE,Germany,cyber-incident,1,0800 274 1000,BSI,"Monday to Thursday, 8 am to 5 pm. Friday, until 4 pm. Free",,Advises people hit by a digital attack. It does not repair the device.,https://www.bsi.bund.de/DE/Service-Navi/Kontakt/kontakt_node.html,,2026-12-23
+DK,Denmark,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://digital-strategy.ec.europa.eu/en/policies/112,,2026-12-24
+DK,Denmark,crisis,1,70 201 201,Livslinien,"Every day, 9 am to 5 am the next morning",,Talk to someone when it gets too heavy.,https://www.livslinien.dk/,,2026-12-24
+DO,Dominican Republic,emergency,1,911,Emergency number,,Does not work in the whole country,"Police, fire and ambulance on the same number.",https://mip.gob.do/noticias/ninos-de-campamento-diversion-segura-del-mip-reciben-entrenamiento-en-primeros-auxilios-en-la-daeh/,,2026-12-24
+DO,Dominican Republic,child-helpline,1,809 636 3507,Línea Familiar,,,"Free psychological help, for everyone.",https://lineafamiliar.do/,,2026-12-26
+EC,Ecuador,emergency,1,911,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.ecu911.gob.ec/numeros-de-atencion-de-emergencia-diferentes-al-9-1-1-quedaran-inhabilitados-definitivamente/,,2026-12-24
+EE,Estonia,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.112.ee/en/emergency-phone-number-112,,2026-12-24
+EE,Estonia,crisis,1,655 8088,Eluliin emotional support line,,It answers in Estonian,Talk to someone when it gets too heavy.,https://eluliin.ee/en/,,2026-12-24
+EE,Estonia,child-protection,1,116111,Lasteabi child helpline,,,For children in distress or at risk.,https://www.lasteabi.ee/en,,2026-12-24
+EG,Egypt,police,1,122,Police,,,"If a life is at risk, call before anything else.",https://projects.sharkia.gov.eg/portal/emergency,,2026-12-24
+EG,Egypt,ambulance,1,123,Ambulance,,,Say where the person is and what happened.,https://projects.sharkia.gov.eg/portal/emergency,,2026-12-24
+ES,Spain,emergency,1,112,Emergency number,Free,,"Police, fire and ambulance on the same number.",https://digital-strategy.ec.europa.eu/en/policies/112,,2026-12-23
+ES,Spain,crisis,1,024,"024, suicide prevention","Open 24 hours, every day, free",,"In danger now, call 112.",https://www.sanidad.gob.es/linea024/home.htm,,2026-12-23
+ES,Spain,violence-against-women,1,016,"016, violence against women","Open 24 hours, free",,"On WhatsApp, write to 600 000 016. In danger now, call 112.",https://violenciagenero.igualdad.gob.es/informacion-3/recursos/telefono016/,,2026-12-23
+ES,Spain,child-protection,1,900 202 010,"ANAR, for children and teenagers",,,The number that the official 016 page gives for minors.,https://violenciagenero.igualdad.gob.es/informacion-3/recursos/telefono016/,,2026-12-23
+ES,Spain,online-crime,1,017,"017, cybersecurity help","Every day, 8 am to 11 pm, free",,"The line of INCIBE, the country’s cybersecurity institute.",https://www.incibe.es/linea-de-ayuda-en-ciberseguridad,,2026-12-23
+FI,Finland,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://digital-strategy.ec.europa.eu/en/policies/112,,2026-12-24
+FI,Finland,crisis,1,09 2525 0111,MIELI Crisis Helpline,Open 24 hours,,It answers in Finnish. Support in Swedish is also available.,https://mieli.fi/tukea-ja-apua/kriisipuhelin/,,2026-12-24
+FI,Finland,child-protection,1,116 111,MLL Child and Youth Phone,"Every day, free. Not open all day",,For children in distress or at risk.,https://www.mll.fi/,,2026-12-24
+FR,France,police,1,17,Police,,,"If a life is at risk, call before anything else.",https://www.service-public.gouv.fr/particuliers/vosdroits/F33954,,2026-12-26
+FR,France,police,2,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.service-public.gouv.fr/particuliers/vosdroits/F33954,,2026-12-26
+FR,France,ambulance,1,15,SAMU,,,Medical emergency. The fire service answers on 18.,https://www.service-public.gouv.fr/particuliers/vosdroits/F33954,,2026-12-26
+FR,France,crisis,1,3114,"3114, suicide prevention","Open 24 hours, every day, free",,"In danger now, call 15.",https://3114.fr/,,2026-12-23
+FR,France,violence-against-women,1,3919,"3919, violence against women","Open 24 hours, every day, free",,"Listens and guides. Not for emergencies: in danger now, call 17.",https://www.service-public.gouv.fr/particuliers/vosdroits/F12544,,2026-12-23
+FR,France,child-protection,1,119,"119, children in danger","Open 24 hours, every day, free",,"From any phone, even at night.",https://www.allo119.gouv.fr/,,2026-12-23
+FR,France,scam,1,0 805 805 817,Info Escroqueries,"Monday to Friday, 9 am to 6:30 pm, free",,Tell your bank too.,https://www.service-public.gouv.fr/particuliers/vosdroits/F1520,,2026-12-26
+FR,France,scam,2,0 892 705 705,Bank card blocking,"Open 24 hours, every day. The call is charged",,Blocks the card at once.,https://www.service-public.gouv.fr/particuliers/vosdroits/F31324,,2026-12-26
+GB,United Kingdom,emergency,1,999,Emergency,,,"Police, fire and ambulance. 112 works too.",https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers,,2026-12-23
+GB,United Kingdom,crisis,1,116 123,Samaritans,"Day and night, free",,"Someone listens to you, without judging.",https://www.samaritans.org/how-we-can-help/contact-samaritan/,,2026-12-23
+GB,United Kingdom,violence-against-women,1,0808 2000 247,National Domestic Abuse Helpline,"Open 24 hours, free",,Trained women answer. The conversation is confidential.,https://www.nationaldahelpline.org.uk/,,2026-12-23
+GB,United Kingdom,child-protection,1,0808 800 5000,"NSPCC, for adults worried about a child",,,"If the child is in danger now, call 999.",https://www.gov.uk/report-child-abuse,,2026-12-23
+GB,United Kingdom,child-helpline,1,0800 1111,"Childline, for children and young people",Free,,For the child or young person to call.,https://www.gov.uk/report-child-abuse,,2026-12-23
+GB,United Kingdom,scam,1,159,"159, which connects you to your bank",Call today,,"Tell the bank it was a scam. It is run by banks and phone companies, not by the government.",https://stopscamsuk.org.uk/159,,2026-12-23
+GB,United Kingdom,online-crime,1,0300 123 2040,Report Fraud,,England and Wales,"In Scotland, contact Police Scotland.",https://www.gov.uk/report-suspicious-emails-websites-phishing,,2026-12-23
+GB,United Kingdom,police-report,1,101,"Police, not urgent",Free,,To report a crime that is not happening right now.,https://www.gov.uk/contact-police,,2026-12-23
+GD,Grenada,police,1,911,Police,,,"If a life is at risk, call before anything else.",https://www.gov.gd/emergency-services,,2026-12-24
+GD,Grenada,ambulance,1,434,Ambulance,,"General Hospital, in St George’s",Say where the person is and what happened.,https://www.gov.gd/emergency-services,,2026-12-26
+GD,Grenada,ambulance,2,724,Ambulance,,Princess Alice Hospital,Say where the person is and what happened.,https://www.gov.gd/emergency-services,,2026-12-26
+GD,Grenada,ambulance,3,774,Ambulance,,"Princess Royal Hospital, in Carriacou",Say where the person is and what happened.,https://www.gov.gd/emergency-services,,2026-12-26
+GE,Georgia,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://112.gov.ge/?lang=en,,2026-12-24
+GH,Ghana,emergency,1,112,Emergency number,"Free, even with no credit",,"Police, fire and ambulance on the same number.",https://nca.org.gh/2020/03/17/mnos-authorised-to-send-health-education-on-covid-19/,,2026-12-24
+GH,Ghana,crisis,1,0800 678 678,Mental Health Authority helpline,"Open 24 hours, free",,Talk to someone when it gets too heavy.,https://mha-ghana.com/,,2026-12-24
+GR,Greece,police,1,100,Police,,,"If a life is at risk, call before anything else.",https://www.astynomia.gr/epikoinonia/amesi-epikoinonia-3psifioi-arithmoi/,,2026-12-24
+GR,Greece,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://civilprotection.gov.gr/en/node/72639,,2026-12-24
+GR,Greece,child-protection,1,1056,Το Χαμόγελο του Παιδιού (The Smile of the Child),,,For children in distress or at risk.,https://www.hamogelo.gr/,,2026-12-24
+GT,Guatemala,police,1,110,Police,,,"If a life is at risk, call before anything else.",https://mingob.gob.gt/pnc-alerta-sobre-estafas-en-compras-y-ventas-por-redes-sociales/,,2026-12-24
+GT,Guatemala,crisis,1,1582,1582 Te Escucha line,"Open 24 hours, free",,Talk to someone when it gets too heavy.,https://fundegua.org.gt/,,2026-12-24
+GT,Guatemala,child-protection,1,1584,PGN child protection line,,,For children in distress or at risk.,https://pgn.gob.gt/pna/,,2026-12-24
+GY,Guyana,police,1,911,Police,,,"If a life is at risk, call before anything else.",https://guyanapoliceforce.gy/,,2026-12-24
+HN,Honduras,emergency,1,911,Emergency number,,,"Police, fire and ambulance on the same number.",https://policianacional.gob.hn/linea-114/,,2026-12-24
+HR,Croatia,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.hakom.hr/en/emergency-services/184,,2026-12-24
+HU,Hungary,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://digital-strategy.ec.europa.eu/en/policies/112,,2026-12-24
+HU,Hungary,child-protection,1,116 111,Kék Vonal child helpline,,,For children in distress or at risk.,https://kek-vonal.hu/,,2026-12-24
+ID,Indonesia,police,1,110,Police,"Open 24 hours, free",,"If a life is at risk, call before anything else.",https://inp.polri.go.id/artikel/inp-invites-public-to-call-110-in-any-emergency-situation,,2026-12-24
+ID,Indonesia,emergency,1,112,Emergency number,Free,Works in some cities only,"Emergency centre, in the cities that have one.",https://jdih.komdigi.go.id/produk_hukum/view/id/539/t/peraturan-menteri-komunikasi-dan-informatika-nomor-10-tahun-2016-tanggal-15-juli-2016,,2026-12-24
+ID,Indonesia,crisis,1,119,Healing119 (Ministry of Health),Open 24 hours,"After calling, choose extension 8",Talk to someone when it gets too heavy.,https://www.healing119.id/,,2026-12-24
+ID,Indonesia,scam,1,157,"OJK, the financial authority",The official page does not give the hours,,For questions. The report is made on the site.,https://iasc.ojk.go.id/,,2026-12-26
+IE,Ireland,emergency,1,112,Emergency number,,,"Police, fire and ambulance. 999 works too.",https://112.ie/what-is-112/,,2026-12-24
+IE,Ireland,crisis,1,116 123,Samaritans,"Open 24 hours, free",,Talk to someone when it gets too heavy.,https://www.samaritans.org/ireland/how-we-can-help/contact-samaritan/,,2026-12-24
+IE,Ireland,child-protection,1,1800 66 66 66,Childline,Open 24 hours,,For children in distress or at risk.,https://www.childline.ie/,,2026-12-24
+IL,Israel,police,1,100,Police,,,"If a life is at risk, call before anything else.",https://www.gov.il/en/departments/units/105_call_center,,2026-12-24
+IL,Israel,ambulance,1,101,Ambulance,,,Say where the person is and what happened.,https://me.health.gov.il/en/parenting/raising-children/immunization-schedule/vaccines-up-to-age-six/meruba/rubella-vaccination/,,2026-12-24
+IL,Israel,crisis,1,1201,ERAN emotional first aid,,,Talk to someone when it gets too heavy.,https://en.eran.org.il/,,2026-12-24
+IL,Israel,child-protection,1,105,105 Child Online Protection hotline,,For what happens online,For children in distress or at risk.,https://www.gov.il/en/departments/units/105_call_center,,2026-12-24
+IN,India,emergency,1,112,Emergency,"Open 24 hours, every day",,"Police, fire and ambulance, across the whole country.",https://ntf.education.gov.in/student-support-resources/,,2026-12-23
+IN,India,crisis,1,14416,Tele-MANAS,"Open 24 hours, every day",,Mental health support. Also on 1800-891-4416.,https://ntf.education.gov.in/student-support-resources/,,2026-12-23
+IN,India,violence-against-women,1,181,Women’s Helpline,"Open 24 hours, every day",,"In danger now, call 112.",https://depwd.gov.in/en/others-helplines/,,2026-12-23
+IN,India,child-protection,1,1098,Child Line,"Open 24 hours, every day",,For children in distress or at risk.,https://depwd.gov.in/en/others-helplines/,,2026-12-23
+IN,India,scam,1,1930,Cyber crime line,"Open 24 hours, every day",,"For online fraud, abuse and harassment. Tell your bank too.",https://ntf.education.gov.in/student-support-resources/,,2026-12-23
+IN,India,online-hate,1,1930,Cyber crime line,"Open 24 hours, every day",,"For online fraud, abuse and harassment.",https://ntf.education.gov.in/student-support-resources/,,2026-12-23
+IN,India,rights,1,14567,Elderly Helpline,,,"Health, legal aid and protection from abuse.",https://depwd.gov.in/en/others-helplines/,,2026-12-23
+IS,Iceland,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.112.is/en/important-information-regarding-calls-to-112,,2026-12-24
+IT,Italy,police,1,112,Police,,,"If a life is at risk, call before anything else.",https://www.interno.gov.it/it/numeri-utili,,2026-12-24
+IT,Italy,ambulance,1,118,Ambulance,,,Say where the person is and what happened.,https://prefettura.interno.gov.it/it/prefetture/verona/numeri-telefono-contattare-caso-emergenza,,2026-12-24
+IT,Italy,crisis,1,02 2327 2327,Telefono Amico Italia,Open 24 hours,,Talk to someone when it gets too heavy.,https://www.telefonoamico.it/,,2026-12-24
+IT,Italy,child-protection,1,19696,Telefono Azzurro,"Open 24 hours, free",,For children in distress or at risk.,https://azzurro.it/,,2026-12-24
+JM,Jamaica,police,1,119,Police,,,"If a life is at risk, call before anything else.",https://jcf.gov.jm/contact/,,2026-12-24
+JM,Jamaica,ambulance,1,110,Ambulance,,,Say where the person is and what happened.,https://jis.gov.jm/keep-emergency-numbers-close-says-jfb/,,2026-12-26
+JM,Jamaica,ambulance,2,911,Ambulance,,,Say where the person is and what happened.,https://travel.gc.ca/destinations/jamaica,"From the government of Canada, in its advice for travellers",2026-12-26
+JO,Jordan,emergency,1,911,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.gov.uk/foreign-travel-advice/jordan/getting-help,"From the government of the UK, in its advice for travellers",2026-12-26
+JO,Jordan,ambulance,1,193,Ambulance,,,Say where the person is and what happened.,https://jordan.gov.jo/EN/List/Contact_Us_2,From the government portal. The UK government gives only 911,2026-12-26
+JP,Japan,police,1,110,Police,,,"If a life is at risk, call before anything else.",https://www.npa.go.jp/hakusyo/r06/honbun/html/aa2232000.html,,2026-12-24
+JP,Japan,ambulance,1,119,Ambulance,,,Say where the person is and what happened.,https://www.fdma.go.jp/mission/enrichment/kyukyumusen_kinkyutuhou/119.html,,2026-12-24
+JP,Japan,crisis,1,0120 061 338,#Inochi SOS (Lifelink),"Open 24 hours, free",,Talk to someone when it gets too heavy.,https://www.mhlw.go.jp/mamorouyokokoro/soudan/tel/,,2026-12-24
+JP,Japan,child-protection,1,0120 99 7777,Childline Japan,"4 pm to 9 pm, free. Closed from 29 December to 3 January",Up to age 18,For children in distress or at risk.,https://childline.or.jp/tel/,,2026-12-24
+JP,Japan,scam,1,#9110,Police advice line,"Weekdays, 8:30 am to 5:15 pm. Outside these hours, it varies between prefectures",,"To report a scam or ask a question. In danger now, call 110.",https://www.npa.go.jp/hanzaihigai/whitepaper/2026/zenbun/part3_siryo/siryo-10.html,,2026-12-26
+JP,Japan,scam,2,188,Consumer hotline,"On weekdays, it depends on the city. At weekends and on public holidays, 10 am to 4 pm. Closed from 29 December to 3 January. The call is charged",Does not work on some internet phones and prepaid mobiles,"For a suspicious purchase, charge or contract.",https://www.kokusen.go.jp/map/,,2026-12-26
+KE,Kenya,emergency,1,999,Emergency number,,,"Police, fire and ambulance. 112 works too.",https://mfa.go.ke/travel-to-kenya,,2026-12-24
+KE,Kenya,child-protection,1,116,Childline Kenya,"Open 24 hours, free",,For children in distress or at risk.,https://www.childlinekenya.co.ke/,,2026-12-24
+KG,Kyrgyzstan,police,1,102,Police,,,"If a life is at risk, call before anything else.",https://www.bishkek.gov.kg/ru/post/28370,,2026-12-24
+KG,Kyrgyzstan,ambulance,1,103,Ambulance,,,Say where the person is and what happened.,https://www.bishkek.gov.kg/ru/post/28370,,2026-12-24
+KG,Kyrgyzstan,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.mchs.gov.kg/ru/news/112-omur-saktap-kala-turgan-nomer/,,2026-12-24
+KG,Kyrgyzstan,child-protection,1,111,Children's helpline,,,For children in distress or at risk.,https://mlsp.gov.kg/ru/,,2026-12-24
+KN,St. Kitts & Nevis,police,1,911,Police,,,"If a life is at risk, call before anything else.",https://police.kn/about,,2026-12-24
+KR,South Korea,police,1,112,Police,,,"If a life is at risk, call before anything else.",https://english.seoul.go.kr/service/living/disaster-evacuation-tips-citizens/emergency-ready-app/,,2026-12-24
+KR,South Korea,ambulance,1,119,Ambulance,,,Say where the person is and what happened.,https://world.seoul.go.kr/service/living/medical-facilities/,,2026-12-24
+KR,South Korea,crisis,1,109,Suicide Prevention Hotline 109,Open 24 hours,,Talk to someone when it gets too heavy.,https://www.129.go.kr/109,,2026-12-24
+KR,South Korea,child-protection,1,1388,Youth counselling 1388,,For young people,For children in distress or at risk.,https://www.1388.go.kr/,,2026-12-24
+KR,South Korea,scam,1,1394,Police centre against scams,Open 24 hours,,"Guides people who fell for a scam and takes suspicious numbers. If it is happening now, call 112. Tell your bank too.",https://www.counterscam112.go.kr/,,2026-12-26
+KW,Kuwait,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.moi.gov.kw/main/,,2026-12-24
+KZ,Kazakhstan,police,1,102,Police,,,"If a life is at risk, call before anything else.",https://www.gov.kz/article/19305?lang=en,,2026-12-24
+KZ,Kazakhstan,ambulance,1,103,Ambulance,,,Say where the person is and what happened.,https://www.gov.kz/article/19305?lang=en,,2026-12-24
+KZ,Kazakhstan,emergency,1,112,Emergency number,,,The country’s single emergency centre.,https://www.gov.kz/article/19305?lang=en,,2026-12-24
+KZ,Kazakhstan,crisis,1,150,Psychological support line 150,,,Talk to someone when it gets too heavy.,https://www.gov.kz/article/19305?lang=en,,2026-12-24
+KZ,Kazakhstan,child-protection,1,111,"111 contact centre (family, women and children)",,,For children in distress or at risk.,https://www.gov.kz/situations/677/1457?lang=ru,,2026-12-24
+LB,Lebanon,police,1,112,Police,,,"If a life is at risk, call before anything else.",https://www.isf.gov.lb/,,2026-12-24
+LB,Lebanon,ambulance,1,140,Ambulance,,,Say where the person is and what happened.,https://www.redcross.org.lb/get-in-touch/,,2026-12-24
+LB,Lebanon,crisis,1,1564,Lifeline 1564 (Embrace),,,Talk to someone when it gets too heavy.,https://moph.gov.lb/en/view/75556/1564-the-lifeline,,2026-12-24
+LI,Liechtenstein,police,1,117,Police,,,"If a life is at risk, call before anything else.",https://www.landespolizei.li/en/addresses/rescue-and-aid-organizations,,2026-12-24
+LI,Liechtenstein,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.landespolizei.li/en/addresses/rescue-and-aid-organizations,,2026-12-24
+LT,Lithuania,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://112.lt/en/about-number-112/,,2026-12-24
+LU,Luxembourg,police,1,113,Police,,,"If a life is at risk, call before anything else.",https://police.public.lu/en.html,,2026-12-24
+LU,Luxembourg,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://digital-strategy.ec.europa.eu/en/policies/112,,2026-12-24
+LV,Latvia,police,1,110,Police,,,"If a life is at risk, call before anything else.",https://riga.lv/en/emergency-cases?view=easy,,2026-12-24
+LV,Latvia,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.vugd.gov.lv/en/services/single-emergency-number-112,,2026-12-24
+LV,Latvia,crisis,1,116123,Crisis helpline (Skalbes),Open 24 hours,,Talk to someone when it gets too heavy.,https://www.skalbes.lv/en/,,2026-12-24
+ME,Montenegro,police,1,122,Police,,,"If a life is at risk, call before anything else.",https://gov.me/en/article/when-to-call-122,,2026-12-24
+ME,Montenegro,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.gov.me/en/article/224053--privacy-policy,,2026-12-24
+MK,North Macedonia,police,1,192,Police,,,"If a life is at risk, call before anything else.",https://mvr.gov.mk/,,2026-12-24
+MK,North Macedonia,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://cuk.gov.mk/,,2026-12-24
+MT,Malta,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://digital-strategy.ec.europa.eu/en/policies/112,,2026-12-24
+MW,Malawi,police,1,997,Police,Free,The UK government warns that calls may not be answered,"If a life is at risk, call before anything else.",https://www.police.gov.mw/,,2026-12-24
+MW,Malawi,child-protection,1,116,Tithandizane Child Helpline,,,For children in distress or at risk.,https://www.yoneco.org/,,2026-12-24
+MX,Mexico,emergency,1,911,Emergency,Free,,"Medical emergencies, police and civil protection, in the whole country.",https://www.gob.mx/911/articulos/que-es-el-911emergencias?idiom=es,,2026-12-24
+MX,Mexico,crisis,1,800 911 2000,Línea de la Vida,,,"Mental health and addiction. In danger now, call 911.",https://www.gob.mx/lineadelavida/videos/llama-a-la-linea-de-la-vida-800-911-2000?idiom=es,,2026-12-23
+MX,Mexico,scam,1,55 53 400 999,CONDUSEF,,,Tell your bank first. CONDUSEF is the government body that advises bank customers.,https://www.condusef.gob.mx/,,2026-12-24
+MX,Mexico,online-crime,1,088,Guardia Nacional,,,The number given by the CONDUSEF page about fraud.,https://phpapps.condusef.gob.mx/fraudes_financieros/index.php,,2026-12-23
+MY,Malaysia,emergency,1,999,Emergency number,Free,,"Police, fire and ambulance on the same number.",https://www.civildefence.gov.my/999-emergency-services/?lang=en,,2026-12-24
+MY,Malaysia,crisis,1,15555,HEAL Line 15555,"Every day, 8 am to midnight",,Talk to someone when it gets too heavy.,https://jknjohor.moh.gov.my/hpermai/soalan-lazim/,,2026-12-24
+MY,Malaysia,scam,1,997,"NSRC, the national scam response centre",Open 24 hours,,"Call within 24 hours of finding out, to try to block the accounts. Tell your bank too.",https://www.malaysia.gov.my/en/categories/safety-and-community/cybersecurity/nsrc-997-hotline,,2026-12-26
+NE,Niger,police,1,17,Police,,,"If a life is at risk, call before anything else.",https://www.police-nationale.interieur.gouv.ne/,,2026-12-24
+NG,Nigeria,emergency,1,112,Emergency number,,Not every state has a call centre. The UK government warns that there is no national ambulance service,"Police, fire and ambulance on the same number.",https://ncc.gov.ng/node/1513,,2026-12-24
+NG,Nigeria,child-protection,1,0800 800 8001,Cece Yara Child Helpline,"Open 24 hours, free",,For children in distress or at risk.,https://ceceyara.org/,,2026-12-24
+NL,Netherlands,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.government.nl/topics/emergency-number-112,,2026-12-24
+NL,Netherlands,crisis,1,113,113 Zelfmoordpreventie,"Open 24 hours, free",Works only inside the Netherlands,Talk to someone when it gets too heavy.,https://www.113.nl/english,,2026-12-24
+NL,Netherlands,child-protection,1,0800 0432,De Kindertelefoon,"Every day, 11 am to 9 pm, free",,For children in distress or at risk.,https://www.kindertelefoon.nl/,,2026-12-24
+NL,Netherlands,scam,1,088-786 7372,Fraudehelpdesk,"Monday, Tuesday, Thursday and Friday, 9 am to noon and 1 pm to 3:30 pm. Wednesday, 1 pm to 3:30 pm. Closed on public holidays",,Gives advice and takes reports of scams. Tell your bank too.,https://www.fraudehelpdesk.nl/contact/,,2026-12-26
+NO,Norway,police,1,112,Police,,,"If a life is at risk, call before anything else.",https://www.politiet.no/en/contact-us/,,2026-12-24
+NO,Norway,ambulance,1,113,Ambulance,,,Say where the person is and what happened.,https://www.helsenorge.no/en/foreigners-in-norway/refugees-and-asylum-seekers/where-to-get-help/,,2026-12-24
+NO,Norway,crisis,1,116 123,Mental Helse Helpline,,,Talk to someone when it gets too heavy.,https://mentalhelse.no/,,2026-12-24
+NP,Nepal,police,1,100,Police,,,"If a life is at risk, call before anything else.",https://www.nepalpolice.gov.np/,,2026-12-24
+NP,Nepal,ambulance,1,102,Ambulance,,,Say where the person is and what happened.,https://heoc.mohp.gov.np/information-portal/ambulance-nepal,,2026-12-24
+NP,Nepal,crisis,1,1166,National suicide prevention helpline,Free,,Talk to someone when it gets too heavy.,https://mhl.gov.np/pages/hotline-3/,,2026-12-24
+NP,Nepal,child-protection,1,1098,Child Helpline 1098 (CWIN),Free,,For children in distress or at risk.,https://cwin.org.np/?p=810,,2026-12-24
+NZ,New Zealand,emergency,1,111,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.police.govt.nz/contact-us/111-police-emergency,,2026-12-24
+NZ,New Zealand,crisis,1,1737,1737 Need to Talk?,,,Talk to someone when it gets too heavy.,https://1737.org.nz/,,2026-12-24
+NZ,New Zealand,child-protection,1,0800 376 633,Youthline,Open 24 hours,For young people,For children in distress or at risk.,https://www.youthline.co.nz/,,2026-12-24
+NZ,New Zealand,scam,1,0508 638 723,Netsafe,"Monday to Friday, 9 am to 5 pm. Closed on some public holidays",,Gives advice and takes reports of scams. Tell your bank too.,https://netsafe.org.nz/netsafe/contact-us,,2026-12-26
+OM,Oman,emergency,1,9999,Emergency number,,,"Police, fire and ambulance on the same number.",https://gov.om/en/emergency-numbers,,2026-12-24
+PA,Panama,police,1,104,Police,,,"If a life is at risk, call before anything else.",https://www.policia.gob.pa/,,2026-12-24
+PA,Panama,emergency,1,911,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.mingob.gob.pa/operativo-guardianes-2026-activa-despliegue-nacional-en-carnaval/,,2026-12-24
+PA,Panama,crisis,1,147,Line 147: Tu Vida Importa,"Open 24 hours, free",,Talk to someone when it gets too heavy.,https://www.mides.gob.pa/linea-147/,,2026-12-24
+PE,Peru,police,1,105,Police,,,"If a life is at risk, call before anything else.",https://elperuano.pe/noticia/310599-a-que-numero-llamar-en-una-emergencia-conoce-las-lineas-gratuitas-del-mininter-para-fin-de-ano,,2026-12-24
+PE,Peru,ambulance,1,106,Ambulance,,May not cover the whole country,Say where the person is and what happened.,https://www.gob.pe/institucion/minsa/noticias/1436318-ministerio-de-salud-mas-de-diez-mil-emergencias-por-accidentes-de-transito-atendio-el-samu-en-lo-que-va-del-2026,,2026-12-24
+PG,Papua New Guinea,police,1,112,Police,,The government of Canada warns that it may not work outside Port Moresby,"If a life is at risk, call before anything else.",https://www.rpngc.gov.pg/,,2026-12-24
+PG,Papua New Guinea,ambulance,1,111,Ambulance,,,Say where the person is and what happened.,https://www.stjohn.org.pg/,,2026-12-24
+PG,Papua New Guinea,violence-against-women,1,7150 8000,1-Tok Kaunselin Helpim Lain,,,For people facing gender-based or family violence.,https://childfund.org.au/stories/png-helpline-responds-to-increased-rise-in-gbv-calls,,2026-12-24
+PH,Philippines,emergency,1,911,Emergency number,"Open 24 hours, free",,"Police, fire and ambulance on the same number.",https://calabarzon.dilg.gov.ph/one-number-for-all-emergencies-unified-911-to-launch-nationwide/,,2026-12-24
+PH,Philippines,scam,1,1326,National Anti-Scam Hotline,The official page does not give the hours,,Takes reports of scams. Tell your bank too.,https://www.pna.gov.ph/article/cicc-scam-watch-ph-team-up-vs-12-holiday-online-scams,,2026-12-26
+PK,Pakistan,police,1,15,Police,,,"If a life is at risk, call before anything else.",https://islamabadpolice.gov.pk/contact,,2026-12-24
+PK,Pakistan,ambulance,1,1122,Ambulance,,Checked only for Punjab,Say where the person is and what happened.,https://rescue.gov.pk/,,2026-12-24
+PK,Pakistan,crisis,1,0800 22444,Rozan counselling helpline,"Monday to Friday, 9:30 am to 5 pm, free. During Ramadan, only until 3 pm",,Talk to someone when it gets too heavy.,https://rozan.org/rozan-counseling-helpline/,,2026-12-26
+PK,Pakistan,crisis,2,0304 111 1741,Rozan counselling helpline,"Monday to Friday, 9:30 am to 5 pm. During Ramadan, only until 3 pm. The call is charged",,Talk to someone when it gets too heavy.,https://rozan.org/rozan-counseling-helpline/,,2026-12-26
+PK,Pakistan,child-protection,1,1121,Child Helpline 1121,,Checked only for Punjab,For children in distress or at risk.,https://cpwb.punjab.gov.pk/how_can_you_help,,2026-12-24
+PK,Pakistan,scam,1,1799,Cyber crime line,,,From the government agency that deals with crime online. Tell your bank too.,https://pid.gov.pk/site/press_detail/29307,,2026-12-25
+PK,Pakistan,online-crime,1,1799,Cyber crime line,,,From the government agency that deals with crime online.,https://pid.gov.pk/site/press_detail/29307,,2026-12-25
+PL,Poland,police,1,997,Police,,,"If a life is at risk, call before anything else.","https://dzierzoniow.policja.gov.pl/ddz/kontakt/telefon-alarmowy/23651,Telefon-alarmowy.html",,2026-12-24
+PL,Poland,ambulance,1,999,Ambulance,Free,,Say where the person is and what happened.,https://pacjent.gov.pl/pogotowie-i-numer-alarmowy,,2026-12-24
+PL,Poland,emergency,1,112,Emergency number,Free,,"Police, fire and ambulance on the same number.",https://pacjent.gov.pl/pogotowie-i-numer-alarmowy,,2026-12-24
+PL,Poland,crisis,1,116 123,116 123 crisis line,Open 24 hours,For adults,Talk to someone when it gets too heavy.,https://www.niebieskalinia.pl/,,2026-12-24
+PL,Poland,child-protection,1,116 111,116 111 children and youth helpline,"Open 24 hours, free",,For children in distress or at risk.,https://116111.pl/,,2026-12-24
+PT,Portugal,emergency,1,112,Emergency number,Free,,"Police, fire and ambulance on the same number.",https://digital-strategy.ec.europa.eu/en/policies/112,,2026-12-23
+PT,Portugal,crisis,1,1411,Suicide prevention line,,,"Talk to someone when it gets too heavy. In danger now, call 112.",https://portugal.gov.pt/pt/gc25/comunicacao/noticias/nova-linha-de-prevencao-do-suicidio-entra-em-funcionamento,,2026-12-23
+PT,Portugal,violence-against-women,1,800 202 148,Domestic violence line,"Open 24 hours, every day, free",,"Also by text message, to 3060.",https://www.cig.gov.pt/area-portal-da-violencia/portal-violencia-domestica/apoio-vitimas-violencia-domestica/,,2026-12-23
+PT,Portugal,child-protection,1,116 111,SOS Criança,,,For every child and young person living in Portugal.,https://iacrianca.pt/intervencao/sos-crianca/,,2026-12-23
+PT,Portugal,victim-support,1,116 006,"APAV, victim support","Weekdays, 8 am to 11 pm, free",,Listens to and guides people who suffered a crime.,https://apav.pt/,,2026-12-23
+PT,Portugal,scam,1,800 219 090,"Safer Internet Line, by APAV","Weekdays, 8 am to 11 pm, free",,For people hit by a crime online.,https://better-internet-for-kids.europa.eu/en/news/new-portuguese-helpline-chatbot-safe-first-step-those-who-need-help,,2026-12-26
+PT,Portugal,online-crime,1,213 847 000,Cybercrime Office of the Public Prosecutor,,,The part of the Public Prosecutor’s Office that deals with crime online.,https://cibercrime.ministeriopublico.pt/,,2026-12-23
+PY,Paraguay,police,1,911,Police,,,"If a life is at risk, call before anything else.",https://www.conatel.gov.py/lanzamiento-del-avanced-mobile-location-y-de-la-app-911-del-sistema-nacional-de-emergencias/,,2026-12-24
+PY,Paraguay,ambulance,1,141,Ambulance,,,Say where the person is and what happened.,https://www.mspbs.gov.py/,,2026-12-26
+PY,Paraguay,crisis,1,155,Línea 155 (mental health),,,Talk to someone when it gets too heavy.,https://www.mspbs.gov.py/portal/34681/linea-155-servicio-de-orientacion-y-derivacion-de-casos-los-365-dias-del-antildeo.html,,2026-12-24
+PY,Paraguay,child-protection,1,147,Fono Ayuda 147,,,For children in distress or at risk.,https://minna.gov.py/fonoayuda/,,2026-12-24
+QA,Qatar,emergency,1,999,Emergency number,,,"Police, fire and ambulance on the same number.",https://portal.moi.gov.qa/UNCCPCJDoha/English/Emergency_Services.html,,2026-12-24
+RO,Romania,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://digital-strategy.ec.europa.eu/en/policies/112,,2026-12-24
+RO,Romania,child-protection,1,116111,Telefonul Copilului (child helpline),"Monday to Friday, 10 am to 8 pm, free",,For children in distress or at risk.,https://telefonulcopilului.ro/,,2026-12-24
+RS,Serbia,police,1,192,Police,,,"If a life is at risk, call before anything else.",https://www.srbija.gov.rs/vesti/vest.php?id=182468,,2026-12-24
+RU,Russia,police,1,102,Police,,,"If a life is at risk, call before anything else.",https://www.mos.ru/otvet-ekstrennie-situacii/kak-vyzvat-ekstrennye-sluzhby/,,2026-12-24
+RU,Russia,ambulance,1,103,Ambulance,,,Say where the person is and what happened.,https://www.mos.ru/otvet-ekstrennie-situacii/kak-vyzvat-ekstrennye-sluzhby/,,2026-12-24
+RU,Russia,emergency,1,112,Emergency number,Free,,"Police, fire and ambulance on the same number.",https://www.mos.ru/otvet-ekstrennie-situacii/kak-vyzvat-ekstrennye-sluzhby/,,2026-12-24
+RW,Rwanda,police,1,112,Police,,,"If a life is at risk, call before anything else.",https://rbc.gov.rw/index.php?id=631,,2026-12-24
+SB,Solomon Islands,police,1,999,Police,,,"If a life is at risk, call before anything else.",https://rsipf.gov.sb/contact-us,,2026-12-24
+SE,Sweden,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://digital-strategy.ec.europa.eu/en/policies/112,,2026-12-24
+SG,Singapore,police,1,999,Police,,,"If a life is at risk, call before anything else.",https://www.police.gov.sg/contact-us,,2026-12-24
+SG,Singapore,ambulance,1,995,Ambulance,,,Say where the person is and what happened.,https://www.scdf.gov.sg/home/about-scdf/emergency-medical-services,,2026-12-24
+SG,Singapore,crisis,1,1767,Samaritans of Singapore (SOS),Open 24 hours,,Talk to someone when it gets too heavy.,https://www.sos.org.sg/,,2026-12-24
+SG,Singapore,child-protection,1,1800 2744 788,Tinkle Friend,"Weekdays, 2:30 pm to 5 pm",For primary school children,For children in distress or at risk.,https://www.tinklefriend.sg/contact-us,,2026-12-24
+SG,Singapore,scam,1,1799,ScamShield,Open 24 hours,,"Tells you if it is a scam and, if you fell for it, directs you to your bank. In danger now, call 999.",https://www.scamshield.gov.sg/check-for-scams/scamshield-helpline/,,2026-12-26
+SI,Slovenia,police,1,113,Police,,,"If a life is at risk, call before anything else.",https://www.gov.si/en/topics/emergency-call,,2026-12-24
+SI,Slovenia,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.gov.si/en/topics/emergency-call,,2026-12-24
+SI,Slovenia,crisis,1,116 123,Samarijan helpline,"Open 24 hours, free",,Talk to someone when it gets too heavy.,https://telefon-samarijan.si/,,2026-12-24
+SK,Slovakia,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://digital-strategy.ec.europa.eu/en/policies/112,,2026-12-24
+SK,Slovakia,crisis,1,0800 800 566,Nezábudka helpline,"Open 24 hours, free",,Talk to someone when it gets too heavy.,https://www.linkanezabudka.sk/,,2026-12-24
+SN,Senegal,police,1,17,Police,,,"If a life is at risk, call before anything else.",https://www.interieur.gouv.sn/,,2026-12-24
+SO,Somalia,police,1,888,Police,,The UK government warns that calls may not be answered,"If a life is at risk, call before anything else.",https://police.gov.so/about-us/,,2026-12-24
+SR,Suriname,police,1,115,Police,,,"If a life is at risk, call before anything else.",https://www.politie.sr/,,2026-12-24
+SY,Syria,police,1,112,Police,,Checked only for Hama province,"If a life is at risk, call before anything else.",https://hama.gov.sy/contact,,2026-12-24
+SY,Syria,ambulance,1,110,Ambulance,,Checked only for Hama province,Say where the person is and what happened.,https://hama.gov.sy/contact,,2026-12-24
+TD,Chad,police,1,117,Police,,,"If a life is at risk, call before anything else.",https://arcep.td/affectation_numerotation.html,,2026-12-26
+TD,Chad,police,2,2020,Police,,If 117 does not answer. It may no longer work,"If a life is at risk, call before anything else.",https://arcep.td/affectation_numerotation.html,,2026-12-26
+TG,Togo,police,1,117,Police,,From a landline,"If a life is at risk, call before anything else.",https://gouvernorat-maritime.gouv.tg/,The governments of France and Canada give this limit,2026-12-26
+TG,Togo,police,2,161,Police,,From mobile phones,"If a life is at risk, call before anything else.",https://travel.gc.ca/destinations/togo,"From the government of Canada, in its advice for travellers",2026-12-26
+TG,Togo,ambulance,1,119,Ambulance,,,Say where the person is and what happened.,https://gouvernorat-maritime.gouv.tg/,From the government of the Maritime Region. The UK government gives 8200,2026-12-26
+TG,Togo,ambulance,2,8200,Ambulance,,,Say where the person is and what happened.,https://www.gov.uk/foreign-travel-advice/togo/health,"From the government of the UK, in its advice for travellers",2026-12-26
+TH,Thailand,police,1,191,Police,,,"If a life is at risk, call before anything else.",https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/447104,,2026-12-24
+TH,Thailand,ambulance,1,1669,Ambulance,,,Say where the person is and what happened.,https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/447104,,2026-12-24
+TH,Thailand,crisis,1,1323,Mental Health Hotline 1323,Open 24 hours,,Talk to someone when it gets too heavy.,https://dmh.go.th/,,2026-12-24
+TH,Thailand,child-protection,1,1387,Childline Thailand (SaiDek 1387),Open 24 hours,,For children in distress or at risk.,https://www.childlinethailand.org/,,2026-12-24
+TH,Thailand,scam,1,1441,"AOC, the official centre against online scams",The official page does not give the hours,,Press 1 to ask for the account that received the money to be blocked.,https://www.mdes.go.th/AOC1441/En,,2026-12-26
+TJ,Tajikistan,police,1,102,Police,,From mobile phones. No English spoken,"If a life is at risk, call before anything else.",https://mvd.tj/1237-phone-02-is-always-at-the-service-of-citizens.html,,2026-12-26
+TJ,Tajikistan,police,2,02,Police,,From a landline. No English spoken,"If a life is at risk, call before anything else.",https://mvd.tj/1237-phone-02-is-always-at-the-service-of-citizens.html,,2026-12-26
+TN,Tunisia,police,1,197,Police,,In cities,"If a life is at risk, call before anything else.",https://www.gov.uk/foreign-travel-advice/tunisia/getting-help,"From the government of the UK, in its advice for travellers",2026-12-26
+TN,Tunisia,police,2,193,National Guard,,In rural areas and small villages,"If a life is at risk, call before anything else.",https://www.gov.uk/foreign-travel-advice/tunisia/getting-help,"From the government of the UK, in its advice for travellers",2026-12-26
+TN,Tunisia,ambulance,1,190,Ambulance,,,Say where the person is and what happened.,https://discovertunisia.com/infos-pratiques/informations-generales,,2026-12-24
+TR,Türkiye,emergency,1,112,Emergency number,,,"Police, fire and ambulance on the same number.",https://acilafet.saglik.gov.tr/TR-111345/yeni-nesil-acil-cagri-merkezi.html,,2026-12-24
+TR,Türkiye,child-protection,1,183,ALO 183 (social support and violence line),"Open 24 hours, free",,"Government line for children, women and families. It also answers in Arabic and Kurdish.",https://www.aile.gov.tr/alo-183/,,2026-12-24
+TT,Trinidad & Tobago,police,1,999,Police,,,"If a life is at risk, call before anything else.",https://ttps.gov.tt/contact/,,2026-12-24
+TT,Trinidad & Tobago,ambulance,1,811,Ambulance,,,Say where the person is and what happened.,https://ttps.gov.tt/contact/,,2026-12-24
+TT,Trinidad & Tobago,crisis,1,800 5588,Lifeline,,,Talk to someone when it gets too heavy.,https://www.lifelinett.com/,,2026-12-24
+TZ,Tanzania,police,1,112,Police,,,"If a life is at risk, call before anything else.",https://tcra.go.tz/faq/frequent-asked-questions-on-numbering,,2026-12-24
+UA,Ukraine,police,1,102,Police,,,"If a life is at risk, call before anything else.",https://patrolpolice.gov.ua/contacts/,,2026-12-24
+UA,Ukraine,ambulance,1,103,Ambulance,,,Say where the person is and what happened.,https://moz.gov.ua/uk/nemae-mobilnogo-zv%E2%80%99jazku-jak-komunikuvati-mizh-abonentami-ta-viklikati-ekstreni-sluzhbi,,2026-12-24
+UA,Ukraine,emergency,1,112,Emergency number,,"From mobile phones only, and may not work in every region. 102 and 103 still work","Police, fire and ambulance on the same number.",https://boryslavrada.gov.ua/post/2026/216323,,2026-12-24
+UA,Ukraine,child-protection,1,0 800 500 225,National hotline for children and youth (La Strada),"Weekdays, noon to 8 pm",,For children in distress or at risk.,https://www.unicef.org/ukraine/stories/hot-lines,,2026-12-26
+UA,Ukraine,child-protection,2,116 111,National hotline for children and youth (La Strada),"Weekdays, noon to 8 pm",From mobile phones only,For children in distress or at risk.,https://www.unicef.org/ukraine/stories/hot-lines,,2026-12-26
+UG,Uganda,police,1,999,Police,,,"If a life is at risk, call before anything else. 112 works too.",https://upf.go.ug/national-emergence-toll-free-numbers-for-public-safety/,,2026-12-24
+US,United States,emergency,1,911,Emergency,,,"Police, fire and medics on the same number.",https://kingcounty.gov/en/dept/kcit/data-information-services/911-program-office/911-the-basics,,2026-12-23
+US,United States,crisis,1,988,988 Suicide & Crisis Lifeline,"Open 24 hours, every day, free",,Call or text the same number.,https://988lifeline.org/get-help/,,2026-12-23
+US,United States,violence-against-women,1,1-800-799-7233,National Domestic Violence Hotline,"Open 24 hours, every day, free",,"To text, send START to 88788.",https://www.thehotline.org/,,2026-12-23
+US,United States,child-protection,1,(800) 422-4453,"Childhelp, against child abuse",,,"Talk to people who understand child abuse. In danger now, call 911.",https://www.childhelphotline.org/,,2026-12-23
+US,United States,child-abuse-images,1,1-800-843-5678,NCMEC CyberTipline,Open 24 hours,,"The country’s channel for child abuse online. Do not open, save or send the image.",https://www.missingkids.org/gethelpnow/cybertipline,,2026-12-23
+UY,Uruguay,police,1,911,Police,,,"If a life is at risk, call before anything else.",https://www.gub.uy/ministerio-interior/politicas-y-gestion/terminos-condiciones-del-uso-aplicacion-911,,2026-12-24
+UY,Uruguay,crisis,1,*0767,Suicide Prevention Line (Línea Vida),Open 24 hours,From mobile phones only,Talk to someone when it gets too heavy.,https://www.gub.uy/ministerio-salud-publica/comunicacion/noticias/trabajando-juntos-para-prevenir-suicidio,,2026-12-26
+UY,Uruguay,crisis,2,0800 0767,Suicide Prevention Line (Línea Vida),Open 24 hours,From a landline,Talk to someone when it gets too heavy.,https://www.gub.uy/ministerio-salud-publica/comunicacion/noticias/trabajando-juntos-para-prevenir-suicidio,,2026-12-26
+UY,Uruguay,child-protection,1,0800 5050,Línea Azul (INAU),"Monday to Friday, 8 am to 8 pm. Saturday and Sunday, 9 am to 7 pm. Free",,"To report violence against children. In danger now, call 911.",https://www.inau.gub.uy/linea-azul,,2026-12-26
+UY,Uruguay,child-protection,2,*5050,Línea Azul (INAU),"Monday to Friday, 8 am to 8 pm. Saturday and Sunday, 9 am to 7 pm. Free",From mobile phones only,"To report violence against children. In danger now, call 911.",https://www.inau.gub.uy/linea-azul,,2026-12-26
+UZ,Uzbekistan,police,1,102,Police,,,"If a life is at risk, call before anything else.",https://lex.uz/docs/-6945899,,2026-12-24
+UZ,Uzbekistan,ambulance,1,103,Ambulance,,,Say where the person is and what happened.,https://oldmy.gov.uz/ru/life-situations/14,,2026-12-24
+UZ,Uzbekistan,emergency,1,112,Emergency number,"Open 24 hours, free",,"Police, fire and ambulance on the same number.",https://lex.uz/docs/-6945899,,2026-12-24
+UZ,Uzbekistan,violence-against-women,1,1146,1146 line (support for victims of violence),,,For women facing violence or thinking about suicide.,https://lex.uz/docs/-6945899,,2026-12-24
+UZ,Uzbekistan,child-protection,1,1246,1246 child protection helpline,Open 24 hours,,For children in distress or at risk.,https://lex.uz/docs/-8537977,,2026-12-24
+VE,Venezuela,emergency,1,911,Emergency number,,,"Police, fire and ambulance on the same number.",https://www.pcivil.gob.ve/?p=5619,,2026-12-24
+VN,Vietnam,police,1,113,Police,,Vietnamese only,"If a life is at risk, call before anything else.",https://congan.dienbien.gov.vn/Danh-muc-tin-tuc/tong-hop-cac-so-dien-thoai-khan-cap-quoc-gia-ghi-nho-de-bao-ve-minh-va-ho-tro-nguoi-khac-13182.html,,2026-12-24
+VN,Vietnam,ambulance,1,115,Ambulance,,Vietnamese only,Say where the person is and what happened.,https://congan.dienbien.gov.vn/Danh-muc-tin-tuc/tong-hop-cac-so-dien-thoai-khan-cap-quoc-gia-ghi-nho-de-bao-ve-minh-va-ho-tro-nguoi-khac-13182.html,,2026-12-24
+VN,Vietnam,crisis,1,096 306 1414,Ngay Mai (Tomorrow) hotline,"Wednesday to Sunday, 1 pm to 8:30 pm",,Talk to someone when it gets too heavy.,https://duongdaynongngaymai.vn/,,2026-12-24
+VN,Vietnam,child-protection,1,111,National Child Protection Hotline,,Vietnamese only,For children in distress or at risk.,https://congan.dienbien.gov.vn/Danh-muc-tin-tuc/tong-hop-cac-so-dien-thoai-khan-cap-quoc-gia-ghi-nho-de-bao-ve-minh-va-ho-tro-nguoi-khac-13182.html,,2026-12-24
+VU,Vanuatu,police,1,111,Police,,,"If a life is at risk, call before anything else.",https://www.trbr.vu/attachments/article/91/emergency_numbers.pdf,,2026-12-26
+VU,Vanuatu,police,2,1111,Police,,"If 111 does not connect, on the Vodafone network, formerly TVL","If a life is at risk, call before anything else.",https://police.gov.vu/contact-us/3-police-emergency,,2026-12-26
+VU,Vanuatu,ambulance,1,115,ProMedical,,,Say where the person is and what happened.,https://police.gov.vu/contact-us/3-police-emergency,,2026-12-26
+VU,Vanuatu,ambulance,2,112,Ambulance,,Hospital ambulance,Say where the person is and what happened.,https://www.trbr.vu/public-register/publications/latest-news/400-trr-warns-againts-hoax-and-maliciouscalls-to-emergency-numbers,,2026-12-26
+ZA,South Africa,police,1,10111,Police,,,"If a life is at risk, call before anything else.",https://www.tourism.gov.za/Pages/Safety--Travel-Tips-Info.aspx,,2026-12-24
+ZA,South Africa,ambulance,1,10177,Ambulance,,,Say where the person is and what happened.,https://www.tourism.gov.za/Pages/Safety--Travel-Tips-Info.aspx,,2026-12-24
+ZA,South Africa,emergency,1,112,Emergency number,,Works from mobile phones only,"Police, fire and ambulance on the same number.",https://www.westerncape.gov.za/local-government/know-who-you-can-call-emergency,,2026-12-24
+ZA,South Africa,crisis,1,0800 567 567,SADAG Suicide Crisis Line,"Open 24 hours, free",,Talk to someone when it gets too heavy.,https://www.sadag.org/,,2026-12-24
+ZA,South Africa,child-protection,1,116,Childline South Africa,,,For children in distress or at risk.,https://www.westerncape.gov.za/local-government/know-who-you-can-call-emergency,,2026-12-24
+ZM,Zambia,police,1,991,Police,,,"If a life is at risk, call before anything else.",https://zambiapolice.gov.zm/contact-us/,,2026-12-24
+ZM,Zambia,ambulance,1,992,Ambulance,,,Say where the person is and what happened.,https://zambiapolice.gov.zm/contact-us/,,2026-12-24
+ZM,Zambia,crisis,1,933,Lifeline Zambia,"Open 24 hours, free",,Talk to someone when it gets too heavy.,https://clzambia.org/,,2026-12-24

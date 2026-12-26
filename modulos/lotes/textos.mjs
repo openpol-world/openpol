@@ -98,6 +98,8 @@ export const LIDOS = {
   'be.crianca': ['Gratuito | O site da linha é em neerlandês.', { prazo: LIVRE, alcance: ['O site da linha é em neerlandês', 'The helpline’s website is in Dutch'] }],
   'jo.ambulancia': [' | O portal do governo (jordan.gov.jo) lista outro número (193) para ambulância.', {}],
   'jo.unico': [' | ', { fonte: 'https://www.gov.uk/foreign-travel-advice/jordan/getting-help', conferido: HOJE }],
+  // The page speaks of psychological help for the whole population, and has parts for children and teenagers. It does not speak of abuse.
+  'do.crianca': [' | ', { id: 'ajuda', como: ['Ajuda psicológica de graça, para toda a população.', 'Free psychological help, for everyone.'], conferido: HOJE }],
   'do.unico': ['Não cobre todo o país | ', { alcance: ['Não funciona em todo o país', 'Does not work in the whole country'] }],
   'cz.policia': ['Gratuito, 24 horas | ', { prazo: LIVRE_24 }],
   'cz.ambulancia': ['Gratuito, 24 horas | ', { prazo: LIVRE_24 }],
