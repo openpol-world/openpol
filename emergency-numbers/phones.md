@@ -1,4 +1,4 @@
-# Official emergency numbers that are not in Android’s or libphonenumber’s public lists
+# Official emergency numbers that aren’t in Android’s or libphonenumber’s lists
 
 In Jamaica, the police publish 119, and the Fire Brigade publishes 110 for fires and ambulances. Android’s public list of emergency numbers has only 112 for Jamaica.
 

@@ -7,6 +7,7 @@
 | The manifesto, “Why we are anonymous”, the soul of NeoCOP, the words of the film and our finished videos | [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/), with the permissions below | Show and share them as they are, and say where they came from. Do not share a changed version. |
 | The names OpenPOL and NeoCOP, the symbol and the face of NeoCOP | Not licensed. See terms 3 and 4 | They say who is speaking. |
 | Typefaces in `design/letras/` | SIL Open Font License, texts in the same folder | They belong to their authors. |
+| Samples of two lists in `emergency-numbers/samples/` | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), text in the same folder | They belong to their authors: The Android Open Source Project and The Libphonenumber Authors. |
 
 The AI we want to build will be open too. Its license is published with it, because it also depends on the open model it starts from.
 
@@ -48,6 +49,7 @@ Whatever you contribute stays under these licenses, and remains yours. We ask fo
 | O manifesto, “Por que somos anônimos”, a alma do NeoCOP, as palavras do filme e os nossos vídeos prontos | [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/deed.pt-br), com as permissões abaixo | Mostre e compartilhe como são, e diga de onde vieram. Não distribua uma versão mudada. |
 | Os nomes OpenPOL e NeoCOP, o símbolo e o rosto do NeoCOP | Sem licença. Veja os termos 3 e 4 | Eles dizem quem está falando. |
 | Letras em `design/letras/` | SIL Open Font License, textos na mesma pasta | São dos autores delas. |
+| Amostras de duas listas em `emergency-numbers/samples/` | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), texto na mesma pasta | São dos autores delas: The Android Open Source Project e The Libphonenumber Authors. |
 
 A IA que queremos construir também será aberta. A licença dela sai junto com ela, porque depende também do modelo aberto de onde ela partir.
 
