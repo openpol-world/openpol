@@ -1,6 +1,6 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
 // NeoCOP's trade: what he knows is what the site says today, and each passage points to a place that exists.
-import test from 'node:test'; import assert from 'node:assert/strict';
+import test from 'node:test'; import fs from 'node:fs'; import assert from 'node:assert/strict';
 import { saber, lerPagina, arquivo } from './saber.mjs'; import { SABER, NUMEROS } from './saber.js'; import { LUGARES } from './neocop.js'; import { numerosDe } from './pecas.js'; import { CORREIO } from '../chamado/publicacao.js';
 
 test('o ofício guardado é o do site de agora: quem muda um texto refaz com node atendente/saber.mjs', async t => {
@@ -37,4 +37,5 @@ test('ele sabe a frase do e-mail da casa, igual à de Contatos, e que os telefon
   const { correio } = (await import('../chamado/mais.pt.js')).default, contatos = SABER.slice(SABER.indexOf('## Página contatos/')).split('\n## ')[0];
   assert.ok(contatos.includes(correio.replace('{email}', CORREIO)), 'a frase inteira, na página Contatos');
   const pacote = contatos.split('\n').find(l => l.includes('pacote aberto')); assert.match(pacote, /para qualquer programador.*JSON e em CSV.*pasta emergency-numbers/); assert.doesNotMatch(pacote, /numbers\.json|\d/, 'sem link e sem conta');
+  assert.match(contatos, /há uma comparação: .*duas listas públicas.*O limite dela: lemos listas públicas, não celulares\. Ela não mostra que alguma ligação falha/); assert.ok(fs.existsSync(new URL('../emergency-numbers/phones.md', import.meta.url)), 'a comparação existe'); assert.doesNotMatch(contatos, /android|google/i, 'ele não cita empresa');
 });

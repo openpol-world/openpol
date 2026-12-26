@@ -67,7 +67,7 @@ const liso = s => solta(s.replace(/<[^>]+>/g, ' ')).replace(/\*\*|__/g, '').repl
 const chave = s => liso(s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 /** About the package of phone numbers, which lives only in the code, he knows this. No counts: they change, and he does not say a number that is also a phone number */
-const PACOTE = fs.existsSync(path.join(casa, 'emergency-numbers/numbers.json')) ? '\nA lista de telefones também é um pacote aberto, para qualquer programador pôr no próprio aplicativo: os telefones de cada país em JSON e em CSV, cada um com a página oficial de onde saiu e o dia em que foi lido. Fica no código do projeto, na pasta emergency-numbers.' : '';
+const PACOTE = fs.existsSync(path.join(casa, 'emergency-numbers/numbers.json')) ? '\nA lista de telefones também é um pacote aberto, para qualquer programador pôr no próprio aplicativo: os telefones de cada país em JSON e em CSV, cada um com a página oficial de onde saiu e o dia em que foi lido. Fica no código do projeto, na pasta emergency-numbers.\nNa mesma pasta há uma comparação: telefones que uma página oficial publica e que não estão em duas listas públicas, usadas por celulares e aplicativos. O limite dela: lemos listas públicas, não celulares. Ela não mostra que alguma ligação falha, e ninguém deve ligar para um número de emergência só para testar.' : '';
 /** From the contacts page come the explanation and the country names. The phone numbers stay on the screen: NeoCOP never says one. */
 function semTelefones(texto) {
   const linhas = texto.split('\n'), i = linhas.findIndex(l => l.startsWith('- ')), paises = linhas.filter(l => l.startsWith('- ')).map(l => l.slice(2).trim());

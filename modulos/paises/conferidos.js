@@ -160,7 +160,7 @@ export default [
   {"id":"crianca","numero":"1056","nome":"Το Χαμόγελο του Παιδιού (O Sorriso da Criança)","como":"Para crianças em dificuldade ou em risco.","en":{"nome":"Το Χαμόγελο του Παιδιού (The Smile of the Child)","como":"For children in distress or at risk."},"fonte":"https://www.hamogelo.gr/","conferido":"2026-12-24"}
 ]},
 {"tipo":"pais","id":"gt","nome":"Guatemala","idiomas":["es"],"fusos":["America/Guatemala"],"portas":[
-  {"id":"policia","numero":"110","nome":"Polícia","como":"Se há risco para a vida, ligue antes de qualquer outra coisa.","en":{"nome":"Police","como":"If a life is at risk, call before anything else."},"fonte":"https://mingob.gob.gt/pnc-alerta-sobre-estafas-en-compras-y-ventas-por-redes-sociales/","conferido":"2026-12-24"},
+  {"id":"policia","numero":"110","nome":"Polícia","como":"Se há risco para a vida, ligue antes de qualquer outra coisa.","en":{"nome":"Police","como":"If a life is at risk, call before anything else."},"fonte":"https://www.pnc.gob.gt/","conferido":"2026-12-26"},
   {"id":"escuta","numero":"1582","nome":"Línea 1582 Te Escucha","prazo":"Atende 24 horas, de graça","como":"Fale com alguém quando ficar pesado demais.","en":{"nome":"1582 Te Escucha line","prazo":"Open 24 hours, free","como":"Talk to someone when it gets too heavy."},"fonte":"https://fundegua.org.gt/","conferido":"2026-12-24"},
   {"id":"crianca","numero":"1584","nome":"PGN, proteção da criança","como":"Para crianças em dificuldade ou em risco.","en":{"nome":"PGN child protection line","como":"For children in distress or at risk."},"fonte":"https://pgn.gob.gt/pna/","conferido":"2026-12-24"}
 ]},

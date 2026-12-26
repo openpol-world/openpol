@@ -75,6 +75,8 @@ To change it yourself, edit the house list in [`modulos/paises`](../modulos/pais
 
 Some of these numbers are not on Wikidata, where many programs look for them. [Here is the list](wikidata.md), and how to add yours.
 
+Some are not in two public lists that phones and apps use. [Here is the comparison](phones.md), and what it does not prove.
+
 ## License
 
 The data is under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and the program that writes the files is under AGPL-3.0. The details are in [LICENSES.md](../LICENSES.md).

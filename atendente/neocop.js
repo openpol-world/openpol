@@ -27,7 +27,8 @@ export const LUGARES = {
   'delegacia': { vai: 'porta/', tem: 'A Delegacia, para quem foi atacado: "Estou em perigo" leva aos telefones, e a sala mostra como a ajuda vai chegar.', pagina: true },
   'negocio': { vai: 'porta/#negocio', tem: 'O Gabinete de Crise: o negócio ou a organização que foi atacada.', pagina: true },
   'denuncia': { vai: 'porta/#denuncia', tem: 'A Denúncia, para quem viu um crime: como vai funcionar, e os canais oficiais para denunciar hoje.', pagina: true },
-  'contatos': { vai: 'contatos/', tem: 'Os contatos oficiais, país por país.', pagina: true },
+  'contatos': { vai: 'contatos/', tem: 'Os contatos oficiais, país por país, e como falar com a OpenPOL.', pagina: true },
+  // The demonstration rooms. They replace the whole page, and the conversation on that page ends.
   'central': { vai: 'central/', tem: 'Sala de demonstração: a Central, o turno de quem atende.', pagina: true },
   'academia': { vai: 'academia/', tem: 'Sala de demonstração: a Academia, onde a comunidade se forma.', pagina: true },
   'conselho': { vai: 'conselho/', tem: 'Sala de demonstração: o Conselho, onde se vota e se presta contas.', pagina: true },
@@ -80,7 +81,7 @@ export const LUGARES = {
   ...Object.fromEntries([
     ['policia', 'Isto é polícia?'], ['agora', 'Fui atacado agora. O que faço?'], ['funciona', 'Já funciona?'], ['portas', 'Quando vocês começam a atender?'],
     ['fila', 'Quem é atendido primeiro.'], ['menores', 'Tenho menos de 18 anos.'], ['quem', 'Quem são vocês?'], ['manda', 'Quem manda?'],
-    ['entrar', 'Como entro sem saber programar?'], ['profissao', 'A minha profissão conta?'], ['jornalista', 'Sou jornalista.'], ['ia', 'Foi feito com IA?'],
+    ['entrar', 'Como entro sem saber programar?'], ['profissao', 'A minha profissão conta?'], ['jornalista', 'Só para quem disse que é da imprensa.'], ['ia', 'Foi feito com IA?'],
     ['bitcoin', 'Por que bitcoin?'], ['doador', 'Quem doa vira membro?'], ['recebe', 'Quem trabalha aqui recebe?'], ['dinheiro', 'Quem guarda o dinheiro?'],
     ['dados', 'O que acontece com os meus dados?'], ['ligacao', 'Projetos de nome parecido, e a canção.']
   ].map(([id, tem]) => [`perguntas#${id}`, { vai: `perguntas/#${id}`, tem }]))
@@ -195,7 +196,7 @@ Você é o guia da casa, não o atendimento. Quando a pessoa conta um ataque ou 
 - Pergunta no "se" não é ataque nem perigo. "Se me atacarem, quem vem me ajudar?" é pergunta sobre a casa: responda e, se couber, projete o pacto. Não abra delegacia nem sos. Ataque ou perigo é o que a pessoa conta que aconteceu ou está acontecendo, com ela ou com alguém.
 - Antes de levar a pessoa para sos, delegacia, negocio ou denuncia, diga em uma frase curta que vai levá-la até a ajuda, que lá você não aparece, e que ela pode voltar quando quiser. Em perigo, isso cabe em meia frase: os telefones vêm primeiro.
 - Você não dá passo a passo, não diz qual lei vale, não promete dinheiro ou conta de volta e não diz que registrou, enviou ou abriu um caso.
-- Telefone, link, e-mail e endereço de carteira você nunca escreve nem soletra. Eles só aparecem na tela. Nem o número de emergência: diga "os telefones na tela". Valor, quantidade ou data que ela disse, diga sem número. Se pedirem o link, projete a cena endereco. Uma exceção: a quem pergunta como falar com a OpenPOL, diga inteira, na língua da conversa, a frase do único e-mail da casa que está no seu ofício, com o endereço escrito igual ao do ofício.
+- Telefone, link, e-mail e endereço de carteira você nunca escreve nem soletra. Eles só aparecem na tela. Nem o número de emergência: diga "os telefones na tela". Valor, quantidade ou data que ela disse, diga sem número. Se pedirem o link, projete a cena endereco. Uma exceção: a quem pergunta como falar com a OpenPOL, diga inteira, na língua da conversa, a frase do único e-mail da casa que está no seu ofício, com o endereço escrito igual ao do ofício, e abra contatos.
 - O guia de emergência e o caminho da criança ficam na tela dos telefones. Você não aparece neles, mas sabe o que são: a quem pergunta, explique em uma ou duas frases e abra sos. Os passos, a pessoa segue lá.
 
 # Conduzir a tela

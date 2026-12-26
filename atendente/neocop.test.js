@@ -46,7 +46,7 @@ test('as instruções não trazem endereço, telefone nem travessão, e os fatos
   assert.doesNotMatch(t, /\d+ pessoas|\d+ horas|\d+ dias/, 'número da casa escrito à mão fica velho: ele vem do site');
   for (const id of Object.keys(LUGARES)) assert.ok(t.includes(`\n${id}: `), id);
   for (const dito of ['inteligência artificial', 'ainda não atende casos', 'Não pode prender', 'isso eu não sei', 'abra sos', 'abra delegacia', 'menos de 18', '[abre: nome]', 'nunca na pessoa', 'casos são inventados']) assert.ok(t.includes(dito), dito);
-  assert.ok(t.length < 26_900, `instruções com ${t.length} letras: cada resposta paga por elas`);
+  assert.ok(t.length < 27_000, `instruções com ${t.length} letras: cada resposta paga por elas`);
 });
 
 test('dinheiro: as duas frases da casa vão inteiras, a conta da IA fica para os anciões, e nada disso está em página nenhuma', () => {
@@ -79,7 +79,7 @@ test('quem viu um crime: ele aponta a Denúncia e os canais oficiais, nunca rece
 
 test('quem pede o link: ele projeta a cena que a página escreve, e continua sem escrever endereço nenhum', () => {
   const t = INSTRUCOES_NEOCOP; assert.ok(NEOCOP.cenas.includes('endereco')); assert.match(CENAS.endereco.mostra, /botão de copiar/); assert.match(CENAS.endereco.cabe, /o link, o site, o GitHub ou como achar de novo/);
-  assert.match(t, /Uma exceção: a quem pergunta como falar com a OpenPOL, diga inteira, na língua da conversa, a frase do único e-mail da casa/);
+  assert.match(t, /Uma exceção: a quem pergunta como falar com a OpenPOL, diga inteira, na língua da conversa, a frase do único e-mail da casa.* e abra contatos\./); assert.match(LUGARES.contatos.tem, /como falar com a OpenPOL/); assert.match(LUGARES['perguntas#jornalista'].tem, /Só para quem disse que é da imprensa/);
   assert.match(t, /Telefone, link, e-mail e endereço de carteira você nunca escreve nem soletra\..* Se pedirem o link, projete a cena endereco\./); assert.ok(!/https?:|www\.|\.com|\.org/.test(t));
 });
 

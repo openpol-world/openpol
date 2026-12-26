@@ -28,7 +28,7 @@ export const COLUMNS = ['country', 'country_name', 'type', 'order', 'number', 'n
 // Governments that also publish numbers of other countries, in their advice for travellers
 const ADVICE = { 'www.gov.uk': ['GB', 'the UK'], 'travel.gc.ca': ['CA', 'Canada'], 'www.diplomatie.gouv.fr': ['FR', 'France'] };
 /** The government that gave the number, when it is not the one of this country */
-const adviser = n => { const a = ADVICE[new URL(n.source).host]; return a && a[0] !== n.country ? a[1] : null; };
+export const adviser = n => { const a = ADVICE[new URL(n.source).host]; return a && a[0] !== n.country ? a[1] : null; };
 
 /** On our site, one sentence next to the number can say where it works and who gave it. Here each thing has its own field. Null: the source already says it */
 const SCOPES = {

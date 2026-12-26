@@ -91,6 +91,8 @@ export const LIDOS = {
   'ua.unico': ['Segundo o aviso de viagem do Canadá, só do celular. | A página oficial descreve a implantação por regiões; 102 e 103 continuam a funcionar.', { alcance: ['Só de celular, e pode não funcionar em todas as regiões. O 102 e o 103 continuam valendo', 'From mobile phones only, and may not work in every region. 102 and 103 still work'] }],
   'ua.crianca': ['116 111 só de telemóvel; de fixo, 0 800 500 225. | ', { numero: '0 800 500 225', prazo: ['Em dias úteis, das 12h às 20h', 'Weekdays, noon to 8 pm'], fonte: 'https://www.unicef.org/ukraine/stories/hot-lines', conferido: HOJE }],
   'pe.ambulancia': ['SAMU não cobre necessariamente todo o país. | ', { alcance: ['Pode não atender em todo o país', 'May not cover the whole country'] }],
+  // The foot of the police page: "Policía Nacional Civil 110"
+  'gt.policia': [' | ', { fonte: 'https://www.pnc.gob.gt/', conferido: HOJE }],
   'gt.escuta': ['Gratuita, 24 horas, 7 dias (desde outubro de 2026). | ', { prazo: LIVRE_24 }],
   'gt.crianca': [' | Para denúncias 24 horas a PGN publica também +502 3060 4300.', {}],
   'bi.policia': [' | O aviso do Canadá diverge e indica outro número (113) para a polícia.', { alcance: ['As fontes não coincidem. Este é o do governo britânico', 'The sources do not agree. This is the one the UK government gives'], fonte: 'https://www.gov.uk/foreign-travel-advice/burundi/getting-help', conferido: HOJE }],

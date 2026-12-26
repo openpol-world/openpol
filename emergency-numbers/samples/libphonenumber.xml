@@ -1,0 +1,566 @@
+<!-- A piece of resources/ShortNumberMetadata.xml, from libphonenumber, for the tests: some countries, and only the emergency parts.
+     Commit 9c0e0539bbf0d8e698305a98cc3fe40ea597b8c9
+     Copyright The Libphonenumber Authors. Apache License 2.0: http://www.apache.org/licenses/LICENSE-2.0 -->
+<territory id="AZ">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>101</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            0[1-3]|
+            12
+          )
+        </nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="BI">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>112</exampleNumber>
+        <nationalNumberPattern>11[237]</nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>110</exampleNumber>
+        <nationalNumberPattern>11[014-689]</nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="BR">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>112</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            12|
+            28|
+            9[023]
+          )|
+          911
+        </nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>116</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            16|
+            23|
+            68|
+            8[015]|
+            9[147-9]
+          )
+        </nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="BS">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>911</exampleNumber>
+        <nationalNumberPattern>91[19]</nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>988</exampleNumber>
+        <nationalNumberPattern>988</nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="CZ">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>112</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            12|
+            5\d
+          )
+        </nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="6"/>
+        <exampleNumber>116000</exampleNumber>
+        <nationalNumberPattern>
+          116(?:
+            00[06]|
+            1(?:
+              11|
+              23
+            )
+          )
+        </nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="DE">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>110</exampleNumber>
+        <nationalNumberPattern>11[02]</nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="6"/>
+        <exampleNumber>116000</exampleNumber>
+        <nationalNumberPattern>116\d{3}</nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="GD">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>911</exampleNumber>
+        <nationalNumberPattern>911</nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>988</exampleNumber>
+        <nationalNumberPattern>988</nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="GH">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>191</exampleNumber>
+        <nationalNumberPattern>
+          19[1-3]|
+          999
+        </nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="GR">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>100</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            00|
+            12|
+            66|
+            99
+          )
+        </nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="3,6"/>
+        <exampleNumber>108</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            0[89]|
+            16\d{3}
+          )
+        </nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="GT">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>110</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            10|
+            2[03]
+          )
+        </nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="HN">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>199</exampleNumber>
+        <nationalNumberPattern>199</nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="ID">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>110</exampleNumber>
+        <nationalNumberPattern>11[02389]</nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="JM">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>110</exampleNumber>
+        <nationalNumberPattern>
+          11[029]|
+          911
+        </nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>988</exampleNumber>
+        <nationalNumberPattern>988</nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="JO">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>112</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            12|
+            9[127]
+          )|
+          911
+        </nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>114</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            14|
+            90
+          )
+        </nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="KG">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>101</exampleNumber>
+        <nationalNumberPattern>10[1-3]</nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="KZ">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>101</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            0[1-3]|
+            12
+          )
+        </nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="LB">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>112</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            12|
+            40|
+            75
+          )|
+          999
+        </nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="LI">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>112</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            1[278]|
+            44
+          )
+        </nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="LU">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>112</exampleNumber>
+        <nationalNumberPattern>11[23]</nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="6"/>
+        <exampleNumber>116000</exampleNumber>
+        <nationalNumberPattern>116\d{3}</nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="LV">
+      <emergency>
+        <possibleLengths national="2,3"/>
+        <exampleNumber>01</exampleNumber>
+        <nationalNumberPattern>
+          0[1-3]|
+          11[023]
+        </nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="3,6"/>
+        <exampleNumber>155</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            16\d{3}|
+            55
+          )
+        </nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="ME">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>112</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            12|
+            2[2-4]
+          )
+        </nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="MK">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>112</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            12|
+            9[2-4]
+          )
+        </nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="6"/>
+        <exampleNumber>116000</exampleNumber>
+        <nationalNumberPattern>116\d{3}</nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="NG">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>199</exampleNumber>
+        <nationalNumberPattern>199</nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="PA">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>911</exampleNumber>
+        <nationalNumberPattern>911</nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="PE">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>105</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            05|
+            1[67]
+          )
+        </nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="PG">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>000</exampleNumber>
+        <nationalNumberPattern>
+          000|
+          11[01]
+        </nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="PK">
+      <emergency>
+        <possibleLengths national="[2-4]"/>
+        <exampleNumber>15</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            1(?:
+              22?|
+              5
+            )|
+            [56]
+          )
+        </nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="PL">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>112</exampleNumber>
+        <nationalNumberPattern>
+          112|
+          99[7-9]
+        </nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="3,6"/>
+        <exampleNumber>984</exampleNumber>
+        <nationalNumberPattern>
+          116\d{3}|
+          9(?:
+            8[4-6]|
+            9[56]
+          )
+        </nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="PY">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>128</exampleNumber>
+        <nationalNumberPattern>
+          128|
+          911
+        </nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="RS">
+      <emergency>
+        <possibleLengths national="2,3"/>
+        <exampleNumber>92</exampleNumber>
+        <nationalNumberPattern>
+          112|
+          9[2-4]
+        </nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="SI">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>112</exampleNumber>
+        <nationalNumberPattern>11[23]</nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="[4-6]"/>
+        <exampleNumber>1180</exampleNumber>
+        <nationalNumberPattern>
+          11(?:
+            [08]|
+            6\d
+          )\d\d|
+          118\d
+        </nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="TD">
+      <emergency>
+        <possibleLengths national="2"/>
+        <exampleNumber>17</exampleNumber>
+        <nationalNumberPattern>1[78]</nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="TG">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>117</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            1[78]|
+            7[127]
+          )
+        </nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="3,4"/>
+        <exampleNumber>110</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            01\d|
+            10
+          )
+        </nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="TJ">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>101</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            0[1-3]|
+            12
+          )
+        </nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="TN">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>190</exampleNumber>
+        <nationalNumberPattern>19[078]</nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="TT">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>990</exampleNumber>
+        <nationalNumberPattern>99[09]</nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>988</exampleNumber>
+        <nationalNumberPattern>988</nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="UA">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>101</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            0[1-3]|
+            12
+          )
+        </nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="US">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>112</exampleNumber>
+        <nationalNumberPattern>
+          112|
+          911
+        </nationalNumberPattern>
+      </emergency>
+      <expandedEmergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>933</exampleNumber>
+        <nationalNumberPattern>
+          9(?:
+            33|
+            88
+          )
+        </nationalNumberPattern>
+      </expandedEmergency>
+</territory>
+<territory id="UZ">
+      <emergency>
+        <possibleLengths national="2,3"/>
+        <exampleNumber>01</exampleNumber>
+        <nationalNumberPattern>
+          0(?:
+            0[1-3]|
+            [1-3]|
+            50
+          )
+        </nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="VU">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>112</exampleNumber>
+        <nationalNumberPattern>112</nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="ZA">
+      <emergency>
+        <possibleLengths national="3,5"/>
+        <exampleNumber>112</exampleNumber>
+        <nationalNumberPattern>
+          1(?:
+            01(?:
+              11|
+              77
+            )|
+            12
+          )
+        </nationalNumberPattern>
+      </emergency>
+</territory>
+<territory id="ZM">
+      <emergency>
+        <possibleLengths national="3"/>
+        <exampleNumber>112</exampleNumber>
+        <nationalNumberPattern>
+          112|
+          99[139]
+        </nationalNumberPattern>
+      </emergency>
+</territory>
