@@ -3,6 +3,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { LUGARES, lugarCerto, FERRAMENTA_NEOCOP, INSTRUCOES_NEOCOP, ALMA, NEOCOP, CENAS, FILME } from './neocop.js';
+import { SABER } from './saber.js';
 import ABERTURA from '../voz/abertura/textos.pt.js';
 import { FRENTES } from '../chamado/frentes.pt.js';
 
@@ -45,7 +46,13 @@ test('as instruções não trazem endereço, telefone nem travessão, e os fatos
   assert.doesNotMatch(t, /\d+ pessoas|\d+ horas|\d+ dias/, 'número da casa escrito à mão fica velho: ele vem do site');
   for (const id of Object.keys(LUGARES)) assert.ok(t.includes(`\n${id}: `), id);
   for (const dito of ['inteligência artificial', 'ainda não atende casos', 'Não pode prender', 'isso eu não sei', 'abra sos', 'abra delegacia', 'menos de 18', '[abre: nome]', 'nunca na pessoa', 'casos são inventados']) assert.ok(t.includes(dito), dito);
-  assert.ok(t.length < 26_500, `instruções com ${t.length} letras: cada resposta paga por elas`);
+  assert.ok(t.length < 26_700, `instruções com ${t.length} letras: cada resposta paga por elas`);
+});
+
+test('dinheiro: as duas frases da casa vão inteiras, a conta da IA fica para os anciões, e nada disso está em página nenhuma', () => {
+  const regra = INSTRUCOES_NEOCOP.split('\n').find(l => l.includes('Ninguém recebeu um centavo')); assert.ok(regra);
+  for (const dito of ['"Um dos pactos dos anciões foi não construir isto com recursos próprios. No espírito de comunidade, cada um contribui com o seu trabalho."', '"Ninguém recebeu um centavo." E para aí.', 'essa pergunta é para os anciões', 'sem valor nem nome']) assert.ok(regra.includes(dito), dito);
+  for (const dito of ['pactos dos anciões', 'recebeu um centavo']) assert.ok(!SABER.includes(dito), dito);
 });
 
 test('a alma vem antes dos fatos e das regras, inteira, e não há resposta pronta para decorar', () => {

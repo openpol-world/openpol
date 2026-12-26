@@ -3,7 +3,7 @@ export default {
   lang: 'fr',
   titulo: 'Manifeste', descricao: 'La plus grande IA du monde est en train de naître, et c’est vous qui la contrôlez. Pourquoi OpenPOL existe, ce que nous promettons et ce qui manque.',
   h: 'La plus grande IA du monde est en train de naître, et c’est vous qui la contrôlez.', mandar: 'Envoyer à quelqu’un',
-  entrada: { h: 'Pourquoi ce projet existe', p: 'Ce qui s’est passé, ce que nous n’acceptons pas et ce que nous promettons. Trois minutes de lecture.', botao: 'Lire le manifeste' },
+  entrada: { h: 'Pourquoi ce projet existe', p: 'Ce qui s’est passé, ce que nous n’acceptons pas et ce que nous promettons. Trois minutes de lecture.', botao: 'Lire le manifeste', ler: 'Lire cette partie du manifeste', noFim: 'Le monde n’est pas arrivé au bord de l’effondrement par manque de pouvoir. Il y est arrivé parce que le pouvoir est entre peu de mains. Le partager est peut-être ce qui peut encore nous sauver.' },
   partes: [
     { texto: [
       'Un patient est mort dans un hôpital de Londres. Des criminels avaient pris les systèmes informatiques en otage, et son examen a pris du retard. ¹',
@@ -25,6 +25,7 @@ export default {
       '**L’IA travaille, les gens décident.** Et il y a toujours un frein.',
       '**Ceux qui ont commencé remettent les clés.** Quand 50 personnes de 10 pays nous auront rejoints, la communauté élira ceux qui dirigeront, et nous quitterons la direction.']] },
     { h: 'La vérité, aujourd’hui', texto: ['Cette IA est en train de naître. Nous avons les règles par écrit, une démonstration que vous pouvez essayer et les premières lignes de code. Il manque encore beaucoup de choses.', 'Nous sommes cinq personnes, de trois continents. Nous ne signons pas, parce que ce projet ne peut pas avoir de propriétaire. Vous n’avez pas à nous croire sur parole. Vérifiez.'] },
+    { h: 'Avec ou sans communauté', texto: ['OpenPOL existera, avec ou sans communauté. Reste à décider à qui OpenPOL appartiendra.', 'Les moyens de le faire existent. Nous avons choisi d’attendre d’autres mains.', 'Si elles ne viennent pas, le monde aura une multinationale de plus, avec des superpouvoirs.', 'Nous savons que c’est faisable. Nous savons que c’est juste. Nous savons que c’est nécessaire.', 'Mais nous savons aussi que le monde n’est pas arrivé au bord de l’effondrement par manque de pouvoir. Il y est arrivé parce que le pouvoir est entre peu de mains. Le partager est peut-être ce qui peut encore nous sauver.'] },
     { h: 'Ce qui manque, c’est vous', texto: ['Une plateforme comme celle-ci a un coût, en travail humain et en matériel. Les deux pèsent lourd.', 'Si vous programmez, écrivez une ligne. Si vous prenez soin des gens, apprenez à l’IA à être à l’écoute. Si vous parlez une langue qui manque, traduisez. Si vous avez une machine qui ne sert pas, prêtez-la. Si vous pouvez donner, donnez. Si vous n’avez qu’une heure, il y a une tâche d’une heure.', 'Wikipédia a commencé par une page. Linux a commencé par le message d’un étudiant. Aucun des deux n’a attendu la permission.'] }
   ],
   fecha: ['Nous sommes des milliards.', 'Qui s’attaque à l’un s’attaque à tous.'], livre: 'À copier, à traduire, à coller au mur. Ce texte est à qui en a besoin.',

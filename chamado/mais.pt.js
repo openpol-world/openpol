@@ -6,6 +6,8 @@ export default {
   menu: [['perguntas/', 'Perguntas']],
   rodape: [['anonimos/', 'Por que somos anônimos'], ['perguntas/', 'Perguntas'], ['oficial/', 'Como saber que é a OpenPOL de verdade']],
   golpeAberto: 'Só doe a partir deste site. Endereço que chegar por mensagem, vídeo ou perfil é golpe.',
+  moeda: ['Moeda e token, nunca.', 'A OpenPOL não tem e nunca vai lançar. Se alguém oferecer um em nosso nome, é golpe.'],
+  correio: 'O nosso único e-mail é {email}. Nunca pedimos dinheiro, senha nem código por mensagem.',
   anonimos: {
     titulo: 'Por que somos anônimos', descricao: 'Somos cinco pessoas e escolhemos não assinar. O código, os recursos e as decisões estão abertos.',
     h: 'Quem são vocês?', p: 'A pergunta é justa.',

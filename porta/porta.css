@@ -42,7 +42,9 @@
 .op-bloco .sc-dizer { padding: .9rem 1rem; border-inline-start: 4px solid var(--luz); background: var(--pelicula); } .sc-dizer p { margin-top: .3rem; font-size: 1.2rem; } .sc-dizer .op-botao { margin-top: .7rem; }
 .sc-acao:focus, .op-historia li:focus { outline: 0; }
 .op-bloco.sc-urgentes { padding: 0; border: 0; background: none; box-shadow: none; } .sc-urgentes .sc-discar { display: grid; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: .5rem; } .sc-urgentes .op-ligar { min-height: 3rem; padding: .45rem .7rem; font-size: 1.35rem; } .sc-urgentes .op-ligar:not(.longo) { grid-template-columns: auto minmax(0, 1fr); } .sc-urgentes .op-ligar small { font-size: .8125rem; line-height: 1.2; }
-/* A cut-off number makes people dial wrong: if long, stack buttons on narrow screens; never shrink the number. */
+/* A cut number makes the person dial wrong. If one is long, on a narrow screen they go one below the other; the number never shrinks, and the sentence moves down if it does not fit */
+/* A country with two numbers for the same help: with five or more, the strip breaks into lines */
+.sc-urgentes .sc-discar:has(> :nth-child(5)) { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 @media (max-width: 44rem) { .sc-urgentes .sc-discar.longos { grid-auto-flow: row; } } .sc-urgentes .longos .op-ligar { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .7rem; font-size: 1.35rem; } .sc-urgentes .longos .op-ligar small { flex: 1 1 7rem; min-width: 0; } .sc-urgentes .longos .op-ligar.site { white-space: normal; font-size: 1.125rem; }
 .sc-voz-fora { margin-top: .5rem; } .sc-voz:empty { display: none; } .sc-voz > * + * { margin-top: .7rem; } .op-campo + div > .op-botao { margin-top: .2rem; }
 .sc-dupla { display: grid; gap: .7rem; } .sc-dupla .op-botao { min-height: 4rem; border-width: 2px; border-color: var(--luz); font-size: 1.25rem; }

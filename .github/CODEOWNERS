@@ -1,9 +1,7 @@
 # Who reads each change. One line per front, as soon as each front has its people.
-# Quem lê cada mudança. Uma linha por frente, assim que cada frente tiver a sua gente.
 * @openpol-founder
 
 # These ask for a second reading, by someone else, before they go in: a wrong emergency number hurts someone, and these rules and robots protect everyone.
-# Estes pedem uma segunda leitura, de outra pessoa, antes de entrar: um número de emergência errado machuca alguém, e estas regras e robôs protegem todos.
 /modulos/paises/ @openpol-founder
 /chamado/lista.js @openpol-founder
 /chamado/publicacao.js @openpol-founder

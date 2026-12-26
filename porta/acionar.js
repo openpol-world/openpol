@@ -1,6 +1,6 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
 // One-tap requests: told once, missing details asked one per screen, each request ready with a button to copy and open the right place.
-// We send nothing. The "Quando a casa abrir" screen is a demonstration and says so. With danger nearby, nothing is triggered without asking.
+// We send nothing. The "When the house opens" screen is a demonstration and says so. With danger nearby, nothing is triggered without asking.
 import { h, botao, botoes, campo, marcar, perguntar as confirmar } from './tela.js';
 import { contatos, discar, semPais, escolherPais } from './cartoes.js';
 import { data } from './textos.pt.js';

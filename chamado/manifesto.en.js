@@ -3,7 +3,7 @@ export default {
   lang: 'en',
   titulo: 'Manifesto', descricao: 'The world’s greatest AI is being born, and you are the one in control. Why OpenPOL exists, what we promise and what is missing.',
   h: 'The world’s greatest AI is being born, and you are the one in control.', mandar: 'Send it to someone',
-  entrada: { h: 'Why this exists', p: 'What happened, what we refuse to accept and what we promise. It takes three minutes.', botao: 'Read the manifesto' },
+  entrada: { h: 'Why this exists', p: 'What happened, what we refuse to accept and what we promise. It takes three minutes.', botao: 'Read the manifesto', ler: 'Read this part of the manifesto', noFim: 'It was not for lack of power that the world reached the brink of collapse. It got there because power is in so few hands. Perhaps sharing it is what can still save us.' },
   partes: [
     { texto: [
       'A patient died in a London hospital. Criminals had taken the computer systems hostage, and the test results were delayed. ¹',
@@ -25,6 +25,7 @@ export default {
       '**The AI works, people decide.** And there is always a brake.',
       '**Those who started this hand over the keys.** With 50 people from 10 countries, the community elects who takes command, and we step down.']] },
     { h: 'The truth today', texto: ['It is being born. We have the rules in writing, a demonstration you can use, and the first lines of code. There is a long way to go.', 'We are five people, from three continents. We do not sign our names, because this cannot have an owner. You do not have to believe us. Check.'] },
+    { h: 'With or without a community', texto: ['OpenPOL will exist, with or without a community. What is left to decide is who OpenPOL will belong to.', 'The means to do it exist. We chose to wait for more hands.', 'If they do not come, the world will have one more corporation with superpowers.', 'We know it can be done. We know it is just. We know it is necessary.', 'But we also know that it was not for lack of power that the world reached the brink of collapse. It got there because power is in so few hands. Perhaps sharing it is what can still save us.'] },
     { h: 'What is missing is you', texto: ['A platform like this takes people and it takes resources. Both weigh heavily.', 'If you code, write one line. If you care for people, teach the AI how to be there for someone. If you speak a language we are missing, translate. If you have a computer sitting idle, lend it. If you can donate, donate. If all you have is one hour, there is a one-hour task.', 'Wikipedia began with one page. Linux began with a message from a student. Neither of them waited for permission.'] }
   ],
   fecha: ['We are billions.', 'An attack on one is an attack on all.'], livre: 'Copy it, translate it, put it up on a wall. This text belongs to whoever needs it.',

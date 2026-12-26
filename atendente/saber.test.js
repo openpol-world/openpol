@@ -4,7 +4,7 @@ import test from 'node:test'; import assert from 'node:assert/strict';
 import { saber, lerPagina, arquivo } from './saber.mjs'; import { SABER, NUMEROS } from './saber.js'; import { LUGARES } from './neocop.js'; import { numerosDe } from './pecas.js';
 
 test('o ofício guardado é o do site de agora: quem muda um texto refaz com node atendente/saber.mjs', async t => {
-  const s = await saber(); assert.match(arquivo(s), /^\/\/ Feito por atendente\/saber\.mjs/); assert.ok(s.texto.length > 60_000);
+  const s = await saber(); assert.match(arquivo(s), /^\/\/ Made by atendente\/saber\.mjs/); assert.ok(s.texto.length > 60_000);
   if (s.texto !== SABER || JSON.stringify(s.numeros) !== JSON.stringify(NUMEROS)) t.skip('AVISO: o site mudou e atendente/saber.js ficou velho. Rode: node atendente/saber.mjs');
 });
 
@@ -19,7 +19,7 @@ test('toda marca do ofício é um lugar da lista fechada, e as páginas de ler e
 test('o ofício não leva telefone, link, programa nem resto de página', () => {
   const contatos = SABER.slice(SABER.indexOf('## Página contatos/'), SABER.indexOf('## Página voz/abertura/')); assert.match(contatos, /Países que já têm contato conferido: .*Brasil/);
   assert.ok(numerosDe(contatos).length <= 2, 'a lista de telefones ficou de fora'); assert.ok(!NUMEROS.some(n => numerosDe(contatos).includes(n)));
-  assert.doesNotMatch(SABER, /<\/?[a-z][^>]*>|&[a-z]+;|https?:\/\/|function\s*\(|=>/); assert.doesNotMatch(SABER, /\b(bc1|0x)[a-z0-9]{8,}/i, 'endereço de carteira');
+  assert.doesNotMatch(SABER, /<\/?[a-z][^>]*>|&[a-z]+;|https?:\/\/|function\s*\(|=>/); assert.doesNotMatch(SABER, /\b(bc1|0x)[a-z0-9]{8,}/i, 'endereço de carteira'); assert.doesNotMatch(SABER, /[\w.+-]+@[\w-]+\.\w/, 'e-mail');
   assert.match(SABER, /Atacou um, atacou todos/); assert.match(SABER, /casos inventados/);
 });
 

@@ -250,6 +250,8 @@ The queue follows how serious the case is: life at risk and children first, then
 
 Attack no one. Sell no one's data. Serve no party, government or company. The case belongs to whoever was attacked. No one commands alone.
 
+**No coin or token of our own, ever.** OpenPOL has none and will never issue one. If someone offers you one in our name, it is a scam.
+
 ## The AI is for everything
 
 We begin by protecting whoever is under attack. The AI we want to build will also help people code, write, study, draw, translate and create. Today it does not exist yet. What comes first, the members decide.

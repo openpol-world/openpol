@@ -6,6 +6,8 @@ export default {
   menu: [['perguntas/', '问答']],
   rodape: [['anonimos/', '我们为什么匿名'], ['perguntas/', '问答'], ['oficial/', '怎样认出真正的OpenPOL']],
   golpeAberto: '要捐款，只在这个网站上捐。通过消息、视频或个人主页发来的地址，都是骗局。',
+  moeda: ['自己的币，自己的代币，绝不发行。', 'OpenPOL没有这些东西，以后也绝不会有。谁打着我们的旗号向你推销，谁就是骗子。'],
+  correio: '我们唯一的邮箱是{email}。我们绝不会发消息向你要钱、密码或验证码。',
   anonimos: {
     titulo: '我们为什么匿名', descricao: '我们是五个人，选择了不署名。代码、资金和每个决定，都是公开的。',
     h: '你们是谁？', p: '这个问题问得有道理。',

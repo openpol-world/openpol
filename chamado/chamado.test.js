@@ -1,7 +1,7 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
 // Checks the call: whole pages in each language, no broken address, complete tasks and translations with the same pieces.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path';
-import { createHash } from 'node:crypto'; import { paginas, ENDERECOS, LINGUAS, SALAS, CONVERSA, VIDEOS, CONTAGEM, PORTUGUES, AVISAM, NEOCOP, comNeocop, faltaNa, prende, falaDaSala, imagem, previa, modulos, manifesto } from './gerar.mjs'; import { CENAS } from './cenas.js'; import { PAISES_NA_LISTA } from '../modulos/quantos.js'; import { ICONES } from '../design/pecas/icones.js'; import { PAISES, MUNDO, juntar } from '../modulos/indice.js';
+import { createHash } from 'node:crypto'; import { paginas, PARTES, ENDERECOS, LINGUAS, SALAS, CONVERSA, VIDEOS, CONTAGEM, PORTUGUES, AVISAM, NEOCOP, comNeocop, faltaNa, prende, falaDaSala, imagem, previa, modulos, manifesto } from './gerar.mjs'; import { CENAS } from './cenas.js'; import { PAISES_NA_LISTA } from '../modulos/quantos.js'; import { ICONES } from '../design/pecas/icones.js'; import { PAISES, MUNDO, juntar } from '../modulos/indice.js';
 import { PUBLICACAO, noProjeto, pegarTarefa } from './publicacao.js'; import { LISTA } from './lista.js'; import { ABREM, TAMBEM, INTEIRAS, DIZ, paginaDe, vaiNaPilha } from './abrem.js'; import { DIAS, VOTO, REPETE, SEM_MARCO, marco, daLista } from '../conselho/marco.js'; import { conferir } from './conferir-lista.mjs'; import { PRAZOS } from '../conselho/proposta.js'; import { CHAVES } from '../conselho/contas.js'; import { todas, de } from './tarefas.js'; import { conta, DOACAO_MEDIA, degraus, PLACA } from './contas.js'; import { QUEM } from './quem.js';
 const raiz = path.join(import.meta.dirname, '..'), siglas = LINGUAS.map(l => l.sigla), pastaDe = s => LINGUAS.find(l => l.sigla === s).pasta;
 const ler = async s => ({ T: (await import(`./textos.${s}.js`)).default, P: await import(`./publicos.${s}.js`), F: (await import(`./frentes.${s}.js`)).FRENTES }), feitas = await paginas();
@@ -9,7 +9,7 @@ const ler = async s => ({ T: (await import(`./textos.${s}.js`)).default, P: awai
 test('a lista de tarefas do GitHub está em dia com os textos', () => { for (const [onde, texto] of Object.entries(feitas).filter(([f]) => f.endsWith('.md'))) assert.equal(fs.readFileSync(path.join(raiz, onde), 'utf8').replace(/\r/g, ''), texto, `Rode: node chamado/gerar.mjs (${onde})`); });
 test('nenhum endereço da casa está quebrado, e nenhum começa na raiz do site', () => {
   for (const [onde, html] of Object.entries(feitas)) if (onde.endsWith('.html')) for (const h of [...[...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(m => m[1]), ...Object.values(JSON.parse(html.match(/<script type="importmap">(.*?)<\/script>/)?.[1] ?? '{}').imports ?? {})]) {
-    if (/^(https?:|data:|#|tel:)/.test(h)) continue; assert.ok(!h.startsWith('/'), `${onde}: ${h}`); const alvo = path.posix.join(path.posix.dirname(onde), h.split(/[?#]/)[0]), pagina = `${alvo.replace(/^\.\/?/, '').replace(/([^/])$/, '$1/')}index.html`; assert.ok(feitas[pagina] || (fs.existsSync(path.join(raiz, alvo)) && !fs.statSync(path.join(raiz, alvo)).isDirectory()), `${onde}: ${h}`);
+    if (/^(https?:|data:|#|tel:|mailto:)/.test(h)) continue; assert.ok(!h.startsWith('/'), `${onde}: ${h}`); const alvo = path.posix.join(path.posix.dirname(onde), h.split(/[?#]/)[0]), pagina = `${alvo.replace(/^\.\/?/, '').replace(/([^/])$/, '$1/')}index.html`; assert.ok(feitas[pagina] || (fs.existsSync(path.join(raiz, alvo)) && !fs.statSync(path.join(raiz, alvo)).isDirectory()), `${onde}: ${h}`);
   }
 });
 test('cada página existe em todas as línguas, com o menu inteiro, e só roda programa da casa', () => {
@@ -261,6 +261,16 @@ test('quem está aqui: só com apelido e cuidado; o recado é opcional e leva a 
 test('o manifesto está inteiro na página, com as sete promessas e as quatro fontes, e a versão curta cabe numa mensagem', async () => {
   for (const [s, p] of [['pt', 'pt/'], ['en', '']]) { const x = (await import(`./manifesto.${s}.js`)).default, h = feitas[`${p}manifesto/index.html`]; assert.equal((h.match(/<li id="fonte-/g) ?? []).length, 4); for (let i = 1; i < 5; i++) assert.ok(h.includes(`href="#fonte-${i}"`), `falta a chamada da fonte ${i}`); assert.equal(x.partes.flatMap(q => q.texto).find(Array.isArray).length, 7); assert.ok(x.curta.texto.length <= 400, `${s}: ${x.curta.texto.length}`); assert.ok(x.curta.texto.startsWith(x.h)); assert.doesNotMatch(h, /\*\*/); assert.ok(feitas[`${p}index.html`].includes('manifesto/"')); }
   const h = manifesto({ h: 'Nome', partes: [{ texto: ['Um <b>. **Dois** ¹'] }], fecha: ['a', 'b'], livre: '', fontes: [], asFontes: 'F' }, { liga: x => x }); assert.match(h, /Um &lt;b&gt;\. <strong>Dois<\/strong><sup><a href="#fonte-1"/);
+});
+test('nas 14 línguas: o Início leva a "Com ou sem comunidade", Doar promete nunca ter moeda nem token, e o e-mail da casa é um só', async () => {
+  const { CORREIO } = await import('./publicacao.js'), casa = `<a href="mailto:${CORREIO}" dir="ltr">${CORREIO}</a>`, limpo = x => x.replaceAll('&#39;', "'").replaceAll('&amp;', '&');
+  for (const { sigla, pasta } of LINGUAS) {
+    const m = (await import(`./manifesto.${sigla}.js`)).default, mais = (await import(`./mais.${sigla}.js`)).default, h = p => limpo(feitas[`${pasta}${p}index.html`]), parte = m.partes[PARTES.indexOf('com-ou-sem')];
+    const bloco = h('').match(/<section class="ch-entrada ch-com-ou-sem"[^]*?<\/section>/)?.[0] ?? ''; for (const x of [parte.texto[0], m.entrada.noFim, 'manifesto/#com-ou-sem']) assert.ok(bloco.includes(x), `${sigla}: ${x}`);
+    for (const x of mais.moeda) assert.ok(h('doar/').includes(x), `${sigla}: ${x}`);
+    for (const p of ['doar/', 'contatos/']) assert.equal(h(p).split(casa).length, 2, `${sigla}: ${p}`); assert.equal(mais.correio.split('{email}').length, 2, sigla);
+  }
+  assert.match(fs.readFileSync(path.join(raiz, 'chamado/contatos.js'), 'utf8'), /correio\);\n/, 'o programa devolve o e-mail depois dos telefones');
 });
 test('a sombra atrás do título não engole o toque no menu nem no SOS', () => assert.match(fs.readFileSync(path.join(raiz, 'chamado/chamado.css'), 'utf8'), /\.ch-cena > div::before \{ pointer-events: none; \}/));
 test('as duas telas que avisam sozinhas não levam a Delegacia para o inglês; qualquer outra frase que falte leva', async () => {

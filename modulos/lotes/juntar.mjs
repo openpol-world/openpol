@@ -28,13 +28,15 @@ export function montar(pesquisa, jaTemos, antes = []) {
       if (deFora.has(x)) continue;
       const t = lido?.[1] ?? {}, base = PADRAO[x.id], par = k => t[k] ?? base?.[k], nome = par('nome') ?? [x.nome, x.en?.nome ?? x.nome], q = k => i => par(k) ? { [k]: par(k)[i] } : {};
       const partes = i => ({ nome: nome[i], ...q('prazo')(i), ...q('alcance')(i), ...q('como')(i) });
-      portas.push({ id: t.id ?? x.id, numero: x.numero.trim(), ...partes(0), en: partes(1), fonte: t.fonte ?? x.fonte, conferido: t.conferido ?? x.conferido });
+      portas.push({ id: t.id ?? x.id, numero: t.numero ?? x.numero.trim(), ...partes(0), en: partes(1), fonte: t.fonte ?? x.fonte, conferido: t.conferido ?? x.conferido });
     }
-    paises.push({ tipo: 'pais', id: p.id, nome: p.nome, idiomas: p.idiomas, fusos: [...new Set([...p.fusos, ...doNode(p.id), ...(OUTROS_FUSOS[p.id] ?? [])])].sort(), portas: [...portas, ...(A_MAO[p.id] ?? [])] });
+    // The second number of a subject comes right after the first
+    const mao = A_MAO[p.id] ?? [], juntas = [...portas.flatMap(x => [x, ...mao.filter(m => m.papel === x.id)]), ...mao.filter(m => !portas.some(x => x.id === m.papel))];
+    paises.push({ tipo: 'pais', id: p.id, nome: p.nome, idiomas: p.idiomas, fusos: [...new Set([...p.fusos, ...doNode(p.id), ...(OUTROS_FUSOS[p.id] ?? [])])].sort(), portas: juntas });
   }
   return { paises: paises.sort((a, b) => a.id < b.id ? -1 : 1), fora, faltaLer };
 }
-export const escrito = (paises, lido) => `// Feito por modulos/lotes/juntar.mjs com a pesquisa de ${lido}. Não mude aqui: mude em lotes/textos.mjs e rode de novo.\n// Cada telefone foi encontrado por um programa no texto de uma página oficial e de uma segunda, de outra casa.\nexport default [\n${paises.map(({ portas, ...p }) => `${JSON.stringify(p).slice(0, -1)},"portas":[\n${portas.map(x => `  ${JSON.stringify(x)}`).join(',\n')}\n]}`).join(',\n')}\n];\n`;
+export const escrito = (paises, lido) => `// Feito por modulos/lotes/juntar.mjs com a pesquisa de ${lido}. Não mude aqui: mude em lotes/textos.mjs e rode de novo.\n// Cada telefone foi encontrado por um programa no texto de uma página oficial e de uma segunda, de outra casa. Os que têm data de 26/12 foram relidos ou lidos à mão, na página que está em "fonte".\nexport default [\n${paises.map(({ portas, ...p }) => `${JSON.stringify(p).slice(0, -1)},"portas":[\n${portas.map(x => `  ${JSON.stringify(x)}`).join(',\n')}\n]}`).join(',\n')}\n];\n`;
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   if (!process.argv[2]) { console.error('Diga o arquivo da pesquisa: node modulos/lotes/juntar.mjs <telefones-do-mundo.json>'); process.exit(1); }

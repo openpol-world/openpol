@@ -3,7 +3,7 @@ export default {
   lang: 'de',
   titulo: 'Manifest', descricao: 'Die größte KI der Welt wird gerade erst geboren, und das Sagen hast du. Warum es OpenPOL gibt, was wir versprechen und was noch fehlt.',
   h: 'Die größte KI der Welt wird gerade erst geboren, und das Sagen hast du.', mandar: 'An jemanden schicken',
-  entrada: { h: 'Warum es das hier gibt', p: 'Was passiert ist, was wir nicht hinnehmen und was wir versprechen. Dauert drei Minuten.', botao: 'Manifest lesen' },
+  entrada: { h: 'Warum es das hier gibt', p: 'Was passiert ist, was wir nicht hinnehmen und was wir versprechen. Dauert drei Minuten.', botao: 'Manifest lesen', ler: 'Diesen Teil des Manifests lesen', noFim: 'Die Welt steht nicht deshalb am Rand des Zusammenbruchs, weil es an Macht fehlt. Sie steht dort, weil die Macht in wenigen Händen liegt. Diese Macht zu teilen ist vielleicht das, was uns noch retten kann.' },
   partes: [
     { texto: [
       'In einem Londoner Krankenhaus starb ein Patient. Kriminelle hatten die Computersysteme gekapert, und das Laborergebnis verzögerte sich. ¹',
@@ -25,6 +25,7 @@ export default {
       '**Die KI arbeitet, Menschen entscheiden.** Und es gibt immer eine Bremse.',
       '**Wer angefangen hat, übergibt die Schlüssel.** Sobald 50 Menschen aus 10 Ländern dabei sind, wählt die Gemeinschaft, wer das Sagen hat, und wir treten ab.']] },
     { h: 'Wo wir heute wirklich stehen', texto: ['Unsere KI wird gerade erst geboren. Es gibt die Regeln schwarz auf weiß, eine Vorführung zum Ausprobieren und die ersten Zeilen Code. Es fehlt noch viel.', 'Wir sind fünf Menschen von drei Kontinenten. Unsere Namen lassen wir weg, weil das hier niemandem gehören darf. Du musst uns nicht glauben. Prüf es nach.'] },
+    { h: 'Mit oder ohne Gemeinschaft', texto: ['OpenPOL wird es geben, mit oder ohne Gemeinschaft. Zu entscheiden bleibt, wem OpenPOL gehören wird.', 'Die Mittel dafür gibt es. Wir haben uns entschieden, auf mehr Hände zu warten.', 'Kommen diese Hände nicht, bekommt die Welt einen weiteren Konzern mit Superkräften.', 'Wir wissen, dass es machbar ist. Wir wissen, dass es gerecht ist. Wir wissen, dass es notwendig ist.', 'Aber wir wissen auch: Die Welt steht nicht deshalb am Rand des Zusammenbruchs, weil es an Macht fehlt. Sie steht dort, weil die Macht in wenigen Händen liegt. Diese Macht zu teilen ist vielleicht das, was uns noch retten kann.'] },
     { h: 'Was fehlt, bist du', texto: ['So eine Plattform braucht Menschen, die mitarbeiten, und sie braucht Technik und Geld. Von beidem viel.', 'Wenn du programmierst, schreib eine Zeile. Wenn du dich um Menschen kümmerst, bring der KI bei, für andere da zu sein. Wenn du eine Sprache sprichst, die noch fehlt, übersetze. Wenn bei dir ein Rechner ungenutzt herumsteht, leih ihn uns. Wenn du spenden kannst, spende. Wenn du nur eine Stunde hast, gibt es eine Aufgabe für eine Stunde.', 'Wikipedia begann mit einer Seite. Linux begann mit der Nachricht eines Studenten. Beide haben nicht auf eine Erlaubnis gewartet.'] }
   ],
   fecha: ['Wir sind Milliarden Menschen.', 'Wer einen angreift, greift uns alle an.'], livre: 'Kopier diesen Text, übersetz ihn, häng ihn an die Wand. Er gehört allen, die ihn brauchen.',

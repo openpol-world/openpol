@@ -3,7 +3,7 @@ export default {
   lang: 'sw',
   titulo: 'Tamko letu', descricao: 'AI kubwa zaidi duniani ndiyo kwanza inazaliwa, na kauli ya mwisho itakuwa yako. Kwa nini OpenPOL inaanzishwa, tunachoahidi na kinachokosekana.',
   h: 'AI kubwa zaidi duniani ndiyo kwanza inazaliwa, na kauli ya mwisho itakuwa yako.', mandar: 'Mtumie mtu',
-  entrada: { h: 'Kwa nini tumeanza', p: 'Kilichotokea, tusichokubali na tunachoahidi. Kusoma kunachukua dakika tatu.', botao: 'Soma tamko letu' },
+  entrada: { h: 'Kwa nini tumeanza', p: 'Kilichotokea, tusichokubali na tunachoahidi. Kusoma kunachukua dakika tatu.', botao: 'Soma tamko letu', ler: 'Soma sehemu hii ya tamko', noFim: 'Dunia ilifika ukingoni mwa kuporomoka si kwa sababu ya kukosa mamlaka, bali kwa sababu mamlaka yamo mikononi mwa wachache. Huenda kuyagawana ndiko kunakoweza bado kutuokoa.' },
   partes: [
     { texto: [
       'Mgonjwa mmoja alifariki katika hospitali moja ya London. Wahalifu walikuwa wameteka mifumo ya kompyuta, na majibu ya kipimo chake yalichelewa. ¹',
@@ -25,6 +25,7 @@ export default {
       '**AI inafanya kazi, watu wanaamua.** Na daima kuna breki.',
       '**Walioanza watakabidhi funguo.** Wakifika watu 50 kutoka nchi 10, jamii itachagua nani aongoze, nasi tutaacha uongozi.']] },
     { h: 'Ukweli wa leo', texto: ['AI hii ndiyo kwanza inazaliwa. Tuna kanuni zilizoandikwa, mfano unaoweza kuujaribu, na mistari ya kwanza ya msimbo. Bado kuna mengi ya kufanya.', 'Sisi ni watu watano, kutoka mabara matatu. Hatuweki majina yetu, kwa sababu kitu hiki hakiwezi kuwa na mwenyewe. Huhitaji kutuamini. Kagua mwenyewe.'] },
+    { h: 'Watu wajiunge au wasijiunge', texto: ['OpenPOL itakuwepo, watu wajiunge au wasijiunge. Kilichobaki ni kuamua OpenPOL itakuwa ya nani.', 'Nyenzo za kufanya hivyo zipo. Tumechagua kusubiri mikono zaidi.', 'Mikono hiyo isipokuja, dunia itakuwa na kampuni nyingine kubwa yenye nguvu za ajabu.', 'Tunajua jambo hili linawezekana. Tunajua ni la haki. Tunajua ni la lazima.', 'Lakini tunajua pia kwamba dunia ilifika ukingoni mwa kuporomoka si kwa sababu ya kukosa mamlaka, bali kwa sababu mamlaka yamo mikononi mwa wachache. Huenda kuyagawana ndiko kunakoweza bado kutuokoa.'] },
     { h: 'Anayekosekana ni wewe', texto: ['Jukwaa kama hili linahitaji nguvu za watu na rasilimali. Vyote viwili ni gharama kubwa.', 'Kama unaandika programu, andika mstari mmoja. Kama unahudumia watu, ifundishe AI kumpokea mtu kwa utu. Kama unaongea lugha inayokosekana, tafsiri. Kama una mashine isiyotumika, iazimishe. Kama unaweza kuchangia, changia. Kama una saa moja tu, kuna kazi ya saa moja.', 'Wikipedia ilianza na ukurasa mmoja. Linux ilianza na ujumbe wa mwanafunzi mmoja. Hakuna hata moja iliyosubiri ruhusa.'] }
   ],
   fecha: ['Tuko mabilioni.', 'Akishambuliwa mmoja, tumeshambuliwa sote.'], livre: 'Nakili, tafsiri, bandika ukutani. Maneno haya ni ya yeyote anayeyahitaji.',

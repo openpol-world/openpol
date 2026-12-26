@@ -25,7 +25,7 @@ function monta(leve) {
 }
 let caminhos = [];
 export default {
-  fim: 15, parada: 13, monta: leve => { caminhos = []; const m = monta(leve); for (const [b, u] of caminhos) for (let k = 0; k < 6; k++) { const i = (u + k) * 6, a = m.luzes.slice(i, i + 3), e = m.luzes[i + 3], q = .035 * e; /* o rastro fica um pouco atrás */ m.luzes[i] = a[0] + (b[0] - a[0]) * (1 - q); m.luzes[i + 1] = a[1] + (b[1] - a[1]) * (1 - q); m.luzes[i + 2] = a[2] + (b[2] - a[2]) * (1 - q); } return m; },
+  fim: 15, parada: 13, monta: leve => { caminhos = []; const m = monta(leve); for (const [b, u] of caminhos) for (let k = 0; k < 6; k++) { const i = (u + k) * 6, a = m.luzes.slice(i, i + 3), e = m.luzes[i + 3], q = .035 * e; /* the trail stays a little behind */ m.luzes[i] = a[0] + (b[0] - a[0]) * (1 - q); m.luzes[i + 1] = a[1] + (b[1] - a[1]) * (1 - q); m.luzes[i + 2] = a[2] + (b[2] - a[2]) * (1 - q); } return m; },
   quadro(T) { return { giro: .62 + .16 * Math.sin(T * .33), abre: suave(6.4, 8.8, T) }; },
   luzes: luzes(`${CAIXA}
 void ponto(inout vec2 q, inout vec3 c, inout float a, inout float tam) {

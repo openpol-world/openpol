@@ -11,7 +11,7 @@ export const DOS_MEMBROS = Object.freeze(['conselho', 'chaves']);
 // Rules, vault and keys must pass twice: among all counted votes and among those who worked.
 export const DUAS_VEZES = Object.freeze([...DOS_MEMBROS, 'dinheiro']);
 // What no majority changes. It is not on the list of matters and there is no other way.
-export const INTOCAVEIS = Object.freeze(['atacar', 'vender', 'servir', 'dono', 'sozinho']);
+export const INTOCAVEIS = Object.freeze(['atacar', 'vender', 'servir', 'dono', 'sozinho', 'moeda']);
 // The founders' seat has one way out, and it is not a vote of the members: every other seat of the Council says yes (saidaDosAncioes, in cadeiras.js).
 export const SO_AS_CADEIRAS = 'cadeira-dos-ancioes';
 export class Proposta {

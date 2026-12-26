@@ -4,6 +4,8 @@
 const COFRE_ABERTO = true;
 // Three keys, and every expense needs two. The address is copied from the record of the decision, never typed; endereco.test.js checks it.
 export const COFRE = { nome: 'Bitcoin', endereco: 'bc1qwcyqmkapd5glgekgrwf3q4ct2epdsxp2jeslwv3q6269hxk9uftqhtg5qe', outros: [] };
+/** The only house e-mail. The pages read it from here, and no other place writes it */
+export const CORREIO = 'OpenPOL-World@proton.me';
 export const PUBLICACAO = {
   casa: 'https://github.com/openpol-world/openpol',
   site: 'https://openpol-world.github.io/openpol/',

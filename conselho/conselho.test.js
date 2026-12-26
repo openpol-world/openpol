@@ -37,7 +37,7 @@ test('no exemplo, a primeira proposta tem maioria sem acordo e a emenda passa, s
 });
 
 const proposta = (mais = {}) => new Proposta({ id: 'p', assunto: 'trabalho', titulo: 'Uma proposta de teste', texto: 'O texto diz o que muda, em uma frase inteira.', autor, desde: 1, gente: GENTE, registro, historico: HISTORICO, ...mais });
-test('as cinco regras de sempre não vão a votação', () => { for (const x of INTOCAVEIS) assert.throws(() => proposta({ assunto: x }), /Nenhuma maioria/); assert.throws(() => proposta({ assunto: 'constructor' }), /sobre o que/); });
+test('as seis regras de sempre não vão a votação, e a sala mostra as seis', async () => { for (const l of 'pt en es fr de ru zh ja hi bn ur ar id sw'.split(' ')) assert.equal((await import(`./textos.${l}.js`)).C.intocaveis.length, INTOCAVEIS.length, l); for (const x of INTOCAVEIS) assert.throws(() => proposta({ assunto: x }), /Nenhuma maioria/); assert.throws(() => proposta({ assunto: 'constructor' }), /sobre o que/); });
 test('aprendiz não propõe, e proposta vazia não entra', () => { assert.throws(() => proposta({ autor: GENTE.find(p => !p.sentinela) }), /Sentinela/); assert.throws(() => proposta({ texto: 'curto' }), /Escreva/); });
 const vai = async (p, quem, v, hora) => { for (const q of quem) await p.votar(await assina(q, papelDeVoto('p', v)), hora); };
 test('a votação abre na hora; mudar regra dura 72 horas, e o resultado só aparece no fim', async () => {

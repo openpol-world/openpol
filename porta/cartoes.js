@@ -3,7 +3,7 @@
 import { h } from './tela.js';
 import { LINGUA, fala, tr } from '../idiomas/tr.js';
 import { T, data } from './textos.pt.js';
-import { cartaoDe, chegar, juntar, faltam, discavel, semAmbulancia } from '../modulos/indice.js';
+import { cartaoDe, todosDe, juntar, faltam, discavel, semAmbulancia } from '../modulos/indice.js';
 import { PAPEIS, SEM_AMBULANCIA, QUAL_PAIS } from '../modulos/papeis.js';
 import { isolar, telefone } from '../modulos/telefone.js';
 import { onde, mudar, nomes, duvida } from '../modulos/onde.js'; import { daRede, FRASE } from '../modulos/pela-rede.js';
@@ -17,8 +17,10 @@ export const conferencia = c => tr(c.conferido ? `Conferido em ${data(`${c.confe
 export const acertarPais = () => { document.querySelectorAll('.sc-pais select').forEach(s => { s.value = onde(); s.querySelector('[value=""]')?.remove(); }); document.querySelectorAll('[data-pais]').forEach(e => e.refazer?.()); };
 /** "Contacts for: Brazil". It comes already chosen when the device makes the country clear. In doubt, the box itself asks, with the likely ones first */
 export const escolherPais = () => { const id = `pais-${++conta}`; return h('div.sc-pais', h('label', { for: id }, T.demo.pais), h('select', { id, onchange: ev => { mudar(ev.target.value); acertarPais(); } }, [duvida() && h('option', { value: '', selected: true, disabled: true }, fala(...QUAL_PAIS.pergunta)), ...nomes().map(([v, nome]) => h('option', { value: v, selected: !duvida() && v === onde() }, nome))].filter(Boolean))); };
-/** Replaces {policia} and {ambulancia} with the country's number. Where we do not have the right number, it says to call the emergency line of the place */
-export const numeros = texto => isolar(texto.replace(/\{(\w+)\}/g, (_, id) => (onde() !== OUTRO && chegar(onde(), id)?.numero) || T.demo.emergencia));
+/** Replaces {policia} and {ambulancia} with the number of the country, or with both when it changes with the operator or the phone: "111 or 1111". Where we do not have the right number, it says to call the local emergency */
+const ditos = id => { const l = onde() === OUTRO ? [] : [...new Set(todosDe(onde(), id).map(p => p.numero).filter(Boolean))]; return l.length && new Intl.ListFormat(LINGUA, { type: 'disjunction' }).format(l); };
+export const numeros = texto => isolar(texto.replace(/\{(\w+)\}/g, (_, id) => ditos(id) || T.demo.emergencia));
+/** Title and sentence with the number of the country, which changes along when the person changes country */
 export const abreVivo = (titulo, frase) => vivo(h('div.op-abre'), () => [h('h1', { tabindex: '-1' }, numeros(titulo)), h('p', numeros(frase))]);
 export const fraseViva = (elemento, frase) => vivo(elemento, () => numeros(frase()));
 

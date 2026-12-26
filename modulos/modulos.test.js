@@ -39,7 +39,7 @@ test('a lista de contatos é uma só: cada um tem nome curto próprio, situaçã
 });
 test('em todo país, quem está em perigo ou em crise tem para onde ligar ou o que abrir, lido na fonte', () => {
   for (const m of [...PAISES, MUNDO]) for (const id of ['policia', 'escuta', 'mulher', 'crianca', 'abuso', 'stopncii', 'takeitdown', 'whatsapp', 'resgate']) { const p = chegar(m.id, id); assert.ok(p?.conferido && (p.numero || p.link), `${m.id}: ${id}`); }
-  for (const m of PAISES) { assert.ok(chegar(m.id, 'policia').numero, m.id); for (const p of m.portas) if (p.numero) assert.match(discavel(p.numero), /^[+*]?\d{2,15}(%23)?$/, `${m.id} ${p.id}`); }
+  for (const m of PAISES) { assert.ok(chegar(m.id, 'policia').numero, m.id); for (const p of m.portas) if (p.numero) assert.match(discavel(p.numero), /^([+*]|%23)?\d{2,15}(%23)?$/, `${m.id} ${p.id}`); }
   for (const m of FEITOS_A_MAO) assert.ok(portaDe(m.id, 'escuta').numero && chegar(m.id, 'ambulancia').numero, m.id);
 });
 test('o inglês acompanha o português: todo prazo e todo caminho tem os dois', () => { for (const m of [...PAISES, MUNDO]) for (const p of m.portas) { assert.equal(!!p.prazo, !!p.en.prazo, `${m.id} ${p.id}`); assert.doesNotMatch([p.en.como, p.en.prazo, p.en.quando, p.en.contato].join(' '), /[ãõçêôâ]|\b(ligue|você|não|para)\b/i, `${m.id} ${p.id}`); } });
@@ -83,7 +83,7 @@ test('a página que já foi lida e hoje não abriu não tira o número; número 
   assert.deepEqual(caiu('110', 'fonte: não abriu (TIMEOUT)'), antes); assert.equal(caiu('111', 'fonte: não abriu (TIMEOUT)').length, 0); assert.equal(caiu('110', 'as fontes divergem').length, 0);
 });
 test('número com dúvida leva a dúvida ao lado, e número só da polícia não vira ambulância', () => {
-  assert.match(portaDe('bi', 'policia').alcance, /113/); assert.match(portaDe('bi', 'policia').en.alcance, /113/); assert.match(portaDe('ua', 'unico').alcance, /celular.*102.*103/); assert.match(portaDe('id', 'unico').alcance, /parte das cidades/); assert.match(portaDe('do', 'unico').alcance, /todo o país/);
+  assert.match(portaDe('bi', 'policia').alcance, /não coincidem/); assert.match(portaDe('bi', 'policia').en.alcance, /do not agree/); assert.match(portaDe('ua', 'unico').alcance, /celular.*102.*103/); assert.match(portaDe('id', 'unico').alcance, /parte das cidades/); assert.match(portaDe('do', 'unico').alcance, /todo o país/);
   for (const p of PAISES.filter(m => semAmbulancia(m.id, ['ambulancia'])).map(m => m.id)) { assert.ok(portaDe(p, 'policia') && !portaDe(p, 'unico'), p); assert.equal(chegar(p, 'ambulancia'), null, p); assert.equal(semAmbulancia(p, ['policia']), false, p); } assert.ok(portaDe('cn', 'policia') && portaDe('cn', 'ambulancia'), 'a China continua');
 });
 test('no Windows, cada país sai certo com a sua língua, e nunca pelo fuso sozinho', () => {

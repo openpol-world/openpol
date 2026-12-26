@@ -3,7 +3,7 @@ export default {
   lang: 'es',
   titulo: 'Manifiesto', descricao: 'La IA más grande del mundo está naciendo, y quien la controla eres tú. Por qué existe OpenPOL, qué prometemos y qué falta.',
   h: 'La IA más grande del mundo está naciendo, y quien la controla eres tú.', mandar: 'Mandárselo a alguien',
-  entrada: { h: 'Por qué existe esto', p: 'Qué pasó, qué no aceptamos y qué prometemos. Se lee en tres minutos.', botao: 'Leer el manifiesto' },
+  entrada: { h: 'Por qué existe esto', p: 'Qué pasó, qué no aceptamos y qué prometemos. Se lee en tres minutos.', botao: 'Leer el manifiesto', ler: 'Leer esta parte del manifiesto', noFim: 'El mundo no llegó al borde del colapso por falta de poder. Llegó porque el poder está en pocas manos. Tal vez repartirlo sea lo que todavía puede salvarnos.' },
   partes: [
     { texto: [
       'Un paciente murió en un hospital de Londres. Unos criminales habían secuestrado los sistemas, y el análisis del paciente se retrasó. ¹',
@@ -25,6 +25,7 @@ export default {
       '**La IA trabaja, la gente decide.** Y siempre hay un freno.',
       '**Quienes empezamos esto entregaremos las llaves.** Con 50 personas de 10 países, la comunidad elegirá quién dirige, y nosotros dejaremos el mando.']] },
     { h: 'La verdad de hoy', texto: ['Esta IA está naciendo. Tenemos las reglas escritas, una demostración que puedes usar y las primeras líneas de código. Falta mucho.', 'Somos cinco personas, de tres continentes. No firmamos, porque esto no puede tener dueño. No necesitas creernos. Compruébalo.'] },
+    { h: 'Con o sin comunidad', texto: ['OpenPOL va a existir, con o sin comunidad. Falta decidir de quién será OpenPOL.', 'Los medios para hacerlo existen. Elegimos esperar a que se sumen más manos.', 'Si no llegan, el mundo tendrá una corporación más con superpoderes.', 'Sabemos que es viable. Sabemos que es justo. Sabemos que es necesario.', 'Pero también sabemos que el mundo no llegó al borde del colapso por falta de poder. Llegó porque el poder está en pocas manos. Tal vez repartirlo sea lo que todavía puede salvarnos.'] },
     { h: 'Lo que falta eres tú', texto: ['Una plataforma así cuesta trabajo humano y recursos materiales. Las dos cosas pesan.', 'Si sabes programar, escribe una línea. Si cuidas a la gente, enséñale a la IA a acompañar a quien sufre. Si hablas un idioma que falta, traduce. Si tienes una máquina sin usar, préstala. Si puedes donar, dona. Si solo tienes una hora, hay una tarea de una hora.', 'Wikipedia empezó con una página. Linux empezó con el mensaje de un estudiante. Ninguno de los dos esperó permiso.'] }
   ],
   fecha: ['Somos miles de millones.', 'Si atacan a uno, nos atacan a todos.'], livre: 'Cópialo, tradúcelo, pégalo en la pared. Este texto es de quien lo necesite.',

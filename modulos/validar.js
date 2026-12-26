@@ -2,6 +2,7 @@
 // Checks a module before it goes in. Used by authors, the Forge and the tests.
 import { PAPEIS } from './papeis.js';
 export const DIA = /^\d{4}-\d{2}-\d{2}$/;
+const EMERGENCIAS = ['policia', 'ambulancia'];
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export const TIPOS_DE_GANCHO = Object.freeze(['conta', 'site', 'texto', 'pagamento', 'numero', 'arquivo', 'metodo', 'prazo']);
 const texto = v => typeof v === 'string' && v.trim().length > 2;
@@ -44,7 +45,8 @@ export function validar(m, { hoje = new Date().toISOString().slice(0, 10) } = {}
     const ids = (m.portas ?? []).map(p => p?.id).filter(Boolean); if (new Set(ids).size < ids.length) erro('portas', 'Dois contatos têm o mesmo id. Cada um precisa do seu.');
     (m.portas ?? []).forEach((p, i) => {
       const onde = `portas ${i + 1}`;
-      if (!Object.hasOwn(PAPEIS, p?.id ?? '') && !p?.para?.length) erro(onde, 'Este id não está em papeis.js. Use um de lá, ou diga em "para" quais crimes o contato atende.');
+      if (p?.papel != null && (!Object.hasOwn(PAPEIS, p.papel) || !(m.portas.some(x => x?.id === p.papel) || (EMERGENCIAS.includes(p.papel) && m.portas.some(x => x?.id === 'unico'))))) erro(onde, 'O "papel" é o assunto de outro contato deste país: o principal vem primeiro.');
+      if (!Object.hasOwn(PAPEIS, p?.papel ?? p?.id ?? '') && !p?.para?.length) erro(onde, 'Este id não está em papeis.js. Use um de lá, ou diga em "para" quais crimes o contato atende.');
       if (!texto(p?.nome)) erro(onde, 'Falta o nome de quem atende.');
       if (!p?.numero && !p?.link && !texto(p?.contato)) erro(onde, 'Falta como chegar: "numero", "link" ou o caminho em "contato".');
       if (p?.numero && !/^[\d\s()+*#-]{2,}$/.test(p.numero)) erro(onde, 'O telefone só leva números, * e #.');

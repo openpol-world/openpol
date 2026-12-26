@@ -6,6 +6,8 @@ export default {
   menu: [['perguntas/', 'Fragen']],
   rodape: [['anonimos/', 'Warum wir anonym sind'], ['perguntas/', 'Fragen'], ['oficial/', 'So erkennst du das echte OpenPOL']],
   golpeAberto: 'Spende nur über diese Website. Eine Adresse, die du per Nachricht, in einem Video oder über ein Profil bekommst, ist Betrug.',
+  moeda: ['Eigene Kryptowährung, eigener Token: niemals.', 'OpenPOL hat nichts davon und wird so etwas nie herausgeben. Wer dir das in unserem Namen anbietet, will dich betrügen.'],
+  correio: 'Unsere einzige E-Mail-Adresse ist {email}. Wir fragen in Nachrichten nie nach Geld, einem Passwort oder einem Code.',
   anonimos: {
     titulo: 'Warum wir anonym sind', descricao: 'Wir sind fünf Menschen und lassen unsere Namen bewusst weg. Der Code, die Mittel und die Entscheidungen sind offen.',
     h: 'Wer seid ihr?', p: 'Die Frage ist berechtigt.',

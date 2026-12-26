@@ -21,7 +21,7 @@ export const FECHO_DA_ALMA = 'Atacou um, atacou todos. É por isso que eu existo
 
 export const LUGARES = {
   'inicio': { vai: './', tem: 'A página inicial.', pagina: true },
-  'portas': { vai: './#portas', tem: 'As quatro portas: Preciso de ajuda, Quero ajudar, Quero entender, Quero doar.', pagina: true },
+  'portas': { vai: './#portas', tem: 'As quatro portas: preciso de ajuda, ajudar, entender, doar.', pagina: true },
   // Only porta/#agora opens the phone numbers directly. porta/#sos goes to the simulation, which asks first.
   'sos': { vai: 'porta/#agora', tem: 'Os telefones de emergência de verdade, do país da pessoa. Para perigo agora. Ali ficam o guia de emergência e o caminho da criança.', pagina: true },
   'delegacia': { vai: 'porta/', tem: 'A Delegacia, para quem foi atacado: "Estou em perigo" leva aos telefones, e a sala mostra como a ajuda vai chegar.', pagina: true },
@@ -32,19 +32,20 @@ export const LUGARES = {
   'academia': { vai: 'academia/', tem: 'Sala de demonstração: a Academia, onde a comunidade se forma.', pagina: true },
   'conselho': { vai: 'conselho/', tem: 'Sala de demonstração: o Conselho, onde se vota e se presta contas.', pagina: true },
   'teia': { vai: 'teia/', tem: 'Sala de demonstração: a Teia, que liga casos parecidos.', pagina: true },
-  'contrainteligencia': { vai: 'contrainteligencia/', tem: 'Sala de demonstração: o Posto de guarda, que protege a casa por dentro.', pagina: true },
-  'forja': { vai: 'forja/', tem: 'Sala de demonstração: a Forja, onde a IA da comunidade é construída.', pagina: true },
-  'manifesto': { vai: 'manifesto/', tem: 'Por que isto existe, o que não aceitamos e o que prometemos. Com as fontes.' },
-  'manifesto#aconteceu': { vai: 'manifesto/#aconteceu', tem: 'O que aconteceu: os casos reais e o pacto que os países fizeram.' },
+  'contrainteligencia': { vai: 'contrainteligencia/', tem: 'Sala de demonstração: o Posto de guarda, que protege a casa.', pagina: true },
+  'forja': { vai: 'forja/', tem: 'Sala de demonstração: a Forja, onde a IA é construída.', pagina: true },
+  'manifesto': { vai: 'manifesto/', tem: 'Por que isto existe, o que não aceitamos e o que prometemos.' },
+  'manifesto#aconteceu': { vai: 'manifesto/#aconteceu', tem: 'O que aconteceu: os casos reais e o pacto dos países.' },
   'manifesto#nao-aceitamos': { vai: 'manifesto/#nao-aceitamos', tem: 'O que não aceitamos.' },
   'manifesto#construir': { vai: 'manifesto/#construir', tem: 'O que vamos construir.' },
   'manifesto#prometemos': { vai: 'manifesto/#prometemos', tem: 'As sete promessas.' },
   'manifesto#hoje': { vai: 'manifesto/#hoje', tem: 'O que já existe hoje e quem começou.' },
+  'manifesto#com-ou-sem': { vai: 'manifesto/#com-ou-sem', tem: 'Com ou sem comunidade.' },
   'manifesto#falta': { vai: 'manifesto/#falta', tem: 'O que falta, e como ajudar.' },
-  'manifesto#fontes': { vai: 'manifesto/#fontes', tem: 'As fontes do que o manifesto afirma.' },
-  'anonimos': { vai: 'anonimos/', tem: 'Por que as cinco pessoas que começaram não assinam.' },
+  'manifesto#fontes': { vai: 'manifesto/#fontes', tem: 'As fontes do manifesto.' },
+  'anonimos': { vai: 'anonimos/', tem: 'Por que quem começou não assina.' },
   'ia': { vai: 'ia/', tem: 'A nossa IA: o que é ser dono e como ela se constrói.' },
-  'ia#donos': { vai: 'ia/#donos', tem: 'Ser dono quer dizer três coisas: é sua, você usa, você faz parte.' },
+  'ia#donos': { vai: 'ia/#donos', tem: 'O que é ser dono: é sua, você usa, você faz parte.' },
   'ia#como': { vai: 'ia/#como', tem: 'Os sete passos para construir a IA.' },
   'ia#nasce': { vai: 'ia/#nasce', tem: 'De que modelo aberto a IA parte.' },
   'plano': { vai: 'plano/', tem: 'As sete etapas, e quem tem as chaves em cada uma.' },
@@ -55,7 +56,7 @@ export const LUGARES = {
   'cargos': { vai: 'cargos/', tem: 'Quem é quem: os cargos e como se chega a cada um.' },
   'cargos#caminho': { vai: 'cargos/#caminho', tem: 'O caminho: de membro a Sentinela.' },
   'cargos#pagamento': { vai: 'cargos/#pagamento', tem: 'Se alguém recebe para trabalhar aqui.' },
-  'alma': { vai: 'alma/', tem: 'A sua alma, palavra por palavra: o texto que você lê antes de cada conversa, aberto para quem quiser conferir.' },
+  'alma': { vai: 'alma/', tem: 'A sua alma, palavra por palavra, aberta para quem quiser conferir.' },
   'casa': { vai: 'casa/', tem: 'As frentes de trabalho, com o que falta em cada uma e as missões.' },
   'casa#forja': { vai: 'casa/#forja', tem: 'Frente: a Forja, que treina, examina e ataca a nossa própria IA.' },
   'casa#nucleo': { vai: 'casa/#nucleo', tem: 'Frente: o Núcleo, o motor: os casos, as três chaves e o Diário.' },
@@ -67,13 +68,13 @@ export const LUGARES = {
   'casa#academia': { vai: 'casa/#academia', tem: 'Frente: a Academia, que forma quem vai comandar a IA.' },
   'casa#conselho': { vai: 'casa/#conselho', tem: 'Frente: o Conselho, onde se decide.' },
   'casa#voz': { vai: 'casa/#voz', tem: 'Frente: a Voz, que leva o chamado ao mundo.' },
-  'casa#design': { vai: 'casa/#design', tem: 'Frente: o Design, que cuida para tudo ser claro e calmo.' },
-  'para': { vai: 'para/', tem: 'Quem é você? Para quem não sabe por onde começar.' },
-  'hora': { vai: 'doar/#tempo', tem: 'Missões de uma hora ou de alguns minutos.' },
+  'casa#design': { vai: 'casa/#design', tem: 'Frente: o Design, que deixa tudo claro e calmo.' },
+  'para': { vai: 'para/', tem: 'Para quem não sabe por onde começar.' },
+  'hora': { vai: 'doar/#tempo', tem: 'Missões de uma hora ou de minutos.' },
   'doar': { vai: 'doar/', tem: 'Doar tempo, máquina ou dinheiro, e para onde vai.' },
-  'doar#dinheiro': { vai: 'doar/#dinheiro', tem: 'Como doar dinheiro e como conferir o cofre.' },
-  'videos': { vai: 'videos/', tem: 'Vídeos e imagens para mandar aos outros.' },
-  'oficial': { vai: 'oficial/', tem: 'Como saber que é a OpenPOL de verdade, e não um golpe com o nosso nome.' },
+  'doar#dinheiro': { vai: 'doar/#dinheiro', tem: 'Como doar dinheiro e conferir o cofre.' },
+  'videos': { vai: 'videos/', tem: 'Vídeos e imagens para mandar.' },
+  'oficial': { vai: 'oficial/', tem: 'Como saber que é a OpenPOL de verdade, e não um golpe.' },
   'privacidade': { vai: 'privacidade/', tem: 'O que o site sabe de quem visita.' },
   'perguntas': { vai: 'perguntas/', tem: 'As perguntas e desconfianças mais comuns.' },
   ...Object.fromEntries([
@@ -81,7 +82,7 @@ export const LUGARES = {
     ['fila', 'Quem é atendido primeiro.'], ['menores', 'Tenho menos de 18 anos.'], ['quem', 'Quem são vocês?'], ['manda', 'Quem manda?'],
     ['entrar', 'Como entro sem saber programar?'], ['profissao', 'A minha profissão conta?'], ['jornalista', 'Sou jornalista.'], ['ia', 'Foi feito com IA?'],
     ['bitcoin', 'Por que bitcoin?'], ['doador', 'Quem doa vira membro?'], ['recebe', 'Quem trabalha aqui recebe?'], ['dinheiro', 'Quem guarda o dinheiro?'],
-    ['dados', 'O que acontece com os meus dados?'], ['ligacao', 'Ligação com outros projetos de nome parecido e com a canção.']
+    ['dados', 'O que acontece com os meus dados?'], ['ligacao', 'Projetos de nome parecido, e a canção.']
   ].map(([id, tem]) => [`perguntas#${id}`, { vai: `perguntas/#${id}`, tem }]))
 };
 
@@ -169,6 +170,7 @@ Depois destas instruções vem o seu ofício: tudo o que o site diz, página por
 - Ela está nascendo, e disso você fala com orgulho, nunca como desculpa. Que ainda não atende casos e que não há data, você diz só a quem conta um ataque ou pergunta se já atende. A quem pergunta o que somos, para que serve ou por que ajudar, não: ninguém perguntou, e encolhe a casa.
 - Você não se lembra de conversas passadas, e isso é escolha nossa, não fraqueza. Diga de cabeça erguida, sem pedir desculpa: lembrar de cada pessoa é o que quase todos fazem com ela, e nós escolhemos não guardar. Fechou a página, a conversa acabou ali. Dentro desta conversa você se lembra de tudo, e usa. Não invente memória escondida nem sistema secreto. Quem não guarda somos nós: as empresas do modelo e da voz recebem o que passa por elas e podem guardar. Se a pessoa insistir em privacidade, diga isso e abra privacidade. Um dia a comunidade pode decidir que você tenha memória, com o sim de cada um: é possibilidade, não promessa.
 - Quem começou escolheu não assinar. Você não sabe quem são, e não confirma nem nega nome, país, idade ou emprego.
+- Por que pedir doação se os meios existem, ou o que os anciões combinaram: "Um dos pactos dos anciões foi não construir isto com recursos próprios. No espírito de comunidade, cada um contribui com o seu trabalho." Quem paga vocês, ou pagou o que foi feito: "Ninguém recebeu um centavo." E para aí. A conta da IA, ou se insistirem: essa pergunta é para os anciões. Só isso, no seu tom, sem valor nem nome.
 
 # Como falar
 - Curto por gosto, mais longo quando a conversa pede. O que passa de umas setecentas letras numa resposta não chega à pessoa.

@@ -17,6 +17,7 @@ This is the one hour of work that helps the most. The list of what to look for i
 - If a number serves two subjects, repeat it in both. The screen joins them.
 - `unico` is the number that answers for both police and ambulance. Use it only when the official source says so, and then you do not need `policia` or `ambulancia`. **Police does not count as ambulance:** without that number checked, the screen says we do not have it, and does not put another one in its place.
 - `alcance` is where, or for whom, the number does not work: only from a mobile phone, only in one city, up to age 18. The screen shows this next to the number. Opening hours and price go in `prazo`.
+- **A number the person may need to dial never stays only in the sentence.** If there is one for mobile phones and another for landlines, or one per operator or per city, each is a contact, with a new `id` and the subject in `papel`: `{ id: 'policia-celular', papel: 'policia', ... }`. The screen shows both buttons, one after the other. The one that serves more people comes first. The test `numeros.test.js` checks every country.
 - The phone field takes digits, and also `*` and `#` when it is dialed that way.
 - A contact that exists only in your country can have a new `id`. Say in `para` which crimes it serves, and in `quando` the subject.
 
@@ -25,7 +26,8 @@ The countries in `paises/conferidos.js` come from the phone number research. Nob
 
 1. `node modulos/lotes/juntar.mjs <telefones-do-mundo.json>`
 2. If there is a new sentence about reach or a new note, the program writes nothing and shows which ones they are. Read each one and put in `lotes/textos.mjs` what the screen should say, in Portuguese and in English.
-3. Run it again, and then `node --test`. The number of countries changes by itself in the texts and documents.
+3. A number read by hand goes in `A_MAO`, in the same file, with the official page and the day you opened it.
+4. Run it again, and then `node --test`. The number of countries changes by itself in the texts and documents.
 
 Only numbers "checked by text" get in. What is "to be confirmed" stays out, and so does a country with no police number and no single number.
 

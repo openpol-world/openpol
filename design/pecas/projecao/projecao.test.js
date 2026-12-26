@@ -3,7 +3,7 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import { 
 const quadro = [[340, 100], [960, 100], [960, 565], [340, 565]], lados = f => f.map(q => q.lado).sort();
 test('a luz abraça os lados que o círculo enxerga, e só eles', () => {
   assert.deepEqual(lados(faces({ fx: 72, fy: 680, boca: 10 }, quadro)), ['baixo', 'esquerda']);
-  assert.deepEqual(lados(faces({ fx: 1228, fy: 680, boca: 10 }, quadro)), ['baixo', 'direita']); // árabe e urdu
+  assert.deepEqual(lados(faces({ fx: 1228, fy: 680, boca: 10 }, quadro)), ['baixo', 'direita']); // Arabic and Urdu
   assert.deepEqual(lados(faces({ fx: 500, fy: 680, boca: 10 }, quadro)), ['baixo']);
 });
 test('os três cantos do lado dele recebem luz', () => { const f = faces({ fx: 72, fy: 680, boca: 10 }, quadro).flatMap(q => q.pontos.map(String)); for (const c of [[340, 100], [340, 565], [960, 565]]) assert.ok(f.includes(String(c)), c); });

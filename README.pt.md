@@ -26,7 +26,7 @@ Os países têm um pacto: atacou um, atacou todos. As pessoas nunca tiveram, e e
 
 ⭐ Aqui, estrela é assinatura. Ela diz que, se atacarem um, você está com ele.
 
-Cinco regras ninguém pode mudar: não atacar ninguém; não vender dado de ninguém; não servir a partido, governo ou empresa; o caso é de quem foi atacado; nenhuma pessoa comanda sozinha.
+Seis regras ninguém pode mudar: não atacar ninguém; não vender dado de ninguém; não servir a partido, governo ou empresa; o caso é de quem foi atacado; nenhuma pessoa comanda sozinha; moeda e token, nunca.
 
 Dois bons começos: [o filme](https://openpol-world.github.io/openpol/pt/voz/abertura/), de uns três minutos, e [o plano](https://openpol-world.github.io/openpol/pt/plano/), de um modelo aberto até a nossa própria IA.
 

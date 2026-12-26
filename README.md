@@ -26,7 +26,7 @@ Countries have a pact: an attack on one is an attack on all. People never had on
 
 ⭐ Here, a star is a signature on it. It says that if they attack one, you stand with that one.
 
-Five rules can never change: attack no one; sell no one’s data; serve no party, government or company; the case belongs to whoever was attacked; no one commands alone.
+Six rules can never change: attack no one; sell no one’s data; serve no party, government or company; the case belongs to whoever was attacked; no one commands alone; no coin or token of our own, ever.
 
 Two good places to start: [the film](https://openpol-world.github.io/openpol/voz/abertura/), about three minutes, and [the plan](https://openpol-world.github.io/openpol/plano/), from an open model to our own.
 

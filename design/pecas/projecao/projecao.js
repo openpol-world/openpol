@@ -62,7 +62,7 @@ export function projetar(peca, { nome, fechar: rotulo, repetir = '', aoFechar = 
   function poe(m, d, nasce = 1.02) {
     const { l, a } = m; for (const [n, v] of Object.entries(m)) camada.style.setProperty(`--${n}`, `${v.toFixed(1)}px`); const lt = (conteudo && tela.clientWidth) || l, at = (conteudo && tela.clientHeight) || a, larga = Math.round(lt * d), alta = Math.round(at * d); if (tela.width !== larga) tela.width = larga; if (tela.height !== alta) tela.height = alta; const raio = Math.min(lt, at) * d; onde = { centro: [tela.width / 2, tela.height / 2], fonte: [tela.width / 2, tela.height * nasce], raio: raio * (cena?.raio ?? .46), m, px: d * Math.max(.95, Math.min(1.5, raio * .39 / d / 190)) };
   }
-  // Quatro marcas nos cantos dizem onde o quadro está agora, enquanto ele se levanta e flutua. A luz vai atrás
+  // Four marks at the corners say where the frame is now, while it rises and floats. The light follows
   const marcas = [[0, 0], [100, 0], [100, 100], [0, 100]].map(([a, b]) => { const i = document.createElement('i'); i.style.cssText = `position: absolute; left: ${a}%; top: ${b}%`; quadroDeLuz.append(i); return i; });
   function ilumina() {
     const fs = faces(onde.m, marcas.map(i => { const q = i.getBoundingClientRect(); return [q.x, q.y]; })); while (feixe.childElementCount < fs.length) feixe.append(document.createElement('i'));

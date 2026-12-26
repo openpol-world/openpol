@@ -3,7 +3,7 @@ export default {
   lang: 'id',
   titulo: 'Manifesto', descricao: 'AI terbesar di dunia sedang lahir, dan yang akan memegang kendalinya adalah kamu. Kenapa OpenPOL ada, apa yang kami janjikan, dan apa yang masih kurang.',
   h: 'AI terbesar di dunia sedang lahir, dan yang akan memegang kendalinya adalah kamu.', mandar: 'Kirim ke seseorang',
-  entrada: { h: 'Kenapa ini ada', p: 'Apa yang sudah terjadi, apa yang tidak kita terima, dan apa yang kami janjikan. Cukup tiga menit.', botao: 'Baca manifestonya' },
+  entrada: { h: 'Kenapa ini ada', p: 'Apa yang sudah terjadi, apa yang tidak kita terima, dan apa yang kami janjikan. Cukup tiga menit.', botao: 'Baca manifestonya', ler: 'Baca bagian manifesto ini', noFim: 'Dunia sampai di ambang kehancuran bukan karena kurang kekuasaan. Dunia sampai di sana karena kekuasaan ada di tangan segelintir orang. Mungkin justru membaginya yang masih bisa menyelamatkan kita.' },
   partes: [
     { texto: [
       'Seorang pasien meninggal di sebuah rumah sakit di London. Saat itu penjahat sedang menyandera sistem komputer, dan hasil tes pasien itu terlambat. ¹',
@@ -25,6 +25,7 @@ export default {
       '**AI bekerja, manusia memutuskan.** Dan selalu ada rem.',
       '**Yang memulai akan menyerahkan kuncinya.** Begitu ada 50 orang dari 10 negara, komunitas akan memilih siapa yang memimpin, dan kami akan berhenti memimpin.']] },
     { h: 'Kenyataan hari ini', texto: ['AI ini sedang lahir. Yang sudah ada: aturan tertulis, contoh yang bisa kamu coba, dan baris-baris pertama kodenya. Jalannya masih panjang.', 'Kami lima orang, dari tiga benua. Kami tidak mencantumkan nama, karena ini tidak boleh punya pemilik. Kamu tidak perlu percaya pada kami. Periksa saja.'] },
+    { h: 'Dengan atau tanpa komunitas', texto: ['OpenPOL akan ada, dengan atau tanpa komunitas. Tinggal diputuskan, OpenPOL akan jadi milik siapa.', 'Sarananya sudah ada. Kami memilih menunggu lebih banyak tangan.', 'Kalau tangan-tangan itu tidak datang, dunia akan punya satu lagi korporasi dengan kekuatan super.', 'Kami tahu ini bisa dilakukan. Kami tahu ini adil. Kami tahu ini perlu.', 'Tapi kami juga tahu, dunia sampai di ambang kehancuran bukan karena kurang kekuasaan. Dunia sampai di sana karena kekuasaan ada di tangan segelintir orang. Mungkin justru membaginya yang masih bisa menyelamatkan kita.'] },
     { h: 'Yang masih ditunggu: kamu', texto: ['Platform seperti ini butuh sumber daya, baik manusia maupun materi. Dua-duanya berat.', 'Kalau kamu bisa membuat program komputer, tulislah satu baris kode. Kalau kamu merawat orang, ajari AI ini cara mendampingi. Kalau kamu bisa bahasa yang belum ada di sini, terjemahkan. Kalau komputermu menganggur, pinjamkan. Kalau kamu bisa menyumbang, menyumbanglah. Kalau kamu cuma punya satu jam, ada tugas satu jam.', 'Wikipedia bermula dari satu halaman. Linux bermula dari pesan seorang mahasiswa. Dua-duanya tidak menunggu izin.'] }
   ],
   fecha: ['Jumlah kita miliaran.', 'Satu diserang, kita semua diserang.'], livre: 'Salin, terjemahkan, tempel di dinding. Tulisan ini milik siapa pun yang membutuhkannya.',

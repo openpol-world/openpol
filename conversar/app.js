@@ -10,7 +10,7 @@ import { juntar } from '../modulos/indice.js';
 import { hexagono } from '../design/pecas/hex.js';
 import { estaAberta, criarConversa } from '../atendente/conversa.js';
 import { criarVoz, ondeOuve } from '../atendente/voz.js';
-import { SEMPRE, riscosDe, riscoDo, contatosDo, tituloDo, esperaResposta, calaVoz, seguraVoz, cartaoDe, semIA, emVoz, acabou, recomeca } from './regras.js';
+import { SEMPRE, riscosDe, riscoDo, contatosDo, tituloDo, esperaResposta, calaVoz, seguraVoz, cartaoDe, semIA, emVoz, paraVoz, acabou, recomeca } from './regras.js';
 import { dupla, doisBotoes } from '../porta/duplo.js';
 import { abrirCaminho, paraQuemAjuda } from '../porta/caminho.js';
 import C from '../porta/caminho.pt.js';
@@ -136,7 +136,7 @@ function aoFalhar({ codigo, texto, apagar: tira }) {
   clearTimeout(v.lenta); v.guardado = null; if (tira) { v.ia = v.ditaIA.textContent = ''; } const frase = S.falhas[codigo] ?? S.falhas.outra, c = v.cartao.hidden && semIA(texto); if (c) cartao(c);
   if (acabou(codigo)) v.fim = recomeca(codigo) ? 'limite' : 'fechada';
   rede(frase, !acabou(codigo) && codigo !== 'longa' && (() => { v.pessoa = v.ia = ''; v.caixa.value = ''; dizer(texto); }));
-  if (falando()) { if (tira) { v.falhando = true; voz.calar(); v.falhando = false; } const quais = v.pedidos.length ? v.pedidos : SEMPRE; voz.chegou(` ${frase} ${S.rede} ${juntar(onde(), quais).slice(0, 3).map(x => emVoz(S, [], [x]).replace(S.cartao.leia, '').trim()).join(' ')} ${semNumero(quais)}`); voz.acabou({ continua: !v.fim }); }
+  if (falando()) { if (tira) { v.falhando = true; voz.calar(); v.falhando = false; } const quais = v.pedidos.length ? v.pedidos : SEMPRE; voz.chegou(` ${frase} ${S.rede} ${paraVoz(juntar(onde(), quais)).map(x => emVoz(S, [], [x]).replace(S.cartao.leia, '').trim()).join(' ')} ${semNumero(quais)}`); voz.acabou({ continua: !v.fim }); }
   else { if (v.modo === 'texto' && !v.caixa.value) v.caixa.value = texto; estado(v.modo === 'voz' ? 'parada' : 'escrita'); }
 }
 

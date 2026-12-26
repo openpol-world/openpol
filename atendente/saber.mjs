@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
 import { LUGARES } from './neocop.js'; import { numerosDe } from './pecas.js';
 
-const casa = path.join(import.meta.dirname, '..'), MARCA = '// Feito por atendente/saber.mjs a partir do site. Não edite: mude o texto no site e rode node atendente/saber.mjs.';
+const casa = path.join(import.meta.dirname, '..'), MARCA = '// Made by atendente/saber.mjs from the site. Do not edit: change the text on the site and run node atendente/saber.mjs.';
 const traz = async f => { const m = await import(pathToFileURL(path.join(casa, f))); return m.default ?? { ...m }; };
 
 const PAGINAS = [['', 'inicio'], ['manifesto/', 'manifesto'], ['anonimos/', 'anonimos'], ['ia/', 'ia'], ['plano/', 'plano'], ['cargos/', 'cargos'], ['casa/', 'casa'], ['para/', 'para'], ['doar/', 'doar'], ['perguntas/', 'perguntas'], ['oficial/', 'oficial'], ['privacidade/', 'privacidade'], ['contatos/', 'contatos'], ['voz/abertura/', null]];
@@ -76,7 +76,7 @@ export async function saber(prontas) {
   const feitas = prontas ?? await (await import(pathToFileURL(path.join(casa, 'chamado/gerar.mjs')))).paginas(['pt']), partes = [], lido = [], contas = [];
   // Wallet addresses stay out: NeoCOP never dictates one, and one wrong letter costs someone their money
   // Site addresses stay out too: once published, the pages show the ones of the site and of the code, and any link the AI writes becomes an ellipsis before it reaches the person. NeoCOP opens the page, and the person reads it there
-  const guarda = (titulo, cru) => { const texto = cru.replace(/(?<![\p{L}\p{N}])(?:bc1|0x)[a-z0-9]{8,}/giu, '(o endereço só aparece na tela)').replace(/https?:\/\/\S+/g, '(o endereço só aparece na tela)'); if (texto.trim()) { partes.push(`${titulo}\n${texto.trim()}`); lido.push(chave(texto)); } };
+  const guarda = (titulo, cru) => { const texto = cru.replace(/(?<![\p{L}\p{N}])(?:bc1|0x)[a-z0-9]{8,}/giu, '(o endereço só aparece na tela)').replace(/https?:\/\/\S+/g, '(o endereço só aparece na tela)').replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, '(o endereço só aparece na tela)'); if (texto.trim()) { partes.push(`${titulo}\n${texto.trim()}`); lido.push(chave(texto)); } };
   let telefones = [];
   for (const [pasta, lugar] of PAGINAS) {
     const html = feitas[`pt/${pasta}index.html`]; if (!html) continue; let texto = lerPagina(html, lugar);

@@ -6,6 +6,8 @@ export default {
   menu: [['perguntas/', 'Maswali']],
   rodape: [['anonimos/', 'Kwa nini hatutaji majina yetu'], ['perguntas/', 'Maswali'], ['oficial/', 'Jinsi ya kujua kama ni OpenPOL ya kweli']],
   golpeAberto: 'Changia kupitia tovuti hii pekee. Namba, akaunti au anwani inayokufikia kwa ujumbe, video au wasifu wa mtandaoni ni utapeli.',
+  moeda: ['Sarafu au tokeni yetu wenyewe, kamwe.', 'OpenPOL haina na haitaanzisha kamwe. Mtu akikuletea sarafu au tokeni kwa jina letu, huo ni utapeli.'],
+  correio: 'Barua pepe yetu pekee ni {email}. Kamwe hatuombi pesa, nywila wala namba za uthibitisho kwa ujumbe.',
   anonimos: {
     titulo: 'Kwa nini hatutaji majina yetu', descricao: 'Sisi ni watu watano, na tumeamua kutotaja majina yetu. Msimbo, rasilimali na maamuzi viko wazi.',
     h: 'Ninyi ni nani?', p: 'Ni swali la haki.',

@@ -31,9 +31,11 @@ export function semIA(texto) { try { const id = !riscosEm(texto).length && suger
 
 /** The number, digit by digit: nobody dials "one hundred and ninety" */
 export const soletrar = numero => numero.replace(/[^\d*#]+/g, ' ').trim().split('').filter(x => x !== ' ').join(' ');
-/** What the voice reads when the screen changes. The AI does not say numbers; those who cannot see hear them from here, from the checked text. */
+/** Three contacts at a time. The second number of the same subject does not take the place of another subject: it comes along with the first. */
+export const paraVoz = contatos => { let n = 0; return contatos.filter(c => c.outro ? n <= 3 : ++n <= 3); };
+/** What the voice reads when the screen changes. The AI does not say numbers; whoever cannot see hears them from here, from the checked text. */
 export function emVoz(S, acoes, contatos) {
-  const partes = [...acoes, ...contatos.slice(0, 3).map(c => `${c.nome}, ${c.numero ? soletrar(c.numero) : S.cartao.site}.${c.alcance ? ` ${c.alcance}.` : ''}`)]; return partes.length ? `${S.cartao.leia} ${partes.join(' ')} ` : '';
+  const partes = [...acoes, ...paraVoz(contatos).map(c => `${c.nome}, ${c.numero ? soletrar(c.numero) : S.cartao.site}.${c.alcance ? ` ${c.alcance}.` : ''}`)]; return partes.length ? `${S.cartao.leia} ${partes.join(' ')} ` : '';
 }
 export const acabou = codigo => ['fechada', 'encerrada', 'limite'].includes(codigo);
 export const recomeca = codigo => ['encerrada', 'limite'].includes(codigo);

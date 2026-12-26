@@ -71,4 +71,4 @@ im = np.maximum(np.stack([borrar(foto[..., k] ** 2, 3.2) for k in range(3)], -1)
 L = (im @ np.array([.2126, .7152, .0722]))[..., None]; im = np.clip(im * TETO * np.minimum(L / .8, 1) ** .5 / np.maximum(L, 1e-6), 0, 1)
 im = np.where(im <= .0031308, im * 12.92, 1.055 * im ** (1 / 2.4) - .055); im = np.clip(im + r.normal(0, .004, (H, W, 1)), 0, 1)
 Image.fromarray((im * 255).astype('uint8')).resize((1600, 900), Image.LANCZOS).save(saida := io.BytesIO(), 'WEBP', quality=80, method=6)
-# O fundo das páginas, já desfocado, sai de calma.py
+# The background of the pages, already blurred, comes from calma.py

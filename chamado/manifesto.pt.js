@@ -3,7 +3,7 @@ export default {
   lang: 'pt-BR',
   titulo: 'Manifesto', descricao: 'A maior IA do mundo está nascendo, e quem controla é você. Por que a OpenPOL existe, o que prometemos e o que falta.',
   h: 'A maior IA do mundo está nascendo, e quem controla é você.', mandar: 'Mandar para alguém',
-  entrada: { h: 'Por que isto existe', p: 'O que aconteceu, o que não aceitamos e o que prometemos. Leva três minutos.', botao: 'Ler o manifesto' },
+  entrada: { h: 'Por que isto existe', p: 'O que aconteceu, o que não aceitamos e o que prometemos. Leva três minutos.', botao: 'Ler o manifesto', ler: 'Ler esta parte do manifesto', noFim: 'O mundo não chegou à beira do colapso por falta de poder. Chegou porque ele está em poucas mãos. Talvez dividi-lo seja o que ainda pode nos salvar.' },
   partes: [
     { texto: [
       'Um paciente morreu num hospital de Londres. Criminosos tinham sequestrado os sistemas, e o exame dele atrasou. ¹',
@@ -25,6 +25,7 @@ export default {
       '**A IA trabalha, gente decide.** E sempre existe um freio.',
       '**Quem começou entrega as chaves.** Com 50 pessoas de 10 países, a comunidade elege quem comanda, e nós saímos do comando.']] },
     { h: 'A verdade de hoje', texto: ['Ela está nascendo. Temos as regras escritas, uma demonstração que você pode usar e as primeiras linhas de código. Falta muito.', 'Somos cinco pessoas, de três continentes. Não assinamos, porque isto não pode ter dono. Você não precisa acreditar em nós. Confira.'] },
+    { h: 'Com ou sem comunidade', texto: ['OpenPOL vai existir, com ou sem comunidade. Falta decidir de quem ela será.', 'Os meios para isso existem. Escolhemos esperar por mais mãos.', 'Se elas não vierem, o mundo terá mais uma corporação com superpoderes.', 'Sabemos que é viável. Sabemos que é justo. Sabemos que é necessário.', 'Mas sabemos também que o mundo não chegou à beira do colapso por falta de poder. Chegou porque ele está em poucas mãos. Talvez dividi-lo seja o que ainda pode nos salvar.'] },
     { h: 'O que falta é você', texto: ['Uma plataforma assim custa recursos humanos e materiais. Ambos pesam.', 'Se você programa, escreva uma linha. Se cuida de pessoas, ensine a IA a acolher. Se fala uma língua que falta, traduza. Se tem uma máquina parada, empreste. Se pode doar, doe. Se só tem uma hora, há uma tarefa de uma hora.', 'A Wikipédia começou com uma página. O Linux começou com a mensagem de um estudante. Nenhum dos dois esperou licença.'] }
   ],
   fecha: ['Somos bilhões.', 'Atacou um, atacou todos.'], livre: 'Copie, traduza, cole na parede. Este texto é de quem precisar dele.',

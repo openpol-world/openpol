@@ -6,6 +6,8 @@ export default {
   menu: [['perguntas/', 'Questions']],
   rodape: [['anonimos/', 'Pourquoi nous sommes anonymes'], ['perguntas/', 'Questions'], ['oficial/', 'Comment reconnaître la vraie OpenPOL']],
   golpeAberto: 'Pour faire un don, passez uniquement par ce site. Une adresse reçue par message, ou vue dans une vidéo ou sur un profil, est une arnaque.',
+  moeda: ['Une cryptomonnaie ou un token à nous, jamais.', 'OpenPOL n’en a pas et n’en lancera jamais. Si quelqu’un vous en propose en notre nom, c’est une arnaque.'],
+  correio: 'Notre seule adresse e-mail est {email}. Nous ne demandons jamais d’argent, de mot de passe ni de code par message.',
   anonimos: {
     titulo: 'Pourquoi nous sommes anonymes', descricao: 'Nous sommes cinq personnes et nous avons choisi de ne pas signer. Le code, les ressources et les décisions sont ouverts.',
     h: 'Et vous, qui êtes-vous ?', p: 'La question est légitime.',

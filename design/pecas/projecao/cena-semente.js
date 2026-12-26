@@ -21,7 +21,7 @@ function monta(leve) {
   // The roots go down through the dark of the world
   const raiz = (x, y, v, nasce, nivel) => { for (let i = 0; i < 9; i++) { v += (r() - .5) * .3; const x1 = x + Math.sin(v) * .035, y1 = y - Math.cos(v) * .035; for (let k = 0; k < 4; k++) l.push(x + (x1 - x) * k / 4, y + (y1 - y) * k / 4, nasce, .5, r(), 6); x = x1; y = y1; nasce += .03; } if (nivel < 3) for (const k of [-.55, .5]) raiz(x, y, v + k + (r() - .5) * .3, nasce, nivel + 1); }; for (const v of [-.8, 0, .75]) raiz(0, .97, v, .02, 1);
   grade(leve ? 3.2 : 2.2, p => l.push(...p, .4, r(), 0)); for (let i = 0; i < 2600 * n; i++) l.push(...alguem(r), 1, r(), 0);
-  // Quem rega: a primeira gota vem sozinha, depois vêm muitas
+  // Who waters: the first drop comes alone, then many come
   const gotas = leve ? 90 : 190; for (let i = 0; i < gotas; i++) { const quando = i ? 4.7 + 6.6 * (i / gotas) ** .7 : 2.2, lado = i % 2 ? 1 : -1, a = i ? lado * (.22 + r() * (.25 + 2.2 * (i / gotas) ** 1.2)) : -.34, forca = i ? .55 + r() * .45 : 1.5; for (let k = 0; k < 14; k++) l.push(a, quando, k / 14, forca, r(), 3); for (let k = 0; k < 9; k++) l.push(a + (r() - .5) * .012, quando, k / 9, forca, r(), 5); }
   for (let i = 0; i < 90; i++) { const v = r() * 6.2832, m = .02 * Math.sqrt(r()); l.push(Math.cos(v) * m, .965 + Math.sin(v) * m, 0, r(), r(), 4); }
   return { luzes: l, fios: f };

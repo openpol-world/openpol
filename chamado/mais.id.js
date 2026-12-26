@@ -6,6 +6,8 @@ export default {
   menu: [['perguntas/', 'Tanya jawab']],
   rodape: [['anonimos/', 'Kenapa kami anonim'], ['perguntas/', 'Tanya jawab'], ['oficial/', 'Cara memastikan ini OpenPOL yang asli']],
   golpeAberto: 'Menyumbanglah hanya lewat situs ini. Rekening atau alamat donasi yang datang lewat pesan, video, atau profil adalah penipuan.',
+  moeda: ['Koin atau token sendiri tidak akan pernah ada.', 'OpenPOL tidak punya dan tidak akan pernah menerbitkannya. Kalau ada yang menawarkannya atas nama kami, itu penipuan.'],
+  correio: 'Satu-satunya email kami adalah {email}. Kami tidak pernah meminta uang, kata sandi, atau kode lewat pesan.',
   anonimos: {
     titulo: 'Kenapa kami anonim', descricao: 'Kami berlima, dan kami memilih tidak mencantumkan nama. Kode, dana, dan keputusannya terbuka.',
     h: 'Siapa kalian?', p: 'Pertanyaan yang wajar.',
