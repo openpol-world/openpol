@@ -1,6 +1,6 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
 // The house by work groups: what can be seen already, what is missing and where to start. The address (#forja) goes straight there.
-import { $, el, T, FRENTES, icone, sala, roda, cartao, calmo, juntarGente, lingua, noPainel, botao, janela, noProjeto, perguntaAntes } from './comum.js';
+import { $, el, T, FRENTES, icone, sala, roda, cartao, calmo, juntarGente, lingua, noPainel, botao, fora, janela, noProjeto, perguntaAntes, temImprensa } from './comum.js';
 import R from './recursos.pt.js';
 import { QUEM } from './quem.js';
 import { convidaPais } from './convida.js';
@@ -16,9 +16,12 @@ const irmas = f => { const g = grupo(f.id, lingua, FRENTES); return g && g.abas.
 const abas = f => { const g = irmas(f); return g ? [el('p.ch-verbo', g.verbo), el(`nav.ch-abas`, { 'aria-label': g.nome, style: `--n:${g.abas.length}` }, g.abas.map(irma))] : ''; }, outras = f => { const g = irmas(f); return g ? el('p.ch-tambem', el('span', g.tambem), g.abas.filter(a => !a.aberta).map(irma)) : ''; };
 $('#tela').append(el('div.op-abre', el('h1', t.h), el('p', t.p), document.documentElement.dataset.salas && el('p.op-nota', T.comum.salas)), nav, ...(noPainel ? [] : aoRedor), ...FRENTES.map(f => el('section.op-bloco.ch-frente', { id: f.id, tabindex: '-1' }, abas(f),
   el('div.op-bloco-topo', icone(f.icone), el('h2', f.nome), el('span.op-etiqueta', { 'data-tom': 'exemplo' }, t.selo), el('p', f.faz)),
-  el('div.op-blocos', el('div.op-bloco', { style: '--l:6' }, el('h3', t.roda), el('p', roda(f)), el('div.op-botoes', el('a.op-botao', { href: sala(f) }, T.comum.entrar))), el('div.op-bloco', { style: '--l:6' }, el('h3', t.falta), el('p', f.falta))),
+  el('div.op-blocos', el('div.op-bloco', { style: '--l:6' }, el('h3', t.roda), el('p', roda(f)), el('div.op-botoes', el('a.op-botao', { href: sala(f) }, f.id === 'imprensa' && temImprensa ? t.imprensa.escrever : T.comum.entrar))), el('div.op-bloco', { style: '--l:6' }, el('h3', t.falta), el('p', f.falta), f.id === 'imprensa' && el('div.op-botoes', el('a.op-botao', { href: '#sala-de-imprensa' }, t.imprensa.trabalhar)))),
+  f.id === 'imprensa' && salaDeImprensa(t.imprensa),
   el('h3', t.comece), el('ul.ch-tarefas', todas([f]).map(x => { const c = cartao(x); c.id = x.id; return c; })), outras(f))),
   I ? el('section.op-bloco.ch-frente', { id: 'ideia', tabindex: '-1' }, el('h2', I.h), el('p', I.p), el('div.op-botoes', contar())) : '', ...(noPainel ? aoRedor : []));
+/** The Press Room has no page: it is the open conversation on GitHub. Here is what it is, the door, and the three rules for those who work in it */
+function salaDeImprensa(x) { const vai = noProjeto('/discussions'); return el('section.op-bloco', { id: 'sala-de-imprensa', style: 'margin-top: 1rem; scroll-margin-top: 1rem' }, el('h3', x.h), el('p', x.p), el('div.op-botoes', vai ? Object.assign(fora(x.conversa, vai), { className: 'op-botao' }) : botao(x.conversa, () => janela(x.h, el('p.op-suave', T.comum.naoPublicado)))), el('h4', x.regrasH), el('ol.op-passos', x.regras.map(r => el('li', el('span', r))))); }
 /** The ideas form lives on GitHub. Before publication, it tells the truth */
 function contar() { const vai = noProjeto('/issues/new?template=3-uma-ideia.yml'); return vai ? perguntaAntes(el('a.op-botao.cheio', { href: vai }, I.botao), I.h) : botao(I.botao, () => janela(I.h, el('p.op-suave', T.comum.naoPublicado)), '.cheio'); }
 document.addEventListener('click', e => {

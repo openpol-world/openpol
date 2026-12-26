@@ -56,5 +56,11 @@ export const FRENTES = [
     ['ds1', 'Abrir la casa en tu celular y contar qué se rompió', 'hora', ['design', 'todos'], 'Una foto de la pantalla y el modelo del celular.'],
     ['ds4', 'Elegir una pantalla confusa y dibujar otra mejor', 'hora', ['design'], 'El antes y el después, lado a lado, con el motivo de cada cambio.'],
     ['ds2', 'Un tipo de letra libre para chino, japonés y coreano', 'dia', ['design', 'idiomas'], 'El tipo de letra es libre, liviano y combina con la casa.'],
-    ['ds3', 'Una pantalla que calme', 'dia', ['design', 'cuidado'], 'Cinco personas encuentran el siguiente paso sin ayuda.']] }
+    ['ds3', 'Una pantalla que calme', 'dia', ['design', 'cuidado'], 'Cinco personas encuentran el siguiente paso sin ayuda.']] },
+  { id: 'imprensa', icone: 'documento', nome: 'Prensa', faz: 'Cuenta la historia de la casa y responde a quien quiera contarla.', roda: 'La página de prensa, con datos, un comunicado, una entrevista e imágenes.', falta: 'Periodistas y responsables de prensa que conozcan las redacciones de su país.', tarefas: [
+    ['im1', 'Leer el comunicado con ojos de periodista', 'hora', ['jornalista', 'voz'], 'Cada cambio viene con el motivo, y el título engancha.'],
+    ['im2', 'Adaptar el comunicado para tu país', 'dia', ['jornalista', 'idiomas'], 'Tiene un dato del país, con su fuente, y lo leyó otra persona del oficio.'],
+    ['im3', 'Hacer una lista de las redacciones de tu país que cubren el tema', 'hora', ['jornalista', 'voz'], 'Solo contactos de redacción publicados en el sitio del medio, con la dirección de la página.'],
+    ['im4', 'Revisar un dato que publicamos', 'hora', ['jornalista', 'direito'], 'Se leyó la fuente y, si había un error, se avisó.'],
+    ['im5', 'Hacer una semana de guardia para la prensa', 'semana', ['jornalista'], 'Hay borradores de respuesta listos para las preguntas que llegaron.']] }
 ];

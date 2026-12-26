@@ -11,7 +11,7 @@ const le = f => fs.readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 
 test('a lista de lugares é fechada: só endereço de dentro do site, sem subir de pasta', () => {
   for (const [id, l] of Object.entries(LUGARES)) {
-    assert.match(l.vai, /^(\.\/|[a-z]+\/)(#[a-z0-9-]+)?$/, id); assert.ok(!/\/\/|\.\.|:|\?/.test(l.vai), id);
+    assert.match(l.vai, /^(\.\/|[a-z]+\/(?:[a-z]+\/)?)(#[a-z0-9-]+)?$/, id); assert.ok(!/\/\/|\.\.|:|\?/.test(l.vai), id);
     assert.ok(l.tem.length > 8 && l.tem.length < 140, id); assert.ok(!/https?:|www\.|@/.test(l.tem), id);
   }
   assert.equal(lugarCerto('manifesto').vai, 'manifesto/'); assert.equal(lugarCerto('https://outro.example'), null); assert.equal(lugarCerto('toString'), null); assert.equal(lugarCerto('__proto__'), null);
@@ -46,7 +46,7 @@ test('as instruções não trazem endereço, telefone nem travessão, e os fatos
   assert.doesNotMatch(t, /\d+ pessoas|\d+ horas|\d+ dias/, 'número da casa escrito à mão fica velho: ele vem do site');
   for (const id of Object.keys(LUGARES)) assert.ok(t.includes(`\n${id}: `), id);
   for (const dito of ['inteligência artificial', 'ainda não atende casos', 'Não pode prender', 'isso eu não sei', 'abra sos', 'abra delegacia', 'menos de 18', '[abre: nome]', 'nunca na pessoa', 'casos são inventados']) assert.ok(t.includes(dito), dito);
-  assert.ok(t.length < 27_000, `instruções com ${t.length} letras: cada resposta paga por elas`);
+  assert.ok(t.length < 27_600, `instruções com ${t.length} letras: cada resposta paga por elas`);
 });
 
 test('dinheiro: as duas frases da casa vão inteiras, a conta da IA fica para os anciões, e nada disso está em página nenhuma', () => {
@@ -79,7 +79,7 @@ test('quem viu um crime: ele aponta a Denúncia e os canais oficiais, nunca rece
 
 test('quem pede o link: ele projeta a cena que a página escreve, e continua sem escrever endereço nenhum', () => {
   const t = INSTRUCOES_NEOCOP; assert.ok(NEOCOP.cenas.includes('endereco')); assert.match(CENAS.endereco.mostra, /botão de copiar/); assert.match(CENAS.endereco.cabe, /o link, o site, o GitHub ou como achar de novo/);
-  assert.match(t, /Uma exceção: a quem pergunta como falar com a OpenPOL, diga inteira, na língua da conversa, a frase do único e-mail da casa.* e abra contatos\./); assert.match(LUGARES.contatos.tem, /como falar com a OpenPOL/); assert.match(LUGARES['perguntas#jornalista'].tem, /Só para quem disse que é da imprensa/);
+  assert.match(t, /Uma exceção: a quem pergunta como falar com a OpenPOL, ou é da imprensa, diga inteira, na língua da conversa, a frase do único e-mail da casa.*Abra contatos; à imprensa, imprensa\./); assert.match(LUGARES.contatos.tem, /como falar com a OpenPOL/); assert.equal(LUGARES.imprensa.vai, 'imprensa/'); assert.ok(!Object.hasOwn(LUGARES, 'perguntas#jornalista'), 'jornalista tem um lugar só'); assert.match(t, /Você não dá entrevista nem declaração em nome de quem fundou: eles respondem por escrito\. Você é a voz da casa, por um modelo emprestado\. Nunca se chame de "a nossa IA"/);
   assert.match(t, /Telefone, link, e-mail e endereço de carteira você nunca escreve nem soletra\..* Se pedirem o link, projete a cena endereco\./); assert.ok(!/https?:|www\.|\.com|\.org/.test(t));
 });
 

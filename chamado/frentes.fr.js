@@ -56,5 +56,11 @@ export const FRENTES = [
     ['ds1', 'Ouvrir la maison sur votre téléphone et dire ce qui a cassé', 'hora', ['design', 'todos'], 'Une photo de l’écran et le modèle du téléphone.'],
     ['ds4', 'Choisir un écran confus et en dessiner un meilleur', 'hora', ['design'], 'L’avant et l’après, côte à côte, avec le motif de chaque changement.'],
     ['ds2', 'Une police de caractères libre pour le chinois, le japonais et le coréen', 'dia', ['design', 'idiomas'], 'Les caractères sont libres, légers et vont bien avec la maison.'],
-    ['ds3', 'Un écran qui apaise', 'dia', ['design', 'cuidado'], 'Cinq personnes trouvent l’étape suivante sans aide.']] }
+    ['ds3', 'Un écran qui apaise', 'dia', ['design', 'cuidado'], 'Cinq personnes trouvent l’étape suivante sans aide.']] },
+  { id: 'imprensa', icone: 'documento', nome: 'Presse', faz: 'Raconte l’histoire de la maison et répond à ceux qui veulent la raconter.', roda: 'La page presse, avec des faits, un communiqué, un entretien et des images.', falta: 'Des journalistes et des attachés de presse qui connaissent les rédactions de leur pays.', tarefas: [
+    ['im1', 'Relire le communiqué avec un œil de journaliste', 'hora', ['jornalista', 'voz'], 'Chaque changement est accompagné du motif, et le titre donne envie de lire.'],
+    ['im2', 'Adapter le communiqué pour votre pays', 'dia', ['jornalista', 'idiomas'], 'Il contient un fait du pays, avec sa source, et une autre personne du métier l’a lu.'],
+    ['im3', 'Faire la liste des rédactions de votre pays qui couvrent le sujet', 'hora', ['jornalista', 'voz'], 'Seulement des contacts de rédaction publiés sur le site du média, avec l’adresse de la page.'],
+    ['im4', 'Vérifier un fait que nous avons publié', 'hora', ['jornalista', 'direito'], 'La source a été lue et, s’il y avait une erreur, elle a été signalée.'],
+    ['im5', 'Assurer la permanence presse pendant une semaine', 'semana', ['jornalista'], 'Des brouillons de réponse sont prêts pour les questions reçues.']] }
 ];

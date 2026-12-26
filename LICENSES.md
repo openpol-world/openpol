@@ -5,7 +5,7 @@
 | Code | [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html), full text in `LICENSE`, with the four terms below | Use it, change it, share it, and say it came from OpenPOL. If you put a changed version online, your changes must be open too. That is how nobody can close it. |
 | Lessons, first steps, official contacts, the rules of the house, and every other text and drawing not listed below | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Use and adapt them, say where they came from, and share the result the same way. |
 | The manifesto, “Why we are anonymous”, the soul of NeoCOP, the words of the film and our finished videos | [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/), with the permissions below | Show and share them as they are, and say where they came from. Do not share a changed version. |
-| The names OpenPOL and NeoCOP, the symbol and the face of NeoCOP | Not licensed. See terms 3 and 4 | They say who is speaking. |
+| The names OpenPOL and NeoCOP, the symbol and the face of NeoCOP | Not licensed as a brand. See terms 3 and 4. The press may use them: see [For the press](#for-the-press) | They say who is speaking. |
 | Typefaces in `design/letras/` | SIL Open Font License, texts in the same folder | They belong to their authors. |
 | Samples of two lists in `emergency-numbers/samples/` | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), text in the same folder | They belong to their authors: The Android Open Source Project and The Libphonenumber Authors. |
 
@@ -25,6 +25,22 @@ Section 7 of the AGPL-3.0 lets a project add a few terms. These are ours, for al
 Asking for donations in our name is passing yourself off as us. The license does not allow it.
 
 A copy made to contribute here, such as a fork on GitHub, can keep the name and the symbol.
+
+### For the press
+
+You may use the names OpenPOL and NeoCOP, the symbol, the face of NeoCOP and pictures of our screens to report on OpenPOL, for or against, without asking. This covers news, reviews, criticism and teaching, in any outlet, large or small, paid or free.
+
+You may also copy, quote, shorten and translate the texts of the press page and of the press kit. Your story stays yours: it does not have to use our license. Keep the quotes true to what was said.
+
+This permission does not let anyone:
+
+- pass themselves off as OpenPOL, or say that we approved or support something;
+- ask for donations in our name;
+- use the names, the symbol or the face of NeoCOP as their own brand.
+
+Our rooms show made-up cases. If a picture shows one, please say so.
+
+This is a permission of its own. It changes nothing in the terms above.
 
 ### What you may do with the texts that stay as they are
 
@@ -47,7 +63,7 @@ Whatever you contribute stays under these licenses, and remains yours. We ask fo
 | Código | [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html), texto inteiro em `LICENSE`, com os quatro termos abaixo | Use, mude e distribua, e diga que veio da OpenPOL. Se você puser no ar uma versão mudada, as suas mudanças também ficam abertas. É assim que ninguém pode fechar. |
 | Lições, primeiros passos, contatos oficiais, as regras da casa e todo texto ou desenho que não está abaixo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br) | Use e adapte, diga de onde veio e distribua o resultado do mesmo jeito. |
 | O manifesto, “Por que somos anônimos”, a alma do NeoCOP, as palavras do filme e os nossos vídeos prontos | [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/deed.pt-br), com as permissões abaixo | Mostre e compartilhe como são, e diga de onde vieram. Não distribua uma versão mudada. |
-| Os nomes OpenPOL e NeoCOP, o símbolo e o rosto do NeoCOP | Sem licença. Veja os termos 3 e 4 | Eles dizem quem está falando. |
+| Os nomes OpenPOL e NeoCOP, o símbolo e o rosto do NeoCOP | Sem licença para usar como marca. Veja os termos 3 e 4. A imprensa pode usar: veja [Para a imprensa](#para-a-imprensa) | Eles dizem quem está falando. |
 | Letras em `design/letras/` | SIL Open Font License, textos na mesma pasta | São dos autores delas. |
 | Amostras de duas listas em `emergency-numbers/samples/` | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), texto na mesma pasta | São dos autores delas: The Android Open Source Project e The Libphonenumber Authors. |
 
@@ -67,6 +83,22 @@ A seção 7 da AGPL-3.0 deixa um projeto acrescentar alguns termos. Estes são o
 Pedir doação em nosso nome é se passar por nós. A licença não permite.
 
 A cópia feita para contribuir aqui, como um fork no GitHub, pode manter o nome e o símbolo.
+
+### Para a imprensa
+
+Você pode usar os nomes OpenPOL e NeoCOP, o símbolo, o rosto do NeoCOP e as fotos das nossas telas para noticiar a OpenPOL, a favor ou contra, sem pedir. Vale para notícia, análise, crítica e aula, em qualquer veículo, grande ou pequeno, pago ou de graça.
+
+Você também pode copiar, citar, encurtar e traduzir os textos da página de imprensa e do kit. A sua matéria continua sua: não precisa usar a nossa licença. Mantenha as falas fiéis ao que foi dito.
+
+Esta permissão não deixa ninguém:
+
+- se passar pela OpenPOL, nem dizer que aprovamos ou apoiamos alguma coisa;
+- pedir doação em nosso nome;
+- usar os nomes, o símbolo ou o rosto do NeoCOP como a sua marca.
+
+As nossas salas mostram casos inventados. Se a foto mostrar um, diga isso, por favor.
+
+É uma permissão à parte. Ela não muda nada nos termos acima.
 
 ### O que você pode fazer com os textos que ficam como são
 

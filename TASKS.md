@@ -1,7 +1,7 @@
 <!-- This list comes from chamado/frentes.en.js. Change it there and run: node chamado/gerar.mjs -->
 # Missions
 
-These 45 missions are really missing. Choose one, say you want it and start. A small one counts.
+These 50 missions are really missing. Choose one, say you want it and start. A small one counts.
 
 These are suggestions. You can also propose what you know how to do: the team agrees beforehand how many hours it is worth, and someone else accepts it. With 12 accepted hours, you have one vote, for a year. Repeating the same mission counts for 6 hours at most.
 
@@ -150,3 +150,17 @@ Makes sure everything is clear, beautiful and calm.
 | `ds4` [Choose a confusing screen and draw a better one](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bds4%5D%20Choose%20a%20confusing%20screen%20and%20draw%20a%20better%20one) | In the form | One hour | Before and after, side by side, with the reason for each change. | 1 |
 | `ds2` [A free typeface for Chinese, Japanese and Korean](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bds2%5D%20A%20free%20typeface%20for%20Chinese%2C%20Japanese%20and%20Korean) | [`design/letras`](design/letras) | One day | The typeface is free, light and matches the house. | 6 |
 | `ds3` [A screen that calms people down](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bds3%5D%20A%20screen%20that%20calms%20people%20down) | In the form | One day | Five people find the next step without help. | 6 |
+
+### Press
+
+Tells the story of the house and answers whoever wants to tell it.
+
+**What is missing:** Journalists and press officers who know the newsrooms in their country.
+
+| Mission | Where | Size | Done when | Hours |
+| --- | --- | --- | --- | --- |
+| `im1` [Read the press release with an editor’s eye](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bim1%5D%20Read%20the%20press%20release%20with%20an%20editor%E2%80%99s%20eye) | In the form | One hour | Every change comes with its reason, and the headline holds the reader. | 1 |
+| `im2` [Adapt the press release for your country](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bim2%5D%20Adapt%20the%20press%20release%20for%20your%20country) | In the form | One day | It has one fact from the country, with its source, and someone else in the trade has read it. | 6 |
+| `im3` [List the newsrooms in your country that cover this subject](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bim3%5D%20List%20the%20newsrooms%20in%20your%20country%20that%20cover%20this%20subject) | In the form | One hour | Only newsroom contacts published on the outlet’s own site, with the address of the page. | 1 |
+| `im4` [Check one fact we published](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bim4%5D%20Check%20one%20fact%20we%20published) | In the form | One hour | The source was read, and any mistake was reported. | 1 |
+| `im5` [Be on press duty for a week](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bim5%5D%20Be%20on%20press%20duty%20for%20a%20week) | In the form | A week or more | Draft answers are ready for the questions that came in. | To be agreed |

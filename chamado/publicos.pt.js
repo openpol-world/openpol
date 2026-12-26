@@ -1,7 +1,7 @@
 // The presentations, one for each audience.
 import { PAISES_NA_LISTA } from '../modulos/quantos.js';
 export const TELA = {
-  titulo: 'Quem é você?', descricao: 'Doze apresentações curtas da OpenPOL. Em cada uma, você vê como é o trabalho e o que falta construir.',
+  titulo: 'Quem é você?', descricao: 'Treze apresentações curtas da OpenPOL. Em cada uma, você vê como é o trabalho e o que falta construir.',
   passos: ['O que está em jogo', 'Na prática', 'O que falta', 'Até onde você vai', 'Comece'], voltar: 'Voltar', seguir: 'Continuar', trocar: 'Trocar de público', de: (n, t) => `Passo ${n} de ${t}`, escolha: 'Quem é você?', escolhaP: 'Escolha. Em dois minutos você vê como é o trabalho e o que falta construir.',
   // Whoever did not come to work, but to tell what they saw
   viu: ['Quero contar o que vi', 'Leva à Denúncia. É demonstração, e ninguém denuncia de verdade ali.'],
@@ -32,6 +32,10 @@ export const PUBLICOS = [
     jogo: ['Uma ideia que ninguém ouviu não protege ninguém.', 'Não temos verba, anúncio nem rosto famoso. Temos uma história verdadeira e precisamos de quem saiba contar.'],
     faca: { h: 'Qual destes a sua tia repassa?', p: 'Um golpe novo está se espalhando, e o aviso precisa correr mais que ele.', opcoes: [['URGENTE!!! Novo golpe TERRÍVEL! Repasse para TODOS antes que apaguem!!!', 0, 'Grita igual ao golpe. Quem tem medo repassa, mas ninguém aprende a se defender.'], ['Se alguém disser que trocou de número, ligue para o número antigo antes de qualquer coisa.', 1, 'Diz uma coisa só, que dá para fazer agora, sem assustar. É esse que protege.'], ['Autoridades alertam para o aumento de fraudes por engenharia social em aplicativos de mensagens.', 0, 'Está certo e ninguém lembra. Falta dizer o que fazer.']] },
     falta: ['Falta uma voz em cada país.', 'Alguém que conte isto na rádio do bairro, no vídeo curto, no grupo da família.'], chega: 'Quem traz gente também constrói. Contar isto na rádio, num vídeo ou no grupo da família é trabalho, e soma horas para um voto. Combine antes com a equipe.' },
+  { id: 'jornalista', nome: 'Quem é jornalista', icone: 'documento', prova: 'titulo',
+    jogo: ['Uma boa história pode chegar antes do golpe.', 'Você sabe achar o fato, conferir e contar. É o que falta aqui.'],
+    faca: { h: 'Qual título você publicaria?', p: 'Três títulos para a mesma notícia. Escolha um.', opcoes: [['Conheça a revolucionária IA que vai mudar tudo', 0, 'Não conta nada. Parece anúncio.'], ['Cinco desconhecidos querem construir uma IA que seja de todos', 1, 'É essa. Tem gente, conflito e uma pergunta no ar.'], ['Projeto open source publica versão inicial de plataforma', 0, 'Está certo, e ninguém clica.']] },
+    falta: ['Falta uma redação.', 'Gente que escreva, confira, responda à imprensa e conheça os veículos do seu país.'], chega: 'Quem conta a história da casa entra pela Voz, e o trabalho soma horas para um voto.' },
   { id: 'idiomas', nome: 'Quem fala outra língua', icone: 'falar', prova: 'traduzir',
     jogo: ['Ajuda que a pessoa não entende não é ajuda.', 'Com medo, a gente pensa na língua da infância.'],
     faca: { h: 'Escreva na sua língua', p: 'Traduza a primeira frase que uma pessoa atacada vai ler.', frase: 'Você não está sozinho.', campo: 'A mesma frase, na sua língua', exemplo: 'No estás solo. / Vous n’êtes pas seul. / أنت لست وحدك', tela: 'É assim que ela vai ver', botao: 'Me proteger agora', fim: 'Pronto. Você já fez a primeira linha.' },

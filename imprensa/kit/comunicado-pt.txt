@@ -1,0 +1,21 @@
+OpenPOL abre ao público e convida o mundo a construir uma IA que seja de todos
+
+Projeto criado por cinco pessoas que não assinam começa pela proteção de quem é atacado na internet, e já marcou em regra a saída delas do comando.
+
+26 de dezembro de 2026. Está aberta ao público a OpenPOL, um projeto comunitário para construir uma inteligência artificial que não pertença a nenhuma empresa. O primeiro trabalho dessa IA será ajudar pessoas, pequenos negócios e grupos atacados na internet.
+
+O projeto está em construção e diz isso abertamente: ainda não atende casos e ainda não tem IA própria. Quem visita o site, disponível em 14 línguas, encontra contatos oficiais de 119 países e uma demonstração, com casos inventados, de como funcionariam uma delegacia digital e um sistema de denúncia.
+
+A primeira coisa pronta para uso é uma lista aberta de telefones de emergência. Ao compará-la com duas listas públicas usadas por programas e celulares, o projeto viu que, em 13 países, pelo menos um número oficial não está na libphonenumber; em 8, não está na lista pública do Android. A comparação foi feita com as listas, não com aparelhos, e não mostra que alguma ligação falhe.
+
+Os cinco fundadores, de três continentes, escolheram não se identificar. Quando houver 50 colaboradores de 10 países, com 12 horas de trabalho aceito cada um, a comunidade escolherá uma cúpula de onze pessoas. Os fundadores ficarão com uma cadeira.
+
+“Não pedimos confiança incondicional. Queremos oferecer condições para que ela seja construída”, diz um deles.
+
+O código é aberto. O projeto recebe doações em bitcoin numa carteira pública e afirma que nunca lançará moeda ou token.
+
+Sobre a OpenPOL: projeto aberto e mundial para construir uma IA que seja de todos, começando pela proteção de quem é atacado na internet. Não é autoridade e não substitui a polícia de nenhum país.
+
+Site: https://openpol-world.github.io/openpol/pt/
+Código: https://github.com/openpol-world/openpol
+Imprensa: OpenPOL-World@proton.me

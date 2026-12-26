@@ -8,7 +8,7 @@ OpenPOL is an open project to build an AI that belongs to everyone. Its first jo
 
 ## What is real, and what is not
 
-- **Works:** the engine that runs a case, the sealed Log, the three keys and the jury draw. More than 900 tests check the project.
+- **Works:** the engine that runs a case, the sealed Log, the three keys and the jury draw. More than 1,200 tests check the project.
 - **Useful today:** the [official contacts](https://openpol-world.github.io/openpol/contatos/) and the [first steps for a business under attack](https://openpol-world.github.io/openpol/ponte/). For programmers, the [phone numbers in JSON and CSV](emergency-numbers/README.md), each with its source and the day it was read. Also the [official numbers that are not in two public lists](emergency-numbers/phones.md) that phones and apps use.
 - **Demonstration:** the rooms you can visit. The cases are made up, and nobody really reports anything in “Report a crime”.
 - **Borrowed:** NeoCOP, who talks with you on the site when he is on duty, runs on a borrowed AI model, until ours is born. Which one, and what it receives: [Privacy](https://openpol-world.github.io/openpol/privacidade/). What you tell him leaves your device only when you write or speak to him.

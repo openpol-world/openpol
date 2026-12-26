@@ -24,7 +24,8 @@ body:
         - Council
         - Voice
         - Design
-        - I don't know
+        - Press · Imprensa
+        - I don't know · Não sei
     validations:
       required: true
   - type: textarea

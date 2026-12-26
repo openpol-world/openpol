@@ -6,7 +6,7 @@ import { povo } from './povo.js';
 import * as PROVAS from './provas.js';
 const { PUBLICOS, TELA: t, COFRE_E_MAQUINA: M } = await import(`./publicos.${lingua}.js`), tela = $('#tela'), CENAS = ['longe', 'gente', 'falta', 'todos', 'pronta'];
 const fundo = el('canvas.ch-fundo', { 'aria-hidden': 'true' }); document.body.prepend(fundo); const desenho = povo(fundo, CENAS, { foco: l => l > 900 ? [.76, .5, .42] : [.5, .3, .5] });
-const PROVA = { sinais: PROVAS.sinais, diario: PROVAS.diario, nascimento: PROVAS.nascimento, cerco: PROVAS.cerco, botao: PROVAS.botaoCerto, aviso: PROVAS.escolher, relatorio: PROVAS.escolher, resposta: PROVAS.escolher, traduzir: PROVAS.traduzir, maquina: f => PROVAS.maquina(f, M), cofre: () => PROVAS.cofre(T.doar.tente), hoje: PROVAS.hoje };
+const PROVA = { sinais: PROVAS.sinais, diario: PROVAS.diario, nascimento: PROVAS.nascimento, cerco: PROVAS.cerco, botao: PROVAS.botaoCerto, aviso: PROVAS.escolher, titulo: PROVAS.escolher, relatorio: PROVAS.escolher, resposta: PROVAS.escolher, traduzir: PROVAS.traduzir, maquina: f => PROVAS.maquina(f, M), cofre: () => PROVAS.cofre(T.doar.tente), hoje: PROVAS.hoje };
 const REAL = ['diario', 'cofre', 'hoje'], DESENHO = ['nascimento', 'cerco'], etiqueta = p => el('span.op-etiqueta', { 'data-tom': REAL.includes(p) ? 'real' : 'exemplo' }, REAL.includes(p) ? t.real : DESENHO.includes(p) ? t.desenho : t.exemplo);
 const cabeca = (h, p) => [el('h1', { tabindex: '-1' }, h), p && el('p.ch-lide', p)];
 const lista = q => el('nav.op-atalhos.ch-quem', { 'aria-label': t.escolha, style: '--n:4' }, PUBLICOS.map(p => el('a', { href: `#${p.id}`, 'aria-current': p === q && 'true' }, icone(p.icone), el('span', p.nome))));

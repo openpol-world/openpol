@@ -56,5 +56,11 @@ export const FRENTES = [
     ['ds1', 'Open the house on your phone and tell us what broke', 'hora', ['design', 'todos'], 'A picture of the screen and the phone model.'],
     ['ds4', 'Choose a confusing screen and draw a better one', 'hora', ['design'], 'Before and after, side by side, with the reason for each change.'],
     ['ds2', 'A free typeface for Chinese, Japanese and Korean', 'dia', ['design', 'idiomas'], 'The typeface is free, light and matches the house.'],
-    ['ds3', 'A screen that calms people down', 'dia', ['design', 'cuidado'], 'Five people find the next step without help.']] }
+    ['ds3', 'A screen that calms people down', 'dia', ['design', 'cuidado'], 'Five people find the next step without help.']] },
+  { id: 'imprensa', icone: 'documento', nome: 'Press', faz: 'Tells the story of the house and answers whoever wants to tell it.', roda: 'The press page, with facts, a press release, an interview and images.', falta: 'Journalists and press officers who know the newsrooms in their country.', tarefas: [
+    ['im1', 'Read the press release with an editor’s eye', 'hora', ['jornalista', 'voz'], 'Every change comes with its reason, and the headline holds the reader.'],
+    ['im2', 'Adapt the press release for your country', 'dia', ['jornalista', 'idiomas'], 'It has one fact from the country, with its source, and someone else in the trade has read it.'],
+    ['im3', 'List the newsrooms in your country that cover this subject', 'hora', ['jornalista', 'voz'], 'Only newsroom contacts published on the outlet’s own site, with the address of the page.'],
+    ['im4', 'Check one fact we published', 'hora', ['jornalista', 'direito'], 'The source was read, and any mistake was reported.'],
+    ['im5', 'Be on press duty for a week', 'semana', ['jornalista'], 'Draft answers are ready for the questions that came in.']] }
 ];

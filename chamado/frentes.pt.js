@@ -56,5 +56,11 @@ export const FRENTES = [
     ['ds1', 'Abrir a casa no seu celular e contar o que quebrou', 'hora', ['design', 'todos'], 'Uma foto da tela e o modelo do aparelho.'],
     ['ds4', 'Escolher uma tela confusa e desenhar outra', 'hora', ['design'], 'O antes e o depois, lado a lado, com o motivo de cada mudança.'],
     ['ds2', 'Letra livre para chinês, japonês e coreano', 'dia', ['design', 'idiomas'], 'A letra é livre, leve e combina com a casa.'],
-    ['ds3', 'Uma tela que acalme', 'dia', ['design', 'cuidado'], 'Cinco pessoas acham o próximo passo sem ajuda.']] }
+    ['ds3', 'Uma tela que acalme', 'dia', ['design', 'cuidado'], 'Cinco pessoas acham o próximo passo sem ajuda.']] },
+  { id: 'imprensa', icone: 'documento', nome: 'Imprensa', faz: 'Conta a história da casa e responde a quem quer contá-la.', roda: 'A página de imprensa, com fatos, comunicado, entrevista e imagens.', falta: 'Jornalistas e assessores que conheçam as redações do seu país.', tarefas: [
+    ['im1', 'Ler o comunicado com olho de redação', 'hora', ['jornalista', 'voz'], 'Cada mudança vem com o motivo, e o título prende.'],
+    ['im2', 'Adaptar o comunicado para o seu país', 'dia', ['jornalista', 'idiomas'], 'Tem um fato do país, com fonte, e outra pessoa do ofício leu.'],
+    ['im3', 'Listar as redações do seu país que cobrem o assunto', 'hora', ['jornalista', 'voz'], 'Só contato de redação publicado no site do veículo, com o endereço da página.'],
+    ['im4', 'Conferir um fato que publicamos', 'hora', ['jornalista', 'direito'], 'A fonte foi lida, e o erro, se houver, virou aviso.'],
+    ['im5', 'Fazer uma semana de plantão da imprensa', 'semana', ['jornalista'], 'Rascunhos de resposta prontos para as perguntas que chegaram.']] }
 ];

@@ -121,7 +121,8 @@ test('nenhuma página nossa abre fora da pilha, a não ser as da lista de exceç
   const listas = [...ABREM, ...TAMBEM, ...INTEIRAS]; assert.equal(new Set(listas).size, listas.length, 'cada página está numa lista só'); assert.ok(fs.existsSync(path.join(raiz, 'design/guia.html')));
   for (const l of LINGUAS) for (const f of Object.keys(feitas).filter(f => f.endsWith('index.html') && (l.pasta ? f.startsWith(l.pasta) : !LINGUAS.some(x => x.pasta && f.startsWith(x.pasta))))) { const p = paginaDe(`/x/${f}`, `/x/${l.pasta}`, '/x/'); assert.ok(p !== null, `${f}: página nova? Diga em abrem.js se ela abre na pilha (TAMBEM)`); assert.equal(vaiNaPilha(p), !INTEIRAS.includes(p), f); }
   let vistos = 0; for (const l of LINGUAS) for (const [f, html] of Object.entries(feitas).filter(([f]) => f.endsWith('index.html') && (l.pasta ? f.startsWith(l.pasta) : !LINGUAS.some(x => x.pasta && f.startsWith(x.pasta))))) for (const [, a] of html.matchAll(/<a\b([^>]*)>/g)) {
-    const h = a.match(/\bhref="([^"]*)"/)?.[1]; if (!h || / hreflang="/.test(a)) continue; const u = new URL(h.replaceAll('&amp;', '&'), `https://casa.example/x/${f}`); if (u.origin !== 'https://casa.example') continue; vistos++; // changing language changes the page, and it must
+    const h = a.match(/\bhref="([^"]*)"/)?.[1]; if (!h || / hreflang="| download$/.test(a) || f === 'press/index.html') continue; // downloading a file does not open a page, and press/ only leads to the press page in English
+    const u = new URL(h.replaceAll('&amp;', '&'), `https://casa.example/x/${f}`); if (u.origin !== 'https://casa.example') continue; vistos++; // changing language changes the page, and it must
     const p = paginaDe(u.pathname, `/x/${l.pasta}`, '/x/'); assert.ok(p !== null && !u.search, `${f}: ${h} leva a pessoa para fora da pilha`); assert.doesNotMatch(a, /\btarget=/, `${f}: ${h} é nosso, e abre na pilha`);
   }
   assert.ok(vistos > 5000, `só ${vistos} links conferidos`);
@@ -310,6 +311,17 @@ test('os seis grupos levam todas as frentes, uma vez cada, sem mudar nenhuma', a
     assert.deepEqual(Object.keys(f.verbos), GRUPOS.map(g => g.id), sigla); assert.ok(f.tambem && Object.keys(f.abas).every(id => ids.includes(id)));
     for (const g of GRUPOS) { assert.equal(g.frentes[0], g.id, 'o hexágono leva à primeira frente'); for (const id of g.frentes) { const x = grupo(id, sigla, FRENTES); assert.ok(x.verbo && x.abas.every(a => a.nome)); assert.deepEqual(x.abas.filter(a => a.aberta).map(a => a.id), [id]); } } }
 });
+test('a entrada do jornalista: a terceira aba da Voz, as cinco missões, as duas portas e as três regras, em todas as línguas', async () => {
+  const { GRUPOS } = await import('./grupos.js'), { salaDe } = await import('./salas.js'); assert.deepEqual(GRUPOS.find(g => g.id === 'voz').frentes, ['voz', 'design', 'imprensa']);
+  for (const l of LINGUAS) {
+    const { T, F, P } = await ler(l.sigla), f = F.find(x => x.id === 'imprensa'), x = T.casa.imprensa, p = P.PUBLICOS.find(q => q.id === 'jornalista'); assert.equal(P.PUBLICOS.length, 13);
+    assert.deepEqual(f.tarefas.map(t => t[0]), ['im1', 'im2', 'im3', 'im4', 'im5']); assert.ok(f.tarefas.every(t => t[3][0] === 'jornalista'), l.sigla); assert.deepEqual(p.faca.opcoes.map(o => o[1]), [0, 1, 0]);
+    assert.ok(x.escrever && x.trabalhar && x.h && x.p.includes('GitHub') && x.conversa && x.regrasH && x.regras.length === 3, l.sigla); assert.equal(f.pasta, undefined, 'a sala da Imprensa sai de salas.js'); assert.equal(salaDe(f, true, true), 'imprensa');
+    // It is through a link on the page that comum.js knows whether the press page exists
+    if (feitas[`${l.pasta}imprensa/index.html`]) for (const q of ['casa/', 'para/']) assert.match(feitas[`${l.pasta}${q}index.html`], /<a [^>]*href="[^"]*imprensa\/"/, `${l.sigla} ${q}`);
+  }
+  const regras = fs.readFileSync(path.join(raiz, 'CONTRIBUTING.md'), 'utf8'); for (const s of /\(#em-portugu[^)]*\)/i.test(regras) ? ['pt', 'en'] : ['en']) { const [r1, , r3] = (await ler(s)).T.casa.imprensa.regras; for (const r of [r1, r3]) assert.ok(regras.includes(r), r); }
+});
 test('a faixa das salas mostra as irmãs do grupo, e quem pede ajuda não vê a casa por dentro', async () => {
   const { irmas } = await import('./irmas.js'); assert.deepEqual(irmas('teia').abas.map(a => [a.href, a.aqui]), [['../teia/', true], ['../contrainteligencia/', false]]); assert.deepEqual(irmas('central').abas.map(a => a.href), ['../porta/', '../porta/#negocio', '../central/']);
   for (const id of ['delegacia', 'ponte', 'forja', 'voz', 'academia', 'conselho']) assert.equal(irmas(id), null, id);
@@ -325,7 +337,7 @@ test('a página da alma traz o mesmo texto que o NeoCOP lê, inteiro e na ordem,
 test('cada "Visitar a sala" chega a um lugar que existe, na língua da página, e nenhum volta ao filme de abertura', async () => {
   const { salaDe, rodaDe, vaiPara } = await import('./salas.js'), { default: lista } = await import('../videos/lista.js');
   for (const l of LINGUAS) {
-    const { F, P } = await ler(l.sigla); assert.equal(F.length, 11);
+    const { F, P } = await ler(l.sigla); assert.equal(F.length, 12);
     for (const f of F) for (const videos of [true, false]) {
       const p = vaiPara(salaDe(f, videos)), [pagina, ponto] = p.split('#'), diz = `${l.sigla} ${f.id}: ${p}`; assert.ok(!p.startsWith('voz/') && pagina, `${diz} leva ao começo`); assert.ok(rodaDe(f, videos, l.sigla)?.length > 5, diz);
       if (pagina.startsWith('design/')) assert.ok(fs.existsSync(path.join(raiz, pagina)), diz); else if (pagina !== 'videos/') assert.ok(feitas[`${l.pasta}${pagina}index.html`], diz);

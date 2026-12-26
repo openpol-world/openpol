@@ -53,7 +53,7 @@ test('fechada, o site não muda: sem página, sem convite, sem nenhuma menção 
 });
 test('aberta, só a página da conversa e a Delegacia falam com o servidor, e só com ele', () => {
   const f = paginasCom('https://nome.conta.workers.dev', 'https://soma.conta.workers.dev'); for (const k of ['conversar/index.html', 'pt/conversar/index.html', 'pt/porta/index.html']) assert.ok(f[k], k);
-  for (const [k, x] of Object.entries(f)) { assert.equal(x.politica, /(^|\/)(conversar|porta)\/index\.html$/.test(k) ? 'connect-src https://nome.conta.workers.dev' : SALAS.concat('contatos').includes(k.split('/').at(-2)) ? "connect-src 'none'" : 'connect-src https://soma.conta.workers.dev', k); assert.equal(x.convite, /(^|\/)porta\/index\.html$/.test(k), k); }
+  for (const [k, x] of Object.entries(f)) { assert.equal(x.politica, /(^|\/)(conversar|porta)\/index\.html$/.test(k) ? 'connect-src https://nome.conta.workers.dev' : SALAS.concat('contatos', 'press').includes(k.split('/').at(-2)) ? "connect-src 'none'" : 'connect-src https://soma.conta.workers.dev', k); assert.equal(x.convite, /(^|\/)porta\/index\.html$/.test(k), k); }
 });
 
 test('Na sala da conversa o botão de contribuir não aparece: ele cobria o botão Escrever, a fala da IA e a escolha do país', async () => {

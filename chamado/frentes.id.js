@@ -56,5 +56,11 @@ export const FRENTES = [
     ['ds1', 'Membuka rumah ini di HP-mu dan menceritakan apa yang rusak', 'hora', ['design', 'todos'], 'Foto layarnya dan tipe HP-nya.'],
     ['ds4', 'Memilih satu layar yang membingungkan dan menggambar yang lebih baik', 'hora', ['design'], 'Sebelum dan sesudahnya, berdampingan, dengan alasan setiap perubahan.'],
     ['ds2', 'Huruf bebas pakai untuk bahasa Tionghoa, Jepang, dan Korea', 'dia', ['design', 'idiomas'], 'Hurufnya bebas dipakai, ringan, dan cocok dengan rumah ini.'],
-    ['ds3', 'Layar yang menenangkan', 'dia', ['design', 'cuidado'], 'Lima orang menemukan langkah berikutnya tanpa dibantu.']] }
+    ['ds3', 'Layar yang menenangkan', 'dia', ['design', 'cuidado'], 'Lima orang menemukan langkah berikutnya tanpa dibantu.']] },
+  { id: 'imprensa', icone: 'documento', nome: 'Pers', faz: 'Menceritakan kisah rumah ini dan menjawab siapa pun yang mau menceritakannya.', roda: 'Halaman pers, berisi fakta, siaran pers, wawancara, dan gambar.', falta: 'Jurnalis dan humas yang mengenal redaksi di negaranya.', tarefas: [
+    ['im1', 'Membaca siaran pers dengan mata redaktur', 'hora', ['jornalista', 'voz'], 'Setiap perubahan disertai alasannya, dan judulnya memikat.'],
+    ['im2', 'Menyesuaikan siaran pers untuk negaramu', 'dia', ['jornalista', 'idiomas'], 'Ada satu fakta tentang negara itu, dengan sumbernya, dan orang lain dari bidang yang sama sudah membacanya.'],
+    ['im3', 'Mendata redaksi di negaramu yang meliput topik ini', 'hora', ['jornalista', 'voz'], 'Hanya kontak redaksi yang dimuat di situs media itu sendiri, dengan alamat halamannya.'],
+    ['im4', 'Memeriksa satu fakta yang kami terbitkan', 'hora', ['jornalista', 'direito'], 'Sumbernya sudah dibaca, dan kalau ada yang salah, tim sudah diberi tahu.'],
+    ['im5', 'Piket melayani pers selama seminggu', 'semana', ['jornalista'], 'Draf jawaban sudah siap untuk pertanyaan yang masuk.']] }
 ];

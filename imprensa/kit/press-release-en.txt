@@ -1,0 +1,21 @@
+OpenPOL opens to the public and invites the world to build an AI that belongs to everyone
+
+Started by five people who do not sign their names, the project begins by protecting people attacked online, and has already written the rule that removes its founders from command.
+
+December 26, 2026. OpenPOL, a community project to build an artificial intelligence that belongs to no company, is now open to the public. The first job of that AI will be to help people, small businesses and groups attacked online.
+
+The project is under construction and says so: it does not take cases yet and does not have its own AI yet. Visitors to the site, available in 14 languages, will find official contacts for 119 countries and a demonstration, with made-up cases, of how a digital police station and a crime reporting system could work.
+
+The first thing ready to use is an open list of emergency numbers. Comparing it with two public lists used by apps and phones, the project found that in 13 countries at least one official number is not in libphonenumber; in 8, at least one is not in Android’s public list. The comparison covered the lists, not devices, and does not show that any call fails.
+
+The five founders, from three continents, chose not to identify themselves. Once there are 50 contributors from 10 countries, with 12 hours of accepted work each, the community will choose a Council of eleven. The founders will keep one seat.
+
+“We do not ask for unconditional trust. We want to offer the conditions for it to be built,” says one of them.
+
+The code is open. The project takes bitcoin donations in a public wallet and says it will never launch a coin or token.
+
+About OpenPOL: an open, worldwide project to build an AI that belongs to everyone, starting with protecting people attacked online. It is not an authority and does not replace the police of any country.
+
+Site: https://openpol-world.github.io/openpol/
+Code: https://github.com/openpol-world/openpol
+Press: OpenPOL-World@proton.me

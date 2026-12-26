@@ -12,7 +12,8 @@ export default {
   },
   exemplo: 'Exemplo inventado', real: 'Caso real', realComIA: 'Caso real · cenas feitas com IA', 
   final: ['A maior IA do mundo está nascendo,', 'e quem controla é você.'], aviso: 'Estamos começando agora.',
-  previas: { para: ['Quem é você?', 'Há um lugar para você.'], plano: ['Quem começa a construir', 'escolhe quem comanda.'], doar: ['Comece doando', 'uma hora.'], casa: ['Onze frentes.', 'Escolha a sua.'],
+  // The picture that shows when someone sends the link of a page. Whatever is not here uses the default sentence. The third sentence, if there is one, goes below, smaller
+  previas: { para: ['Quem é você?', 'Há um lugar para você.'], plano: ['Quem começa a construir', 'escolhe quem comanda.'], doar: ['Comece doando', 'uma hora.'], casa: ['Doze frentes.', 'Escolha a sua.'],
     contatos: ['Guarde isto', 'antes de precisar.'], oficial: ['Como saber que é', 'a OpenPOL de verdade.'], perguntas: ['A maior IA do mundo está nascendo,', 'e quem controla é você.', 'As perguntas difíceis estão respondidas aqui.'] },
   imagens: {
     'a-maior-ia': ['A maior IA do mundo deve ser de todos.', 'Somos bilhões.'],

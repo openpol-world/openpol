@@ -1,0 +1,42 @@
+OPENPOL: KIT DE IMPRENSA
+
+Contato: OpenPOL-World@proton.me
+É o nosso único e-mail. Diga o veículo e o prazo. Respondemos por escrito.
+
+A imprensa pode usar o nome, o símbolo, o rosto do NeoCOP e as fotos de tela para noticiar a OpenPOL, a favor ou contra, sem pedir.
+A permissão, por escrito: https://github.com/openpol-world/openpol/blob/main/LICENSES.md#para-a-imprensa
+
+
+O QUE É REAL
+
+A OpenPOL está em construção. Ainda não atende casos e ainda não tem IA própria.
+As telas da Delegacia e da Denúncia são uma demonstração, com casos inventados. A imagem diz isso. Por favor, não corte essa frase, ou diga o mesmo na legenda.
+
+
+O QUE HÁ AQUI
+
+simbolo.svg, simbolo.png                             o símbolo, para fundo claro
+simbolo-fundo-escuro.svg, simbolo-fundo-escuro.png   o símbolo, para fundo escuro
+neocop.png                       o rosto do NeoCOP. É uma imagem feita com IA
+capa-pt.png                      a capa
+tela-inicio-pt.png               a página inicial
+tela-delegacia-pt.png            a Delegacia. Demonstração, com caso inventado
+tela-denuncia-pt.png             a Denúncia. Demonstração, com caso inventado
+tela-neocop-pt.png               o NeoCOP, com uma pergunta escrita e ainda não enviada
+tela-contatos-pt.png             os contatos oficiais, com a Jamaica escolhida
+tela-plano-pt.png                o plano
+comunicado-pt.txt                o comunicado
+entrevista-pt.txt                a entrevista com os fundadores, inteira
+
+Os arquivos com "en" no nome são os mesmos, em inglês.
+As telas são do site no ar em 26/12/2026. Só a frase "Demonstração. Caso inventado." foi posta por cima.
+Um texto só, com o que é real e o que não é, os fatos e o glossário: https://openpol-world.github.io/openpol/pt/imprensa/
+
+
+VÍDEOS
+
+Os vídeos são grandes e ficam fora deste arquivo: https://openpol-world.github.io/openpol/pt/videos/
+
+
+Site: https://openpol-world.github.io/openpol/pt/
+Código: https://github.com/openpol-world/openpol

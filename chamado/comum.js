@@ -16,7 +16,9 @@ export const { FRENTES } = await import(`./frentes.${lingua}.js`);
 export const frente = id => FRENTES.find(f => f.id === id);
 /** The menu, written by the generator, only brings the videos page when it exists */
 const temVideos = Boolean($('#menu a[href$="videos/"]'));
-export const sala = f => { const p = salaDe(f, temVideos); return (p.startsWith('design/') ? raiz : base) + vaiPara(p); }, roda = f => rodaDe(f, temVideos, lingua);
+/** The press page only exists when the generator has written a link to it */
+export const temImprensa = Boolean($('a[href$="imprensa/"]'));
+export const sala = f => { const p = salaDe(f, temVideos, temImprensa); return (p.startsWith('design/') ? raiz : base) + vaiPara(p); }, roda = f => rodaDe(f, temVideos, lingua);
 export const botao = (texto, onclick, classe = '') => el(`button.op-botao${classe}`, { type: 'button', onclick }, texto);
 export const fora = (texto, href) => el('a', { href, target: '_blank', rel: 'noreferrer noopener' }, texto, el('span.so-leitor', ` (${T.comum.nova})`));
 export const MOMENTOS = {

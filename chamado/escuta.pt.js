@@ -9,5 +9,5 @@ export default {
   resposta: 'Com o NeoCOP, e no ao vivo da Delegacia, a resposta vira voz na ElevenLabs. Para isso, ela recebe o texto da resposta, e guarda. Esse texto pode repetir algo que você disse.',
   aberto: 'Com o microfone ligado, ele continua aberto enquanto a IA fala, para você poder interromper. Nesse tempo, nada sai do aparelho até o microfone pegar uma voz ou outro som forte. Aí esse som vai à ElevenLabs, junto com até 2 segundos do som de antes, mesmo que seja barulho ou a voz de outra pessoa. Você pode desligar o microfone quando quiser.',
   crianca: 'Antes de enviar à nossa IA o que você escreve, a página procura sinais claros de que o caso é de uma criança. Se encontra, a mensagem não sai do aparelho. A página pode não perceber, e aí a mensagem vai à nossa IA. Por voz é diferente: o som vai à ElevenLabs antes de sabermos o que ele diz, e de lá não conseguimos apagar. Se então percebemos, apagamos da página o som e o texto, mostramos os telefones de ajuda e desligamos o microfone.',
-  dados: 'Se você falar com a nossa IA, a sua voz vai à ElevenLabs para virar texto. Nós não guardamos o som, mas a ElevenLabs pode guardar.'
+  dados: 'Se você falar com a IA deste site, a sua voz vai à ElevenLabs para virar texto. Nós não guardamos o som, mas a ElevenLabs pode guardar.'
 };

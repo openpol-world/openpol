@@ -9,7 +9,7 @@ const sala = k => k.split('/').at(-2);
 test('com o endereço, ele está em toda página, menos na Delegacia; e cada página só fala com ele e com o contador', () => {
   const f = com(SERVIDOR), textos = l => ['design/pecas', 'chamado'].every(p => tem(`${p}/neocop.${l}.js`)); let quantas = 0;
   for (const [k, x] of Object.entries(f)) {
-    if (k.includes('voz/abertura/')) { assert.ok(!x.tem, `${k}: o filme é só o filme`); continue; } const esperado = sala(k) !== 'porta' && textos(k.startsWith('pt/') ? 'pt' : 'en'); assert.equal(x.tem, esperado, k); assert.ok(!x.tem || x.rosto, `${k}: a regra barra o rosto dele`); quantas += x.tem; const redes = x.rede.split(' ');
+    if (k.includes('voz/abertura/')) { assert.ok(!x.tem, `${k}: o filme é só o filme`); continue; } const esperado = !['porta', 'press'].includes(sala(k)) && textos(k.startsWith('pt/') ? 'pt' : 'en'); assert.equal(x.tem, esperado, k); assert.ok(!x.tem || x.rosto, `${k}: a regra barra o rosto dele`); quantas += x.tem; const redes = x.rede.split(' ');
     assert.equal(redes.includes(SERVIDOR), esperado, k); assert.ok(redes.every(r => [SERVIDOR, SOMA, "'none'"].includes(r)), k); assert.ok(!(x.jura && x.rede !== "'none'"), `${k}: o comentário promete o que a regra não cumpre`); if (sala(k) === 'porta') assert.equal(x.rede, "'none'", k);
   }
   assert.ok(quantas > 15);

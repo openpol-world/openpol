@@ -8,7 +8,7 @@ A OpenPOL é um projeto aberto para construir uma IA que seja de todos. O primei
 
 ## O que é real e o que não é
 
-- **Funciona:** o motor que conduz um caso, o Diário com selo, as três chaves e o sorteio do júri. Mais de 900 testes conferem o projeto.
+- **Funciona:** o motor que conduz um caso, o Diário com selo, as três chaves e o sorteio do júri. Mais de 1.200 testes conferem o projeto.
 - **Já serve hoje:** os [contatos oficiais](https://openpol-world.github.io/openpol/pt/contatos/) e os [primeiros passos para um negócio atacado](https://openpol-world.github.io/openpol/pt/ponte/).
 - **É demonstração:** as salas que você visita. Os casos são inventados, e em Denúncia ninguém denuncia de verdade.
 - **É emprestado:** o NeoCOP, que conversa com você no site quando está de plantão, funciona num modelo de IA emprestado, até a nossa nascer. Qual é e o que ele recebe: [Privacidade](https://openpol-world.github.io/openpol/pt/privacidade/). O que você diz a ele só sai do seu aparelho quando você escreve ou fala com ele.

@@ -1,8 +1,8 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
 /** The pages that bring the panel along: they know how to open sheets over themselves, and NeoCOP reads them. */
-export const ABREM = ['para', 'plano', 'doar', 'casa', 'anonimos', 'perguntas', 'oficial', 'cargos', 'privacidade', 'manifesto', 'videos', 'ia', 'alma'];
+export const ABREM = ['para', 'plano', 'doar', 'casa', 'anonimos', 'perguntas', 'oficial', 'cargos', 'privacidade', 'manifesto', 'videos', 'ia', 'alma', 'imprensa', 'imprensa/entrevista'];
 /** These also open as a sheet of the stack, knowing nothing about it: the page underneath dresses them (painel.js). */
-export const TAMBEM = ['contatos', 'ponte', 'central', 'academia', 'conselho', 'teia', 'contrainteligencia', 'forja', 'design/guia.html'];
+export const TAMBEM = ['contatos', 'ponte', 'central', 'academia', 'conselho', 'teia', 'contrainteligencia', 'forja', 'design/guia.html', 'press'];
 /** The only ones that take the whole screen. The Station (with SOS) and the conversation room have the Quick exit, which must erase the entire page. The film is the film. And Home is the floor: everything opens over it. */
 export const INTEIRAS = ['porta', 'conversar', 'voz/abertura', ''];
 /** The name of the page that lives at this address, as in the lists above. null: it is not a page of ours, or it is in another language. `lingua` and `site`: the paths of the language's folder and of the site. */

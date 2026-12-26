@@ -17,7 +17,8 @@ const SEM_VIDEOS = {
   id: 'Presentasi untuk tiap jenis orang.',
   sw: 'Maelezo mafupi kwa kila kundi la watu.'
 };
-export const salaDe = (f, temVideos) => f.id !== 'voz' ? f.pasta : temVideos ? 'videos' : 'para/#voz';
+/** The room of the Press is the press page. While it does not exist, the button leads to the presentation for journalists. */
+export const salaDe = (f, temVideos, temImprensa) => f.id === 'imprensa' ? (temImprensa ? 'imprensa' : 'para/#jornalista') : f.id !== 'voz' ? f.pasta : temVideos ? 'videos' : 'para/#voz';
 /** What can already be seen in the room. Without the videos, the Voice sentence speaks only of what is left */
 export const rodaDe = (f, temVideos, lingua) => f.id === 'voz' && !temVideos ? SEM_VIDEOS[lingua] : f.roda;
 /** The address, from the root of the language. The Design guide lives at the root of the site */

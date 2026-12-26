@@ -45,6 +45,14 @@ Today, the five people who started this answer for it. Whoever does a mission an
 - **Proof before promise.** Write what can be checked. If it is a demonstration, the screen says it is.
 - **Whoever was attacked reads this in fear.** Short sentences, one thing at a time.
 
+## In the Press Room
+
+The Press Room starts in this project's Discussions: the story list, the press releases being prepared, the questions answered and what was published about us, for or against. The missions are in [TASKS.md](TASKS.md), under Press.
+
+- **Whoever works in the Press Room does not sign stories about OpenPOL as if they were an outsider.** This protects the journalist and the house.
+- **The mailbox stays with the people who started this.** You write the draft and do not get the password. A journalist's message does not go to GitHub without that person's yes.
+- **Only an approved text speaks for the house.**
+
 ## For those who write code
 
 - Plain JavaScript, ES modules, **zero dependencies**, Node 24 and the browser. `node servir.mjs` opens the house, `node --test` checks it.

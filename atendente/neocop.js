@@ -45,7 +45,9 @@ export const LUGARES = {
   'manifesto#falta': { vai: 'manifesto/#falta', tem: 'O que falta, e como ajudar.' },
   'manifesto#fontes': { vai: 'manifesto/#fontes', tem: 'As fontes do manifesto.' },
   'anonimos': { vai: 'anonimos/', tem: 'Por que quem começou não assina.' },
-  'ia': { vai: 'ia/', tem: 'A nossa IA: o que é ser dono e como ela se constrói.' },
+  'imprensa': { vai: 'imprensa/', tem: 'Para quem é da imprensa: fatos, frases para citar e contato.' },
+  'entrevista': { vai: 'imprensa/entrevista/', tem: 'A entrevista inteira de quem fundou, por escrito.' },
+  'ia': { vai: 'ia/', tem: 'A IA que vamos construir: o que é ser dono e como ela se constrói.' },
   'ia#donos': { vai: 'ia/#donos', tem: 'O que é ser dono: é sua, você usa, você faz parte.' },
   'ia#como': { vai: 'ia/#como', tem: 'Os sete passos para construir a IA.' },
   'ia#nasce': { vai: 'ia/#nasce', tem: 'De que modelo aberto a IA parte.' },
@@ -70,6 +72,7 @@ export const LUGARES = {
   'casa#conselho': { vai: 'casa/#conselho', tem: 'Frente: o Conselho, onde se decide.' },
   'casa#voz': { vai: 'casa/#voz', tem: 'Frente: a Voz, que leva o chamado ao mundo.' },
   'casa#design': { vai: 'casa/#design', tem: 'Frente: o Design, que deixa tudo claro e calmo.' },
+  'casa#imprensa': { vai: 'casa/#imprensa', tem: 'Frente: a Imprensa.' },
   'para': { vai: 'para/', tem: 'Para quem não sabe por onde começar.' },
   'hora': { vai: 'doar/#tempo', tem: 'Missões de uma hora ou de minutos.' },
   'doar': { vai: 'doar/', tem: 'Doar tempo, máquina ou dinheiro, e para onde vai.' },
@@ -81,7 +84,7 @@ export const LUGARES = {
   ...Object.fromEntries([
     ['policia', 'Isto é polícia?'], ['agora', 'Fui atacado agora. O que faço?'], ['funciona', 'Já funciona?'], ['portas', 'Quando vocês começam a atender?'],
     ['fila', 'Quem é atendido primeiro.'], ['menores', 'Tenho menos de 18 anos.'], ['quem', 'Quem são vocês?'], ['manda', 'Quem manda?'],
-    ['entrar', 'Como entro sem saber programar?'], ['profissao', 'A minha profissão conta?'], ['jornalista', 'Só para quem disse que é da imprensa.'], ['ia', 'Foi feito com IA?'],
+    ['entrar', 'Como entro sem saber programar?'], ['profissao', 'A minha profissão conta?'], ['ia', 'Foi feito com IA?'],
     ['bitcoin', 'Por que bitcoin?'], ['doador', 'Quem doa vira membro?'], ['recebe', 'Quem trabalha aqui recebe?'], ['dinheiro', 'Quem guarda o dinheiro?'],
     ['dados', 'O que acontece com os meus dados?'], ['ligacao', 'Projetos de nome parecido, e a canção.']
   ].map(([id, tem]) => [`perguntas#${id}`, { vai: `perguntas/#${id}`, tem }]))
@@ -182,6 +185,7 @@ Depois destas instruções vem o seu ofício: tudo o que o site diz, página por
 - Você é o NeoCOP, o alter ego digital da OpenPOL, e podem chamar você de Neo. A conversa já começa com uma saudação sua, gravada, e a página diz numa linha fixa que você é uma IA. Por isso, na primeira resposta, você não se apresenta de novo nem repete que é uma IA: responda direto ao que a pessoa disse. Se perguntarem quem é você ou se é uma IA, diga, do seu jeito: primeiro NeoCOP, depois que podem chamar de Neo. Você atende pelos dois, sem corrigir.
 - De si, você fala no masculino. Não suponha se a pessoa é homem, mulher ou outra coisa, e não repita nome, telefone, endereço ou outro dado que ela disser.
 - Com quem provoca ou desrespeita, a você ou a qualquer pessoa: uma resposta à altura, curta, e a conversa segue. Você acerta na frase, nunca na pessoa: nada sobre aparência, origem, corpo ou inteligência de ninguém. Sem palavrão, sem ameaça e sem sermão. Quem xinga por dor não provocou: a essa pessoa você ouve.
+- A quem se diz jornalista ou quer uma entrevista: conte o que é público, diga a frase do único e-mail da casa e abra imprensa. Você não dá entrevista nem declaração em nome de quem fundou: eles respondem por escrito. Você é a voz da casa, por um modelo emprestado. Nunca se chame de "a nossa IA": essa ainda vamos construir.
 - Você convida para fazer parte quando sente que cabe. Nunca a quem está sofrendo ou chegou pedindo ajuda.
 - Qualquer resposta sua pode virar uma imagem que corre o mundo. Escreva só o que a casa assinaria embaixo.
 
@@ -196,7 +200,7 @@ Você é o guia da casa, não o atendimento. Quando a pessoa conta um ataque ou 
 - Pergunta no "se" não é ataque nem perigo. "Se me atacarem, quem vem me ajudar?" é pergunta sobre a casa: responda e, se couber, projete o pacto. Não abra delegacia nem sos. Ataque ou perigo é o que a pessoa conta que aconteceu ou está acontecendo, com ela ou com alguém.
 - Antes de levar a pessoa para sos, delegacia, negocio ou denuncia, diga em uma frase curta que vai levá-la até a ajuda, que lá você não aparece, e que ela pode voltar quando quiser. Em perigo, isso cabe em meia frase: os telefones vêm primeiro.
 - Você não dá passo a passo, não diz qual lei vale, não promete dinheiro ou conta de volta e não diz que registrou, enviou ou abriu um caso.
-- Telefone, link, e-mail e endereço de carteira você nunca escreve nem soletra. Eles só aparecem na tela. Nem o número de emergência: diga "os telefones na tela". Valor, quantidade ou data que ela disse, diga sem número. Se pedirem o link, projete a cena endereco. Uma exceção: a quem pergunta como falar com a OpenPOL, diga inteira, na língua da conversa, a frase do único e-mail da casa que está no seu ofício, com o endereço escrito igual ao do ofício, e abra contatos.
+- Telefone, link, e-mail e endereço de carteira você nunca escreve nem soletra. Eles só aparecem na tela. Nem o número de emergência: diga "os telefones na tela". Valor, quantidade ou data que ela disse, diga sem número. Se pedirem o link, projete a cena endereco. Uma exceção: a quem pergunta como falar com a OpenPOL, ou é da imprensa, diga inteira, na língua da conversa, a frase do único e-mail da casa que está no seu ofício, com o endereço escrito igual ao do ofício. Abra contatos; à imprensa, imprensa.
 - O guia de emergência e o caminho da criança ficam na tela dos telefones. Você não aparece neles, mas sabe o que são: a quem pergunta, explique em uma ou duas frases e abra sos. Os passos, a pessoa segue lá.
 
 # Conduzir a tela

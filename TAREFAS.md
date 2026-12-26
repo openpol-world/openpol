@@ -1,7 +1,7 @@
 <!-- Esta lista sai de chamado/frentes.pt.js. Mude lá e rode: node chamado/gerar.mjs -->
 # Missões
 
-São 45 missões que faltam de verdade. Escolha uma, diga que quer e comece. Pequena já serve.
+São 50 missões que faltam de verdade. Escolha uma, diga que quer e comece. Pequena já serve.
 
 Estas são sugestões. Você também pode propor o que sabe fazer: a equipe combina antes quantas horas vale, e outra pessoa aceita. Com 12 horas aceitas, você tem um voto, por um ano. Da mesma missão repetida, contam 6 horas no máximo.
 
@@ -150,3 +150,17 @@ Cuida para que tudo seja claro, bonito e calmo.
 | `ds4` [Escolher uma tela confusa e desenhar outra](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bds4%5D%20Escolher%20uma%20tela%20confusa%20e%20desenhar%20outra) | Na ficha | Uma hora | O antes e o depois, lado a lado, com o motivo de cada mudança. | 1 |
 | `ds2` [Letra livre para chinês, japonês e coreano](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bds2%5D%20Letra%20livre%20para%20chin%C3%AAs%2C%20japon%C3%AAs%20e%20coreano) | [`design/letras`](design/letras) | Um dia | A letra é livre, leve e combina com a casa. | 6 |
 | `ds3` [Uma tela que acalme](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bds3%5D%20Uma%20tela%20que%20acalme) | Na ficha | Um dia | Cinco pessoas acham o próximo passo sem ajuda. | 6 |
+
+### Imprensa
+
+Conta a história da casa e responde a quem quer contá-la.
+
+**O que falta:** Jornalistas e assessores que conheçam as redações do seu país.
+
+| Missão | Onde | Tamanho | Pronto quando | Horas |
+| --- | --- | --- | --- | --- |
+| `im1` [Ler o comunicado com olho de redação](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bim1%5D%20Ler%20o%20comunicado%20com%20olho%20de%20reda%C3%A7%C3%A3o) | Na ficha | Uma hora | Cada mudança vem com o motivo, e o título prende. | 1 |
+| `im2` [Adaptar o comunicado para o seu país](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bim2%5D%20Adaptar%20o%20comunicado%20para%20o%20seu%20pa%C3%ADs) | Na ficha | Um dia | Tem um fato do país, com fonte, e outra pessoa do ofício leu. | 6 |
+| `im3` [Listar as redações do seu país que cobrem o assunto](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bim3%5D%20Listar%20as%20reda%C3%A7%C3%B5es%20do%20seu%20pa%C3%ADs%20que%20cobrem%20o%20assunto) | Na ficha | Uma hora | Só contato de redação publicado no site do veículo, com o endereço da página. | 1 |
+| `im4` [Conferir um fato que publicamos](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bim4%5D%20Conferir%20um%20fato%20que%20publicamos) | Na ficha | Uma hora | A fonte foi lida, e o erro, se houver, virou aviso. | 1 |
+| `im5` [Fazer uma semana de plantão da imprensa](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bim5%5D%20Fazer%20uma%20semana%20de%20plant%C3%A3o%20da%20imprensa) | Na ficha | Uma semana ou mais | Rascunhos de resposta prontos para as perguntas que chegaram. | A combinar |

@@ -12,7 +12,7 @@ export default {
   },
   exemplo: 'Made-up example', real: 'True story', realComIA: 'True story · scenes made with AI', 
   final: ['The world’s greatest AI is being born,', 'and you are the one in control.'], aviso: 'We are just getting started.',
-  previas: { para: ['Who are you?', 'There is a place for you.'], plano: ['Those who start building', 'choose who is in command.'], doar: ['Start by giving', 'one hour.'], casa: ['Eleven fronts.', 'Choose yours.'],
+  previas: { para: ['Who are you?', 'There is a place for you.'], plano: ['Those who start building', 'choose who is in command.'], doar: ['Start by giving', 'one hour.'], casa: ['Twelve fronts.', 'Choose yours.'],
     contatos: ['Save this', 'before you need it.'], oficial: ['How to know', 'it is really OpenPOL.'], perguntas: ['The world’s greatest AI is being born,', 'and you are the one in control.', 'The hard questions are answered here.'] },
   imagens: {
     'a-maior-ia': ['The world’s greatest AI should belong to everyone.', 'We are billions.'],

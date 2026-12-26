@@ -1,7 +1,7 @@
 // The presentations, one for each audience, in Spanish.
 import { PAISES_NA_LISTA } from '../modulos/quantos.js';
 export const TELA = {
-  titulo: '¿Quién eres?', descricao: 'Doce presentaciones cortas de OpenPOL. En cada una ves cómo es el trabajo y qué falta construir.',
+  titulo: '¿Quién eres?', descricao: 'Trece presentaciones cortas de OpenPOL. En cada una ves cómo es el trabajo y qué falta construir.',
   passos: ['Qué está en juego', 'En la práctica', 'Qué falta', 'Hasta dónde llegas', 'Empieza'], voltar: 'Volver', seguir: 'Continuar', trocar: 'Cambiar', de: (n, t) => `Paso ${n} de ${t}`, escolha: '¿Quién eres?', escolhaP: 'Elige. En dos minutos ves cómo es el trabajo y qué falta construir.',
   viu: ['Quiero contar lo que vi', 'Lleva a “Denuncia”. Es una demostración, y ahí nadie denuncia de verdad.'],
   real: 'Funciona de verdad', exemplo: 'Ejemplo inventado', desenho: 'Cómo va a funcionar', caminhoH: 'Tu trabajo abre las puertas', comeceH: 'Elige por dónde empezar', comeceP: 'Una sola misión. Una pequeña ya sirve.', cartaz: 'Llevarle el llamado a alguien', frente: 'Conocer el grupo', tenteAntes: 'Pruébalo antes de seguir, o continúa directamente.'
@@ -31,6 +31,10 @@ export const PUBLICOS = [
     jogo: ['Una idea que nadie escuchó no protege a nadie.', 'No tenemos presupuesto, anuncios ni una cara famosa. Tenemos una historia verdadera y necesitamos a quien sepa contarla.'],
     faca: { h: '¿Cuál de estos reenviaría tu tía?', p: 'Se está difundiendo una estafa nueva, y el aviso tiene que correr más rápido que ella.', opcoes: [['¡¡¡URGENTE!!! ¡Nueva estafa TERRIBLE! ¡¡¡Reenvíalo a TODOS antes de que lo borren!!!', 0, 'Grita igual que la estafa. Quien tiene miedo lo reenvía, pero nadie aprende a defenderse.'], ['Si alguien te dice que cambió de número, antes que nada llama al número viejo.', 1, 'Dice una sola cosa, que se puede hacer ahora, sin asustar. Este es el que protege.'], ['Las autoridades alertan sobre el aumento de fraudes por ingeniería social en aplicaciones de mensajería.', 0, 'Es correcto y nadie lo recuerda. Falta decir qué hacer.']] },
     falta: ['Falta una voz en cada país.', 'Alguien que cuente esto en la radio del barrio, en un video corto, en el grupo de la familia.'], chega: 'Quien trae gente también construye. Contar esto en la radio, en un video o en el grupo de la familia es trabajo, y suma horas para un voto. Acuérdalo antes con el equipo.' },
+  { id: 'jornalista', nome: 'Soy periodista', icone: 'documento', prova: 'titulo',
+    jogo: ['Una buena historia puede llegar antes que la estafa.', 'Sabes encontrar el dato, comprobarlo y contarlo. Es lo que falta aquí.'],
+    faca: { h: '¿Qué título publicarías?', p: 'Tres títulos para la misma noticia. Elige uno.', opcoes: [['Conoce la revolucionaria IA que lo va a cambiar todo', 0, 'No cuenta nada. Parece un anuncio.'], ['Cinco desconocidos quieren construir una IA que sea de todos', 1, 'Es este. Hay gente, hay conflicto y deja una pregunta en el aire.'], ['Proyecto open source publica la versión inicial de una plataforma', 0, 'Es correcto, y nadie hace clic.']] },
+    falta: ['Falta una redacción.', 'Gente que escriba, revise, responda a la prensa y conozca los medios de su país.'], chega: 'Quien cuenta la historia de la casa entra por la Voz, y ese trabajo suma horas para un voto.' },
   { id: 'idiomas', nome: 'Hablo otro idioma', icone: 'falar', prova: 'traduzir',
     jogo: ['Una ayuda que no se entiende no es ayuda.', 'Con miedo, uno piensa en el idioma de su infancia.'],
     faca: { h: 'Escríbelo en tu idioma', p: 'Traduce la primera frase que va a leer una persona atacada.', frase: 'No tienes que pasar por esto a solas.', campo: 'La misma frase, en tu idioma', exemplo: 'You don’t have to face this alone. / Du musst da nicht allein durch. / لست مضطرًا لمواجهة هذا وحدك', tela: 'Así es como la va a ver', botao: 'Protegerme ahora', fim: 'Listo. Ya hiciste la primera línea.' },

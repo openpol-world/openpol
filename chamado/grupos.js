@@ -6,7 +6,7 @@ export const GRUPOS = [
   { id: 'forja', frentes: ['forja', 'nucleo'] },
   { id: 'academia', frentes: ['academia'] },
   { id: 'conselho', frentes: ['conselho'] },
-  { id: 'voz', frentes: ['voz', 'design'] }
+  { id: 'voz', frentes: ['voz', 'design', 'imprensa'] }
 ];
 export const FALA = {
   pt: { verbos: { delegacia: 'Socorre', teia: 'Investiga', forja: 'Constrói', academia: 'Forma', conselho: 'Decide', voz: 'Convida' }, abas: { delegacia: 'Pessoal', voz: 'O chamado' }, tambem: 'Neste grupo também:' },

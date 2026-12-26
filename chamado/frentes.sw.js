@@ -56,5 +56,11 @@ export const FRENTES = [
     ['ds1', 'Kufungua nyumba kwenye simu yako na kusema kilichoharibika', 'hora', ['design', 'todos'], 'Picha ya skrini na aina ya simu.'],
     ['ds4', 'Kuchagua ukurasa unaochanganya na kuchora ulio bora zaidi', 'hora', ['design'], 'Wa kabla na wa baada, kando kwa kando, pamoja na sababu ya kila badiliko.'],
     ['ds2', 'Herufi za bure kwa Kichina, Kijapani na Kikorea', 'dia', ['design', 'idiomas'], 'Herufi ni za bure, nyepesi na zinaendana na nyumba.'],
-    ['ds3', 'Ukurasa unaotuliza', 'dia', ['design', 'cuidado'], 'Watu watano wanaipata hatua inayofuata bila msaada.']] }
+    ['ds3', 'Ukurasa unaotuliza', 'dia', ['design', 'cuidado'], 'Watu watano wanaipata hatua inayofuata bila msaada.']] },
+  { id: 'imprensa', icone: 'documento', nome: 'Wanahabari', faz: 'Wanasimulia hadithi ya nyumba na kuwajibu wanaotaka kuisimulia.', roda: 'Ukurasa wa wanahabari, wenye ukweli kuhusu mradi, taarifa kwa vyombo vya habari, mahojiano na picha.', falta: 'Waandishi wa habari na maafisa habari wanaovijua vyumba vya habari vya nchi yao.', tarefas: [
+    ['im1', 'Kusoma taarifa kwa vyombo vya habari kwa jicho la mhariri', 'hora', ['jornalista', 'voz'], 'Kila badiliko lina sababu yake, na kichwa cha habari kinavutia.'],
+    ['im2', 'Kurekebisha taarifa kwa vyombo vya habari ili iifae nchi yako', 'dia', ['jornalista', 'idiomas'], 'Ina jambo moja la kweli kuhusu nchi hiyo, pamoja na chanzo chake, na mtu mwingine wa kazi hiyo ameisoma.'],
+    ['im3', 'Kuorodhesha vyumba vya habari vya nchi yako vinavyoandika kuhusu mada hii', 'hora', ['jornalista', 'voz'], 'Ni mawasiliano ya chumba cha habari tu, yaliyo kwenye tovuti ya chombo chenyewe, pamoja na anwani ya ukurasa.'],
+    ['im4', 'Kuhakiki jambo moja tulilolichapisha', 'hora', ['jornalista', 'direito'], 'Chanzo kimesomwa, na kama kuna kosa, timu imejulishwa.'],
+    ['im5', 'Kukaa zamu ya kuwajibu wanahabari kwa wiki moja', 'semana', ['jornalista'], 'Rasimu za majibu ziko tayari kwa maswali yaliyoingia.']] }
 ];

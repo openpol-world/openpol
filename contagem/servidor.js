@@ -4,7 +4,7 @@
 // Needs two things in the dashboard: the `BANCO` binding, with the D1 database, and the `SENHA` secret, with 20 characters or more. `SITE` is optional: the site's origin, if it ever changes.
 const SITE = 'https://openpol-world.github.io';
 const LISTAS = {
-  pagina: ['inicio', 'para', 'plano', 'doar', 'casa', 'anonimos', 'perguntas', 'oficial', 'cargos', 'manifesto', 'videos', 'filme', 'privacidade', 'ia', 'alma'],
+  pagina: ['inicio', 'para', 'plano', 'doar', 'casa', 'anonimos', 'perguntas', 'oficial', 'cargos', 'manifesto', 'videos', 'filme', 'privacidade', 'ia', 'alma', 'imprensa', 'entrevista'],
   lingua: ['pt', 'en', 'es', 'fr', 'de', 'ru', 'zh', 'ja', 'hi', 'bn', 'ur', 'ar', 'id', 'sw'],
   aparelho: ['celular', 'tablet', 'computador'],
   origem: ['direto', 'nosso', 'github', 'google', 'bing', 'duckduckgo', 'yahoo', 'yandex', 'baidu', 'ia', 'x', 'reddit', 'facebook', 'instagram', 'whatsapp', 'telegram', 'youtube', 'tiktok', 'linkedin', 'hackernews', 'discord', 'mastodon', 'bluesky', 'outro'],

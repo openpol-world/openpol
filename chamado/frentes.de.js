@@ -56,5 +56,11 @@ export const FRENTES = [
     ['ds1', 'Das Haus auf deinem Handy öffnen und erzählen, was nicht geht', 'hora', ['design', 'todos'], 'Ein Foto vom Bildschirm und das Modell des Geräts.'],
     ['ds4', 'Eine verwirrende Seite aussuchen und eine bessere zeichnen', 'hora', ['design'], 'Vorher und nachher nebeneinander, mit dem Grund für jede Änderung.'],
     ['ds2', 'Eine freie Schrift für Chinesisch, Japanisch und Koreanisch', 'dia', ['design', 'idiomas'], 'Die Schrift ist frei, lädt schnell und passt zum Haus.'],
-    ['ds3', 'Eine Seite, die beruhigt', 'dia', ['design', 'cuidado'], 'Fünf Menschen finden den nächsten Schritt ohne Hilfe.']] }
+    ['ds3', 'Eine Seite, die beruhigt', 'dia', ['design', 'cuidado'], 'Fünf Menschen finden den nächsten Schritt ohne Hilfe.']] },
+  { id: 'imprensa', icone: 'documento', nome: 'Presse', faz: 'Erzählt die Geschichte des Hauses und antwortet allen, die sie erzählen wollen.', roda: 'Die Presseseite mit Fakten, Pressemitteilung, Interview und Bildern.', falta: 'Leute aus Journalismus und Pressearbeit, die die Redaktionen in ihrem Land kennen.', tarefas: [
+    ['im1', 'Die Pressemitteilung mit dem Blick einer Redaktion lesen', 'hora', ['jornalista', 'voz'], 'Zu jeder Änderung steht der Grund dabei, und die Überschrift macht neugierig.'],
+    ['im2', 'Die Pressemitteilung für dein Land anpassen', 'dia', ['jornalista', 'idiomas'], 'Sie enthält einen Fakt aus dem Land, mit Quelle, und jemand anderes vom Fach hat sie gelesen.'],
+    ['im3', 'Die Redaktionen in deinem Land auflisten, die über das Thema berichten', 'hora', ['jornalista', 'voz'], 'Nur Redaktionskontakte, die auf der Website des Mediums stehen, mit der Adresse der Seite.'],
+    ['im4', 'Einen Fakt prüfen, den wir veröffentlicht haben', 'hora', ['jornalista', 'direito'], 'Die Quelle wurde gelesen, und falls es einen Fehler gab, wurde er gemeldet.'],
+    ['im5', 'Eine Woche Bereitschaftsdienst für die Presse übernehmen', 'semana', ['jornalista'], 'Zu den Fragen, die gekommen sind, liegen Antworten im Entwurf bereit.']] }
 ];

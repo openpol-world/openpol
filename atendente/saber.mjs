@@ -6,7 +6,9 @@ import { LUGARES } from './neocop.js'; import { numerosDe } from './pecas.js';
 const casa = path.join(import.meta.dirname, '..'), MARCA = '// Made by atendente/saber.mjs from the site. Do not edit: change the text on the site and run node atendente/saber.mjs.';
 const traz = async f => { const m = await import(pathToFileURL(path.join(casa, f))); return m.default ?? { ...m }; };
 
-const PAGINAS = [['', 'inicio'], ['manifesto/', 'manifesto'], ['anonimos/', 'anonimos'], ['ia/', 'ia'], ['plano/', 'plano'], ['cargos/', 'cargos'], ['casa/', 'casa'], ['para/', 'para'], ['doar/', 'doar'], ['perguntas/', 'perguntas'], ['oficial/', 'oficial'], ['privacidade/', 'privacidade'], ['contatos/', 'contatos'], ['voz/abertura/', null]];
+/** The pages to read, in the order NeoCOP studies them, and the place each one opens. Videos stays out: it is only the list of files to download. So does the interview: it is long, every answer would pay for it, and he opens the page. */
+const PAGINAS = [['', 'inicio'], ['manifesto/', 'manifesto'], ['anonimos/', 'anonimos'], ['ia/', 'ia'], ['plano/', 'plano'], ['cargos/', 'cargos'], ['casa/', 'casa'], ['para/', 'para'], ['doar/', 'doar'], ['perguntas/', 'perguntas'], ['imprensa/', 'imprensa'], ['oficial/', 'oficial'], ['privacidade/', 'privacidade'], ['contatos/', 'contatos'], ['voz/abertura/', null]];
+/** What the pages write on the spot, with their own program: [file, place, keys that go in (all of them, if it does not say)] */
 const ESCRITO_NA_HORA = [
   ['chamado/textos.pt.js', { inicio: 'inicio', plano: 'plano', doar: 'doar', casa: 'casa' }], ['chamado/publicos.pt.js', 'para'], ['chamado/frentes.pt.js', 'casa'], ['chamado/recursos.pt.js', 'doar'],
   ['chamado/horas.pt.js', 'doar'], ['chamado/membro.pt.js', 'doar#dinheiro'], ['chamado/mais.pt.js', { anonimos: 'anonimos', contatos: 'contatos', levar: 'videos', doacao: 'doar#dinheiro' }], ['chamado/tudo.pt.js', 'cargos'], ['chamado/cargos.pt.js', 'cargos'], ['forja/nascer.pt.js', 'ia#como']
