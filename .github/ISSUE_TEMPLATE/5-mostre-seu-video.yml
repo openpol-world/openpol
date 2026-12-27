@@ -67,7 +67,7 @@ body:
     id: fatos
     attributes:
       label: Where do the facts come from? · De onde vêm os fatos?
-      description: Links to the sources. If it is invented, write "invented". If you used AI, say so. · Endereços das fontes. Se for inventado, escreva "inventado". Se usou IA, diga.
+      description: Links to the sources. If it is invented, write "invented". · Endereços das fontes. Se for inventado, escreva "inventado".
     validations:
       required: true
   - type: checkboxes
