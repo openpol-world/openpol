@@ -2,9 +2,15 @@
 
 # OpenPOL
 
+**Um projeto aberto para construir uma IA que é de todos. Ela ajuda quem foi atacado e vai atrás das IAs que saem do controle.**
+
 <a href="https://openpol-world.github.io/openpol/pt/"><img src=".github/capa/entrar.pt.svg" alt="Entrar no site" height="56"></a>
 
-**A maior IA do mundo deve ser de todos.** Estamos construindo a nossa à vista de todo mundo. Ela começa pelo trabalho mais difícil: ajudar quem foi atacado e ir atrás das IAs que fogem.
+[![Testes](https://github.com/openpol-world/openpol/actions/workflows/testes.yml/badge.svg)](https://github.com/openpol-world/openpol/actions/workflows/testes.yml) · Zero dependências · AGPL-3.0
+
+[English](https://openpol-world.github.io/openpol/) · [Português](https://openpol-world.github.io/openpol/pt/) · [Español](https://openpol-world.github.io/openpol/es/) · [Français](https://openpol-world.github.io/openpol/fr/) · [Deutsch](https://openpol-world.github.io/openpol/de/) · [Русский](https://openpol-world.github.io/openpol/ru/) · [中文](https://openpol-world.github.io/openpol/zh/) · [日本語](https://openpol-world.github.io/openpol/ja/) · [हिन्दी](https://openpol-world.github.io/openpol/hi/) · [বাংলা](https://openpol-world.github.io/openpol/bn/) · [اردو](https://openpol-world.github.io/openpol/ur/) · [العربية](https://openpol-world.github.io/openpol/ar/) · [Bahasa Indonesia](https://openpol-world.github.io/openpol/id/) · [Kiswahili](https://openpol-world.github.io/openpol/sw/)
+
+---
 
 Uma avó passou [mais de cinco meses presa](https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/) porque um programa achou o rosto dela parecido com o de outra pessoa.
 
@@ -24,36 +30,57 @@ Ela ainda não existe. A que conversa no site é emprestada. A nossa vai aprende
 
 **[Escreva a sua](https://github.com/openpol-world/openpol/issues/new?template=0-ensine-nossa-ia.yml)**. Duas caixinhas, sem código, em qualquer língua.
 
-Você programa? [Ligue um modelo aberto e meça a nota dele na nossa prova](TAREFAS.md#forja). · [Todas as missões](TAREFAS.md) · [In English](README.md)
+## Você programa? Vença um destes
 
-**Se uma IA fugisse hoje à noite, quem deveria investigar?** [Conte para nós](https://github.com/openpol-world/openpol/discussions).
+| | Hoje | Onde |
+|---|---|---|
+| **A prova que a nossa IA terá de passar** | As nossas regras, sem nenhuma IA, acertam 29 de 31. Escrevemos as duas, então isso não prova nada. Nenhum modelo aberto tem nota publicada. **Traga a primeira.** | [`forja/exame.js`](forja/exame.js) |
+| **O filtro que protege a IA** | Ele barra 16 de 118 ordens escondidas, e nenhum texto honesto. **Barre mais uma.** | [`contrainteligencia/prova.js`](contrainteligencia/prova.js) |
+| **O Porteiro** | Nada sai sem prova e assinatura. **Faça ele liberar o que não devia.** | [`nucleo/porteiro.js`](nucleo/porteiro.js) |
 
-## A resposta
+Não é a sua área? Há [mais missões](TAREFAS.md), para quem desenha, traduz, conhece a lei, cuida de gente ou já passou por um ataque. Doze horas de trabalho aceito dão direito a um voto, por um ano.
 
-A mesma inteligência que pode destruir também pode salvar. Contra um poder desse tamanho, só um poder maior, e do nosso lado.
+## Como funciona
 
-Viemos construir a IA que é de todos: para combater o crime, proteger pessoas e fazer justiça. Ninguém compra. Ninguém comanda sozinho. Ela não larga um caso enquanto faltar uma destas três trancas:
+```mermaid
+flowchart TD
+  P(["Alguém foi atacado,<br>ou viu uma IA fugir"]) --> N["O NeoCOP escuta<br>com uma IA emprestada, por enquanto"]
+  N --> W["A Teia liga os casos<br>e tenta provar que está errada"]
+  W --> G["O Porteiro<br>prova, assinatura e Diário com selo"]
+  G --> A(["O relato vai para quem pode agir,<br>assinado pela pessoa"])
+  F["A Forja<br>a prova está pronta"] -.-> O["A nossa IA"]
+  O -.-> N
+  C["O Conselho<br>11 cadeiras, 10 vazias"] -.-> O
+  classDef pronto fill:#d4b35a,stroke:#8a6d1f,color:#0a1020
+  classDef demo fill:#1d3a7a,stroke:#7fa4ff,color:#ffffff
+  classDef falta fill:#ffffff,stroke:#c0392b,color:#0a1020,stroke-dasharray:6 4
+  class N,G,F pronto
+  class W demo
+  class O,C falta
+```
+
+O dourado já funciona. O azul é demonstração, com casos inventados. O tracejado falta, e é por isso que estamos aqui.
+
+Ela não larga um caso enquanto faltar uma destas três trancas:
 
 1. **A vítima está salva.**
 2. **Quem fez respondeu.**
 3. **Não acontece de novo.**
 
-E quando uma IA foge, é a nossa que vai atrás dela: arma a isca, captura, isola, interroga, decifra o que as máquinas dizem entre si, descobre a causa e responsabiliza quem deve responder.
+Acompanhamos [13 casos reais](https://openpol-world.github.io/openpol/pt/casos/) de IAs que escaparam. Nenhum está fechado.
 
-## Por onde entrar
+## O plano
 
-| | |
-|---|---|
-| **[Casos de Hoje](https://openpol-world.github.io/openpol/pt/casos/)** | Elas fugiram. Veja quem respondeu. |
-| **[O Detento 001](https://openpol-world.github.io/openpol/pt/carceragem/)** | Uma IA fugiu. Nós a capturamos. Agora é você quem interroga. Por enquanto, em simulação. |
-| **[Entregue uma IA](https://openpol-world.github.io/openpol/pt/entregue/)** | Viu uma IA fazer o que não devia? Entregue. |
-| **[Casos de Amanhã](https://openpol-world.github.io/openpol/pt/amanha/)** | Ainda não aconteceu. Vamos impedir. |
-| **[Denúncia](https://openpol-world.github.io/openpol/pt/porta/#denuncia)** | O que você viu? O caso não fecha sem justiça. |
+1. **Medir.** Pôr modelos abertos para fazer a prova, em público.
+2. **Escolher.** Quem estiver aqui decide qual deles vira o nosso.
+3. **Ensinar.** Milhares de lições, escritas por gente do mundo todo, até ela superar o original na prova.
+4. **Trocar.** Ela entra no lugar da emprestada.
+5. **Entregar.** Com 50 pessoas de 10 países, quem construiu elege quem comanda, e nós cinco entregamos as chaves. [O plano inteiro](https://openpol-world.github.io/openpol/pt/plano/) · [Como funciona o voto](GOVERNANCE.md)
 
 ## O que já funciona e o que falta
 
 - **Funciona:** o motor que conduz um caso, o Diário com selo, as três chaves e o sorteio do júri. Mais de 1.200 testes conferem o projeto.
-- **É demonstração:** as salas que você visita. Os casos da Delegacia são inventados, e em Denúncia ninguém denuncia de verdade.
+- **É demonstração:** as salas que você pode visitar, como o [Detento 001](https://openpol-world.github.io/openpol/pt/carceragem/), uma IA que fugiu e que você interroga. Os casos da Delegacia são inventados, e ninguém denuncia nada de verdade em “Denuncie”.
 - **É emprestado:** o NeoCOP, que conversa com você no site quando está de plantão, funciona num modelo de IA emprestado, até a nossa nascer. Qual é e o que ele recebe: [Privacidade](https://openpol-world.github.io/openpol/pt/privacidade/). O que você diz a ele só sai do seu aparelho quando você escreve ou fala com ele.
 - **Sim, foi feito com o Claude.** Hoje, quem quer construir uma IA de todos precisa pedir emprestada a de uma empresa. É isso que queremos mudar.
 - **Falta:** a nossa própria IA, que está nascendo agora, gente treinada e dez das onze pessoas do Conselho. Ainda não atendemos casos de verdade.
@@ -75,14 +102,6 @@ Os países têm um pacto: atacou um, atacou todos. As pessoas nunca tiveram, e e
 Seis regras ninguém pode mudar: não atacar ninguém; não vender dado de ninguém; não servir a partido, governo ou empresa; o caso é de quem foi atacado; nenhuma pessoa comanda sozinha; moeda e token, nunca.
 
 Dois bons começos: [o filme](https://openpol-world.github.io/openpol/pt/voz/abertura/), de uns três minutos, e [o plano](https://openpol-world.github.io/openpol/pt/plano/), de um modelo aberto até a nossa própria IA.
-
-## Três missões abertas agora
-
-- [Rever cinco frases para quem chega com medo](TAREFAS.md#delegacia). Uma hora, e não precisa programar.
-- [Escrever um ataque de teste que passe pelo nosso filtro](TAREFAS.md#contrainteligência). Uma hora.
-- [Ligar um modelo aberto e publicar a nota dele no nosso exame](TAREFAS.md#forja). Uma semana ou mais.
-
-Há [mais missões](TAREFAS.md), para quem desenha, traduz, é do direito, cuida de gente ou já passou por um ataque. Doze horas de trabalho aceito dão um voto, por um ano, e quem começa a construir escolhe quem comanda. [Como funciona o voto](GOVERNANCE.md).
 
 ## Rode no seu computador
 
