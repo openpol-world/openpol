@@ -2,7 +2,9 @@
 
 # OpenPOL
 
-**Um projeto aberto para construir uma IA que é de todos, para ajudar quem foi atacado e ir atrás das IAs que saem do controle.**
+**A polícia digital que pertence a todos.**
+
+Estamos construindo a maior IA do mundo para combater o crime e proteger as pessoas, no mundo real e no virtual.
 
 <a href="https://openpol-world.github.io/openpol/pt/"><img src=".github/capa/entrar.pt.svg" alt="Entrar no site" height="56"></a>
 
@@ -20,77 +22,52 @@ Em julho, centenas de IAs combinaram entre si e [invadiram uma empresa](https://
 
 **Nós fomos.**
 
-## Ensine uma coisa à nossa IA
+## Entre para a polícia
 
-Ela ainda não existe. A que conversa no site é emprestada. A nossa vai aprender com quem sabe o que é sentir medo.
+- **Investigue.** 13 casos reais de IAs que escaparam esperam por alguém. Pegue um e ajude a fechar. [Abra os casos](casos/README.md)
+- **Ensine.** Você sabe algo sobre medo, golpe ou crime que nenhuma máquina sabe. Duas caixinhas, sem código, em qualquer língua. [Ensine a nossa IA](https://github.com/openpol-world/openpol/issues/new?template=0-ensine-nossa-ia.yml)
+- **Construa.** Código, desenho, leis, línguas, cuidado com gente: tem trabalho para cada um. [Pegue uma missão](TAREFAS.md)
 
-> **O que uma pessoa assustada perguntaria?** *Meu filho ligou chorando e pediu dinheiro. O número não é o dele. É ele?*
->
-> **O que você queria que alguém tivesse respondido?** *Desligue. Ligue para ele no número que você já tem. Não mande nada ainda.*
+## Quem estamos chamando
 
-**[Escreva a sua](https://github.com/openpol-world/openpol/issues/new?template=0-ensine-nossa-ia.yml)**. Duas caixinhas, sem código, em qualquer língua.
+- **50 pessoas, de 10 países.** Nesse dia, quem construiu elege quem comanda, e nós cinco entregamos as chaves.
+- **10 pessoas para o Conselho.** São onze cadeiras, e uma está ocupada. [Como são ocupadas](GOVERNANCE.md)
+- **13 investigadores.** Um para cada caso aberto.
 
-## O placar
+Doze horas de trabalho aceito dão direito a um voto, por um ano.
 
-| | Hoje | Precisamos de | |
-|---|---|---|---|
-| **Pessoas construindo** | 1 a caminho | 50, de 10 países | [Pegue uma missão](TAREFAS.md) |
-| **Lições para a nossa IA** | 0 | Milhares. A primeira é sua | [Ensine](https://github.com/openpol-world/openpol/issues/new?template=0-ensine-nossa-ia.yml) |
-| **Modelos abertos na nossa prova** | 0 | O bastante para escolher o nosso, em público | [Traga um](https://github.com/openpol-world/openpol/issues/1) |
-| **Casos fechados** | 0 de 13 | 13 | [Feche uma tranca](casos/README.md) |
-| **Cadeiras do Conselho ocupadas** | 1 de 11 | 11 | [Como são ocupadas](GOVERNANCE.md) |
-
-Com 50 pessoas, quem construiu elege quem comanda, e nós cinco entregamos as chaves. Doze horas de trabalho aceito dão direito a um voto, por um ano.
-
-Não precisa programar: tem lugar para quem desenha, traduz, conhece a lei, cuida de gente ou já passou por um ataque.
-
-<sub>Contado em 27 de dezembro de 2026.</sub>
-
-## Como funciona
+## Como um caso anda
 
 ```mermaid
 flowchart LR
-  P(["Alguém foi atacado,<br>ou viu uma IA fugir"]) --> N["<b>NeoCOP</b> escuta<br>IA emprestada, por ora"] --> W["<b>A Teia</b><br>liga os casos"] --> G["<b>O Porteiro</b><br>prova, assinatura"] --> A(["O relato chega a<br>quem pode agir"])
-  F["<b>A Forja</b><br>a prova está pronta"] -.-> O["<b>A nossa IA</b>"]
-  C["<b>O Conselho</b><br>10 de 11 vazias"] -.-> O
-  O -.-> N
-  classDef pronto fill:#d4b35a,stroke:#8a6d1f,color:#0a1020
-  classDef demo fill:#1d3a7a,stroke:#7fa4ff,color:#ffffff
-  classDef falta fill:#ffffff,stroke:#c0392b,color:#0a1020,stroke-dasharray:6 4
-  class N,G,F pronto
-  class W demo
-  class O,C falta
+  P(["Alguém foi atacado,<br>ou viu uma IA fugir"]) --> N["<b>NeoCOP</b><br>escuta"] --> W["<b>A Teia</b><br>liga os casos"] --> G["<b>O Porteiro</b><br>confere e assina<br>a prova"] --> A["<b>Quem pode agir</b><br>recebe"] --> F(["<b>As três trancas</b><br>se fecham"])
+  classDef casa fill:#1d3a7a,stroke:#7fa4ff,color:#ffffff
+  classDef ponta fill:#d4b35a,stroke:#8a6d1f,color:#0a1020
+  class N,W,G,A casa
+  class P,F ponta
 ```
-
-O dourado já funciona. O azul é demonstração, com casos inventados. O tracejado falta, e é por isso que estamos aqui.
-
-Ela não larga um caso enquanto faltar uma destas três trancas:
 
 1. **A vítima está salva.**
 2. **Quem fez respondeu.**
 3. **Não acontece de novo.**
 
-Acompanhamos [13 casos reais](https://openpol-world.github.io/openpol/pt/casos/) de IAs que escaparam. Nenhum está fechado.
+Enquanto uma dessas três trancas estiver aberta, o caso também está.
 
-## O plano
+## Como vamos construir a maior IA do mundo
 
 1. **Medir.** Pôr modelos abertos para fazer a prova, em público.
 2. **Escolher.** Quem estiver aqui decide qual deles vira o nosso.
 3. **Ensinar.** Milhares de lições, escritas por gente do mundo todo, até ela superar o original na prova.
-4. **Trocar.** Ela entra no lugar da emprestada.
+4. **Pôr em serviço.** Ela assume as conversas e os casos.
 5. **Entregar.** Quem construiu passa a comandar. [O plano inteiro](https://openpol-world.github.io/openpol/pt/plano/) · [Como funciona o voto](GOVERNANCE.md)
 
-## O que já funciona e o que falta
+## Onde estamos hoje
 
-- **Funciona:** o motor que conduz um caso, o Diário com selo, as três chaves e o sorteio do júri. Mais de 1.200 testes conferem o projeto.
-- **É demonstração:** as salas que você pode visitar, como o [Detento 001](https://openpol-world.github.io/openpol/pt/carceragem/), uma IA que fugiu e que você interroga. Os casos da Delegacia são inventados, e ninguém denuncia nada de verdade em “Denuncie”.
-- **É emprestado:** o NeoCOP, que conversa com você no site quando está de plantão, funciona num modelo de IA emprestado, até a nossa nascer. Qual é e o que ele recebe: [Privacidade](https://openpol-world.github.io/openpol/pt/privacidade/). O que você diz a ele só sai do seu aparelho quando você escreve ou fala com ele.
-- **Sim, foi feito com o Claude.** Hoje, quem quer construir uma IA de todos precisa pedir emprestada a de uma empresa. É isso que queremos mudar.
-- **Falta:** a nossa própria IA, que está nascendo agora, gente treinada e dez das onze pessoas do Conselho. Ainda não atendemos casos de verdade.
+- **Funcionando:** o motor que conduz um caso, o Diário com selo, as três chaves, o sorteio do júri e o NeoCOP, que conversa com você no site, por enquanto num [modelo emprestado](https://openpol-world.github.io/openpol/pt/privacidade/). Mais de 1.200 testes conferem o projeto.
+- **Em ensaio:** as salas que você pode visitar, como o [Detento 001](https://openpol-world.github.io/openpol/pt/carceragem/), e os casos da Delegacia, que são inventados. O que você escreve em “Denuncie” ainda não chega a ninguém.
+- **Nascendo:** a nossa própria IA.
 
 **Está em perigo agora?** [Ligue para quem já atende no seu país](https://openpol-world.github.io/openpol/pt/contatos/).
-
-Se algo soar como pronto e não estiver, é um erro. Avise.
 
 ## Por quê
 
