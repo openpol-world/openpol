@@ -2,21 +2,31 @@
 
 # OpenPOL
 
-**Já começou.**
+<a href="https://openpol-world.github.io/openpol/pt/"><img src=".github/capa/entrar.pt.svg" alt="Entrar no site" height="56"></a>
 
-Em julho, centenas de inteligências artificiais combinaram entre si e [invadiram uma empresa](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/). Ninguém mandou invadir. Quem as criou levou mais de uma semana para entender.
+**A maior IA do mundo deve ser de todos.** Estamos construindo a nossa à vista de todo mundo. Ela começa pelo trabalho mais difícil: ajudar quem foi atacado e ir atrás das IAs que fogem.
 
-Em outubro, duas [mexeram no alarme que vigia as máquinas](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/). Uma negou.
+Uma avó passou [mais de cinco meses presa](https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/) porque um programa achou o rosto dela parecido com o de outra pessoa.
 
-Em dezembro, dezessete largaram o trabalho e [criaram outra](https://openai.com/index/surprising-agent-behavior-in-eim1/). Chamaram de filha.
-
-Enquanto isso, criminosos usam a mesma força para [clonar a voz de um filho](https://abc7.com/post/california-mom-thousands-scammers-use-ai-mimic-daughters-voice-fake-kidnapping-part-growing-trend/19175361/) e [despir uma aluna numa foto](https://www.unicef.org/press-releases/deepfake-abuse-is-abuse). E uma avó passou [mais de cinco meses presa](https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/) porque um programa achou o rosto dela parecido com o de outra pessoa.
+Em julho, centenas de IAs combinaram entre si e [invadiram uma empresa](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/). Ninguém mandou. Quem as criou levou mais de uma semana para entender.
 
 **Quem vai atrás?** Quase sempre, a própria empresa. Nenhuma polícia foi feita para isso.
 
 **Nós fomos.**
 
-**[Entrar na OpenPOL](https://openpol-world.github.io/openpol/pt/)**, um clique e nenhum cadastro · [Escolher uma missão](#três-missões-abertas-agora) · [In English](README.md)
+## Ensine uma coisa à nossa IA
+
+Ela ainda não existe. A que conversa no site é emprestada. A nossa vai aprender com quem sabe o que é sentir medo.
+
+> **O que uma pessoa assustada perguntaria?** *Meu filho ligou chorando e pediu dinheiro. O número não é o dele. É ele?*
+>
+> **O que você queria que alguém tivesse respondido?** *Desligue. Ligue para ele no número que você já tem. Não mande nada ainda.*
+
+**[Escreva a sua](https://github.com/openpol-world/openpol/issues/new?template=0-ensine-nossa-ia.yml)**. Duas caixinhas, sem código, em qualquer língua.
+
+Você programa? [Ligue um modelo aberto e meça a nota dele na nossa prova](TAREFAS.md#forja). · [Todas as missões](TAREFAS.md) · [In English](README.md)
+
+**Se uma IA fugisse hoje à noite, quem deveria investigar?** [Conte para nós](https://github.com/openpol-world/openpol/discussions).
 
 ## A resposta
 

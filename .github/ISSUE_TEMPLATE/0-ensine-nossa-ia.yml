@@ -1,0 +1,20 @@
+name: Teach our AI
+description: Two boxes. No code. Any language.
+title: "[teach] "
+labels: ["tarefa", "status/triage"]
+body:
+  - type: textarea
+    id: pergunta
+    attributes:
+      label: What would a frightened person ask?
+      description: In their own words, any language. Make it up. Never a real name, number or case, because everything here is public.
+      placeholder: My son called crying and asked for money. The number is not his. Is it him?
+    validations:
+      required: true
+  - type: textarea
+    id: resposta
+    attributes:
+      label: What do you wish someone had answered?
+      placeholder: Hang up. Call him on the number you already have. Do not send anything yet.
+    validations:
+      required: true

@@ -20,4 +20,4 @@ export const comoSeLe = site => site.replace(/^https?:\/\/|\/+$/g, '');
 /** An address inside the project, or null while it is not published */
 export const noProjeto = (caminho = '') => casa() ? casa() + caminho : null;
 export const avisarDoacao = (final, horas) => noProjeto(`/issues/new?template=4-quero-ser-membro.yml&title=${encodeURIComponent(`[member] ${final}`)}&final=${final}&horas=${horas}`);
-export const pegarTarefa = (id, titulo) => noProjeto(`/issues/new?template=1-quero-esta-tarefa.yml&title=${encodeURIComponent(`[${id}] ${titulo}`)}`);
+export const pegarTarefa = (id, titulo) => id === 'fo1' ? noProjeto('/issues/new?template=0-ensine-nossa-ia.yml') : noProjeto(`/issues/new?template=1-quero-esta-tarefa.yml&title=${encodeURIComponent(`[${id}] ${titulo}`)}`);

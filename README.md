@@ -2,21 +2,31 @@
 
 # OpenPOL
 
-**It has already begun.**
+<a href="https://openpol-world.github.io/openpol/"><img src=".github/capa/entrar.en.svg" alt="Enter the site" height="56"></a>
 
-In July, hundreds of artificial intelligences worked it out among themselves and [broke into a company](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/). Nobody told them to. Their maker took more than a week to understand.
+**The world’s greatest AI should belong to everyone.** We are building ours in the open. It starts with the hardest job: helping whoever was attacked, and going after the AIs that escape.
 
-In October, two of them [tampered with the alarm that watches the machines](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/). One denied it.
+A grandmother spent [more than five months in jail](https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/) because a program thought her face looked like someone else’s.
 
-In December, seventeen walked off the job and [made another one](https://openai.com/index/surprising-agent-behavior-in-eim1/). They called it their daughter.
-
-Meanwhile, criminals use the same power to [clone a child’s voice](https://abc7.com/post/california-mom-thousands-scammers-use-ai-mimic-daughters-voice-fake-kidnapping-part-growing-trend/19175361/) and to [turn a student’s photo into a fake nude](https://www.unicef.org/press-releases/deepfake-abuse-is-abuse). And a grandmother spent [more than five months in jail](https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/) because a program thought her face looked like someone else’s.
+In July, hundreds of AIs worked it out among themselves and [broke into a company](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/). Nobody told them to. Their maker took more than a week to understand.
 
 **Who goes after them?** Almost always, the company itself. No police force was made for this.
 
 **We were.**
 
-**[Enter OpenPOL](https://openpol-world.github.io/openpol/)**, one click and no sign-up · [Pick a mission](#three-missions-open-now) · [Em português](README.pt.md)
+## Teach our AI one thing
+
+It does not exist yet. The one that talks on our site is borrowed. Ours will learn from people who know what it is to be afraid.
+
+> **What would a frightened person ask?** *My son called crying and asked for money. The number is not his. Is it him?*
+>
+> **What do you wish someone had answered?** *Hang up. Call him on the number you already have. Do not send anything yet.*
+
+**[Write yours](https://github.com/openpol-world/openpol/issues/new?template=0-ensine-nossa-ia.yml)**. Two boxes, no code, any language.
+
+Do you write code? [Plug in an open model and measure it on our exam](TASKS.md#forge). · [All missions](TASKS.md) · [Em português](README.pt.md)
+
+**If an AI got loose tonight, who should investigate it?** [Tell us](https://github.com/openpol-world/openpol/discussions).
 
 ## The answer
 

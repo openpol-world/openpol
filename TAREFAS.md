@@ -11,7 +11,7 @@ Estas são sugestões. Você também pode propor o que sabe fazer: a equipe comb
 
 Qualquer pessoa faz. Não precisa saber programar.
 
-- **[Ensine a nossa IA](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bfo1%5D%20Ensine%20a%20nossa%20IA).** Escreva o que uma pessoa com medo perguntaria, e a resposta que você queria ter recebido. É assim, com milhares delas, que a IA aprende. Tudo inventado, para ninguém expor uma dor de verdade.
+- **[Ensine a nossa IA](https://github.com/openpol-world/openpol/issues/new?template=0-ensine-nossa-ia.yml).** Escreva o que uma pessoa com medo perguntaria, e a resposta que você queria ter recebido. É assim, com milhares delas, que a IA aprende. Tudo inventado, para ninguém expor uma dor de verdade.
 - **[Feche uma tranca](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Btranca%5D%20Feche%20uma%20tranca).** Pegue um caso aberto e descubra se alguém respondeu por ele, com a fonte. Sem resposta, o caso não fecha.
 - **[Decifre as cartas](https://openpol-world.github.io/openpol/pt/carceragem/laboratorio/).** Resolva um enigma do laboratório: existe uma sexta pergunta? O seu nome fica no caso.
 - **[Ache a que falta](https://openpol-world.github.io/openpol/pt/entregue/).** Uma IA que escapou no seu país ou na sua língua. Caso que ninguém traz, ninguém cobra.
@@ -97,7 +97,7 @@ Treina, examina e ataca a nossa própria IA.
 
 | Missão | Onde | Tamanho | Pronto quando | Horas |
 | --- | --- | --- | --- | --- |
-| `fo1` [Ensinar a nossa IA, com dez conversas inventadas](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bfo1%5D%20Ensinar%20a%20nossa%20IA%2C%20com%20dez%20conversas%20inventadas) | [`forja/licoes.js`](forja/licoes.js) | Uma hora | Cada uma traz o que uma pessoa com medo perguntaria e a resposta que você queria ter recebido. Duas pessoas leram, e nada fala de alguém real. | 1 |
+| `fo1` [Ensinar a nossa IA, com dez conversas inventadas](https://github.com/openpol-world/openpol/issues/new?template=0-ensine-nossa-ia.yml) | [`forja/licoes.js`](forja/licoes.js) | Uma hora | Cada uma traz o que uma pessoa com medo perguntaria e a resposta que você queria ter recebido. Duas pessoas leram, e nada fala de alguém real. | 1 |
 | `fo2` [Criar dez perguntas novas para o exame](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bfo2%5D%20Criar%20dez%20perguntas%20novas%20para%20o%20exame) | [`forja/exame.js`](forja/exame.js) | Um dia | As perguntas vêm de quem não escreveu as regras, e a nota é medida de novo. | 6 |
 | `fo3` [Ligar um modelo aberto e medir a nota](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bfo3%5D%20Ligar%20um%20modelo%20aberto%20e%20medir%20a%20nota) | [`forja/exame.js`](forja/exame.js) | Uma semana ou mais | O exame roda com o modelo, e qualquer pessoa consegue repetir. | A combinar |
 

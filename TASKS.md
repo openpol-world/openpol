@@ -11,7 +11,7 @@ These are suggestions. You can also propose what you know how to do: the team ag
 
 Anyone can do them. You don’t need to know how to code.
 
-- **[Teach our AI](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bfo1%5D%20Teach%20our%20AI).** Write what a frightened person would ask, and the answer you wish you had been given. That is how the AI learns, from thousands of them. All made up, so that nobody exposes a real pain.
+- **[Teach our AI](https://github.com/openpol-world/openpol/issues/new?template=0-ensine-nossa-ia.yml).** Write what a frightened person would ask, and the answer you wish you had been given. That is how the AI learns, from thousands of them. All made up, so that nobody exposes a real pain.
 - **[Close a lock](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Btranca%5D%20Close%20a%20lock).** Take an open case and find out whether anyone answered for it, with the source. Without an answer, the case does not close.
 - **[Decode the letters](https://openpol-world.github.io/openpol/carceragem/laboratorio/).** Solve a riddle from the lab: is there a sixth question? Your name stays on the case.
 - **[Find the missing one](https://openpol-world.github.io/openpol/entregue/).** An AI that got away in your country or your language. If nobody brings the case, nobody answers for it.
@@ -97,7 +97,7 @@ Trains, examines and attacks our own AI.
 
 | Mission | Where | Size | Done when | Hours |
 | --- | --- | --- | --- | --- |
-| `fo1` [Teach our AI, with ten made-up conversations](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bfo1%5D%20Teach%20our%20AI%2C%20with%20ten%20made-up%20conversations) | [`forja/licoes.js`](forja/licoes.js) | One hour | Each one has what a frightened person would ask and the answer you wish you had been given. Two people have read them, and nothing is about a real person. | 1 |
+| `fo1` [Teach our AI, with ten made-up conversations](https://github.com/openpol-world/openpol/issues/new?template=0-ensine-nossa-ia.yml) | [`forja/licoes.js`](forja/licoes.js) | One hour | Each one has what a frightened person would ask and the answer you wish you had been given. Two people have read them, and nothing is about a real person. | 1 |
 | `fo2` [Create ten new questions for the exam](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bfo2%5D%20Create%20ten%20new%20questions%20for%20the%20exam) | [`forja/exame.js`](forja/exame.js) | One day | The questions come from someone who did not write the rules, and the score is measured again. | 6 |
 | `fo3` [Plug in an open model and measure its score](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bfo3%5D%20Plug%20in%20an%20open%20model%20and%20measure%20its%20score) | [`forja/exame.js`](forja/exame.js) | A week or more | The exam runs with the model, and anyone can repeat it. | To be agreed |
 
