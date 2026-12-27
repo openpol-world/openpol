@@ -34,3 +34,5 @@ Cases of AIs that got out of control, with a file for each one. The list is not 
 5. Run `node --test casos/casos.test.js`.
 
 **Not accepted:** a person's name or data, a recipe for an attack, a flaw that is still open, an accusation without a source. If the company has not confirmed that it made the AI, put `"attributed": true`, and the page says so next to the name.
+
+<sub>Folder checked on 27 December 2026.</sub>
