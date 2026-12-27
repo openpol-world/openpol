@@ -31,3 +31,5 @@ Retention periods read on 2026-12-24, on Anthropic's pages: [30 days; if the saf
 - In `porta/perguntas`, replace the answer that says what leaves the device: the conversation goes on the list.
 - A crisis professional should read the sentences in this folder.
 - The other twelve languages: while `textos.<language>.js` is missing, this page shows in English.
+
+<sub>Folder checked on 27 December 2026.</sub>
