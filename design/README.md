@@ -90,3 +90,5 @@ It all comes with the pieces; the room does not need to do anything.
 - **NeoCOP:** `pecas/neocop.js` and `pecas/neocop.css`. The small circle, which grows a little when someone calls, the four states on the wave of the face, the caption beside it and the buttons to write, mute, read everything and stop. Without `aoDizer`, it is only the circle. The person can move him out of the way: drag the circle or the small button, tap the button to send him to the next corner, or use the arrow keys (`chamado/mover.js`). The conversation and the screen of light open to the side that has room, and the place holds until the tab closes. The images carry the symbol on the chest and no hidden data.
 - **Station:** no photo, still light and no number counting up. Whoever was attacked reads the right value at once.
 - **Always:** with reduced motion, nothing moves; with less transparency or more contrast, the glass turns solid. Do not write `body::before` or `body::after`: they are the photo and the light. Inside a block, `position: fixed` sticks to the block, because of the glass.
+
+<sub>Folder checked on 27 December 2026.</sub>
