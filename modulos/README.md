@@ -54,3 +54,5 @@ Always show `situacao(contato).texto` and the source next to the contact, and al
 
 ## What does not get in
 Teaching attacks, finding or exposing a person, mass reporting, asking for a password, code or document.
+
+<sub>Folder checked on 27 December 2026.</sub>
