@@ -55,3 +55,5 @@ A file that exports an object. Crime: `{ tipo:'crime', id, nome, sinais, primeir
 - **Counterintelligence** looks inward: it protects OpenPOL from infiltrators, poisoned data, orders hidden in evidence, impostors and leaks.
 - They are separate: no person works in both, and one checks the other.
 - Counterintelligence watches **actions inside the system**, never the life, the opinion or the private conversation of a member. It points out and protects; whoever judges a person is a jury chosen by draw, with the right of defense.
+
+<sub>Folder checked on 27 December 2026.</sub>
