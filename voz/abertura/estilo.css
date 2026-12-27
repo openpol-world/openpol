@@ -137,9 +137,11 @@ footer .ch-lingua { display: inline-flex; gap: .4rem; } .ch-lingua svg { flex: n
 #telao button:hover { border-color: transparent; background: var(--metal) border-box; color: #0b1222; text-shadow: none; }
 .com-telao :is(#tocar, #credito) { display: none; }
 /* On every screen the clip opens in the upper right corner and the film goes on as if it were not there: it sits in front, and whoever watches moves it by its handle */
-/* On a phone the clip is small and the frame is its size. YouTube asks for 200 by 200 or more. Close becomes just the ×: the name stays on the button, for those who hear the screen */
+/* On a phone the frame closes around the clip, which is 4 by 3, and leaves the sky to the film. The player keeps its own 267 by 200 inside and is only drawn smaller, so its buttons stay whole. Under it, the handle and the ×: the names stay on them, for those who hear the screen */
 @media (max-width: 600px) and (orientation: portrait), (max-height: 560px) and (orientation: landscape) {
-  .com-telao { --larga: 230px; --aro: 5px; --beira: 5px; } #telao p { gap: .4rem; min-height: 3.2rem; padding: .2rem 0; font-size: .8125rem; line-height: 1.25; }
+  .com-telao { --larga: 180px; --aro: 5px; --beira: 5px; } #telao { padding-top: calc(var(--aro) + var(--larga) * .75); } #telao p { min-height: 2.75rem; padding: 0; }
+  #telao iframe { position: absolute; top: var(--aro); left: var(--aro); width: 267px; height: 200px; aspect-ratio: auto; transform: scale(.6742); transform-origin: 0 0; }
+  #telao p span { font-size: 0; } #telao button { border-color: transparent; background: none; }
   #telao #fechar-clipe { justify-content: center; gap: 0; width: 2.75rem; padding: 0; font-size: 0; }
 }
 /* Phone upright, the last screen: the words stay in the sky, above the crowd */
