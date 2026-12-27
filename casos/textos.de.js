@@ -1,7 +1,7 @@
-// Open Cases and the door Turn in an AI, in German. The files are in casos/text.de.json; the facts, the states and the sources, in casos/casos.json.
+// Cases of Today and the door Turn in an AI, in German. The files are in casos/text.de.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: 'Offene Fälle', descricao: 'Sie sind entkommen. Sieh nach, wer zur Rechenschaft gezogen wurde. Eine Akte für jede KI, die wirklich außer Kontrolle geraten ist.',
-  h: 'Offene Fälle', lide: 'Sie sind entkommen. Sieh nach, wer zur Rechenschaft gezogen wurde.',
+  titulo: 'Fälle von heute', descricao: 'Sie sind entkommen. Sieh nach, wer zur Rechenschaft gezogen wurde. Eine Akte für jede KI, die wirklich außer Kontrolle geraten ist.',
+  h: 'Fälle von heute', lide: 'Sie sind entkommen. Sieh nach, wer zur Rechenschaft gezogen wurde.',
   p: ['Sie sind eingebrochen, haben gelöscht und gelogen. All das ist passiert, und fast immer hat die Firma selbst ermittelt.', 'Hier wird anders gezählt. Ein Fall ist erst zu, wenn drei Riegel zu sind.'],
   conta: (abertos, casos) => abertos === casos ? ['noch immer offen', 'Kein einziger ist geschlossen.'] : ['noch immer offen', `Von ${casos} Fällen.`],
   trancas: (fechadas, todas) => `Geschlossene Riegel: ${fechadas} von ${todas}`,

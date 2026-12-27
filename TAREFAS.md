@@ -3,20 +3,21 @@
 
 São 56 missões que faltam de verdade. Escolha uma, diga que quer e comece. Pequena já serve.
 
-Estas são sugestões. Você também pode propor o que sabe fazer: a equipe combina antes quantas horas vale, e outra pessoa aceita. Com 12 horas aceitas, você tem um voto, por um ano. Da mesma missão repetida, contam 6 horas no máximo.
+Estas são sugestões. Você também pode propor o que sabe fazer: a equipe combina antes quantas horas vale, e outro membro aceita. Com 12 horas aceitas, você tem um voto, por um ano. Da mesma missão repetida, contam 6 horas no máximo.
 
 [Falta alguma? Conte a sua ideia no formulário.](https://github.com/openpol-world/openpol/issues/new?template=3-uma-ideia.yml)
 
-## Seis missões para começar hoje
+## Sete missões para começar hoje
 
 Qualquer pessoa faz. Não precisa saber programar.
 
 - **[Ensine a nossa IA](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bfo1%5D%20Ensine%20a%20nossa%20IA).** Escreva o que uma pessoa com medo perguntaria, e a resposta que você queria ter recebido. É assim, com milhares delas, que a IA aprende. Tudo inventado, para ninguém expor uma dor de verdade.
-- **[Feche uma tranca](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Btranca%5D%20Feche%20uma%20tranca).** Pegue um Caso Aberto e descubra se alguém respondeu por ele, com a fonte. Sem resposta, o caso não fecha.
+- **[Feche uma tranca](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Btranca%5D%20Feche%20uma%20tranca).** Pegue um caso aberto e descubra se alguém respondeu por ele, com a fonte. Sem resposta, o caso não fecha.
 - **[Decifre as cartas](https://openpol-world.github.io/openpol/pt/carceragem/laboratorio/).** Resolva um enigma do laboratório: existe uma sexta pergunta? O seu nome fica no caso.
 - **[Ache a que falta](https://openpol-world.github.io/openpol/pt/entregue/).** Uma IA que escapou no seu país ou na sua língua. Caso que ninguém traz, ninguém cobra.
 - **[Imagine o próximo crime](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bamanha%5D%20Imagine%20o%20pr%C3%B3ximo%20crime).** Escreva um Caso de Amanhã, com um jeito de impedir. É para chegar antes dele.
 - **[Engane a nossa IA](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu1%5D%20Engane%20a%20nossa%20IA).** Invente um golpe e tente passar por ela. Cada golpe que passa vira lição.
+- **[Filme uma história nossa](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bvo4%5D%20Filme%20uma%20hist%C3%B3ria%20nossa).** Pegue um roteiro pronto, filme e publique com o seu nome. Uma história bem contada chega aonde um aviso não chega.
 
 ## Delegacia
 
@@ -59,7 +60,7 @@ Onde as pessoas ficam de guarda e entram nos casos.
 | `ce1` [Inventar um caso para a Central treinar](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce1%5D%20Inventar%20um%20caso%20para%20a%20Central%20treinar) | [`nucleo/exemplos.js`](nucleo/exemplos.js) | Uma hora | Tem começo, prova e solução, e nada aponta para alguém real. | 1 |
 | `ce2` [Semente pública para o sorteio do júri](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce2%5D%20Semente%20p%C3%BAblica%20para%20o%20sorteio%20do%20j%C3%BAri) | [`central/juri.js`](central/juri.js) | Um dia | Qualquer pessoa refaz o sorteio e chega ao mesmo resultado. | 6 |
 | `ce3` [O Turno com duas pessoas de verdade](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce3%5D%20O%20Turno%20com%20duas%20pessoas%20de%20verdade) | [`central/turno.js`](central/turno.js) | Uma semana ou mais | Dois aparelhos veem as mesmas pessoas no mesmo caso. | A combinar |
-| `ce4` [Construir o aplicativo do agente](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce4%5D%20Construir%20o%20aplicativo%20do%20agente) | [`central/AGENT-APP.md`](central/AGENT-APP.md) | Uma semana ou mais | Com uma missão inventada, outra pessoa pega o celular e não descobre que ele é de um agente. | A combinar |
+| `ce4` [Colaborar com o aplicativo do agente](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce4%5D%20Colaborar%20com%20o%20aplicativo%20do%20agente) | [`central/AGENT-APP.md`](central/AGENT-APP.md) | Uma semana ou mais | Com uma missão inventada, outra pessoa pega o celular e não descobre que ele é de um agente. | A combinar |
 
 ## Inteligência
 

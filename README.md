@@ -20,7 +20,7 @@ Meanwhile, criminals use the same power to [clone a child’s voice](https://abc
 
 ## The answer
 
-The same intelligence that can destroy can also save. Against a power this size, only an equal power will do, and on our side.
+The same intelligence that can destroy can also save. Against a power this size, only a greater power will do, and on our side.
 
 We came to build the AI that belongs to everyone: to fight crime, protect people and do justice. Nobody buys it. Nobody commands it alone. It does not let go of a case while one of these three locks is missing:
 
@@ -28,13 +28,13 @@ We came to build the AI that belongs to everyone: to fight crime, protect people
 2. **Whoever did it has answered for it.**
 3. **It will not happen again.**
 
-And when an AI escapes, ours goes after it: it sets the bait, captures, isolates, interrogates, decodes what the machines say to each other, finds the cause and brings it back.
+And when an AI escapes, ours goes after it: it sets the bait, captures, isolates, interrogates, decodes what the machines say to each other, finds the cause and holds those responsible to account.
 
 ## Where to go in
 
 | | |
 |---|---|
-| **[Open Cases](https://openpol-world.github.io/openpol/casos/)** | They got away. See who answered for it. |
+| **[Cases of Today](https://openpol-world.github.io/openpol/casos/)** | They got away. See who answered for it. |
 | **[Detainee 001](https://openpol-world.github.io/openpol/carceragem/)** | An AI ran away. We caught it. Now you interrogate it. In simulation, for now. |
 | **[Turn in an AI](https://openpol-world.github.io/openpol/entregue/)** | Saw an AI do what it shouldn’t? Turn it in. |
 | **[Cases of Tomorrow](https://openpol-world.github.io/openpol/amanha/)** | It has not happened yet. We are going to stop it. |

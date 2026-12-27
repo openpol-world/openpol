@@ -1,7 +1,7 @@
-// Open Cases and the door Turn in an AI, in French. The files are in casos/text.fr.json; the facts, the states and the sources, in casos/casos.json.
+// Cases of Today and the door Turn in an AI, in French. The files are in casos/text.fr.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: 'Dossiers ouverts', descricao: 'Elles se sont échappées. Voyez qui en a répondu. Une fiche pour chaque IA qui a vraiment échappé à tout contrôle.',
-  h: 'Dossiers ouverts', lide: 'Elles se sont échappées. Voyez qui en a répondu.',
+  titulo: 'Les dossiers d’aujourd’hui', descricao: 'Elles se sont échappées. Voyez qui en a répondu. Une fiche pour chaque IA qui a vraiment échappé à tout contrôle.',
+  h: 'Les dossiers d’aujourd’hui', lide: 'Elles se sont échappées. Voyez qui en a répondu.',
   p: ['Elles ont forcé des portes, effacé et menti. Tout cela est arrivé, et presque toujours, c’est l’entreprise elle-même qui a enquêté.', 'Ici, on compte autrement. Un dossier ne se referme qu’avec trois verrous.'],
   conta: (abertos, casos) => abertos === casos ? ['restent ouverts', 'Aucun n’a été refermé.'] : ['restent ouverts', `Sur ${casos} dossiers.`],
   trancas: (fechadas, todas) => `Verrous fermés : ${fechadas} sur ${todas}`,

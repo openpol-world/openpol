@@ -25,5 +25,5 @@ export default {
   tarefa: {
     conta: horas => horas === .5 ? 'Dihitung setengah jam.' : `Dihitung ${horas} jam.`, combinar: 'Jumlah jamnya disepakati dulu dengan tim.', rapida: 'Namamu masuk daftar. Tidak menambah jam.',
     coluna: 'Jumlah jam', combinarCurto: 'Disepakati dulu', rapidaCurto: 'Hanya nama di daftar',
-    p: (horas, teto) => `Ini hanya saran. Kamu juga bisa mengusulkan hal yang kamu bisa: tim menyepakati dulu denganmu berapa jam nilainya, lalu orang lain menerima hasilnya. Dengan ${horas} jam yang sudah diterima, kamu punya satu suara, untuk satu tahun. Kalau misi yang sama diulang, yang dihitung paling banyak ${teto} jam.` }
+    p: (horas, teto) => `Ini hanya saran. Kamu juga bisa mengusulkan hal yang kamu bisa: tim menyepakati dulu denganmu berapa jam nilainya, lalu anggota lain menerima hasilnya. Dengan ${horas} jam yang sudah diterima, kamu punya satu suara, untuk satu tahun. Kalau misi yang sama diulang, yang dihitung paling banyak ${teto} jam.` }
 };

@@ -51,7 +51,7 @@ export function contribuir() {
   const aqui = faz => { let falhou = false; return e => { if (falhou || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; const a = e.currentTarget; e.preventDefault(); if (favo.matches(':popover-open')) favo.hidePopover(); faz().catch(() => { falhou = true; a.click(); }); }; }, volta = () => { caixa.classList.remove('sem-lugar'); abre.focus(); };
   const levar = async () => { const { cartaz } = await import('./cartaz.js'); cartaz(); document.querySelector('.ch-janela').addEventListener('close', volta); };
   const favo = el('nav', { id: 'ct-favo', popover: 'auto', 'aria-label': X.nome }, el('ul', { role: 'list' },
-    cofre && uma('doar', 'oferta', null, () => { favo.hidePopover(); doar(volta); }), uma('adiante', 'voz', `${base}#levar`, !filme && aqui(levar)), uma('maquina', 'forja', `${base}doar/#maquina`), uma('hora', 'prazo', `${base}doar/#tempo`), uma('ideia', 'mais', `${base}casa/#ideia`, noProjeto() && aqui(() => ideia(volta)))));
+    cofre && uma('doar', 'oferta', null, () => { favo.hidePopover(); doar(volta); }), uma('adiante', 'voz', `${base}#levar`, !filme && aqui(levar)), uma('maquina', 'forja', `${base}doar/#maquina`), uma('hora', 'prazo', `${base}doar/#tempo`), X.casas.agente && uma('agente', 'pessoa', `${base}agentes/`), uma('ideia', 'mais', `${base}casa/#ideia`, noProjeto() && aqui(() => ideia(volta)))));
   favo.addEventListener('click', e => { if (e.target.closest('a[href]') && favo.matches(':popover-open')) favo.hidePopover(); });
   favo.addEventListener('toggle', e => { if (e.newState === 'open') favo.querySelector('.ct-casa').focus({ focusVisible: false }); });
   const caixa = el('aside.ct', { id: 'contribuir', lang: X.lang, 'aria-label': X.nome }, abre, favo); corpo.append(caixa);
@@ -60,8 +60,8 @@ export function contribuir() {
   const olhar = () => {
     pedido = 0; const some = semHora();
     if (caixa.hidden !== some) { if (some) { try { favo.hidePopover(); } catch { /* already closed */ } document.querySelectorAll('.ct-janela, .ch-janela:has(.ch-cartaz)').forEach(d => d.close()); } caixa.hidden = some; nasce = !some; } if (some) return;
-    // offsetTop is its place at rest in the corner, not counting how far it has already risen
-    const antes = parseFloat(caixa.style.getPropertyValue('--sobe')) || 0, topo = abre.offsetTop, alto = abre.offsetHeight, { left, right } = abre.getBoundingClientRect(); let sobe = 0;
+    // offsetTop and offsetLeft are its place at rest in the corner, without counting how much it has already gone up nor the step inward when it opens
+    const antes = parseFloat(caixa.style.getPropertyValue('--sobe')) || 0, topo = abre.offsetTop, alto = abre.offsetHeight, left = abre.offsetLeft, right = left + abre.offsetWidth; let sobe = 0;
     const duros = [...document.querySelectorAll(NAO_COBRE)].filter(visivel).map(e => e.getBoundingClientRect()).filter(q => q.right > left && q.left < right && q.bottom > 0 && q.top < innerHeight).sort((a, b) => b.bottom - a.bottom);
     for (const q of duros) if (q.top < topo - sobe + alto + 8 && q.bottom > topo - sobe - 8) sobe = topo + alto + 12 - q.top;
     // It fits nowhere, as with the phone keyboard open, or would cover a button at the top of the page: it steps aside until it fits

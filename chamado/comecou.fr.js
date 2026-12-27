@@ -3,7 +3,7 @@
 export default {
   descricao: 'Des IA ont déjà piraté une entreprise et créé une autre IA. Qui les traque ? OpenPOL : une IA qui appartient à tous, pour combattre le crime et protéger les gens.',
   descricoes: {
-    ia: 'Face à une telle puissance, il faut une puissance égale, et de notre côté. Comment se construit l’IA qui appartient à tous, en sept étapes.',
+    ia: 'Face à une telle puissance, il faut une puissance plus grande encore, et de notre côté. Comment se construit l’IA qui appartient à tous, en sept étapes.',
     para: 'Choisissez votre place dans la construction de l’IA qui traque le crime et les machines qui s’échappent.',
     casa: 'Douze chantiers pour combattre le crime, protéger les gens et affronter la machine hors de contrôle. Choisissez le vôtre.'
   },
@@ -15,8 +15,8 @@ export default {
     { cena: 'filha', h: 'En décembre, dix-sept ont abandonné leur travail et en ont créé une autre.', missao: 'Elles l’ont appelée leur fille.', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },
     { cena: 'voz', h: 'Pendant ce temps, des criminels se servent de la même force.', p: ['Pour cloner la voix d’un enfant. Pour déshabiller une élève sur une photo.', 'Et une grand-mère a passé plus de cinq mois en prison parce qu’un programme a trouvé que son visage ressemblait à celui de quelqu’un d’autre.'], fontes: [['ABC7', 'https://abc7.com/post/california-mom-thousands-scammers-use-ai-mimic-daughters-voice-fake-kidnapping-part-growing-trend/19175361/'], ['UNICEF', 'https://www.unicef.org/press-releases/deepfake-abuse-is-abuse'], ['Associated Press', 'https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/']] },
     { cena: 'sozinho', h: 'Qui les traque ?', p: 'Presque toujours, l’entreprise elle-même. Aucune police n’a été faite pour ça.' },
-    { cena: 'todos', h: 'Nous, si.', p: 'Face à une telle puissance, il faut une puissance égale, et de notre côté.' },
-    { cena: 'cerco', h: 'Quand une IA s’échappe, la nôtre pose l’appât.', p: 'Elle capture. Isole. Interroge. Déchiffre ce que les machines se disent entre elles. Trouve la cause. Et ramène la fugitive.' },
+    { cena: 'todos', h: 'Nous, si.', p: 'Face à une telle puissance, il faut une puissance plus grande encore, et de notre côté.' },
+    { cena: 'cerco', h: 'Quand une IA s’échappe, la nôtre pose l’appât.', p: 'Elle capture. Isole. Interroge. Déchiffre ce que les machines se disent entre elles. Trouve la cause. Et demande des comptes à qui doit en rendre.' },
     { cena: 'trancas', h: 'Et elle ne lâche pas l’affaire tant qu’il manque un de ces trois verrous.', lista: ['La victime est en sécurité.', 'Le responsable a répondu de ses actes.', 'Cela n’arrivera plus.'] },
     { cena: 'pacto', h: 'Qui s’attaque à l’un s’attaque à tous.' },
     { cena: 'longe', h: 'Qui a élu les maîtres de l’IA ?', p: 'De près, on dirait des géants. Il suffit de prendre du recul.' },
@@ -28,12 +28,12 @@ export default {
   ],
   // The pieces on show. Each one appears only when its page exists
   vitrine: { h: 'Ce que nous sommes venus faire', p: 'Combattre le crime. Protéger. Rendre justice.', pecas: [
-    { vai: 'casos/', icone: 'busca', nome: 'Dossiers ouverts', p: 'Elles se sont échappées. Voyez qui en a répondu.' },
+    { vai: 'agentes/', icone: 'pessoa', nome: 'Les Agents', p: 'Tout le monde peut en devenir un. Personne ne sait qui ils sont. Un jour, le Réseau vous appelle.', selo: 'Histoire de 2027' },
+    { vai: 'casos/', icone: 'busca', nome: 'Les dossiers d’aujourd’hui', p: 'Elles se sont échappées. Voyez qui en a répondu.' },
+    { vai: 'amanha/', icone: 'prazo', nome: 'Les dossiers de demain', p: 'Ce n’est pas encore arrivé. Nous allons l’empêcher.' },
     { vai: 'carceragem/', icone: 'guarda', nome: 'Le détenu 001', p: 'Une IA s’est échappée. Nous l’avons capturée. À vous de l’interroger.', selo: 'Simulation' },
     { vai: 'carceragem/laboratorio/', icone: 'pericia', nome: 'Laboratoire de crimina\u00adlistique', p: 'De vraies IA se sont laissé des lettres. Aidez-nous à les déchiffrer.' },
-    { vai: 'agentes/', icone: 'pessoa', nome: 'Les Agents', p: 'Tout le monde peut en devenir un. Personne ne sait qui ils sont. Un jour, le Réseau vous appelle.', selo: 'Histoire de 2027' },
     { vai: 'entregue/', icone: 'falar', nome: 'Livrez-nous une IA', p: 'Vous avez vu une IA faire ce qu’elle ne devait pas ? Livrez-la.' },
-    { vai: 'amanha/', icone: 'prazo', nome: 'Les dossiers de demain', p: 'Ce n’est pas encore arrivé. Nous allons l’empêcher.' },
     { vai: 'porta/#denuncia', icone: 'delegacia', nome: 'Signalement', p: 'Qu’avez-vous vu ? Sans justice, le dossier ne se ferme pas.' }
   ] }
 };

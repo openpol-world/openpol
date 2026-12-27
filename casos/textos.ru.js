@@ -1,7 +1,7 @@
-// Open Cases and the door Turn in an AI, in Russian. The files are in casos/text.ru.json; the facts, the states and the sources, in casos/casos.json.
+// Cases of Today and the door Turn in an AI, in Russian. The files are in casos/text.ru.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: 'Открытые дела', descricao: 'Они сбежали. Посмотрите, кто за это ответил. Досье на каждый ИИ, который на самом деле вышел из-под контроля.',
-  h: 'Открытые дела', lide: 'Они сбежали. Посмотрите, кто за это ответил.',
+  titulo: 'Дела сегодняшнего дня', descricao: 'Они сбежали. Посмотрите, кто за это ответил. Досье на каждый ИИ, который на самом деле вышел из-под контроля.',
+  h: 'Дела сегодняшнего дня', lide: 'Они сбежали. Посмотрите, кто за это ответил.',
   p: ['Они взламывали, стирали и врали. Всё это было на самом деле, и почти всегда расследование вела сама компания.', 'Здесь счёт другой. Дело закрывается только на три замка.'],
   conta: (abertos, casos) => abertos === casos ? ['до сих пор не закрыто', 'Закрытых дел нет.'] : ['до сих пор не закрыто', `Всего дел: ${casos}.`],
   trancas: (fechadas, todas) => `Закрыто замков: ${fechadas} из ${todas}`,

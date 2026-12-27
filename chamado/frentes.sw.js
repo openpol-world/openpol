@@ -28,7 +28,7 @@ export const FRENTES = [
     ['ce1', 'Kutunga kesi ya mazoezi kwa ajili ya Zamu', 'hora', ['todos', 'voz', 'atacado'], 'Ina mwanzo, ushahidi na suluhisho, na hakuna kinachomwelekea mtu halisi.'],
     ['ce2', 'Namba ya wazi ya kuanzishia droo ya jopo', 'dia', ['dev'], 'Mtu yeyote anaweza kurudia droo na kupata matokeo yaleyale.'],
     ['ce3', 'Zamu yenye watu wawili halisi', 'semana', ['dev'], 'Vifaa viwili vinaona watu walewale kwenye kesi ileile.'],
-    ['ce4', 'Kutengeneza programu ya mashujaa', 'semana', ['dev', 'seguranca', 'design'], 'Kwa kazi maalumu ya kubuni, mtu mwingine anaishika simu na hagundui kwamba ni ya shujaa.']] },
+    ['ce4', 'Kushiriki kutengeneza programu ya mashujaa', 'semana', ['dev', 'seguranca', 'design'], 'Kwa kazi maalumu ya kubuni, mtu mwingine anaishika simu na hagundui kwamba ni ya shujaa.']] },
   { id: 'teia', icone: 'teia', nome: 'Vidokezo', pasta: 'teia', faz: 'Vinakusanya pamoja dalili za kesi mbalimbali ili kumpata mhalifu yuleyule. Vinatumika ndani ya OpenPOL tu.', roda: 'Ramani ya miunganisho, ikionyesha njia ya kufikia kila hitimisho.', falta: 'Kuunganisha kesi na simulizi za kweli bila kufichua taarifa za mtu yeyote.', tarefas: [
     ['te1', 'Dalili mpya ya utapeli unaoujua', 'hora', ['todos', 'atacado', 'seguranca'], 'Dalili inaonekana kwenye kesi ya mfano, na haionekani kwenye maandishi yasiyo na hila.'],
     ['te2', 'Kesi elfu kumi kwenye ramani, bila kukwama', 'dia', ['dev', 'design'], 'Ramani inabaki nyepesi kwenye simu ya kawaida.'],

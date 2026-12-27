@@ -5,7 +5,7 @@ export const TELA = {
   comeco: { h: '¿Por dónde empiezo?', p: 'Elige un camino. Todos sirven.', caminhos: [
     ['doar/#tempo', 'prazo', 'Tengo una hora', 'Mira lo que cabe en ella.'],
     ['casa/', 'forja', 'Quiero elegir un grupo', 'Son doce. Cada uno muestra lo que falta.'],
-    ['casa/#missoes', 'busca', 'Quiero una misión ya lista', 'Son seis, para empezar hoy. No hace falta saber programar.']
+    ['casa/#missoes', 'busca', 'Quiero una misión ya lista', 'Son siete, para empezar hoy. No hace falta saber programar.']
   ], perfis: 'O empieza por quién eres' },
   titulo: '¿Por dónde empiezo?', descricao: 'Trece presentaciones cortas de OpenPOL. En cada una ves cómo es el trabajo y qué falta construir.',
   passos: ['Qué está en juego', 'En la práctica', 'Qué falta', 'Hasta dónde llegas', 'Empieza'], voltar: 'Volver', seguir: 'Continuar', trocar: 'Cambiar', de: (n, t) => `Paso ${n} de ${t}`, escolha: '¿Quién eres?', escolhaP: 'En dos minutos ves cómo es el trabajo y qué falta construir.',

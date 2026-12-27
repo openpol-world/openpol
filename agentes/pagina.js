@@ -3,7 +3,7 @@
 // At the end, the one who gets the call is the reader. Nothing is sent: "I accept" only leads to the app and to the missions, already written here.
 import { comHora, momento } from '../casos/pagina.js';
 const e = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-/** missoes: the six up front, already in HTML (chamado/gerar.mjs) */
+/** missoes: the seven up front, already in HTML (chamado/gerar.mjs) */
 export function agentes(x, { liga, missoes = '', outra = '' }) {
   const c = x.chamado, a = x.crianca, p = x.app;
   return `<article class="cs cs-amanha ag">${outra}

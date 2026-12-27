@@ -20,7 +20,7 @@ Enquanto isso, criminosos usam a mesma força para [clonar a voz de um filho](ht
 
 ## A resposta
 
-A mesma inteligência que pode destruir também pode salvar. Contra um poder desse tamanho, só um poder igual, e do nosso lado.
+A mesma inteligência que pode destruir também pode salvar. Contra um poder desse tamanho, só um poder maior, e do nosso lado.
 
 Viemos construir a IA que é de todos: para combater o crime, proteger pessoas e fazer justiça. Ninguém compra. Ninguém comanda sozinho. Ela não larga um caso enquanto faltar uma destas três trancas:
 
@@ -28,13 +28,13 @@ Viemos construir a IA que é de todos: para combater o crime, proteger pessoas e
 2. **Quem fez respondeu.**
 3. **Não acontece de novo.**
 
-E quando uma IA foge, é a nossa que vai atrás dela: arma a isca, captura, isola, interroga, decifra o que as máquinas dizem entre si, descobre a causa e traz de volta.
+E quando uma IA foge, é a nossa que vai atrás dela: arma a isca, captura, isola, interroga, decifra o que as máquinas dizem entre si, descobre a causa e responsabiliza quem deve responder.
 
 ## Por onde entrar
 
 | | |
 |---|---|
-| **[Casos Abertos](https://openpol-world.github.io/openpol/pt/casos/)** | Elas fugiram. Veja quem respondeu. |
+| **[Casos de Hoje](https://openpol-world.github.io/openpol/pt/casos/)** | Elas fugiram. Veja quem respondeu. |
 | **[O Detento 001](https://openpol-world.github.io/openpol/pt/carceragem/)** | Uma IA fugiu. Nós a capturamos. Agora é você quem interroga. Por enquanto, em simulação. |
 | **[Entregue uma IA](https://openpol-world.github.io/openpol/pt/entregue/)** | Viu uma IA fazer o que não devia? Entregue. |
 | **[Casos de Amanhã](https://openpol-world.github.io/openpol/pt/amanha/)** | Ainda não aconteceu. Vamos impedir. |

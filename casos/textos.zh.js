@@ -1,7 +1,7 @@
-// Open Cases and the door Turn in an AI, in Simplified Chinese. The files are in casos/text.zh.json; the facts, the states and the sources, in casos/casos.json.
+// Cases of Today and the door Turn in an AI, in Simplified Chinese. The files are in casos/text.zh.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: '未结案件', descricao: '它们跑了。看看谁承担了责任。每一个真正失控过的AI，都有一份案卷。',
-  h: '未结案件', lide: '它们跑了。看看谁承担了责任。',
+  titulo: '今日案件', descricao: '它们跑了。看看谁承担了责任。每一个真正失控过的AI，都有一份案卷。',
+  h: '今日案件', lide: '它们跑了。看看谁承担了责任。',
   p: ['它们闯入、删除、撒谎。这些都真的发生过，而查案的，几乎总是那家公司自己。', '在这里，账不是这么算的。三道锁全部锁上，才能结案。'],
   conta: (abertos, casos) => abertos === casos ? ['起案件至今未结', '一起都没结。'] : ['起案件至今未结', `一共${casos}起。`],
   trancas: (fechadas, todas) => `${todas}道锁，锁上了${fechadas}道`,

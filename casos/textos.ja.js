@@ -1,7 +1,7 @@
-// Open Cases and the door Turn in an AI, in Japanese. The files are in casos/text.ja.json; the facts, the states and the sources, in casos/casos.json.
+// Cases of Today and the door Turn in an AI, in Japanese. The files are in casos/text.ja.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: '未解決事件', descricao: '逃げたAIたち。責任を取ったのは、誰か。本当に手に負えなくなったAIの、一件ごとの事件ファイル。',
-  h: '未解決事件', lide: '逃げたAIたち。責任を取ったのは、誰か。',
+  titulo: '今日の事件', descricao: '逃げたAIたち。責任を取ったのは、誰か。本当に手に負えなくなったAIの、一件ごとの事件ファイル。',
+  h: '今日の事件', lide: '逃げたAIたち。責任を取ったのは、誰か。',
   p: ['侵入し、消し、うそをつきました。すべて、本当にあったことです。そして調べたのは、ほとんどいつも、その会社自身でした。', 'ここでは、数え方が違います。三つの錠がすべてかかるまで、事件は終わりません。'],
   conta: (abertos, casos) => abertos === casos ? ['件が、今も未解決', '解決した事件は、ひとつもありません。'] : ['件が、今も未解決', `全部で${casos}件です。`],
   trancas: (fechadas, todas) => `${todas}個の錠のうち、${fechadas}個が施錠ずみ`,

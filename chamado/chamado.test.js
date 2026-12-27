@@ -366,13 +366,13 @@ test('cada "Visitar a sala" chega a um lugar que existe, na língua da página, 
     for (const p of ['casa/', 'para/']) assert.equal(/<nav id="menu"[^]*?<a href="[^"]*videos\/"[^]*?<\/nav>/.test(feitas[`${l.pasta}${p}index.html`]), Boolean(feitas[`${l.pasta}videos/index.html`]), `${l.sigla} ${p}`);
   }
 });
-test('as seis missões da frente vêm primeiro, com o porquê, e só aparecem se a página existe', async () => {
+test('as sete missões da frente vêm primeiro, com o porquê, e só aparecem se a página existe', async () => {
   const pt = (await import('./missoes.pt.js')).default, { FRENTES } = await import('./frentes.pt.js'), ids = new Set(todas(FRENTES).map(t => t.id)); for (const s of siglas) {
     const casa = feitas[`${pastaDe(s)}casa/index.html`], inicial = feitas[`${pastaDe(s)}index.html`]; if (!fs.existsSync(path.join(raiz, `chamado/missoes.${s}.js`))) { assert.doesNotMatch(casa + inicial, /id="missoes"/, s); continue; }
-    const m = (await import(`./missoes.${s}.js`)).default; assert.deepEqual(forma(m), forma(pt), s); assert.deepEqual(m.lista.map(q => [q.id, q.icone, q.vai, q.forma]), pt.lista.map(q => [q.id, q.icone, q.vai, q.forma]), s); assert.equal(m.lista.length, 6); assert.doesNotMatch(JSON.stringify(m), /—/);
+    const m = (await import(`./missoes.${s}.js`)).default; assert.deepEqual(forma(m), forma(pt), s); assert.deepEqual(m.lista.map(q => [q.id, q.icone, q.vai, q.forma]), pt.lista.map(q => [q.id, q.icone, q.vai, q.forma]), s); assert.equal(m.lista.length, 7); assert.doesNotMatch(JSON.stringify(m), /—/);
     const regras = fs.readFileSync(path.join(raiz, 'CONTRIBUTING.md'), 'utf8'), lista = { pt: feitas['TAREFAS.md'], en: feitas['TASKS.md'] }[s]; // these documents only exist in two languages
-    for (const q of m.lista) { assert.ok(ICONES.includes(q.icone), q.icone); if (/^(fo|gu)\d/.test(q.id)) assert.ok(ids.has(q.id), q.id); const existe = Boolean(feitas[`${pastaDe(s)}${q.vai.split("#")[0]}index.html`]); for (const h of [casa, inicial]) assert.equal(h.split('id="missoes"')[1].split('</section>')[0].includes(q.nome), existe, q.vai); if (!lista) continue; if (s !== 'pt' || regras.includes('## Em português')) assert.ok(regras.includes(`**${q.nome}.**`), `${s} ${q.nome}: falta no CONTRIBUTING`); assert.equal(lista.includes(q.p), existe, `${s} ${q.nome}: lista do GitHub`); }
-    assert.ok(casa.indexOf('id="missoes"') < casa.indexOf('op-seis'), 'as seis vêm antes das frentes');
+    for (const q of m.lista) { assert.ok(ICONES.includes(q.icone), q.icone); if (/^(fo|gu|vo)\d/.test(q.id)) assert.ok(ids.has(q.id), q.id); const existe = Boolean(feitas[`${pastaDe(s)}${q.vai.split("#")[0]}index.html`]); for (const h of [casa, inicial]) assert.equal(h.split('id="missoes"')[1].split('</section>')[0].includes(q.nome), existe, q.vai); if (!lista) continue; if (s !== 'pt' || regras.includes('## Em português')) assert.ok(regras.includes(`**${q.nome}.**`), `${s} ${q.nome}: falta no CONTRIBUTING`); assert.equal(lista.includes(q.p), existe, `${s} ${q.nome}: lista do GitHub`); }
+    assert.ok(casa.indexOf('id="missoes"') < casa.indexOf('op-seis'), 'as sete vêm antes das frentes');
   }
 });
 test('página nova só nasce na língua que já tem o texto dela, e nenhuma língua leva a página que não existe', async () => {

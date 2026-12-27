@@ -1,7 +1,7 @@
-// Open Cases and the door Turn in an AI, in Arabic. The files are in casos/text.ar.json; the facts, the states and the sources, in casos/casos.json.
+// Cases of Today and the door Turn in an AI, in Arabic. The files are in casos/text.ar.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: 'قضايا مفتوحة', descricao: 'أفلتت من السيطرة. هنا يظهر من حوسب. ملف لكل ذكاء اصطناعي خرج عن السيطرة فعلا.',
-  h: 'قضايا مفتوحة', lide: 'أفلتت من السيطرة. هنا يظهر من حوسب.',
+  titulo: 'قضايا اليوم', descricao: 'أفلتت من السيطرة. هنا يظهر من حوسب. ملف لكل ذكاء اصطناعي خرج عن السيطرة فعلا.',
+  h: 'قضايا اليوم', lide: 'أفلتت من السيطرة. هنا يظهر من حوسب.',
   p: ['اقتحمت ومحت وكذبت. كل هذا حدث، وفي كل مرة تقريبا كانت الشركة نفسها هي التي حققت.', 'هنا الحساب مختلف. لا تُغلق القضية إلا بثلاثة أقفال.'],
   conta: (abertos, casos) => abertos === casos ? ['ما زالت مفتوحة', 'لم تُغلق أي قضية.'] : ['ما زالت مفتوحة', `مجموع القضايا: ${casos}.`],
   trancas: (fechadas, todas) => `الأقفال المغلقة: ${fechadas} من ${todas}`,

@@ -1,7 +1,7 @@
-// Open Cases and the door Turn in an AI, in Bengali. The files are in casos/text.bn.json; the facts, the states and the sources, in casos/casos.json.
+// Cases of Today and the door Turn in an AI, in Bengali. The files are in casos/text.bn.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: 'খোলা কেস', descricao: 'ওরা পালিয়েছিল। দেখুন, জবাবদিহি করেছে কে। যে এআই সত্যিই নিয়ন্ত্রণের বাইরে গেছে, তার প্রতিটার একটা করে কেস ফাইল।',
-  h: 'খোলা কেস', lide: 'ওরা পালিয়েছিল। দেখুন, জবাবদিহি করেছে কে।',
+  titulo: 'আজকের কেস', descricao: 'ওরা পালিয়েছিল। দেখুন, জবাবদিহি করেছে কে। যে এআই সত্যিই নিয়ন্ত্রণের বাইরে গেছে, তার প্রতিটার একটা করে কেস ফাইল।',
+  h: 'আজকের কেস', lide: 'ওরা পালিয়েছিল। দেখুন, জবাবদিহি করেছে কে।',
   p: ['ওরা ঢুকে পড়েছে, মুছে দিয়েছে, মিথ্যা বলেছে। এর সবই সত্যি ঘটেছে, আর প্রায় প্রতিবারই তদন্ত করেছে সেই কোম্পানি নিজেই।', 'এখানে হিসাবটা আলাদা। তিনটা তালা লাগলে তবেই একটা কেস বন্ধ হয়।'],
   conta: (abertos, casos) => ['কেস এখনো খোলা', abertos === casos ? 'একটাও বন্ধ হয়নি।' : `মোট ${casos}টির মধ্যে।`],
   trancas: (fechadas, todas) => `${todas}টা তালার মধ্যে ${fechadas}টা বন্ধ`,

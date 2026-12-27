@@ -25,7 +25,7 @@ export default {
       'Kinachokosekana si lazima kiwe uwezo wa kiufundi. Tunahitaji kupanga watu, rasilimali na uongozi ili kuugeuza uwezo huo uwe kitu halisi.'
     ]],
     ['Mtu anaweza kujaribu nini tayari leo?', [
-      'Katika Kesi Zilizo Wazi, unaweza kusoma yale ambayo akili bandia zilizotoka nje ya udhibiti tayari zimefanya, pamoja na vyanzo, na kuona nani aliwajibika. Unaweza kufuatilia mahojiano ya Mahabusu 001, ambayo kwa sasa ni uigizaji. Na “Ripoti uhalifu” inaonyesha, pia kwa uigizaji, kesi inafika wapi mtu anaposimulia alichokiona.',
+      'Katika Kesi za Leo, unaweza kusoma yale ambayo akili bandia zilizotoka nje ya udhibiti tayari zimefanya, pamoja na vyanzo, na kuona nani aliwajibika. Unaweza kufuatilia mahojiano ya Mahabusu 001, ambayo kwa sasa ni uigizaji. Na “Ripoti uhalifu” inaonyesha, pia kwa uigizaji, kesi inafika wapi mtu anaposimulia alichokiona.',
       'Bado tuko mbali na kile tunachokusudia kujenga, lakini tayari kuna muundo unaofanya kazi, ambao mtu anaweza kuutembelea.',
       'Unaweza kuzungumza na NeoCOP, kwa maandishi au kwa sauti, kuanzia umri wa miaka 18. Bado anaongea kupitia modeli ya kuazima. Pia unaweza kutembelea vyumba vya jukwaa na kuelewa jinsi tunavyokusudia kupanga utendaji wake, kupitia matukio ya kubuni yanayoonyesha taratibu zake.',
       'Zaidi ya hayo, msimbo uko wazi. Mtu yeyote anaweza kuchunguza kilichotengenezwa, kukijaribu, kutambua matatizo na kupendekeza maboresho.',

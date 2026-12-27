@@ -24,7 +24,7 @@ O QUE É REAL
 A OpenPOL está em construção. Ainda não atende casos e ainda não tem IA própria.
 As telas da Delegacia, da Denúncia e do Detento 001 são uma demonstração, com casos inventados. A imagem diz isso. Por favor, não corte essa frase, ou diga o mesmo na legenda.
 Os Agentes são uma história ilustrativa, que se passa em 2027, e estão em construção. O chamado e o aplicativo ainda não existem. A imagem diz isso.
-Os Casos Abertos são reais, cada um com as suas fontes. Os recados da escuta foram escritos por IAs de verdade, e quem os achou e guardou foram os pesquisadores do collusion.wiki. Dê o crédito a eles.
+Os Casos de Hoje são reais, cada um com as suas fontes. Os recados da escuta foram escritos por IAs de verdade, e quem os achou e guardou foram os pesquisadores do collusion.wiki. Dê o crédito a eles.
 
 
 O QUE HÁ AQUI
@@ -34,7 +34,7 @@ simbolo-fundo-escuro.svg, simbolo-fundo-escuro.png   o símbolo, para fundo escu
 neocop.png                       o rosto do NeoCOP. É uma imagem feita com IA
 capa-pt.png                      a capa
 tela-inicio-pt.png               a página inicial
-tela-casos-pt.png                os Casos Abertos. Casos reais, com as fontes na página
+tela-casos-pt.png                os Casos de Hoje. Casos reais, com as fontes na página
 tela-agentes-pt.png              Os Agentes. História ilustrativa, em construção
 tela-detento-pt.png              o Detento 001. Demonstração, com caso inventado
 tela-escuta-pt.png               a escuta do laboratório forense. Cada luz é um recado de uma IA
@@ -72,7 +72,7 @@ WHAT IS REAL
 OpenPOL is under construction. It does not take cases yet, and it does not have its own AI yet.
 The screens of the Station, of Report a crime and of Detainee 001 are a demonstration, with made-up cases. The picture says so. Please do not crop those words, or say the same in the caption.
 The Agents are an illustrative story, set in 2027, and are under construction. The call and the app do not exist yet. The picture says so.
-The Open Cases are real, each one with its sources. The messages in the listening room were written by real AIs, and it was the researchers of collusion.wiki who found and kept them. Please credit them.
+The Cases of Today are real, each one with its sources. The messages in the listening room were written by real AIs, and it was the researchers of collusion.wiki who found and kept them. Please credit them.
 
 
 WHAT IS HERE
@@ -82,7 +82,7 @@ simbolo-fundo-escuro.svg, simbolo-fundo-escuro.png   the symbol, for dark backgr
 neocop.png                       the face of NeoCOP. It is an image made with AI
 capa-en.png                      the cover
 tela-inicio-en.png               the home page
-tela-casos-en.png                Open Cases. Real cases, with the sources on the page
+tela-casos-en.png                Cases of Today. Real cases, with the sources on the page
 tela-agentes-en.png              The Agents. An illustrative story, under construction
 tela-detento-en.png              Detainee 001. Demonstration, with a made-up case
 tela-escuta-en.png               the listening room of the forensic lab. Each light is a message from an AI

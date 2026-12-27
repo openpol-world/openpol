@@ -8,20 +8,21 @@
 
 You can write in any language. If you do not use Git, write your contribution in the form itself.
 
-**Work is not only code.** A legal opinion, a review, a lesson, a translation, a video or accounts checked are worth the same. It counts when someone else, who did not agree the hours with you, can read it, check it and accept it. Publish only what was done, never what is confidential, and nobody's data. If you introduce yourself as a professional, say so knowing that the house does not check diplomas yet.
+**Work is not only code.** A legal opinion, a review, a lesson, a translation, a video or accounts checked are worth the same. It counts when another member, who did not agree the hours with you, can read it, check it and accept it. Publish only what was done, never what is confidential, and nobody's data. If you introduce yourself as a professional, say so knowing that the house does not check diplomas yet.
 
 **A gift adds hours too: every 8 dollars count as one.** An hour is worth what an hour of work is worth in the world, on average. [How each one counts](GOVERNANCE.md#who-is-a-member).
 
-## Six missions to start today
+## Seven missions to start today
 
 Anyone can do them, with no code. The rest, for people already in the field, is in [TASKS.md](TASKS.md).
 
 - **Teach our AI.** Write what a frightened person would ask, and the answer you wish you had been given. That is how the AI learns, from thousands of them. All made up, so that nobody exposes a real pain.
-- **Close a lock.** Take an Open Case and find out whether anyone answered for it, with the source. Without an answer, the case does not close. The cases are in [casos/](casos/README.md).
+- **Close a lock.** Take an open case and find out whether anyone answered for it, with the source. Without an answer, the case does not close. The cases are in [casos/](casos/README.md).
 - **Decode the letters.** Solve a riddle from [the lab](carceragem/FORENSIC-LAB.md): is there a sixth question? Your name stays on the case.
 - **Find the missing one.** An AI that got away in your country or your language. If nobody brings the case, nobody answers for it. Use the form [Turn in an AI](https://github.com/openpol-world/openpol/issues/new?template=6-entregue-uma-ia.yml).
 - **Imagine the next crime.** Write a Case of Tomorrow, with a way to stop it. The point is to get there first.
 - **Fool our AI.** Invent a scam and try to get it past the AI. Every scam that gets through becomes a lesson.
+- **Film one of our stories.** Take a ready-made script, film it and post it under your name. A story well told reaches places a warning never will. The scripts are in `videos/roteiros/`.
 
 ## Your first change
 

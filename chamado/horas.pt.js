@@ -25,5 +25,5 @@ export default {
   tarefa: {
     conta: horas => horas === .5 ? 'Vale meia hora.' : horas === 1 ? 'Vale 1 hora.' : `Vale ${horas} horas.`, combinar: 'As horas são combinadas antes, com a equipe.', rapida: 'Põe o seu nome na lista. Não soma horas.',
     coluna: 'Horas', combinarCurto: 'A combinar', rapidaCurto: 'Só o nome na lista',
-    p: (horas, teto) => `Estas são sugestões. Você também pode propor o que sabe fazer: a equipe combina antes quantas horas vale, e outra pessoa aceita. Com ${horas} horas aceitas, você tem um voto, por um ano. Da mesma missão repetida, contam ${teto} horas no máximo.` }
+    p: (horas, teto) => `Estas são sugestões. Você também pode propor o que sabe fazer: a equipe combina antes quantas horas vale, e outro membro aceita. Com ${horas} horas aceitas, você tem um voto, por um ano. Da mesma missão repetida, contam ${teto} horas no máximo.` }
 };

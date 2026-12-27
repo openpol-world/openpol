@@ -28,7 +28,7 @@ export const FRENTES = [
     ['ce1', 'Inventar un caso para que la Central entrene', 'hora', ['todos', 'voz', 'atacado'], 'Tiene comienzo, pruebas y solución, y nada apunta a alguien real.'],
     ['ce2', 'Una semilla pública para el sorteo del jurado', 'dia', ['dev'], 'Cualquier persona repite el sorteo y llega al mismo resultado.'],
     ['ce3', 'El Turno con dos personas de verdad', 'semana', ['dev'], 'Dos dispositivos ven a las mismas personas en el mismo caso.'],
-    ['ce4', 'Construir la aplicación del agente', 'semana', ['dev', 'seguranca', 'design'], 'Con una misión inventada, otra persona toma el celular y no descubre que es de un agente (agente de OpenPOL, no de la policía).']] },
+    ['ce4', 'Colaborar con la aplicación del agente', 'semana', ['dev', 'seguranca', 'design'], 'Con una misión inventada, otra persona toma el celular y no descubre que es de un agente (agente de OpenPOL, no de la policía).']] },
   { id: 'teia', icone: 'teia', nome: 'Inteligencia', pasta: 'teia', faz: 'Relaciona un ataque con otro y avisa antes del próximo.', roda: 'El mapa de las conexiones, con el camino de cada conclusión.', falta: 'Relacionar casos y relatos de verdad sin revelar los datos de nadie.', tarefas: [
     ['te1', 'Una señal nueva de una estafa que conoces', 'hora', ['todos', 'atacado', 'seguranca'], 'La señal aparece en un caso inventado y no aparece en un texto honesto.'],
     ['te2', 'Diez mil casos en el mapa, sin que se trabe', 'dia', ['dev', 'design'], 'El mapa sigue siendo liviano en un celular común.'],

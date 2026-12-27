@@ -3,7 +3,7 @@
 export default {
   descricao: 'KIs sind schon in eine Firma eingebrochen und haben eine weitere KI erschaffen. Wer jagt sie? OpenPOL: eine KI, die allen gehört, gegen Verbrechen und für Menschen.',
   descricoes: {
-    ia: 'Gegen eine so große Macht hilft nur eine ebenso große, und zwar auf unserer Seite. So baut man die KI, die allen gehört, in sieben Schritten.',
+    ia: 'Gegen eine so große Macht hilft nur eine noch größere, und zwar auf unserer Seite. So baut man die KI, die allen gehört, in sieben Schritten.',
     para: 'Such dir deinen Platz beim Bau der KI, die Verbrechen verfolgt und Maschinen jagt, die ausbrechen.',
     casa: 'Zwölf Gruppen, um Verbrechen zu bekämpfen, Menschen zu schützen und der Maschine außer Kontrolle entgegenzutreten. Such dir deine aus.'
   },
@@ -15,8 +15,8 @@ export default {
     { cena: 'filha', h: 'Im Dezember haben siebzehn die Arbeit hingeworfen und eine weitere erschaffen.', missao: 'Sie nannten sie ihre Tochter.', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },
     { cena: 'voz', h: 'Währenddessen nutzen Kriminelle dieselbe Macht.', p: ['Um die Stimme eines Kindes zu klonen. Um aus dem Foto einer Schülerin ein gefälschtes Nacktbild zu machen.', 'Und eine Großmutter saß mehr als fünf Monate im Gefängnis, weil ein Programm fand, ihr Gesicht sehe aus wie das einer anderen Person.'], fontes: [['ABC7', 'https://abc7.com/post/california-mom-thousands-scammers-use-ai-mimic-daughters-voice-fake-kidnapping-part-growing-trend/19175361/'], ['UNICEF', 'https://www.unicef.org/press-releases/deepfake-abuse-is-abuse'], ['Associated Press', 'https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/']] },
     { cena: 'sozinho', h: 'Wer jagt sie?', p: 'Fast immer die Firma selbst. Keine Polizei wurde dafür geschaffen.' },
-    { cena: 'todos', h: 'Wir schon.', p: 'Gegen eine so große Macht hilft nur eine ebenso große, und zwar auf unserer Seite.' },
-    { cena: 'cerco', h: 'Wenn eine KI ausbricht, legt unsere den Köder aus.', p: 'Fängt sie ein. Isoliert sie. Verhört sie. Entschlüsselt, was die Maschinen einander sagen. Findet die Ursache. Und bringt sie zurück.' },
+    { cena: 'todos', h: 'Wir schon.', p: 'Gegen eine so große Macht hilft nur eine noch größere, und zwar auf unserer Seite.' },
+    { cena: 'cerco', h: 'Wenn eine KI ausbricht, legt unsere den Köder aus.', p: 'Fängt sie ein. Isoliert sie. Verhört sie. Entschlüsselt, was die Maschinen einander sagen. Findet die Ursache. Und zieht die Verantwortlichen zur Rechenschaft.' },
     { cena: 'trancas', h: 'Und sie lässt keinen Fall los, solange einer dieser drei Riegel fehlt.', lista: ['Das Opfer ist in Sicherheit.', 'Wer es getan hat, wurde zur Rechenschaft gezogen.', 'Es passiert nicht wieder.'] },
     { cena: 'pacto', h: 'Wer einen angreift, greift uns alle an.' },
     { cena: 'longe', h: 'Wer hat die gewählt, denen die KI gehört?', p: 'Von Nahem wirken sie wie Riesen. Geh ein paar Schritte zurück und schau noch mal hin.' },
@@ -28,12 +28,12 @@ export default {
   ],
   // The pieces on show. Each one appears only when its page exists
   vitrine: { h: 'Dafür sind wir da', p: 'Verbrechen bekämpfen. Schützen. Für Gerechtigkeit sorgen.', pecas: [
-    { vai: 'casos/', icone: 'busca', nome: 'Offene Fälle', p: 'Sie sind ausgebrochen. Sieh nach, wer dafür zur Rechenschaft gezogen wurde.' },
+    { vai: 'agentes/', icone: 'pessoa', nome: 'Die Agenten', p: 'Jeder Mensch kann einer sein. Niemand weiß, wer sie sind. Eines Tages ruft dich das Netzwerk.', selo: 'Geschichte aus 2027' },
+    { vai: 'casos/', icone: 'busca', nome: 'Fälle von heute', p: 'Sie sind ausgebrochen. Sieh nach, wer dafür zur Rechenschaft gezogen wurde.' },
+    { vai: 'amanha/', icone: 'prazo', nome: 'Fälle von morgen', p: 'Noch ist es nicht passiert. Wir werden es verhindern.' },
     { vai: 'carceragem/', icone: 'guarda', nome: 'Der Gefangene 001', p: 'Eine KI ist ausgebrochen. Wir haben sie gefasst. Jetzt verhörst du sie.', selo: 'Simulation' },
     { vai: 'carceragem/laboratorio/', icone: 'pericia', nome: 'Forensisches Labor', p: 'Echte KIs haben einander Briefe hinterlassen. Hilf uns, sie zu entschlüsseln.' },
-    { vai: 'agentes/', icone: 'pessoa', nome: 'Die Agenten', p: 'Jeder Mensch kann einer sein. Niemand weiß, wer sie sind. Eines Tages ruft dich das Netzwerk.', selo: 'Geschichte aus 2027' },
     { vai: 'entregue/', icone: 'falar', nome: 'Übergib uns eine KI', p: 'Du hast gesehen, wie eine KI tat, was sie nicht durfte? Übergib sie uns.' },
-    { vai: 'amanha/', icone: 'prazo', nome: 'Fälle von morgen', p: 'Noch ist es nicht passiert. Wir werden es verhindern.' },
     { vai: 'porta/#denuncia', icone: 'delegacia', nome: 'Straftat melden', p: 'Was hast du gesehen? Ohne Gerechtigkeit wird der Fall nicht geschlossen.' }
   ] }
 };

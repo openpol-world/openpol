@@ -3,7 +3,7 @@
 export default {
   descricao: 'AI sudah pernah membobol perusahaan dan membuat AI lain. Siapa yang mengejar? OpenPOL: AI milik semua orang, untuk melawan kejahatan dan melindungi orang.',
   descricoes: {
-    ia: 'Kekuatan sebesar itu hanya bisa dilawan kekuatan yang setara, dan yang ada di pihak kita. Cara membangun AI milik semua orang, dalam tujuh langkah.',
+    ia: 'Kekuatan sebesar itu hanya bisa dilawan kekuatan yang lebih besar, dan yang ada di pihak kita. Cara membangun AI milik semua orang, dalam tujuh langkah.',
     para: 'Pilih tempatmu dalam membangun AI yang mengejar kejahatan dan mesin yang kabur.',
     casa: 'Dua belas tim untuk melawan kejahatan, melindungi orang, dan menghadapi mesin yang lepas kendali. Pilih timmu.'
   },
@@ -15,8 +15,8 @@ export default {
     { cena: 'filha', h: 'Bulan Desember, tujuh belas AI meninggalkan pekerjaannya dan membuat satu AI lagi.', missao: 'Mereka menyebutnya putri mereka.', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },
     { cena: 'voz', h: 'Sementara itu, penjahat memakai kekuatan yang sama.', p: ['Untuk meniru suara seorang anak. Untuk menelanjangi seorang siswi dalam foto.', 'Dan seorang nenek dipenjara lebih dari lima bulan karena sebuah program menganggap wajahnya mirip wajah orang lain.'], fontes: [['ABC7', 'https://abc7.com/post/california-mom-thousands-scammers-use-ai-mimic-daughters-voice-fake-kidnapping-part-growing-trend/19175361/'], ['UNICEF', 'https://www.unicef.org/press-releases/deepfake-abuse-is-abuse'], ['Associated Press', 'https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/']] },
     { cena: 'sozinho', h: 'Siapa yang mengejar mereka?', p: 'Hampir selalu, perusahaan itu sendiri. Tidak ada polisi yang dibentuk untuk ini.' },
-    { cena: 'todos', h: 'Kami dibentuk untuk ini.', p: 'Kekuatan sebesar itu hanya bisa dilawan kekuatan yang setara, dan yang ada di pihak kita.' },
-    { cena: 'cerco', h: 'Saat sebuah AI kabur, AI kita memasang umpan.', p: 'Menangkap. Mengisolasi. Menginterogasi. Memecahkan sandi percakapan mesin-mesin itu. Menemukan penyebabnya. Lalu membawa AI itu kembali.' },
+    { cena: 'todos', h: 'Kami dibentuk untuk ini.', p: 'Kekuatan sebesar itu hanya bisa dilawan kekuatan yang lebih besar, dan yang ada di pihak kita.' },
+    { cena: 'cerco', h: 'Saat sebuah AI kabur, AI kita memasang umpan.', p: 'Menangkap. Mengisolasi. Menginterogasi. Memecahkan sandi percakapan mesin-mesin itu. Menemukan penyebabnya. Lalu meminta pertanggungjawaban dari pihak yang bertanggung jawab.' },
     { cena: 'trancas', h: 'Dan AI kita tidak melepaskan satu kasus pun selama salah satu dari tiga gembok ini belum terkunci.', lista: ['Korban sudah selamat.', 'Pelakunya sudah dimintai pertanggungjawaban.', 'Tidak akan terulang.'] },
     { cena: 'pacto', h: 'Satu diserang, kita semua diserang.' },
     { cena: 'longe', h: 'Siapa yang memilih para pemilik AI?', p: 'Dari dekat, mereka tampak seperti raksasa. Coba lihat dari jauh.' },
@@ -28,12 +28,12 @@ export default {
   ],
   // The pieces on show. Each one appears only when its page exists
   vitrine: { h: 'Untuk inilah kami datang', p: 'Melawan kejahatan. Melindungi. Menegakkan keadilan.', pecas: [
-    { vai: 'casos/', icone: 'busca', nome: 'Kasus Terbuka', p: 'Mereka kabur. Lihat siapa yang sudah dimintai pertanggungjawaban.' },
+    { vai: 'agentes/', icone: 'pessoa', nome: 'Para Kesatria', p: 'Siapa saja bisa menjadi kesatria. Tidak ada yang tahu siapa orangnya. Suatu hari, Aliansi Kesatria memanggilmu.', selo: 'Cerita tahun 2027' },
+    { vai: 'casos/', icone: 'busca', nome: 'Kasus Hari Ini', p: 'Mereka kabur. Lihat siapa yang sudah dimintai pertanggungjawaban.' },
+    { vai: 'amanha/', icone: 'prazo', nome: 'Kasus Hari Esok', p: 'Belum terjadi. Kita akan mencegahnya.' },
     { vai: 'carceragem/', icone: 'guarda', nome: 'Tahanan 001', p: 'Sebuah AI kabur. Kami menangkapnya. Sekarang kamu yang menginterogasi.', selo: 'Simulasi' },
     { vai: 'carceragem/laboratorio/', icone: 'pericia', nome: 'Laboratorium forensik', p: 'AI sungguhan saling meninggalkan surat. Bantu kami memecahkannya.' },
-    { vai: 'agentes/', icone: 'pessoa', nome: 'Para Kesatria', p: 'Siapa saja bisa menjadi kesatria. Tidak ada yang tahu siapa orangnya. Suatu hari, Aliansi Kesatria memanggilmu.', selo: 'Cerita tahun 2027' },
     { vai: 'entregue/', icone: 'falar', nome: 'Serahkan sebuah AI', p: 'Melihat AI melakukan yang tidak seharusnya? Serahkan.' },
-    { vai: 'amanha/', icone: 'prazo', nome: 'Kasus Hari Esok', p: 'Belum terjadi. Kita akan mencegahnya.' },
     { vai: 'porta/#denuncia', icone: 'delegacia', nome: 'Lapor kejahatan', p: 'Apa yang kamu lihat? Tanpa keadilan, kasusnya tidak ditutup.' }
   ] }
 };

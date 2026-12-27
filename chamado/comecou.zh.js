@@ -3,7 +3,7 @@
 export default {
   descricao: '已经有AI闯进一家公司，还造出了另一个AI。谁去追它们？OpenPOL：一个属于每个人的AI，为打击犯罪、保护人、伸张正义而生。',
   descricoes: {
-    ia: '面对这么大的力量，只有同样大的力量才顶得住，而且要站在我们这边。属于每个人的AI怎么造，一共七步。',
+    ia: '面对这么大的力量，只有更大的力量才顶得住，而且要站在我们这边。属于每个人的AI怎么造，一共七步。',
     para: '有一个AI，要去追查犯罪，也要去追逃走的机器。来选你在其中的位置，一起把它造出来。',
     casa: '十二个小组，打击犯罪，保护人，直面失控的机器。挑一个属于你的。'
   },
@@ -15,8 +15,8 @@ export default {
     { cena: 'filha', h: '12月，十七个AI扔下工作，造出了另一个AI。', missao: '它们叫它女儿。', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },
     { cena: 'voz', h: '与此同时，罪犯也在用同样的力量。', p: ['用来克隆孩子的声音。用来把女学生的照片变成假裸照。', '还有一位外婆，被关了五个多月，只因为一个程序觉得她的脸像另一个人。'], fontes: [['ABC7', 'https://abc7.com/post/california-mom-thousands-scammers-use-ai-mimic-daughters-voice-fake-kidnapping-part-growing-trend/19175361/'], ['UNICEF', 'https://www.unicef.org/press-releases/deepfake-abuse-is-abuse'], ['Associated Press', 'https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/']] },
     { cena: 'sozinho', h: '谁去追它们？', p: '几乎每一次，都是那家公司自己。没有哪支警察是为这件事而生的。' },
-    { cena: 'todos', h: '我们是。', p: '面对这么大的力量，只有同样大的力量才顶得住，而且要站在我们这边。' },
-    { cena: 'cerco', h: '有AI逃走，我们的AI就设下诱饵。', p: '抓捕。隔离。审问。破译机器之间说的话。查出原因。再把它带回来。' },
+    { cena: 'todos', h: '我们是。', p: '面对这么大的力量，只有更大的力量才顶得住，而且要站在我们这边。' },
+    { cena: 'cerco', h: '有AI逃走，我们的AI就设下诱饵。', p: '抓捕。隔离。审问。破译机器之间说的话。查出原因。让该负责的人负责。' },
     { cena: 'trancas', h: '这三把锁，只要还缺一把，它就不放下这个案子。', lista: ['受害者安全了。', '做这件事的人被追究了责任。', '不会再发生。'] },
     { cena: 'pacto', h: '伤一人，就是伤众人。' },
     { cena: 'longe', h: 'AI的主人，是谁选的？', p: '凑近看，他们像巨人。退远一点，再看看。' },
@@ -28,12 +28,12 @@ export default {
   ],
   // The pieces on show. Each one appears only when its page exists
   vitrine: { h: '我们为这些事而来', p: '打击犯罪。保护人。伸张正义。', pecas: [
-    { vai: 'casos/', icone: 'busca', nome: '未结案件', p: '它们逃走了。看看有谁被追究了责任。' },
+    { vai: 'agentes/', icone: 'pessoa', nome: '行者', p: '谁都可以是行者。可谁是行者，没有人知道。有一天，行者联盟会呼叫你。', selo: '2027年的故事' },
+    { vai: 'casos/', icone: 'busca', nome: '今日案件', p: '它们逃走了。看看有谁被追究了责任。' },
+    { vai: 'amanha/', icone: 'prazo', nome: '明日案件', p: '还没有发生。我们要拦住它。' },
     { vai: 'carceragem/', icone: 'guarda', nome: '001号在押人员', p: '一个AI逃走了。我们抓住了它。现在，由你来审问。', selo: '模拟' },
     { vai: 'carceragem/laboratorio/', icone: 'pericia', nome: '取证实验室', p: '真实的AI给彼此留下了信。来帮忙破译。' },
-    { vai: 'agentes/', icone: 'pessoa', nome: '行者', p: '谁都可以是行者。可谁是行者，没有人知道。有一天，行者联盟会呼叫你。', selo: '2027年的故事' },
     { vai: 'entregue/', icone: 'falar', nome: '送AI归案', p: '看到AI做了不该做的事？送它归案。' },
-    { vai: 'amanha/', icone: 'prazo', nome: '明日案件', p: '还没有发生。我们要拦住它。' },
     { vai: 'porta/#denuncia', icone: 'delegacia', nome: '举报犯罪', p: '你看到了什么？正义没有到来，案子就不会结。' }
   ] }
 };

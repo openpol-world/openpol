@@ -28,7 +28,7 @@ export const FRENTES = [
     ['ce1', 'Mengarang satu kasus untuk latihan Ruang Kasus', 'hora', ['todos', 'voz', 'atacado'], 'Ada awal, bukti, dan penyelesaiannya, dan tidak ada yang mengarah ke orang nyata.'],
     ['ce2', 'Angka awal yang terbuka untuk undian juri', 'dia', ['dev'], 'Siapa saja bisa mengulang undiannya dan mendapat hasil yang sama.'],
     ['ce3', 'Giliran tugas dengan dua orang sungguhan', 'semana', ['dev'], 'Dua perangkat melihat orang-orang yang sama di kasus yang sama.'],
-    ['ce4', 'Bangun aplikasi kesatria', 'semana', ['dev', 'seguranca', 'design'], 'Dengan misi karangan, orang lain memegang HP itu dan tidak menyadari bahwa pemiliknya seorang kesatria.']] },
+    ['ce4', 'Ikut mengerjakan aplikasi kesatria', 'semana', ['dev', 'seguranca', 'design'], 'Dengan misi karangan, orang lain memegang HP itu dan tidak menyadari bahwa pemiliknya seorang kesatria.']] },
   { id: 'teia', icone: 'teia', nome: 'Intelijen', pasta: 'teia', faz: 'Menghubungkan satu serangan dengan serangan lain, dan memberi peringatan sebelum yang berikutnya.', roda: 'Peta hubungan antarserangan, dengan jalan menuju setiap kesimpulan.', falta: 'Menghubungkan kasus dan cerita nyata tanpa membuka data siapa pun.', tarefas: [
     ['te1', 'Satu tanda baru dari penipuan yang kamu tahu', 'hora', ['todos', 'atacado', 'seguranca'], 'Tandanya muncul di kasus karangan dan tidak muncul di pesan yang jujur.'],
     ['te2', 'Sepuluh ribu kasus di peta, tanpa macet', 'dia', ['dev', 'design'], 'Petanya tetap ringan di HP biasa.'],

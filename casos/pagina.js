@@ -1,5 +1,5 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
-// The core of Open Cases: the list and the file of each case. chamado/gerar.mjs adds the frame, the menu and the footer.
+// The core of Cases of Today: the list and the file of each case. chamado/gerar.mjs adds the frame, the menu and the footer.
 // Everything is already written: whoever has no JavaScript reads it just the same.
 import { TRANCAS, conta, desenho, fechado } from './trancas.js';
 const e = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

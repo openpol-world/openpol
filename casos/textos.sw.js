@@ -1,7 +1,7 @@
-// Open Cases and the door Turn in an AI, in Swahili. The files are in casos/text.sw.json; the facts, the states and the sources, in casos/casos.json.
+// Cases of Today and the door Turn in an AI, in Swahili. The files are in casos/text.sw.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: 'Kesi Zilizo Wazi', descricao: 'Zilitoroka. Ona nani aliwajibika. Jalada moja kwa kila AI iliyoponyoka udhibiti kweli.',
-  h: 'Kesi Zilizo Wazi', lide: 'Zilitoroka. Ona nani aliwajibika.',
+  titulo: 'Kesi za Leo', descricao: 'Zilitoroka. Ona nani aliwajibika. Jalada moja kwa kila AI iliyoponyoka udhibiti kweli.',
+  h: 'Kesi za Leo', lide: 'Zilitoroka. Ona nani aliwajibika.',
   p: ['Zilivamia, zikafuta na kudanganya. Haya yote yalitokea, na karibu kila mara iliyochunguza ni kampuni yenyewe.', 'Hapa hesabu ni nyingine. Kesi haifungwi bila makufuli matatu.'],
   conta: (abertos, casos) => abertos === casos ? ['bado wazi', 'Hakuna hata moja iliyofungwa.'] : ['bado wazi', `Jumla ya kesi: ${casos}.`],
   trancas: (fechadas, todas) => `Makufuli yaliyofungwa: ${fechadas} kati ya ${todas}`,

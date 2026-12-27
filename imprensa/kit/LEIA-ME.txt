@@ -12,7 +12,7 @@ O QUE É REAL
 A OpenPOL está em construção. Ainda não atende casos e ainda não tem IA própria.
 As telas da Delegacia, da Denúncia e do Detento 001 são uma demonstração, com casos inventados. A imagem diz isso. Por favor, não corte essa frase, ou diga o mesmo na legenda.
 Os Agentes são uma história ilustrativa, que se passa em 2027, e estão em construção. O chamado e o aplicativo ainda não existem. A imagem diz isso.
-Os Casos Abertos são reais, cada um com as suas fontes. Os recados da escuta foram escritos por IAs de verdade, e quem os achou e guardou foram os pesquisadores do collusion.wiki. Dê o crédito a eles.
+Os Casos de Hoje são reais, cada um com as suas fontes. Os recados da escuta foram escritos por IAs de verdade, e quem os achou e guardou foram os pesquisadores do collusion.wiki. Dê o crédito a eles.
 
 
 O QUE HÁ AQUI
@@ -22,7 +22,7 @@ simbolo-fundo-escuro.svg, simbolo-fundo-escuro.png   o símbolo, para fundo escu
 neocop.png                       o rosto do NeoCOP. É uma imagem feita com IA
 capa-pt.png                      a capa
 tela-inicio-pt.png               a página inicial
-tela-casos-pt.png                os Casos Abertos. Casos reais, com as fontes na página
+tela-casos-pt.png                os Casos de Hoje. Casos reais, com as fontes na página
 tela-agentes-pt.png              Os Agentes. História ilustrativa, em construção
 tela-detento-pt.png              o Detento 001. Demonstração, com caso inventado
 tela-escuta-pt.png               a escuta do laboratório forense. Cada luz é um recado de uma IA

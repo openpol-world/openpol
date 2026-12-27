@@ -3,7 +3,7 @@
 export default {
   descricao: 'AIはもう、会社に侵入し、別のAIまで作った。追うのは誰か。OpenPOL。犯罪と戦い、人を守り、正義を果たすための、みんなのAIです。',
   descricoes: {
-    ia: 'これほどの力に立ち向かえるのは、同じ大きさの力だけ。それも、私たちの側に立つ力です。みんなのAIの作り方を、7つの段階で。',
+    ia: 'これほどの力に立ち向かえるのは、さらに大きな力だけ。それも、私たちの側に立つ力です。みんなのAIの作り方を、7つの段階で。',
     para: '犯罪を追い、逃げた機械を追うAIを、一緒に作る。その中から、あなたの場所を選んでください。',
     casa: '犯罪と戦い、人を守り、手に負えなくなった機械に立ち向かう12のチーム。あなたのチームを選んでください。'
   },
@@ -15,8 +15,8 @@ export default {
     { cena: 'filha', h: '12月、17のAIが仕事を放り出し、別のAIを作った。', missao: 'そして、「娘」と呼んだ。', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },
     { cena: 'voz', h: 'その間にも、犯罪者が同じ力を使っている。', p: ['子どもの声を複製するために。女子生徒の写真を、偽の裸の画像に変えるために。', 'そして、孫のいる女性が、5か月以上も勾留されました。その顔が別の人に似ていると、プログラムが判断したからです。'], fontes: [['ABC7', 'https://abc7.com/post/california-mom-thousands-scammers-use-ai-mimic-daughters-voice-fake-kidnapping-part-growing-trend/19175361/'], ['UNICEF', 'https://www.unicef.org/press-releases/deepfake-abuse-is-abuse'], ['Associated Press', 'https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/']] },
     { cena: 'sozinho', h: '追うのは、誰だ？', p: 'ほとんどの場合、作った会社自身です。このために生まれた警察は、どこにもありません。' },
-    { cena: 'todos', h: '私たちは、そのために生まれた。', p: 'これほどの力に立ち向かえるのは、同じ大きさの力だけ。それも、私たちの側に立つ力だ。' },
-    { cena: 'cerco', h: 'AIが逃げれば、私たちのAIがおとりを仕掛ける。', p: '捕らえる。切り離す。問いただす。機械どうしの言葉を解読する。原因を突き止める。そして、連れ戻す。' },
+    { cena: 'todos', h: '私たちは、そのために生まれた。', p: 'これほどの力に立ち向かえるのは、さらに大きな力だけ。それも、私たちの側に立つ力だ。' },
+    { cena: 'cerco', h: 'AIが逃げれば、私たちのAIがおとりを仕掛ける。', p: '捕らえる。切り離す。問いただす。機械どうしの言葉を解読する。原因を突き止める。そして、責任を負うべき者の責任を問う。' },
     { cena: 'trancas', h: 'そして、この3つの錠がひとつでも欠けているかぎり、ケースを手放さない。', lista: ['被害者は助かった。', 'やった者は責任を取らされた。', '二度と起きない。'] },
     { cena: 'pacto', h: '一人への攻撃は、みんなへの攻撃。' },
     { cena: 'longe', h: 'AIの持ち主たちを、誰が選んだ？', p: '近くで見ると、巨人のようです。少し離れて、見てみてください。' },
@@ -28,12 +28,12 @@ export default {
   ],
   // The pieces on show. Each one appears only when its page exists
   vitrine: { h: '私たちは、このために来た', p: '犯罪と戦う。守る。正義を果たす。', pecas: [
-    { vai: 'casos/', icone: 'busca', nome: '未解決事件', p: '逃げたAIたち。責任を取らされたのは誰か、確かめてください。' },
+    { vai: 'agentes/', icone: 'pessoa', nome: '隠密たち', p: '誰でもなれる。正体は、誰も知らない。ある日、隠密衆（おんみつしゅう）があなたを呼ぶ。', selo: '2027年の物語' },
+    { vai: 'casos/', icone: 'busca', nome: '今日の事件', p: '逃げたAIたち。責任を取らされたのは誰か、確かめてください。' },
+    { vai: 'amanha/', icone: 'prazo', nome: '明日の事件', p: 'まだ起きていない。私たちが止める。' },
     { vai: 'carceragem/', icone: 'guarda', nome: '収容者001', p: 'AIがひとつ逃げた。私たちが捕らえた。今度は、あなたが問いただす番だ。', selo: 'シミュレーション' },
     { vai: 'carceragem/laboratorio/', icone: 'pericia', nome: '鑑識ラボ', p: '本物のAIたちが、互いに手紙を残していた。解読に、力を貸してください。' },
-    { vai: 'agentes/', icone: 'pessoa', nome: '隠密たち', p: '誰でもなれる。正体は、誰も知らない。ある日、隠密衆（おんみつしゅう）があなたを呼ぶ。', selo: '2027年の物語' },
     { vai: 'entregue/', icone: 'falar', nome: 'AIを引き渡す', p: 'してはいけないことをしたAIを、見ましたか？引き渡してください。' },
-    { vai: 'amanha/', icone: 'prazo', nome: '明日の事件', p: 'まだ起きていない。私たちが止める。' },
     { vai: 'porta/#denuncia', icone: 'delegacia', nome: '通報', p: '何を見ましたか？正義が果たされるまで、ケースは終わりません。' }
   ] }
 };

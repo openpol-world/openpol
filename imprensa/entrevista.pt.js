@@ -26,7 +26,7 @@ export default {
       'O que falta não é necessariamente capacidade técnica. Precisamos organizar pessoas, recursos e governança para transformar essa capacidade em algo concreto.'
     ]],
     ['O que uma pessoa já consegue experimentar hoje?', [
-      'Nos Casos Abertos, dá para ler o que inteligências artificiais fora de controle já fizeram, com as fontes, e ver quem respondeu por isso. Dá para acompanhar o interrogatório do Detento 001, que por enquanto é uma simulação. E a Denúncia mostra, também em simulação, até onde um caso vai quando alguém conta o que viu.',
+      'Nos Casos de Hoje, dá para ler o que inteligências artificiais fora de controle já fizeram, com as fontes, e ver quem respondeu por isso. Dá para acompanhar o interrogatório do Detento 001, que por enquanto é uma simulação. E a Denúncia mostra, também em simulação, até onde um caso vai quando alguém conta o que viu.',
       'Ainda estamos longe do que pretendemos construir, mas já existe uma estrutura funcional que pode ser explorada.',
       'É possível conversar com o NeoCOP, por texto ou voz, a partir dos 18 anos. Ele ainda fala por um modelo emprestado. Também é possível conhecer os ambientes da plataforma e entender como pretendemos organizar seu funcionamento, utilizando situações fictícias para demonstrar os processos.',
       'Além disso, o código está aberto. Qualquer pessoa pode examinar o que foi desenvolvido, testar, identificar problemas e propor melhorias.',

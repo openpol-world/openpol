@@ -25,7 +25,7 @@ export default {
       'Ce qui manque, ce n’est pas forcément la capacité technique. Nous devons organiser des personnes, des ressources et une gouvernance pour transformer cette capacité en quelque chose de concret.'
     ]],
     ['Que peut-on déjà essayer aujourd’hui ?', [
-      'Dans Dossiers ouverts, on peut lire ce que des intelligences artificielles hors de contrôle ont déjà fait, avec les sources, et voir qui en a répondu. On peut suivre l’interrogatoire du Détenu 001, qui est pour l’instant une simulation. Et Signalement montre, en simulation aussi, jusqu’où va un cas quand quelqu’un raconte ce qu’il a vu.',
+      'Dans « Les dossiers d’aujourd’hui », on peut lire ce que des intelligences artificielles hors de contrôle ont déjà fait, avec les sources, et voir qui en a répondu. On peut suivre l’interrogatoire du Détenu 001, qui est pour l’instant une simulation. Et Signalement montre, en simulation aussi, jusqu’où va un cas quand quelqu’un raconte ce qu’il a vu.',
       'Nous sommes encore loin de ce que nous voulons construire, mais il existe déjà une structure qui fonctionne et que l’on peut explorer.',
       'On peut discuter avec NeoCOP, par écrit ou à l’oral, à partir de 18 ans. Il parle encore grâce à un modèle emprunté. On peut aussi visiter les salles de la plateforme et comprendre comment nous comptons organiser son fonctionnement, avec des situations fictives qui montrent les procédures.',
       'De plus, le code est ouvert. Tout le monde peut examiner ce qui a été développé, le tester, repérer des problèmes et proposer des améliorations.',

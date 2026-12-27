@@ -28,7 +28,7 @@ export const FRENTES = [
     ['ce1', 'Inventar um caso para a Central treinar', 'hora', ['todos', 'voz', 'atacado'], 'Tem começo, prova e solução, e nada aponta para alguém real.'],
     ['ce2', 'Semente pública para o sorteio do júri', 'dia', ['dev'], 'Qualquer pessoa refaz o sorteio e chega ao mesmo resultado.'],
     ['ce3', 'O Turno com duas pessoas de verdade', 'semana', ['dev'], 'Dois aparelhos veem as mesmas pessoas no mesmo caso.'],
-    ['ce4', 'Construir o aplicativo do agente', 'semana', ['dev', 'seguranca', 'design'], 'Com uma missão inventada, outra pessoa pega o celular e não descobre que ele é de um agente.']] },
+    ['ce4', 'Colaborar com o aplicativo do agente', 'semana', ['dev', 'seguranca', 'design'], 'Com uma missão inventada, outra pessoa pega o celular e não descobre que ele é de um agente.']] },
   { id: 'teia', icone: 'teia', nome: 'Inteligência', pasta: 'teia', faz: 'Liga um ataque ao outro e avisa antes do próximo.', roda: 'O mapa das ligações, com o caminho de cada conclusão.', falta: 'Ligar casos e relatos de verdade sem revelar o dado de ninguém.', tarefas: [
     ['te1', 'Um sinal novo de um golpe que você conhece', 'hora', ['todos', 'atacado', 'seguranca'], 'O sinal aparece num caso inventado e não aparece num texto honesto.'],
     ['te2', 'Dez mil casos no mapa, sem travar', 'dia', ['dev', 'design'], 'O mapa continua leve num celular comum.'],

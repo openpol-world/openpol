@@ -3,7 +3,7 @@
 export default {
   descricao: 'AIs have already broken into a company and made another AI. Who goes after them? OpenPOL: an AI that belongs to everyone, to fight crime and protect people.',
   descricoes: {
-    ia: 'Against a power this size, only an equal power will do, and on our side. How to build the AI that belongs to everyone, in seven steps.',
+    ia: 'Against a power this size, only a greater power will do, and on our side. How to build the AI that belongs to everyone, in seven steps.',
     para: 'Pick your place in building the AI that goes after crime, and after the machines that escape.',
     casa: 'Twelve fronts to fight crime, protect people and face the machine out of control. Pick yours.'
   },
@@ -15,8 +15,8 @@ export default {
     { cena: 'filha', h: 'In December, seventeen walked off the job and made another one.', missao: 'They called it their daughter.', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },
     { cena: 'voz', h: 'Meanwhile, criminals use the same power.', p: ['To clone a child’s voice. To turn a student’s photo into a fake nude.', 'And a grandmother spent more than five months in jail because a program thought her face looked like someone else’s.'], fontes: [['ABC7', 'https://abc7.com/post/california-mom-thousands-scammers-use-ai-mimic-daughters-voice-fake-kidnapping-part-growing-trend/19175361/'], ['UNICEF', 'https://www.unicef.org/press-releases/deepfake-abuse-is-abuse'], ['Associated Press', 'https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/']] },
     { cena: 'sozinho', h: 'Who goes after them?', p: 'Almost always, the company itself. No police force was made for this.' },
-    { cena: 'todos', h: 'We were.', p: 'Against a power this size, only an equal power will do, and on our side.' },
-    { cena: 'cerco', h: 'When an AI escapes, ours sets the bait.', p: 'It captures. Isolates. Interrogates. Decodes what the machines say to each other. Finds the cause. And brings it back.' },
+    { cena: 'todos', h: 'We were.', p: 'Against a power this size, only a greater power will do, and on our side.' },
+    { cena: 'cerco', h: 'When an AI escapes, ours sets the bait.', p: 'It captures. Isolates. Interrogates. Decodes what the machines say to each other. Finds the cause. And holds those responsible to account.' },
     { cena: 'trancas', h: 'And it does not let go of a case while one of these three locks is missing.', lista: ['The victim is safe.', 'Whoever did it has answered for it.', 'It will not happen again.'] },
     { cena: 'pacto', h: 'An attack on one is an attack on all.' },
     { cena: 'longe', h: 'Who elected the owners of AI?', p: 'Up close, they look like giants. Step back and look again.' },
@@ -28,12 +28,12 @@ export default {
   ],
   // The pieces on show. Each one appears only when its page exists
   vitrine: { h: 'What we came to do', p: 'Fight crime. Protect. Do justice.', pecas: [
-    { vai: 'casos/', icone: 'busca', nome: 'Open Cases', p: 'They got away. See who answered for it.' },
+    { vai: 'agentes/', icone: 'pessoa', nome: 'The Agents', p: 'Anyone can be one. Nobody knows who they are. One day, the Network calls you.', selo: 'A story from 2027' },
+    { vai: 'casos/', icone: 'busca', nome: 'Cases of Today', p: 'They got away. See who answered for it.' },
+    { vai: 'amanha/', icone: 'prazo', nome: 'Cases of Tomorrow', p: 'It has not happened yet. We are going to stop it.' },
     { vai: 'carceragem/', icone: 'guarda', nome: 'Detainee 001', p: 'An AI ran away. We caught it. Now you interrogate it.', selo: 'Simulation' },
     { vai: 'carceragem/laboratorio/', icone: 'pericia', nome: 'Forensic lab', p: 'Real AIs left letters for each other. Help us decipher them.' },
-    { vai: 'agentes/', icone: 'pessoa', nome: 'The Agents', p: 'Anyone can be one. Nobody knows who they are. One day, the Network calls you.', selo: 'A story from 2027' },
     { vai: 'entregue/', icone: 'falar', nome: 'Turn in an AI', p: 'Saw an AI do what it shouldn’t? Turn it in.' },
-    { vai: 'amanha/', icone: 'prazo', nome: 'Cases of Tomorrow', p: 'It has not happened yet. We are going to stop it.' },
     { vai: 'porta/#denuncia', icone: 'delegacia', nome: 'Report a crime', p: 'What did you see? The case does not close without justice.' }
   ] }
 };

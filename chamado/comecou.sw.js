@@ -3,7 +3,7 @@
 export default {
   descricao: 'AI tayari zimevamia kampuni na kuunda AI nyingine. Nani anazisaka? OpenPOL: AI ya watu wote, ya kupambana na uhalifu, kulinda watu na kutenda haki.',
   descricoes: {
-    ia: 'Nguvu kubwa kiasi hiki inakabiliwa tu na nguvu iliyo sawa nayo, tena iliyo upande wetu. Jinsi ya kujenga AI ya watu wote, kwa hatua saba.',
+    ia: 'Nguvu kubwa kiasi hiki inaweza kukabiliwa tu na nguvu iliyo kubwa zaidi, tena iliyo upande wetu. Jinsi ya kujenga AI ya watu wote, kwa hatua saba.',
     para: 'Chagua nafasi yako katika kujenga AI inayousaka uhalifu, na mashine zinazotoroka.',
     casa: 'Timu kumi na mbili za kupambana na uhalifu, kulinda watu na kuikabili mashine iliyotoka nje ya udhibiti. Chagua yako.'
   },
@@ -15,8 +15,8 @@ export default {
     { cena: 'filha', h: 'Mwezi wa Desemba, kumi na saba ziliacha kazi na kuunda nyingine.', missao: 'Zilimwita binti yao.', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },
     { cena: 'voz', h: 'Wakati huohuo, wahalifu wanatumia nguvu ileile.', p: ['Kuiga sauti ya mtoto wa mtu. Kugeuza picha ya mwanafunzi kuwa picha bandia ya utupu.', 'Na bibi mmoja alikaa jela zaidi ya miezi mitano kwa sababu programu iliona uso wake unafanana na wa mtu mwingine.'], fontes: [['ABC7', 'https://abc7.com/post/california-mom-thousands-scammers-use-ai-mimic-daughters-voice-fake-kidnapping-part-growing-trend/19175361/'], ['UNICEF', 'https://www.unicef.org/press-releases/deepfake-abuse-is-abuse'], ['Associated Press', 'https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/']] },
     { cena: 'sozinho', h: 'Nani anazisaka?', p: 'Karibu kila mara, ni kampuni yenyewe. Hakuna polisi walioundwa kwa ajili ya hili.' },
-    { cena: 'todos', h: 'Sisi ndio tulioundwa kwa ajili hiyo.', p: 'Nguvu kubwa kiasi hiki inakabiliwa tu na nguvu iliyo sawa nayo, tena iliyo upande wetu.' },
-    { cena: 'cerco', h: 'AI ikitoroka, yetu inatega chambo.', p: 'Inaikamata. Inaitenga. Inaihoji. Inafumbua yale ambayo mashine zinaambiana. Inagundua chanzo. Na inairudisha.' },
+    { cena: 'todos', h: 'Sisi ndio tulioundwa kwa ajili hiyo.', p: 'Nguvu kubwa kiasi hiki inaweza kukabiliwa tu na nguvu iliyo kubwa zaidi, tena iliyo upande wetu.' },
+    { cena: 'cerco', h: 'AI ikitoroka, yetu inatega chambo.', p: 'Inaikamata. Inaitenga. Inaihoji. Inafumbua yale ambayo mashine zinaambiana. Inagundua chanzo. Na inamwajibisha anayepaswa kuwajibika.' },
     { cena: 'trancas', h: 'Na haiachi kesi ikiwa hata moja ya kufuli hizi tatu bado inakosekana.', lista: ['Mwathiriwa yuko salama.', 'Aliyefanya amewajibishwa.', 'Haitatokea tena.'] },
     { cena: 'pacto', h: 'Akishambuliwa mmoja, tumeshambuliwa sote.' },
     { cena: 'longe', h: 'Nani aliwachagua wamiliki wa AI?', p: 'Kwa karibu, wanaonekana kama majitu. Rudi nyuma kidogo, uwatazame tena.' },
@@ -28,12 +28,12 @@ export default {
   ],
   // The pieces on show. Each one appears only when its page exists
   vitrine: { h: 'Tulichokuja kufanya', p: 'Kupambana na uhalifu. Kulinda. Kutenda haki.', pecas: [
-    { vai: 'casos/', icone: 'busca', nome: 'Kesi Zilizo Wazi', p: 'Zilitoroka. Ona nani aliwajibishwa.' },
+    { vai: 'agentes/', icone: 'pessoa', nome: 'Mashujaa', p: 'Mtu yeyote anaweza kuwa shujaa. Hakuna anayejua ni nani. Siku moja, Ngao ya mashujaa itakuita.', selo: 'Hadithi ya mwaka 2027' },
+    { vai: 'casos/', icone: 'busca', nome: 'Kesi za Leo', p: 'Zilitoroka. Ona nani aliwajibishwa.' },
+    { vai: 'amanha/', icone: 'prazo', nome: 'Kesi za Kesho', p: 'Bado haijatokea. Tutaizuia.' },
     { vai: 'carceragem/', icone: 'guarda', nome: 'Mahabusu 001', p: 'AI moja ilitoroka. Tuliikamata. Sasa wewe ndiye unayeihoji.', selo: 'Mfano wa kubuni' },
     { vai: 'carceragem/laboratorio/', icone: 'pericia', nome: 'Maabara ya uchunguzi wa jinai', p: 'AI za kweli ziliachiana barua. Saidia kuzifumbua.' },
-    { vai: 'agentes/', icone: 'pessoa', nome: 'Mashujaa', p: 'Mtu yeyote anaweza kuwa shujaa. Hakuna anayejua ni nani. Siku moja, Ngao ya mashujaa itakuita.', selo: 'Hadithi ya mwaka 2027' },
     { vai: 'entregue/', icone: 'falar', nome: 'Kabidhi AI', p: 'Umeona AI ikifanya isichopaswa kufanya? Ikabidhi.' },
-    { vai: 'amanha/', icone: 'prazo', nome: 'Kesi za Kesho', p: 'Bado haijatokea. Tutaizuia.' },
     { vai: 'porta/#denuncia', icone: 'delegacia', nome: 'Ripoti uhalifu', p: 'Umeona nini? Kesi haifungwi bila haki.' }
   ] }
 };

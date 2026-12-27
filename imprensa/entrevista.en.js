@@ -25,7 +25,7 @@ export default {
       'What is missing is not necessarily technical ability. We need to organize people, resources and governance to turn that ability into something concrete.'
     ]],
     ['What can someone already try today?', [
-      'In Open Cases, you can read what artificial intelligences out of control have already done, with the sources, and see who answered for it. You can follow the interrogation of Detainee 001, which for now is a simulation. And Report a crime shows, also as a simulation, how far a case goes when someone tells what they saw.',
+      'In Cases of Today, you can read what artificial intelligences out of control have already done, with the sources, and see who answered for it. You can follow the interrogation of Detainee 001, which for now is a simulation. And Report a crime shows, also as a simulation, how far a case goes when someone tells what they saw.',
       'We are still a long way from what we intend to build, but there is already a working structure to explore.',
       'You can talk to NeoCOP, by text or voice, if you are 18 or older. For now, it still speaks through a borrowed model. You can also visit the rooms of the platform and see how we intend to organize the way it works, with fictional situations that show each process.',
       'Beyond that, the code is open. Anyone can examine what has been built, test it, find problems and suggest improvements.',

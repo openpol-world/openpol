@@ -25,7 +25,7 @@ export default {
       'Yang kurang belum tentu kemampuan teknis. Kita perlu menata orang, sumber daya, dan tata kelola untuk mengubah kemampuan itu menjadi sesuatu yang nyata.'
     ]],
     ['Apa yang sudah bisa dicoba orang hari ini?', [
-      'Di Kasus Terbuka, orang bisa membaca apa saja yang sudah dilakukan kecerdasan buatan yang lepas kendali, lengkap dengan sumbernya, dan melihat siapa yang bertanggung jawab. Orang bisa mengikuti interogasi Tahanan 001, yang untuk sementara masih berupa simulasi. Dan “Lapor kejahatan” menunjukkan, juga dalam simulasi, sejauh mana sebuah kasus berjalan ketika seseorang menceritakan apa yang dilihatnya.',
+      'Di Kasus Hari Ini, orang bisa membaca apa saja yang sudah dilakukan kecerdasan buatan yang lepas kendali, lengkap dengan sumbernya, dan melihat siapa yang dimintai tanggung jawab. Orang bisa mengikuti interogasi Tahanan 001, yang untuk sementara masih berupa simulasi. Dan “Lapor kejahatan” menunjukkan, juga dalam simulasi, sejauh mana sebuah kasus berjalan ketika seseorang menceritakan apa yang dilihatnya.',
       'Kami masih jauh dari apa yang ingin kami bangun, tapi sudah ada struktur yang berfungsi dan bisa dijelajahi.',
       'Orang bisa mengobrol dengan NeoCOP, lewat teks atau suara, mulai usia 18 tahun. Dia masih berbicara lewat model pinjaman. Orang juga bisa mengunjungi ruang-ruang di platform ini dan memahami bagaimana kami akan menata cara kerjanya, dengan situasi rekaan untuk menunjukkan prosesnya.',
       'Selain itu, kodenya terbuka. Siapa saja bisa memeriksa apa yang sudah dikembangkan, mengujinya, menemukan masalah, dan mengusulkan perbaikan.',

@@ -43,7 +43,7 @@ O que falta não é necessariamente capacidade técnica. Precisamos organizar pe
 
 O QUE UMA PESSOA JÁ CONSEGUE EXPERIMENTAR HOJE?
 
-Nos Casos Abertos, dá para ler o que inteligências artificiais fora de controle já fizeram, com as fontes, e ver quem respondeu por isso. Dá para acompanhar o interrogatório do Detento 001, que por enquanto é uma simulação. E a Denúncia mostra, também em simulação, até onde um caso vai quando alguém conta o que viu.
+Nos Casos de Hoje, dá para ler o que inteligências artificiais fora de controle já fizeram, com as fontes, e ver quem respondeu por isso. Dá para acompanhar o interrogatório do Detento 001, que por enquanto é uma simulação. E a Denúncia mostra, também em simulação, até onde um caso vai quando alguém conta o que viu.
 
 Ainda estamos longe do que pretendemos construir, mas já existe uma estrutura funcional que pode ser explorada.
 

@@ -1,4 +1,4 @@
-# Open Cases
+# Cases of Today
 
 One file for each AI that really got out of control. A case closes with three locks only: the victim is safe, whoever did it has answered for it, it will not happen again.
 

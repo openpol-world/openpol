@@ -25,5 +25,5 @@ export default {
   tarefa: {
     conta: horas => horas === .5 ? 'Zählt als eine halbe Stunde.' : horas === 1 ? 'Zählt als 1 Stunde.' : `Zählt als ${horas} Stunden.`, combinar: 'Die Stunden werden vorher mit dem Team abgesprochen.', rapida: 'Bringt deinen Namen auf die Liste. Bringt keine Stunden.',
     coluna: 'Stunden', combinarCurto: 'Nach Absprache', rapidaCurto: 'Nur der Name auf der Liste',
-    p: (horas, teto) => `Das sind Vorschläge. Du kannst auch selbst vorschlagen, was du gut kannst: Das Team vereinbart vorher mit dir, wie viele Stunden es zählt, und jemand anders prüft die fertige Arbeit und erkennt sie an. Mit ${horas} anerkannten Stunden hast du eine Stimme, für ein Jahr. Wiederholst du dieselbe Mission, zählen höchstens ${teto} Stunden.` }
+    p: (horas, teto) => `Das sind Vorschläge. Du kannst auch selbst vorschlagen, was du gut kannst: Das Team vereinbart vorher mit dir, wie viele Stunden es zählt, und ein anderes Mitglied prüft die fertige Arbeit und erkennt sie an. Mit ${horas} anerkannten Stunden hast du eine Stimme, für ein Jahr. Wiederholst du dieselbe Mission, zählen höchstens ${teto} Stunden.` }
 };

@@ -25,7 +25,7 @@ export default {
       'Was fehlt, ist nicht unbedingt das technische Können. Wir müssen Menschen, Mittel und Entscheidungswege organisieren, damit aus diesem Können etwas Konkretes wird.'
     ]],
     ['Was kann man heute schon ausprobieren?', [
-      'Unter „Offene Fälle“ kann man nachlesen, was künstliche Intelligenzen außer Kontrolle schon getan haben, mit den Quellen, und sehen, wer dafür zur Rechenschaft gezogen wurde. Man kann das Verhör des Gefangenen 001 verfolgen, das vorerst eine Simulation ist. Und „Straftat melden“ zeigt, ebenfalls als Simulation, wie weit ein Fall geht, wenn jemand erzählt, was er gesehen hat.',
+      'Unter „Fälle von heute“ kann man nachlesen, was künstliche Intelligenzen außer Kontrolle schon getan haben, mit den Quellen, und sehen, wer dafür zur Rechenschaft gezogen wurde. Man kann das Verhör des Gefangenen 001 verfolgen, das vorerst eine Simulation ist. Und „Straftat melden“ zeigt, ebenfalls als Simulation, wie weit ein Fall geht, wenn jemand erzählt, was er gesehen hat.',
       'Wir sind noch weit von dem entfernt, was wir aufbauen wollen, aber es gibt schon ein funktionierendes Gerüst, in dem man sich umsehen kann.',
       'Ab 18 Jahren kann man sich mit NeoCOP unterhalten, per Text oder per Stimme. Noch spricht er über ein geliehenes Modell. Man kann auch die Räume der Plattform besuchen und sehen, wie wir ihre Arbeit organisieren wollen. Die Abläufe zeigen wir an erfundenen Situationen.',
       'Außerdem ist der Code offen. Alle können sich ansehen, was entwickelt wurde, es testen, Probleme finden und Verbesserungen vorschlagen.',

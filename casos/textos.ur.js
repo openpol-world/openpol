@@ -1,7 +1,7 @@
-// Open Cases and the door Turn in an AI, in Urdu. The files are in casos/text.ur.json; the facts, the states and the sources, in casos/casos.json.
+// Cases of Today and the door Turn in an AI, in Urdu. The files are in casos/text.ur.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: 'کھلے کیس', descricao: 'وہ بھاگ نکلیں۔ دیکھیں، حساب کس نے دیا۔ جو بھی اے آئی سچ میں بے قابو ہوئی، اس کی ایک کیس فائل۔',
-  h: 'کھلے کیس', lide: 'وہ بھاگ نکلیں۔ دیکھیں، حساب کس نے دیا۔',
+  titulo: 'آج کے کیس', descricao: 'وہ بھاگ نکلیں۔ دیکھیں، حساب کس نے دیا۔ جو بھی اے آئی سچ میں بے قابو ہوئی، اس کی ایک کیس فائل۔',
+  h: 'آج کے کیس', lide: 'وہ بھاگ نکلیں۔ دیکھیں، حساب کس نے دیا۔',
   p: ['وہ گھسیں، انہوں نے مٹایا، جھوٹ بولا۔ یہ سب سچ میں ہوا، اور تقریباً ہر بار تفتیش اسی کمپنی نے کی جس کی اے آئی تھی۔', 'یہاں حساب دوسرا ہے۔ کیس تبھی بند ہوتا ہے جب تینوں تالے لگ جائیں۔'],
   conta: (abertos, casos) => [abertos === 1 ? 'کیس اب بھی کھلا ہے' : 'کیس اب بھی کھلے ہیں', abertos === casos ? 'ایک بھی بند نہیں ہوا۔' : `کل ${casos} میں سے۔`],
   trancas: (fechadas, todas) => `بند تالے: ${todas} میں سے ${fechadas}`,

@@ -5,7 +5,7 @@ export const TELA = {
   comeco: { h: 'Aku mulai dari mana?', p: 'Pilih satu jalan. Semuanya berguna.', caminhos: [
     ['doar/#tempo', 'prazo', 'Aku punya waktu satu jam', 'Lihat apa yang bisa kamu kerjakan.'],
     ['casa/', 'forja', 'Aku mau memilih tim', 'Ada dua belas. Masing-masing menunjukkan apa yang masih kurang.'],
-    ['casa/#missoes', 'busca', 'Aku mau misi yang sudah siap', 'Ada enam, bisa dimulai hari ini. Tidak perlu bisa memprogram.']
+    ['casa/#missoes', 'busca', 'Aku mau misi yang sudah siap', 'Ada tujuh, bisa dimulai hari ini. Tidak perlu bisa memprogram.']
   ], perfis: 'Atau mulai dengan memilih siapa kamu' },
   titulo: 'Aku mulai dari mana?', descricao: 'Tiga belas presentasi singkat tentang OpenPOL. Di setiap presentasi, kamu melihat seperti apa pekerjaannya dan apa yang masih harus dibangun.',
   passos: ['Apa yang dipertaruhkan', 'Praktiknya', 'Yang masih kurang', 'Sejauh mana kamu bisa melangkah', 'Mulai'], voltar: 'Kembali', seguir: 'Lanjut', trocar: 'Ganti', de: (n, t) => `${n} dari ${t}`, escolha: 'Siapa kamu?', escolhaP: 'Dalam dua menit kamu bisa melihat seperti apa pekerjaannya dan apa yang masih harus dibangun.',

@@ -1,7 +1,7 @@
-// Open Cases and the door Turn in an AI, in Indonesian. The files are in casos/text.id.json; the facts, the states and the sources, in casos/casos.json.
+// Cases of Today and the door Turn in an AI, in Indonesian. The files are in casos/text.id.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: 'Kasus Terbuka', descricao: 'Mereka kabur. Lihat siapa yang dimintai tanggung jawab. Satu berkas untuk setiap AI yang benar-benar lepas kendali.',
-  h: 'Kasus Terbuka', lide: 'Mereka kabur. Lihat siapa yang dimintai tanggung jawab.',
+  titulo: 'Kasus Hari Ini', descricao: 'Mereka kabur. Lihat siapa yang dimintai tanggung jawab. Satu berkas untuk setiap AI yang benar-benar lepas kendali.',
+  h: 'Kasus Hari Ini', lide: 'Mereka kabur. Lihat siapa yang dimintai tanggung jawab.',
   p: ['Mereka membobol, menghapus, dan berbohong. Semua ini sungguh terjadi, dan hampir selalu yang menyelidiki adalah perusahaannya sendiri.', 'Di sini hitungannya lain. Sebuah kasus baru ditutup dengan tiga gembok.'],
   conta: (abertos, casos) => abertos === casos ? ['masih terbuka', 'Belum satu pun ditutup.'] : ['masih terbuka', `Dari ${casos} kasus.`],
   trancas: (fechadas, todas) => `${fechadas} dari ${todas} gembok terkunci`,

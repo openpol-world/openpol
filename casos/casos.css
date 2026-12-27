@@ -1,5 +1,5 @@
 /* OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md */
-/* Open Cases. Prefix: cs. Colors, type and parts come from ../design/openpol.css */
+/* Cases of Today. Prefix: cs. Colors, type and parts come from ../design/openpol.css */
 .cs h1 { font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.02; } .cs h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.12; text-wrap: balance; } .cs > section { margin-top: clamp(3rem, 7vw, 5rem); scroll-margin-top: 1.5rem; } .cs section:focus { outline: 0; } .cs p, .cs li, .cs dd { line-height: 1.5; } .cs a { overflow-wrap: anywhere; }
 .cs-lide { margin-top: .9rem; font-family: var(--titulo); font-size: clamp(1.45rem, 3vw, 2.1rem); line-height: 1.25; text-wrap: balance; } .cs-alto > div > p:not(.cs-lide) { margin-top: .9rem; max-width: 46ch; color: var(--suave); font-size: 1.2rem; }
 /* The lock: the body is the same, the shackle and the stroke tell the state, and the word is always beside it */

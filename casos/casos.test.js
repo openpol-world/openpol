@@ -1,5 +1,5 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
-// Open Cases: the count comes from the data, a closed lock has outside proof, and every case has an address
+// Cases of Today: the count comes from the data, a closed lock has outside proof, and every case has an address
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path';
 import { paginas, LINGUAS } from '../chamado/gerar.mjs'; import { TRANCAS, ESTADOS, conta, fechado } from './trancas.js'; import { ficha, entregue } from './pagina.js'; import { CASOS } from '../chamado/abrem.js';
 const aqui = import.meta.dirname, le = f => JSON.parse(fs.readFileSync(path.join(aqui, f), 'utf8')), dados = le('casos.json'), casos = dados.cases, TEM = LINGUAS.filter(l => fs.existsSync(path.join(aqui, `text.${l.sigla}.json`))), feitas = await paginas(), X = {}, F = {};

@@ -3,7 +3,7 @@
 export default {
   descricao: 'IAs já invadiram uma empresa e criaram outra IA. Quem vai atrás? A OpenPOL: uma IA de todos, para combater o crime, proteger pessoas e fazer justiça.',
   descricoes: {
-    ia: 'Contra um poder desse tamanho, só um poder igual, e do nosso lado. Como se constrói a IA que é de todos, em sete passos.',
+    ia: 'Contra um poder desse tamanho, só um poder maior, e do nosso lado. Como se constrói a IA que é de todos, em sete passos.',
     para: 'Escolha o seu lugar na construção da IA que vai atrás do crime e das máquinas que fogem.',
     casa: 'Doze frentes para combater o crime, proteger pessoas e enfrentar a máquina sem controle. Escolha a sua.'
   },
@@ -15,8 +15,8 @@ export default {
     { cena: 'filha', h: 'Em dezembro, dezessete largaram o trabalho e criaram outra.', missao: 'Chamaram de filha.', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },
     { cena: 'voz', h: 'Enquanto isso, criminosos usam a mesma força.', p: ['Para clonar a voz de um filho. Para despir uma aluna numa foto.', 'E uma avó passou mais de cinco meses presa porque um programa achou o rosto dela parecido com o de outra pessoa.'], fontes: [['ABC7', 'https://abc7.com/post/california-mom-thousands-scammers-use-ai-mimic-daughters-voice-fake-kidnapping-part-growing-trend/19175361/'], ['UNICEF', 'https://www.unicef.org/press-releases/deepfake-abuse-is-abuse'], ['Associated Press', 'https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/']] },
     { cena: 'sozinho', h: 'Quem vai atrás?', p: 'Quase sempre, a própria empresa. Nenhuma polícia foi feita para isso.' },
-    { cena: 'todos', h: 'Nós fomos.', p: 'Contra um poder desse tamanho, só um poder igual, e do nosso lado.' },
-    { cena: 'cerco', h: 'Quando uma IA foge, a nossa arma a isca.', p: 'Captura. Isola. Interroga. Decifra o que as máquinas dizem entre si. Descobre a causa. E traz de volta.' },
+    { cena: 'todos', h: 'Nós fomos.', p: 'Contra um poder desse tamanho, só um poder maior, e do nosso lado.' },
+    { cena: 'cerco', h: 'Quando uma IA foge, a nossa arma a isca.', p: 'Captura. Isola. Interroga. Decifra o que as máquinas dizem entre si. Descobre a causa. E responsabiliza quem deve responder.' },
     { cena: 'trancas', h: 'E não larga um caso enquanto faltar uma destas três trancas.', lista: ['A vítima está salva.', 'Quem fez respondeu.', 'Não acontece de novo.'] },
     { cena: 'pacto', h: 'Atacou um, atacou todos.' },
     { cena: 'longe', h: 'Quem elegeu os donos da IA?', p: 'De perto, eles parecem gigantes. É só olhar de longe.' },
@@ -28,12 +28,12 @@ export default {
   ],
   // The pieces on show. Each one appears only when its page exists
   vitrine: { h: 'O que viemos fazer', p: 'Combater o crime. Proteger. Fazer justiça.', pecas: [
-    { vai: 'casos/', icone: 'busca', nome: 'Casos Abertos', p: 'Elas fugiram. Veja quem respondeu.' },
+    { vai: 'agentes/', icone: 'pessoa', nome: 'Os Agentes', p: 'Qualquer pessoa pode ser um. Ninguém sabe quem é. Um dia, a Rede chama você.', selo: 'História de 2027' },
+    { vai: 'casos/', icone: 'busca', nome: 'Casos de Hoje', p: 'Elas fugiram. Veja quem respondeu.' },
+    { vai: 'amanha/', icone: 'prazo', nome: 'Casos de Amanhã', p: 'Ainda não aconteceu. Vamos impedir.' },
     { vai: 'carceragem/', icone: 'guarda', nome: 'O Detento 001', p: 'Uma IA fugiu. Nós a capturamos. Agora é você quem interroga.', selo: 'Simulação' },
     { vai: 'carceragem/laboratorio/', icone: 'pericia', nome: 'Laboratório forense', p: 'IAs de verdade deixaram cartas umas às outras. Ajude a decifrar.' },
-    { vai: 'agentes/', icone: 'pessoa', nome: 'Os Agentes', p: 'Qualquer pessoa pode ser um. Ninguém sabe quem é. Um dia, a Rede chama você.', selo: 'História de 2027' },
     { vai: 'entregue/', icone: 'falar', nome: 'Entregue uma IA', p: 'Viu uma IA fazer o que não devia? Entregue.' },
-    { vai: 'amanha/', icone: 'prazo', nome: 'Casos de Amanhã', p: 'Ainda não aconteceu. Vamos impedir.' },
     { vai: 'porta/#denuncia', icone: 'delegacia', nome: 'Denúncia', p: 'O que você viu? O caso não fecha sem justiça.' }
   ] }
 };

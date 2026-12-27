@@ -28,7 +28,7 @@ export const FRENTES = [
     ['ce1', 'Einen Fall erfinden, an dem die Zentrale üben kann', 'hora', ['todos', 'voz', 'atacado'], 'Er hat einen Anfang, Beweise und eine Lösung, und nichts deutet auf einen echten Menschen hin.'],
     ['ce2', 'Eine öffentliche Startzahl für die Auslosung der Jury', 'dia', ['dev'], 'Alle können die Auslosung wiederholen und kommen zum selben Ergebnis.'],
     ['ce3', 'Die Schicht mit zwei echten Menschen', 'semana', ['dev'], 'Zwei Geräte sehen dieselben Menschen im selben Fall.'],
-    ['ce4', 'Die App der Agenten bauen', 'semana', ['dev', 'seguranca', 'design'], 'Probe mit einer erfundenen Mission: Jemand anderes nimmt das Handy in die Hand und merkt nicht, dass es einem Agenten gehört.']] },
+    ['ce4', 'An der App der Agenten mitarbeiten', 'semana', ['dev', 'seguranca', 'design'], 'Probe mit einer erfundenen Mission: Jemand anderes nimmt das Handy in die Hand und merkt nicht, dass es einem Agenten gehört.']] },
   { id: 'teia', icone: 'teia', nome: 'Spuren', pasta: 'teia', faz: 'Führt die Warnzeichen aus den Fällen zusammen, um denselben Täter zu finden. Gilt nur innerhalb von OpenPOL.', roda: 'Die Karte der Verbindungen, mit dem Weg zu jedem Schluss.', falta: 'Echte Fälle und Berichte verbinden, ohne Daten von irgendwem preiszugeben.', tarefas: [
     ['te1', 'Ein neues Warnzeichen für eine Masche, die du kennst', 'hora', ['todos', 'atacado', 'seguranca'], 'Das Warnzeichen taucht in einem erfundenen Fall auf und in einem ehrlichen Text nicht.'],
     ['te2', 'Zehntausend Fälle auf der Karte, ohne dass sie hängt', 'dia', ['dev', 'design'], 'Die Karte läuft auf einem normalen Handy weiter flüssig.'],

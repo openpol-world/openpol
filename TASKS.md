@@ -3,20 +3,21 @@
 
 These 56 missions are really missing. Choose one, say you want it and start. A small one counts.
 
-These are suggestions. You can also propose what you know how to do: the team agrees beforehand how many hours it is worth, and someone else accepts it. With 12 accepted hours, you have one vote, for a year. Repeating the same mission counts for 6 hours at most.
+These are suggestions. You can also propose what you know how to do: the team agrees beforehand how many hours it is worth, and another member accepts it. With 12 accepted hours, you have one vote, for a year. Repeating the same mission counts for 6 hours at most.
 
 [Is something missing? Tell us your idea in the form.](https://github.com/openpol-world/openpol/issues/new?template=3-uma-ideia.yml)
 
-## Six missions to start today
+## Seven missions to start today
 
 Anyone can do them. You don’t need to know how to code.
 
 - **[Teach our AI](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bfo1%5D%20Teach%20our%20AI).** Write what a frightened person would ask, and the answer you wish you had been given. That is how the AI learns, from thousands of them. All made up, so that nobody exposes a real pain.
-- **[Close a lock](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Btranca%5D%20Close%20a%20lock).** Take an Open Case and find out whether anyone answered for it, with the source. Without an answer, the case does not close.
+- **[Close a lock](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Btranca%5D%20Close%20a%20lock).** Take an open case and find out whether anyone answered for it, with the source. Without an answer, the case does not close.
 - **[Decode the letters](https://openpol-world.github.io/openpol/carceragem/laboratorio/).** Solve a riddle from the lab: is there a sixth question? Your name stays on the case.
 - **[Find the missing one](https://openpol-world.github.io/openpol/entregue/).** An AI that got away in your country or your language. If nobody brings the case, nobody answers for it.
 - **[Imagine the next crime](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bamanha%5D%20Imagine%20the%20next%20crime).** Write a Case of Tomorrow, with a way to stop it. The point is to get there first.
 - **[Fool our AI](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu1%5D%20Fool%20our%20AI).** Invent a scam and try to get it past the AI. Every scam that gets through becomes a lesson.
+- **[Film one of our stories](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bvo4%5D%20Film%20one%20of%20our%20stories).** Take a ready-made script, film it and post it under your name. A story well told reaches places a warning never will.
 
 ## Station
 
@@ -59,7 +60,7 @@ Where people stand guard and join the cases.
 | `ce1` [Make up a case for the Central to train on](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce1%5D%20Make%20up%20a%20case%20for%20the%20Central%20to%20train%20on) | [`nucleo/exemplos.js`](nucleo/exemplos.js) | One hour | It has a beginning, evidence and a solution, and nothing points to a real person. | 1 |
 | `ce2` [A public seed for the jury draw](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce2%5D%20A%20public%20seed%20for%20the%20jury%20draw) | [`central/juri.js`](central/juri.js) | One day | Anyone can redo the draw and reach the same result. | 6 |
 | `ce3` [The shift with two real people](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce3%5D%20The%20shift%20with%20two%20real%20people) | [`central/turno.js`](central/turno.js) | A week or more | Two devices see the same people on the same case. | To be agreed |
-| `ce4` [Build the agent’s app](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce4%5D%20Build%20the%20agent%E2%80%99s%20app) | [`central/AGENT-APP.md`](central/AGENT-APP.md) | A week or more | With a made-up mission, someone else picks up the phone and cannot tell that it belongs to an agent. | To be agreed |
+| `ce4` [Collaborate on the agent’s app](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bce4%5D%20Collaborate%20on%20the%20agent%E2%80%99s%20app) | [`central/AGENT-APP.md`](central/AGENT-APP.md) | A week or more | With a made-up mission, someone else picks up the phone and cannot tell that it belongs to an agent. | To be agreed |
 
 ## Intelligence
 

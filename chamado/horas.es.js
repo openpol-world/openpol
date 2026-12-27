@@ -25,5 +25,5 @@ export default {
   tarefa: {
     conta: horas => horas === .5 ? 'Vale media hora.' : horas === 1 ? 'Vale 1 hora.' : `Vale ${horas} horas.`, combinar: 'Las horas se acuerdan antes, con el equipo.', rapida: 'Pone tu nombre en la lista. No suma horas.',
     coluna: 'Horas', combinarCurto: 'Por acordar', rapidaCurto: 'Solo el nombre en la lista',
-    p: (horas, teto) => `Estas son sugerencias. También puedes proponer lo que sabes hacer: el equipo acuerda antes contigo cuántas horas vale, y otra persona acepta el trabajo entregado. Con ${horas} horas aceptadas, tienes un voto, por un año. Si repites la misma misión, cuentan ${teto} horas como máximo.` }
+    p: (horas, teto) => `Estas son sugerencias. También puedes proponer lo que sabes hacer: el equipo acuerda antes contigo cuántas horas vale, y otro miembro acepta el trabajo entregado. Con ${horas} horas aceptadas, tienes un voto, por un año. Si repites la misma misión, cuentan ${teto} horas como máximo.` }
 };

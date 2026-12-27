@@ -28,7 +28,7 @@ export const FRENTES = [
     ['ce1', 'Make up a case for the Central to train on', 'hora', ['todos', 'voz', 'atacado'], 'It has a beginning, evidence and a solution, and nothing points to a real person.'],
     ['ce2', 'A public seed for the jury draw', 'dia', ['dev'], 'Anyone can redo the draw and reach the same result.'],
     ['ce3', 'The shift with two real people', 'semana', ['dev'], 'Two devices see the same people on the same case.'],
-    ['ce4', 'Build the agent’s app', 'semana', ['dev', 'seguranca', 'design'], 'With a made-up mission, someone else picks up the phone and cannot tell that it belongs to an agent.']] },
+    ['ce4', 'Collaborate on the agent’s app', 'semana', ['dev', 'seguranca', 'design'], 'With a made-up mission, someone else picks up the phone and cannot tell that it belongs to an agent.']] },
   { id: 'teia', icone: 'teia', nome: 'Intelligence', pasta: 'teia', faz: 'Connects one attack to another and warns before the next.', roda: 'The map of connections, with the path to every conclusion.', falta: 'Connecting real cases and reports without revealing anyone’s data.', tarefas: [
     ['te1', 'A new sign of a scam you know', 'hora', ['todos', 'atacado', 'seguranca'], 'The sign shows up in a made-up case and does not show up in an honest text.'],
     ['te2', 'Ten thousand cases on the map, without freezing', 'dia', ['dev', 'design'], 'The map stays light on an ordinary phone.'],

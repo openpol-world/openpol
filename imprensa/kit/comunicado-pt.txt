@@ -8,7 +8,7 @@ Enquanto isso, criminosos usam a mesma força para clonar a voz de um filho e de
 
 Quem vai atrás? Quase sempre, a própria empresa que criou a máquina. Nenhuma polícia foi feita para isso. A OpenPOL foi. Aberta ao público em 25 de dezembro, ela constrói uma inteligência artificial que é de todos: ninguém compra, ninguém comanda sozinho. Essa IA nasce para combater o crime, proteger gente, bicho e rio, e não largar um caso enquanto faltar uma destas três trancas: a vítima está salva, quem fez respondeu, não acontece de novo.
 
-E, quando uma IA fugir, é a da OpenPOL que vai atrás dela: arma a isca, captura, isola, interroga, decifra o que as máquinas dizem entre si, descobre a causa e traz de volta.
+E, quando uma IA fugir, é a da OpenPOL que vai atrás dela: arma a isca, captura, isola, interroga, decifra o que as máquinas dizem entre si, descobre a causa e responsabiliza quem deve responder.
 
 “Raiva”, responde um dos fundadores, que não assinam, à pergunta sobre por que começaram. “A capacidade de causar danos ultrapassou a capacidade das instituições de responder a eles.”
 

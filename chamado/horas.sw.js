@@ -25,5 +25,5 @@ export default {
   tarefa: {
     conta: horas => horas === .5 ? 'Inahesabiwa kama nusu saa ya kazi.' : horas === 1 ? 'Inahesabiwa kama saa 1 ya kazi.' : `Inahesabiwa kama saa ${horas} za kazi.`, combinar: 'Idadi ya saa inakubaliwa mapema, pamoja na timu.', rapida: 'Inaingiza jina lako kwenye orodha. Haiongezi saa.',
     coluna: 'Idadi ya saa', combinarCurto: 'Ya kukubaliana', rapidaCurto: 'Jina tu kwenye orodha',
-    p: (horas, teto) => `Haya ni mapendekezo. Unaweza pia kupendekeza unachojua kufanya: timu inakubaliana nawe mapema idadi ya saa zake, na mtu mwingine anaikagua kazi iliyofanyika na kuikubali. Ukiwa na saa ${horas} zilizokubaliwa, una kura moja inayodumu kwa mwaka mmoja. Ukirudia kazi maalumu ileile, hazihesabiwi zaidi ya saa ${teto}.` }
+    p: (horas, teto) => `Haya ni mapendekezo. Unaweza pia kupendekeza unachojua kufanya: timu inakubaliana nawe mapema idadi ya saa zake, na mwanachama mwingine anaikagua kazi iliyofanyika na kuikubali. Ukiwa na saa ${horas} zilizokubaliwa, una kura moja inayodumu kwa mwaka mmoja. Ukirudia kazi maalumu ileile, hazihesabiwi zaidi ya saa ${teto}.` }
 };

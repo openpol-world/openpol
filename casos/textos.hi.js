@@ -1,7 +1,7 @@
-// Open Cases and the door Turn in an AI, in Hindi. The files are in casos/text.hi.json; the facts, the states and the sources, in casos/casos.json.
+// Cases of Today and the door Turn in an AI, in Hindi. The files are in casos/text.hi.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: 'खुले केस', descricao: 'वे भाग निकलीं। देखिए, हिसाब किसने दिया। जो भी AI सच में बेकाबू हुई, उसकी एक केस फ़ाइल।',
-  h: 'खुले केस', lide: 'वे भाग निकलीं। देखिए, हिसाब किसने दिया।',
+  titulo: 'आज के केस', descricao: 'वे भाग निकलीं। देखिए, हिसाब किसने दिया। जो भी AI सच में बेकाबू हुई, उसकी एक केस फ़ाइल।',
+  h: 'आज के केस', lide: 'वे भाग निकलीं। देखिए, हिसाब किसने दिया।',
   p: ['वे घुसीं, उन्होंने मिटाया, झूठ बोला। यह सब सच में हुआ, और लगभग हर बार जाँच उसी कंपनी ने की जिसकी AI थी।', 'यहाँ हिसाब दूसरा है। केस तभी बंद होता है जब तीनों ताले लग जाएँ।'],
   conta: (abertos, casos) => [abertos === 1 ? 'केस अब भी खुला है' : 'केस अब भी खुले हैं', abertos === casos ? 'एक भी बंद नहीं हुआ।' : `कुल ${casos} में से।`],
   trancas: (fechadas, todas) => `बंद ताले: ${todas} में से ${fechadas}`,

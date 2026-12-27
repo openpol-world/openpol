@@ -43,7 +43,7 @@ What is missing is not necessarily technical ability. We need to organize people
 
 WHAT CAN SOMEONE ALREADY TRY TODAY?
 
-In Open Cases, you can read what artificial intelligences out of control have already done, with the sources, and see who answered for it. You can follow the interrogation of Detainee 001, which for now is a simulation. And Report a crime shows, also as a simulation, how far a case goes when someone tells what they saw.
+In Cases of Today, you can read what artificial intelligences out of control have already done, with the sources, and see who answered for it. You can follow the interrogation of Detainee 001, which for now is a simulation. And Report a crime shows, also as a simulation, how far a case goes when someone tells what they saw.
 
 We are still a long way from what we intend to build, but there is already a working structure to explore.
 

@@ -28,7 +28,7 @@ export const FRENTES = [
     ['ce1', 'Inventer un cas pour entraîner la Salle de veille', 'hora', ['todos', 'voz', 'atacado'], 'Il a un début, des preuves et une solution, et rien ne désigne quelqu’un de réel.'],
     ['ce2', 'Un point de départ public pour tirer le jury au sort', 'dia', ['dev'], 'Tout le monde peut refaire le tirage et arriver au même résultat.'],
     ['ce3', 'Le tour de garde avec deux vraies personnes', 'semana', ['dev'], 'Deux appareils voient les mêmes personnes sur le même cas.'],
-    ['ce4', 'Construire l’application de l’agent', 'semana', ['dev', 'seguranca', 'design'], 'Avec une mission inventée, une autre personne prend le téléphone et ne devine pas que c’est celui d’un agent.']] },
+    ['ce4', 'Contribuer à l’application de l’agent', 'semana', ['dev', 'seguranca', 'design'], 'Avec une mission inventée, une autre personne prend le téléphone et ne devine pas que c’est celui d’un agent.']] },
   { id: 'teia', icone: 'teia', nome: 'Service de renseignement', pasta: 'teia', faz: 'Relie une attaque à une autre et prévient avant la suivante.', roda: 'La carte des liens, avec le chemin de chaque conclusion.', falta: 'Relier de vrais cas et de vrais récits sans révéler les données de personne.', tarefas: [
     ['te1', 'Un nouveau signe d’une arnaque que vous connaissez', 'hora', ['todos', 'atacado', 'seguranca'], 'Le signe apparaît dans un cas inventé et n’apparaît pas dans un texte honnête.'],
     ['te2', 'Dix mille cas sur la carte, sans que rien ne se bloque', 'dia', ['dev', 'design'], 'La carte reste légère sur un téléphone ordinaire.'],

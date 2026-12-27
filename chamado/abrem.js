@@ -1,5 +1,5 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
-/** How many Open Cases there are. A new case in casos/casos.json raises this number, and the test there demands it */
+/** How many Cases of Today there are. A new case in casos/casos.json raises this number, and the test over there demands it */
 export const CASOS = 13;
 /** The pages that carry the panel: they can open sheets over themselves, and NeoCOP reads them. */
 export const ABREM = ['para', 'plano', 'doar', 'casa', 'anonimos', 'perguntas', 'oficial', 'cargos', 'privacidade', 'manifesto', 'videos', 'ia', 'alma', 'imprensa', 'imprensa/entrevista', 'casos', 'entregue', 'amanha', 'agentes', ...Array.from({ length: CASOS }, (_, i) => `casos/${String(i + 1).padStart(3, '0')}`)];

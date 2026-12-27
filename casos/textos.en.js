@@ -1,7 +1,7 @@
-// Open Cases and the door Turn in an AI. The files are in casos/text.en.json; the facts, the states and the sources, in casos/casos.json.
+// Cases of Today and the door Turn in an AI. The files are in casos/text.en.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: 'Open Cases', descricao: 'They got away. See who answered for it. One file for every AI that really went out of control.',
-  h: 'Open Cases', lide: 'They got away. See who answered for it.',
+  titulo: 'Cases of Today', descricao: 'They got away. See who answered for it. One file for every AI that really went out of control.',
+  h: 'Cases of Today', lide: 'They got away. See who answered for it.',
   p: ['They broke in, erased and lied. All of this happened, and almost always the one who investigated was the company itself.', 'Here the count is different. A case only closes with three locks.'],
   conta: (abertos, casos) => abertos === casos ? ['still open', 'Not one has closed.'] : ['still open', `Out of ${casos} cases.`],
   trancas: (fechadas, todas) => `${fechadas} of ${todas} locks closed`,

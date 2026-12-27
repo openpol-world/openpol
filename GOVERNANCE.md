@@ -19,7 +19,7 @@ This path is the **initiation**: the time to learn and to help. A master is some
 
 ## Who is a member
 
-**Give time, give money, or a little of each. The vote is the same.** Each person has one, and no amount buys another.
+**Give time, give money, or a little of each. The vote is the same.** Each person has one, and no amount buys another. Member and agent are the same person.
 
 | | With work alone | With gifts alone | An example with both |
 |---|---|---|---|
@@ -44,7 +44,7 @@ This path is the **initiation**: the time to learn and to help. A master is some
 1. **You propose.** Say what you know how to do and what you want to deliver.
 2. **The team agrees beforehand,** in plain sight: what will be delivered and how many hours it is worth. Once agreed, the number does not change.
 3. **You deliver.** Big work is split into parts, and each part counts on the day it is delivered.
-4. **Someone else accepts it,** with the reason in writing. Never you, nor whoever agreed the hours with you.
+4. **Another member accepts it,** with the reason in writing. Never you, nor whoever agreed the hours with you. At the start, that means the founders, who are members.
 
 - **Nobody clocks in.** What counts is what was agreed and delivered, not how long it took you.
 - **Not sure where to start?** [TASKS.md](TASKS.md) has suggestions, with the hours already written.

@@ -25,5 +25,5 @@ export default {
   tarefa: {
     conta: horas => horas === .5 ? 'Worth half an hour.' : horas === 1 ? 'Worth 1 hour.' : `Worth ${horas} hours.`, combinar: 'The hours are agreed beforehand, with the team.', rapida: 'Puts your name on the list. Adds no hours.',
     coluna: 'Hours', combinarCurto: 'To be agreed', rapidaCurto: 'Only the name on the list',
-    p: (horas, teto) => `These are suggestions. You can also propose what you know how to do: the team agrees beforehand how many hours it is worth, and someone else accepts it. With ${horas} accepted hours, you have one vote, for a year. Repeating the same mission counts for ${teto} hours at most.` }
+    p: (horas, teto) => `These are suggestions. You can also propose what you know how to do: the team agrees beforehand how many hours it is worth, and another member accepts it. With ${horas} accepted hours, you have one vote, for a year. Repeating the same mission counts for ${teto} hours at most.` }
 };
