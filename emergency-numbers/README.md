@@ -82,3 +82,5 @@ Some are not in two public lists that phones and apps use. [Here is the comparis
 The data is under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and the program that writes the files is under AGPL-3.0. The two samples in [`samples/`](samples/) are not ours: they belong to The Android Open Source Project and The Libphonenumber Authors, under the [Apache License 2.0](samples/LICENSE-APACHE-2.0.txt). The details are in [LICENSES.md](../LICENSES.md).
 
 If you are in danger now, call the number of your country. Do not write here.
+
+<sub>Folder checked on 27 December 2026.</sub>
