@@ -21,3 +21,5 @@ The house speaks fourteen languages. Every `alguma-coisa.pt.js` file has a twin 
 ## Check
 `node --test` tells you what is missing, what lost a number and what changed when it should not have. `node servir.mjs` shows it on screen.
 Whoever checks what is said to whoever was attacked changes `conferida` in `lista.js`. That takes **two native speakers**. Until then, the screen warns that the AI did the translation.
+
+<sub>Folder checked on 27 December 2026.</sub>
