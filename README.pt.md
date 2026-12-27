@@ -43,14 +43,11 @@ Não é a sua área? Há [mais missões](TAREFAS.md), para quem desenha, traduz,
 ## Como funciona
 
 ```mermaid
-flowchart TD
-  P(["Alguém foi atacado,<br>ou viu uma IA fugir"]) --> N["O NeoCOP escuta<br>com uma IA emprestada, por enquanto"]
-  N --> W["A Teia liga os casos<br>e tenta provar que está errada"]
-  W --> G["O Porteiro<br>prova, assinatura e Diário com selo"]
-  G --> A(["O relato vai para quem pode agir,<br>assinado pela pessoa"])
-  F["A Forja<br>a prova está pronta"] -.-> O["A nossa IA"]
+flowchart LR
+  P(["Alguém foi atacado,<br>ou viu uma IA fugir"]) --> N["<b>NeoCOP</b> escuta<br>IA emprestada, por ora"] --> W["<b>A Teia</b><br>liga os casos"] --> G["<b>O Porteiro</b><br>prova, assinatura"] --> A(["O relato chega a<br>quem pode agir"])
+  F["<b>A Forja</b><br>a prova está pronta"] -.-> O["<b>A nossa IA</b>"]
+  C["<b>O Conselho</b><br>10 de 11 vazias"] -.-> O
   O -.-> N
-  C["O Conselho<br>11 cadeiras, 10 vazias"] -.-> O
   classDef pronto fill:#d4b35a,stroke:#8a6d1f,color:#0a1020
   classDef demo fill:#1d3a7a,stroke:#7fa4ff,color:#ffffff
   classDef falta fill:#ffffff,stroke:#c0392b,color:#0a1020,stroke-dasharray:6 4

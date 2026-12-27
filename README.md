@@ -43,14 +43,11 @@ Not your thing? There are [more missions](TASKS.md), for people who design, tran
 ## How it works
 
 ```mermaid
-flowchart TD
-  P(["Someone was attacked,<br>or saw an AI get away"]) --> N["NeoCOP listens<br>on a borrowed AI, for now"]
-  N --> W["The Web joins cases<br>and tries to prove itself wrong"]
-  W --> G["The Gatekeeper<br>evidence, signature, sealed Log"]
-  G --> A(["The report goes to who can act,<br>signed by the person"])
-  F["The Forge<br>the exam is ready"] -.-> O["Our own AI"]
+flowchart LR
+  P(["Someone was attacked,<br>or saw an AI escape"]) --> N["<b>NeoCOP</b> listens<br>borrowed AI, for now"] --> W["<b>The Web</b><br>joins the cases"] --> G["<b>The Gatekeeper</b><br>evidence, signature"] --> A(["The report reaches<br>who can act"])
+  F["<b>The Forge</b><br>the exam is ready"] -.-> O["<b>Our own AI</b>"]
+  C["<b>The Council</b><br>10 of 11 seats empty"] -.-> O
   O -.-> N
-  C["The Council<br>11 seats, 10 empty"] -.-> O
   classDef pronto fill:#d4b35a,stroke:#8a6d1f,color:#0a1020
   classDef demo fill:#1d3a7a,stroke:#7fa4ff,color:#ffffff
   classDef falta fill:#ffffff,stroke:#c0392b,color:#0a1020,stroke-dasharray:6 4
