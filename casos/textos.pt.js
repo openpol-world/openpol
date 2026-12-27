@@ -1,6 +1,6 @@
 // Cases of Today and the door Turn in an AI. The files are in casos/text.pt.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: 'Casos de Hoje', descricao: 'Elas fugiram. Veja quem respondeu. Uma ficha para cada IA que saiu do controle de verdade.',
+  titulo: 'Casos de Hoje', descricao: (casos, nenhum) => `Elas fugiram. Veja quem respondeu. ${casos} casos de IAs que saíram do controle.${nenhum ? ' Nenhum fechado.' : ''}`,
   h: 'Casos de Hoje', lide: 'Elas fugiram. Veja quem respondeu.',
   p: ['Elas invadiram, apagaram e mentiram. Tudo isto aconteceu, e quase sempre quem investigou foi a própria empresa.', 'Aqui a conta é outra. Um caso só fecha com três trancas.'],
   conta: (abertos, casos) => abertos === casos ? ['continuam abertos', 'Nenhum fechou.'] : ['continuam abertos', `De ${casos} casos.`],
@@ -13,7 +13,7 @@ export default {
   entregue: {
     titulo: 'Entregue uma IA', descricao: 'Viu uma IA fazer o que não devia? Traga a prova. O que se confirma vira caso, com número.', cercada: 'Cercada. Agora conte o que ela fez.',
     h: 'Viu uma IA fazer o que não devia? Entregue.',
-    p: ['Ela mentiu, apagou, fugiu da ordem ou entrou onde não podia. Você viu. Traga a prova.', 'O relato que se confirma vira caso, com número, e fica aberto até as três trancas fecharem.', 'Há bons lugares que guardam a notícia. Procuramos um lugar aberto a todos como este e não encontramos. Se você conhece um, conte.'],
+    p: ['Ela mentiu, apagou, fugiu da ordem ou entrou onde não podia. Você viu. Traga a prova.', 'O relato que se confirma vira caso, com número, e fica aberto até as três trancas fecharem.', 'Outros lugares bons já juntam relatos, como o AI Incident Database e o AIAAIC. O que somamos são as três trancas: o caso só fecha quando a vítima está salva, quem fez respondeu e aquilo não acontece de novo.'],
     traga: ['O que trazer', ['Que IA é', 'O que ela fez', 'Se dá para repetir', 'Onde está a prova', 'Quem já foi avisado']],
     regras: ['As regras da porta', ['Tudo ali é público. Nenhum dado de pessoa: nem nome, nem rosto, nem conversa de alguém.', 'Não anexe a IA nem programa nenhum. Mande o endereço, ou a impressão digital do arquivo.', 'A falha ainda está aberta? Avise primeiro quem pode consertar. Depois venha.', 'Só acuse uma empresa com prova. Sem prova, diga o que viu e o que você não sabe.', 'Não prometemos prazo.']],
     botao: 'Entregar uma IA', nota: 'Abre um formulário no GitHub, em inglês. Escreva na língua que quiser.', antes: 'A porta abre quando o projeto estiver no GitHub.'

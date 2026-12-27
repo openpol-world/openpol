@@ -26,12 +26,16 @@ ${amanha ? `<section class="cs-faixa"><p class="cs-aviso">${e(amanha.aviso)}</p>
 <section class="cs-dados" id="dados"><h2>${e(x.dados.h)}</h2><p>${e(x.dados.p)}</p><div class="op-botoes"><a class="op-botao" href="${e(arquivo)}" download>${e(x.dados.arquivo)}</a>${corrigir ? `<a class="op-botao" href="${e(corrigir)}">${e(x.dados.corrigir)}</a>` : ''}</div></section></article>`;
 }
 
+/** Other places that take reports from anyone. Checked on the page of each one on 2026-12-27. The name in the text becomes the link */
+export const OUTROS = { 'AI Incident Database': 'https://incidentdatabase.ai/', 'AIAAIC': 'https://www.aiaaic.org/aiaaic-repository' };
+const comLinks = (t, nova) => Object.entries(OUTROS).reduce((h, [nome, url]) => h.replace(nome, `<a href="${url}" target="_blank" rel="noreferrer noopener">${nome}<span class="so-leitor"> (${e(nova)})</span></a>`), e(t));
+
 /** The door: what to bring, the rules and the form, which lives on GitHub */
 export function entregue(x, { liga, noProjeto, outra = '' }) {
   const E = x.entregue, porta = noProjeto('/issues/new?template=6-entregue-uma-ia.yml'), itens = (h, l, tag) => `<div class="op-bloco"><h2>${e(h)}</h2><${tag}>${l.map(t => `<li>${e(t)}</li>`).join('')}</${tag}></div>`;
   return `<article class="cs cs-entregue">${outra}
 <div class="cs-capa" data-porta="solta"><canvas aria-hidden="true"></canvas><div><h1>${e(E.h)}</h1><p class="cs-lide">${e(E.p[0])}</p>${porta ? `<div class="op-botoes"><a class="op-botao cheio" href="${e(porta)}">${e(E.botao)}</a></div>` : ''}<p class="cs-recado" role="status" data-diz="${e(E.cercada)}"></p></div></div>
-${E.p.slice(1).map(p => `<p>${e(p)}</p>`).join('')}
+${E.p.slice(1).map(p => `<p>${comLinks(p, x.nova)}</p>`).join('')}
 <div class="cs-porta">${itens(...E.traga, 'ol')}${itens(...E.regras, 'ul')}</div>
 ${porta ? `<div class="op-botoes"><a class="op-botao cheio" href="${e(porta)}">${e(E.botao)}</a><a class="op-botao" href="${liga('casos/')}">${e(x.botoes.casos)}</a></div><p class="op-nota">${e(E.nota)}</p>` : `<p class="op-nota">${e(E.antes)}</p><div class="op-botoes"><a class="op-botao" href="${liga('casos/')}">${e(x.botoes.casos)}</a></div>`}</article>`;
 }

@@ -1,7 +1,7 @@
 // OpenPOL. AGPL-3.0 with additional terms: see LICENSES.md
 // Cases of Today: the count comes from the data, a closed lock has outside proof, and every case has an address
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs'; import path from 'node:path';
-import { paginas, LINGUAS } from '../chamado/gerar.mjs'; import { TRANCAS, ESTADOS, conta, fechado } from './trancas.js'; import { ficha, entregue } from './pagina.js'; import { CASOS } from '../chamado/abrem.js';
+import { paginas, LINGUAS } from '../chamado/gerar.mjs'; import { TRANCAS, ESTADOS, conta, fechado } from './trancas.js'; import { ficha, entregue, OUTROS } from './pagina.js'; import { CASOS } from '../chamado/abrem.js';
 const aqui = import.meta.dirname, le = f => JSON.parse(fs.readFileSync(path.join(aqui, f), 'utf8')), dados = le('casos.json'), casos = dados.cases, TEM = LINGUAS.filter(l => fs.existsSync(path.join(aqui, `text.${l.sigla}.json`))), feitas = await paginas(), X = {}, F = {};
 for (const { sigla: s, lang } of TEM) { X[s] = { ...(await import(`./textos.${s}.js`)).default, lang }; F[s] = le(`text.${s}.json`); }
 const LADOS = ['maker', 'victim', 'independent', 'party', 'official', 'press'], COMECOU = ['test', 'training', 'internal', 'research', 'use', 'unknown'], cru = h => h.replace(/&amp;/g, '&').replace(/&quot;/g, '"');
@@ -20,6 +20,10 @@ test('a conta do alto sai dos dados', () => {
   assert.equal(fechado(F3), true); assert.equal(fechado(A), false); assert.deepEqual(conta([F3, A, A]), { casos: 3, abertos: 2, fechados: 1, trancas: 9, fechadas: 5 });
   const n = conta(casos); for (const l of TEM) { const h = feitas[`${l.pasta}casos/index.html`]; assert.ok(h.includes(`<b>${n.abertos}</b>`), l.sigla); assert.ok(cru(h).includes(X[l.sigla].trancas(n.fechadas, n.trancas))); assert.equal(h.split('class="op-bloco cs-ficha"').length - 1, n.casos); }
 });
+test('quem busca lê o número dos dados, e "nenhum fechado" some no dia em que um fechar', () => {
+  const n = conta(casos); for (const l of TEM) { const d = X[l.sigla].descricao, t = d(n.casos, !n.fechados), h = cru(feitas[`${l.pasta}casos/index.html`]); assert.ok(h.includes(`<meta name="description" content="${t}">`), l.sigla); assert.ok(t.includes(String(n.casos)), l.sigla); assert.ok(d(n.casos, false).length < d(n.casos, true).length, l.sigla); }
+});
+test('a porta aponta outros lugares que recebem relatos, com o endereço deles', () => { for (const l of TEM) { const h = feitas[`${l.pasta}entregue/index.html`]; for (const [nome, url] of Object.entries(OUTROS)) assert.ok(h.includes(`<a href="${url}" target="_blank" rel="noreferrer noopener">${nome}<`), `${l.sigla}: ${nome}`); } });
 test('cada língua tem todas as fichas inteiras, sem travessão e sem palavra vazia', () => {
   for (const { sigla: s } of TEM) { assert.deepEqual(Object.keys(F[s]).sort(), casos.map(c => c.id)); for (const [id, f] of Object.entries(F[s])) { const m = F.pt[id]; assert.deepEqual(Object.keys(f).sort(), Object.keys(m).sort(), `${s} ${id}`); assert.deepEqual(Object.keys(f.locks), TRANCAS); assert.equal(f.story.length, m.story.length, `${s} ${id}`); assert.equal(f.clock.length, 2); for (const t of [f.name, f.hook, f.disputed ?? 'x', ...f.clock, ...f.story, ...Object.values(f.locks)]) { assert.ok(t.trim(), `${s} ${id}`); assert.doesNotMatch(t, /—/, `${s} ${id}`); } } }
   assert.equal(new Set(Object.values(F.pt).map(f => f.name)).size, casos.length, 'nome de guerra repetido');

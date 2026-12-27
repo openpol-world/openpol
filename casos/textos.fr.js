@@ -1,6 +1,6 @@
 // Cases of Today and the door Turn in an AI, in French. The files are in casos/text.fr.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: 'Les dossiers d’aujourd’hui', descricao: 'Elles se sont échappées. Voyez qui en a répondu. Une fiche pour chaque IA qui a vraiment échappé à tout contrôle.',
+  titulo: 'Les dossiers d’aujourd’hui', descricao: (casos, nenhum) => `Elles se sont échappées. Voyez qui en a répondu. ${casos} dossiers d’IA qui ont échappé à tout contrôle.${nenhum ? ' Aucun n’est refermé.' : ''}`,
   h: 'Les dossiers d’aujourd’hui', lide: 'Elles se sont échappées. Voyez qui en a répondu.',
   p: ['Elles ont forcé des portes, effacé et menti. Tout cela est arrivé, et presque toujours, c’est l’entreprise elle-même qui a enquêté.', 'Ici, on compte autrement. Un dossier ne se referme qu’avec trois verrous.'],
   conta: (abertos, casos) => abertos === casos ? ['restent ouverts', 'Aucun n’a été refermé.'] : ['restent ouverts', `Sur ${casos} dossiers.`],
@@ -13,7 +13,7 @@ export default {
   entregue: {
     titulo: 'Livrez-nous une IA', descricao: 'Vous avez vu une IA faire ce qu’elle ne devait pas ? Apportez la preuve. Ce qui se confirme devient un dossier, avec un numéro.', cercada: 'Cernée. Maintenant, racontez ce qu’elle a fait.',
     h: 'Vous avez vu une IA faire ce qu’elle ne devait pas ? Livrez-la.',
-    p: ['Elle a menti, effacé, désobéi, ou elle est entrée là où elle n’avait pas le droit. Vous l’avez vue. Apportez la preuve.', 'Le récit qui se confirme devient un dossier, avec un numéro, qui reste ouvert jusqu’à ce que les trois verrous soient fermés.', 'Il y a de bons endroits qui gardent la trace de ces nouvelles. Nous avons cherché un endroit ouvert à tous comme celui-ci, et nous n’en avons pas trouvé. Si vous en connaissez un, dites-le-nous.'],
+    p: ['Elle a menti, effacé, désobéi, ou elle est entrée là où elle n’avait pas le droit. Vous l’avez vue. Apportez la preuve.', 'Le récit qui se confirme devient un dossier, avec un numéro, qui reste ouvert jusqu’à ce que les trois verrous soient fermés.', 'D’autres bons endroits rassemblent déjà des signalements, comme l’AI Incident Database et l’AIAAIC. Ce que nous ajoutons, ce sont les trois verrous : le dossier ne se referme que lorsque la victime est en sécurité, que le responsable a répondu de ses actes et que cela n’arrive plus.'],
     traga: ['Ce qu’il faut apporter', ['De quelle IA il s’agit', 'Ce qu’elle a fait', 'Si cela peut se reproduire', 'Où se trouve la preuve', 'Qui a déjà été prévenu']],
     regras: ['Les règles de la porte', ['Tout y est public. Aucune donnée personnelle : ni nom, ni visage, ni conversation de qui que ce soit.', 'Ne joignez ni l’IA ni aucun programme. Envoyez l’adresse, ou l’empreinte numérique du fichier.', 'La faille est encore ouverte ? Prévenez d’abord qui peut la réparer. Venez ensuite.', 'N’accusez une entreprise qu’avec des preuves. Sans preuve, dites ce que vous avez vu et ce que vous ne savez pas.', 'Nous ne promettons aucun délai.']],
     botao: 'Livrer une IA', nota: 'Ouvre un formulaire sur GitHub, en anglais. Écrivez dans la langue de votre choix.', antes: 'La porte ouvrira quand le projet sera sur GitHub.'

@@ -1,6 +1,6 @@
 // Cases of Today and the door Turn in an AI. The files are in casos/text.en.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: 'Cases of Today', descricao: 'They got away. See who answered for it. One file for every AI that really went out of control.',
+  titulo: 'Cases of Today', descricao: (casos, nenhum) => `They got away. See who answered for it. ${casos} cases of AIs that went out of control.${nenhum ? ' None closed.' : ''}`,
   h: 'Cases of Today', lide: 'They got away. See who answered for it.',
   p: ['They broke in, erased and lied. All of this happened, and almost always the one who investigated was the company itself.', 'Here the count is different. A case only closes with three locks.'],
   conta: (abertos, casos) => abertos === casos ? ['still open', 'Not one has closed.'] : ['still open', `Out of ${casos} cases.`],
@@ -13,7 +13,7 @@ export default {
   entregue: {
     titulo: 'Turn in an AI', descricao: 'Did you see an AI do what it should not? Bring the proof. What we confirm becomes a case, with a number.', cercada: 'Surrounded. Now tell us what it did.',
     h: 'Did you see an AI do what it should not? Turn it in.',
-    p: ['It lied, erased, broke an order or got in where it could not. You saw it. Bring the proof.', 'A report we confirm becomes a case, with a number, and stays open until the three locks close.', 'There are good places that keep the news. We looked for a place open to everyone like this one and did not find it. If you know one, tell us.'],
+    p: ['It lied, erased, broke an order or got in where it could not. You saw it. Bring the proof.', 'A report we confirm becomes a case, with a number, and stays open until the three locks close.', 'Other good places already gather reports, such as the AI Incident Database and AIAAIC. What we add is the three locks: a case closes only when the victim is safe, whoever did it has answered for it, and it does not happen again.'],
     traga: ['What to bring', ['Which AI it is', 'What it did', 'Whether it can be repeated', 'Where the proof is', 'Who has already been told']],
     regras: ['The rules of the door', ['Everything there is public. No one’s data: no name, no face, no conversation of anyone’s.', 'Do not attach the AI or any program. Send the address, or the fingerprint of the file.', 'Is the flaw still open? Tell whoever can fix it first. Then come.', 'Accuse a company only with proof. Without proof, say what you saw and what you do not know.', 'We promise no deadline.']],
     botao: 'Turn in an AI', nota: 'It opens a form on GitHub. Write in any language.', antes: 'The door opens when the project is on GitHub.'

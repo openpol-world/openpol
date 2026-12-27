@@ -1,6 +1,6 @@
 // Cases of Today and the door Turn in an AI, in Indonesian. The files are in casos/text.id.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: 'Kasus Hari Ini', descricao: 'Mereka kabur. Lihat siapa yang dimintai tanggung jawab. Satu berkas untuk setiap AI yang benar-benar lepas kendali.',
+  titulo: 'Kasus Hari Ini', descricao: (casos, nenhum) => `Mereka kabur. Lihat siapa yang dimintai tanggung jawab. ${casos} kasus AI yang lepas kendali.${nenhum ? ' Belum satu pun ditutup.' : ''}`,
   h: 'Kasus Hari Ini', lide: 'Mereka kabur. Lihat siapa yang dimintai tanggung jawab.',
   p: ['Mereka membobol, menghapus, dan berbohong. Semua ini sungguh terjadi, dan hampir selalu yang menyelidiki adalah perusahaannya sendiri.', 'Di sini hitungannya lain. Sebuah kasus baru ditutup dengan tiga gembok.'],
   conta: (abertos, casos) => abertos === casos ? ['masih terbuka', 'Belum satu pun ditutup.'] : ['masih terbuka', `Dari ${casos} kasus.`],
@@ -13,7 +13,7 @@ export default {
   entregue: {
     titulo: 'Serahkan sebuah AI', descricao: 'Melihat AI berbuat yang tidak semestinya? Bawa buktinya. Yang terbukti menjadi kasus, lengkap dengan nomornya.', cercada: 'Sudah terkepung. Sekarang ceritakan apa yang ia lakukan.',
     h: 'Melihat AI berbuat yang tidak semestinya? Serahkan.',
-    p: ['Ia berbohong, menghapus, membangkang perintah, atau masuk ke tempat terlarang. Kamu melihatnya. Bawa buktinya.', 'Laporan yang terbukti menjadi kasus, lengkap dengan nomornya, dan tetap terbuka sampai ketiga gemboknya terkunci.', 'Ada tempat-tempat bagus yang menyimpan beritanya. Kami mencari tempat yang terbuka untuk semua orang seperti ini dan tidak menemukannya. Kalau kamu tahu ada, beri tahu kami.'],
+    p: ['Ia berbohong, menghapus, membangkang perintah, atau masuk ke tempat terlarang. Kamu melihatnya. Bawa buktinya.', 'Laporan yang terbukti menjadi kasus, lengkap dengan nomornya, dan tetap terbuka sampai ketiga gemboknya terkunci.', 'Tempat-tempat bagus lain sudah mengumpulkan laporan, seperti AI Incident Database dan AIAAIC. Yang kami tambahkan adalah tiga gembok: kasus baru ditutup kalau korban sudah selamat, pelakunya sudah dimintai pertanggungjawaban, dan hal itu tidak terulang.'],
     traga: ['Yang perlu dibawa', ['AI yang mana', 'Apa yang ia lakukan', 'Apakah bisa diulang', 'Di mana buktinya', 'Siapa yang sudah diberi tahu']],
     regras: ['Aturan di pintu ini', ['Semua yang ada di sana terbuka untuk umum. Jangan sertakan data siapa pun: nama, wajah, ataupun percakapan orang.', 'Jangan lampirkan AI-nya atau program apa pun. Kirim alamatnya, atau sidik jari digital filenya.', 'Celahnya masih terbuka? Beri tahu dulu pihak yang bisa memperbaikinya. Setelah itu, baru datang ke sini.', 'Tuduh perusahaan hanya kalau ada bukti. Tanpa bukti, katakan apa yang kamu lihat dan apa yang tidak kamu ketahui.', 'Kami tidak menjanjikan tenggat.']],
     botao: 'Serahkan sebuah AI', nota: 'Ini membuka formulir di GitHub, dalam bahasa Inggris. Tulis saja dalam bahasa apa pun yang kamu mau.', antes: 'Pintu ini dibuka begitu proyeknya ada di GitHub.'

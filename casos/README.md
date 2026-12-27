@@ -1,6 +1,6 @@
 # Cases of Today
 
-One file for each AI that really got out of control. A case closes with three locks only: the victim is safe, whoever did it has answered for it, it will not happen again.
+Cases of AIs that got out of control, with a file for each one. The list is not complete. A case closes with three locks only: the victim is safe, whoever did it has answered for it, it will not happen again.
 
 | File | What it has |
 |---|---|

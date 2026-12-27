@@ -1,6 +1,6 @@
 // Cases of Today and the door Turn in an AI, in Swahili. The files are in casos/text.sw.json; the facts, the states and the sources, in casos/casos.json.
 export default {
-  titulo: 'Kesi za Leo', descricao: 'Zilitoroka. Ona nani aliwajibika. Jalada moja kwa kila AI iliyoponyoka udhibiti kweli.',
+  titulo: 'Kesi za Leo', descricao: (casos, nenhum) => `Zilitoroka. Ona nani aliwajibika. Kesi ${casos} za AI zilizoponyoka udhibiti.${nenhum ? ' Hakuna hata moja iliyofungwa.' : ''}`,
   h: 'Kesi za Leo', lide: 'Zilitoroka. Ona nani aliwajibika.',
   p: ['Zilivamia, zikafuta na kudanganya. Haya yote yalitokea, na karibu kila mara iliyochunguza ni kampuni yenyewe.', 'Hapa hesabu ni nyingine. Kesi haifungwi bila makufuli matatu.'],
   conta: (abertos, casos) => abertos === casos ? ['bado wazi', 'Hakuna hata moja iliyofungwa.'] : ['bado wazi', `Jumla ya kesi: ${casos}.`],
@@ -13,7 +13,7 @@ export default {
   entregue: {
     titulo: 'Kabidhi AI', descricao: 'Umeona AI ikifanya isichopaswa? Leta ushahidi. Kinachothibitishwa kinakuwa kesi, yenye namba.', cercada: 'Imezingirwa. Sasa tuambie ilifanya nini.',
     h: 'Umeona AI ikifanya isichopaswa? Ikabidhi.',
-    p: ['Ilidanganya, ilifuta, ilikaidi amri au iliingia mahali pasiporuhusiwa. Wewe uliona. Leta ushahidi.', 'Taarifa inayothibitishwa inakuwa kesi, yenye namba, na inabaki wazi hadi makufuli yote matatu yafungwe.', 'Kuna mahali pazuri panapohifadhi habari hizi. Tulitafuta mahali palipo wazi kwa wote kama hapa na hatukupata. Ukipajua, tuambie.'],
+    p: ['Ilidanganya, ilifuta, ilikaidi amri au iliingia mahali pasiporuhusiwa. Wewe uliona. Leta ushahidi.', 'Taarifa inayothibitishwa inakuwa kesi, yenye namba, na inabaki wazi hadi makufuli yote matatu yafungwe.', 'Kuna mahali pengine pazuri ambapo taarifa tayari zinakusanywa, kama AI Incident Database na AIAAIC. Tunachoongeza ni makufuli matatu: kesi inafungwa tu mwathiriwa akiwa salama, aliyefanya akiwa amewajibishwa, na jambo hilo lisipotokea tena.'],
     traga: ['Cha kuleta', ['Ni AI ipi', 'Ilifanya nini', 'Kama inaweza kurudiwa', 'Ushahidi uko wapi', 'Nani ameshajulishwa']],
     regras: ['Kanuni za mlango huu', ['Kila kitu pale kiko hadharani. Usiweke taarifa za mtu yeyote: si jina, si uso, si mazungumzo yake.', 'Usiambatishe AI wala programu yoyote. Tuma anwani, au alama ya kidijitali ya faili.', 'Je, pengo bado liko wazi? Mjulishe kwanza anayeweza kuliziba. Kisha uje.', 'Ituhumu kampuni ukiwa na ushahidi tu. Bila ushahidi, sema ulichoona na usichokijua.', 'Hatuahidi muda maalumu.']],
     botao: 'Kabidhi AI', nota: 'Inafungua fomu kwenye GitHub, kwa Kiingereza. Andika kwa lugha yoyote unayotaka.', antes: 'Mlango utafunguliwa mradi utakapokuwa kwenye GitHub.'
