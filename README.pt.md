@@ -2,7 +2,7 @@
 
 # OpenPOL
 
-**Um projeto aberto para construir uma IA que é de todos. Ela ajuda quem foi atacado e vai atrás das IAs que saem do controle.**
+**Um projeto aberto para construir uma IA que é de todos, para ajudar quem foi atacado e ir atrás das IAs que saem do controle.**
 
 <a href="https://openpol-world.github.io/openpol/pt/"><img src=".github/capa/entrar.pt.svg" alt="Entrar no site" height="56"></a>
 

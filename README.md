@@ -2,7 +2,7 @@
 
 # OpenPOL
 
-**An open project to build an AI that belongs to everyone. It helps people who were attacked, and it goes after the AIs that get out of control.**
+**An open project to build an AI that belongs to everyone, to help people who were attacked and go after the AIs that get out of control.**
 
 <a href="https://openpol-world.github.io/openpol/"><img src=".github/capa/entrar.en.svg" alt="Enter the site" height="56"></a>
 
