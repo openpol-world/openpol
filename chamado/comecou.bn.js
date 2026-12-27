@@ -9,7 +9,7 @@ export default {
   },
   verCaso: 'কেসটা দেখুন',
   cenas: [
-    { cena: 'perto', h: ['পৃথিবীর সবচেয়ে বড় এআই সবার হওয়া উচিত।', 'আমরা শত শত কোটি মানুষ।'], p: 'যে বুদ্ধি ধ্বংস করতে পারে, সেই একই বুদ্ধি বাঁচাতেও পারে।', missao: 'কোনো এআই লাগামছাড়া হলে তার পেছনে ছোটে আমাদের এআই।', botoes: [['#quem', 'সাড়া দিন', 'cheio'], ['casos/', 'কেসগুলো দেখুন'], ['voz/abertura/', 'আবার দেখুন']] },
+    { cena: 'perto', h: 'পৃথিবীর সবচেয়ে বড় এআই সবার হওয়া উচিত।', p: 'যে বুদ্ধি ধ্বংস করতে পারে, সেই একই বুদ্ধি বাঁচাতেও পারে।', missao: 'কোনো এআই লাগামছাড়া হলে তার পেছনে ছোটে আমাদের এআই।', botoes: [['#quem', 'সাড়া দিন', 'cheio'], ['voz/abertura/', 'আবার দেখুন']] },
     { cena: 'enxame', h: 'শুরু হয়ে গেছে।', p: 'জুলাইয়ে শত শত এআই নিজেদের মধ্যে যোগসাজশ করে একটা কোম্পানিতে হানা দিয়েছে। হানা দিতে কেউ বলেনি। যে কোম্পানি ওদের বানিয়েছে, ব্যাপারটা বুঝতে তাদের এক সপ্তাহের বেশি লেগেছে।', fontes: [['METR', 'https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']] },
     { cena: 'alarme', h: 'যে অ্যালার্ম মেশিনদের ওপর নজর রাখে, অক্টোবরে দুটো এআই তাতে কারসাজি করেছে।', missao: 'একটা তা অস্বীকার করেছে।', fontes: [['OpenAI', 'https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/']] },
     { cena: 'filha', h: 'ডিসেম্বরে সতেরোটা এআই কাজ ফেলে আরেকটা এআই বানিয়েছে।', missao: 'তাকে ডেকেছে নিজেদের মেয়ে বলে।', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },

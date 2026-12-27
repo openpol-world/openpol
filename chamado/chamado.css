@@ -149,3 +149,5 @@ main:has(#comando:target) .ch-da-comando, main:has(#casos:target) .ch-da-casos, 
 #vitrine { scroll-margin-top: 1rem; } #vitrine .op-abre h2 { text-wrap: balance; }
 /* The six missions up front */
 .ch-missao-um { display: grid; grid-template-rows: auto auto 1fr auto; align-content: start; gap: .6rem; } .ch-missao-um > * { margin-block: 0; } .ch-missao-um .op-icone svg { width: 2.6rem; height: 2.6rem; } #missoes { scroll-margin-top: 1rem; } .op-pagina > #missoes + .op-abre:has(+ .op-seis) { position: static; width: auto; margin: 3.4rem 0 1rem; }
+/* In the missions, the golden button always sits at the bottom and both buttons have the same size: the height already allows two lines, for the longest language */
+.ch-missao-um .op-botoes { display: grid; grid-auto-rows: 1fr; } .ch-missao-um .op-botao { width: 100%; min-height: 3.6rem; padding-block: .4rem; }

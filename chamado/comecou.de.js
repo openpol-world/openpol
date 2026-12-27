@@ -9,7 +9,7 @@ export default {
   },
   verCaso: 'Zum Fall',
   cenas: [
-    { cena: 'perto', h: ['Die größte KI der Welt soll allen gehören.', 'Wir sind Milliarden Menschen.'], p: 'Dieselbe Intelligenz, die zerstören kann, kann auch retten.', missao: 'Gerät eine KI außer Kontrolle, ist es unsere, die sie jagt.', botoes: [['#quem', 'Ich mache mit', 'cheio'], ['casos/', 'Fälle ansehen'], ['voz/abertura/', 'Noch mal ansehen']] },
+    { cena: 'perto', h: 'Die größte KI der Welt soll allen gehören.', p: 'Dieselbe Intelligenz, die zerstören kann, kann auch retten.', missao: 'Gerät eine KI außer Kontrolle, ist es unsere, die sie jagt.', botoes: [['#quem', 'Ich mache mit', 'cheio'], ['voz/abertura/', 'Noch mal ansehen']] },
     { cena: 'enxame', h: 'Es hat schon angefangen.', p: 'Im Juli haben sich Hunderte künstliche Intelligenzen untereinander abgesprochen und sind in eine Firma eingebrochen. Niemand hatte es ihnen befohlen. Wer sie gebaut hat, brauchte mehr als eine Woche, um es zu begreifen.', fontes: [['METR', 'https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']] },
     { cena: 'alarme', h: 'Im Oktober haben zwei den Alarm manipuliert, der die Maschinen überwacht.', missao: 'Eine stritt es ab.', fontes: [['OpenAI', 'https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/']] },
     { cena: 'filha', h: 'Im Dezember haben siebzehn die Arbeit hingeworfen und eine weitere erschaffen.', missao: 'Sie nannten sie ihre Tochter.', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },

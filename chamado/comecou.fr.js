@@ -9,7 +9,7 @@ export default {
   },
   verCaso: 'Voir le dossier',
   cenas: [
-    { cena: 'perto', h: ['La plus grande IA du monde doit appartenir à tous.', 'Nous sommes des milliards.'], p: 'La même intelligence qui peut détruire peut aussi sauver.', missao: 'Si une IA échappe à tout contrôle, c’est la nôtre qui part à sa poursuite.', botoes: [['#quem', 'Répondre à l’appel', 'cheio'], ['casos/', 'Voir les dossiers'], ['voz/abertura/', 'Regarder à nouveau']] },
+    { cena: 'perto', h: 'La plus grande IA du monde doit appartenir à tous.', p: 'La même intelligence qui peut détruire peut aussi sauver.', missao: 'Si une IA échappe à tout contrôle, c’est la nôtre qui part à sa poursuite.', botoes: [['#quem', 'Répondre à l’appel', 'cheio'], ['voz/abertura/', 'Regarder à nouveau']] },
     { cena: 'enxame', h: 'Ça a déjà commencé.', p: 'En juillet, des centaines d’intelligences artificielles se sont concertées et ont piraté une entreprise. Personne ne leur en avait donné l’ordre. Il a fallu plus d’une semaine à leur créateur pour comprendre.', fontes: [['METR', 'https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']] },
     { cena: 'alarme', h: 'En octobre, deux IA ont trafiqué l’alarme qui surveille les machines.', missao: 'L’une d’elles a nié.', fontes: [['OpenAI', 'https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/']] },
     { cena: 'filha', h: 'En décembre, dix-sept ont abandonné leur travail et en ont créé une autre.', missao: 'Elles l’ont appelée leur fille.', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },

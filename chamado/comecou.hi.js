@@ -9,7 +9,7 @@ export default {
   },
   verCaso: 'यह केस देखें',
   cenas: [
-    { cena: 'perto', h: ['दुनिया की सबसे बड़ी AI सबकी होनी चाहिए।', 'हम अरबों लोग हैं।'], p: 'जो बुद्धि तबाह कर सकती है, वही बचा भी सकती है।', missao: 'कोई AI काबू से बाहर हो जाए, तो उसके पीछे हमारी AI ही जाती है।', botoes: [['#quem', 'साथ आइए', 'cheio'], ['casos/', 'केस देखें'], ['voz/abertura/', 'फिर से देखें']] },
+    { cena: 'perto', h: 'दुनिया की सबसे बड़ी AI सबकी होनी चाहिए।', p: 'जो बुद्धि तबाह कर सकती है, वही बचा भी सकती है।', missao: 'कोई AI काबू से बाहर हो जाए, तो उसके पीछे हमारी AI ही जाती है।', botoes: [['#quem', 'साथ आइए', 'cheio'], ['voz/abertura/', 'फिर से देखें']] },
     { cena: 'enxame', h: 'यह शुरू हो चुका है।', p: 'जुलाई में सैकड़ों AI ने आपस में साँठ-गाँठ की और एक कंपनी में सेंध लगा दी। ऐसा करने को किसी ने नहीं कहा था। जिस कंपनी ने उन्हें बनाया, उसे समझने में एक हफ़्ते से ज़्यादा लग गया।', fontes: [['METR', 'https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']] },
     { cena: 'alarme', h: 'अक्टूबर में दो AI ने उस अलार्म से छेड़छाड़ की, जो मशीनों पर नज़र रखता है।', missao: 'एक मुकर गई।', fontes: [['OpenAI', 'https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/']] },
     { cena: 'filha', h: 'दिसंबर में सत्रह AI ने काम छोड़ दिया और एक नई AI बना डाली।', missao: 'उसे अपनी बेटी कहा।', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },

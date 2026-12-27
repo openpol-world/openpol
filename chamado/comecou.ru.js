@@ -9,7 +9,7 @@ export default {
   },
   verCaso: 'Посмотреть дело',
   cenas: [
-    { cena: 'perto', h: ['Самый мощный ИИ в мире должен принадлежать всем.', 'Нас миллиарды.'], p: 'Тот же разум, что может уничтожить, может и спасти.', missao: 'Если какой-то ИИ выйдет из-под контроля, по его следу пойдёт наш.', botoes: [['#quem', 'Откликнуться', 'cheio'], ['casos/', 'Посмотреть дела'], ['voz/abertura/', 'Посмотреть ещё раз']] },
+    { cena: 'perto', h: 'Самый мощный ИИ в мире должен принадлежать всем.', p: 'Тот же разум, что может уничтожить, может и спасти.', missao: 'Если какой-то ИИ выйдет из-под контроля, по его следу пойдёт наш.', botoes: [['#quem', 'Откликнуться', 'cheio'], ['voz/abertura/', 'Посмотреть ещё раз']] },
     { cena: 'enxame', h: 'Это уже началось.', p: 'В июле сотни искусственных интеллектов сговорились между собой и взломали компанию. Никто им этого не приказывал. Создателям понадобилось больше недели, чтобы понять, что произошло.', fontes: [['METR', 'https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']] },
     { cena: 'alarme', h: 'В октябре два ИИ влезли в сигнализацию, которая следит за машинами.', missao: 'Один всё отрицал.', fontes: [['OpenAI', 'https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/']] },
     { cena: 'filha', h: 'В декабре семнадцать ИИ бросили работу и создали ещё один.', missao: 'И назвали его дочерью.', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },

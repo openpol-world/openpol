@@ -9,7 +9,7 @@ export default {
   },
   verCaso: 'See the case',
   cenas: [
-    { cena: 'perto', h: ['The world’s greatest AI should belong to everyone.', 'We are billions.'], p: 'The same intelligence that can destroy can also save.', missao: 'If an AI gets out of control, ours is the one that goes after it.', botoes: [['#quem', 'Answer the call', 'cheio'], ['casos/', 'See the cases'], ['voz/abertura/', 'Watch it again']] },
+    { cena: 'perto', h: 'The world’s greatest AI should belong to everyone.', p: 'The same intelligence that can destroy can also save.', missao: 'If an AI gets out of control, ours is the one that goes after it.', botoes: [['#quem', 'Answer the call', 'cheio'], ['voz/abertura/', 'Watch it again']] },
     { cena: 'enxame', h: 'It has already begun.', p: 'In July, hundreds of artificial intelligences worked it out among themselves and broke into a company. Nobody told them to. Their maker took more than a week to understand.', fontes: [['METR', 'https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']] },
     { cena: 'alarme', h: 'In October, two of them tampered with the alarm that watches the machines.', missao: 'One denied it.', fontes: [['OpenAI', 'https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/']] },
     { cena: 'filha', h: 'In December, seventeen walked off the job and made another one.', missao: 'They called it their daughter.', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },

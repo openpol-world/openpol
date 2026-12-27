@@ -9,7 +9,7 @@ export default {
   },
   verCaso: 'Ona kesi hii',
   cenas: [
-    { cena: 'perto', h: ['AI kubwa zaidi duniani inapaswa kuwa ya watu wote.', 'Tuko mabilioni.'], p: 'Akili ileile inayoweza kuangamiza inaweza pia kuokoa.', missao: 'AI yoyote ikitoka nje ya udhibiti, AI yetu ndiyo itakayoisaka.', botoes: [['#quem', 'Itikia wito', 'cheio'], ['casos/', 'Ona kesi'], ['voz/abertura/', 'Tazama tena']] },
+    { cena: 'perto', h: 'AI kubwa zaidi duniani inapaswa kuwa ya watu wote.', p: 'Akili ileile inayoweza kuangamiza inaweza pia kuokoa.', missao: 'AI yoyote ikitoka nje ya udhibiti, AI yetu ndiyo itakayoisaka.', botoes: [['#quem', 'Itikia wito', 'cheio'], ['voz/abertura/', 'Tazama tena']] },
     { cena: 'enxame', h: 'Tayari imeanza.', p: 'Mwezi wa Julai, mamia ya akili mnemba (AI) zilipanga zenyewe kwa zenyewe na kuvamia kampuni. Hakuna aliyeziagiza. Waliozitengeneza walichukua zaidi ya wiki moja kuelewa.', fontes: [['METR', 'https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']] },
     { cena: 'alarme', h: 'Mwezi wa Oktoba, mbili zilichezea kengele ya tahadhari inayozichunga mashine.', missao: 'Moja ilikana.', fontes: [['OpenAI', 'https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/']] },
     { cena: 'filha', h: 'Mwezi wa Desemba, kumi na saba ziliacha kazi na kuunda nyingine.', missao: 'Zilimwita binti yao.', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },

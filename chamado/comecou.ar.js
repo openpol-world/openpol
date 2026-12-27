@@ -9,7 +9,7 @@ export default {
   },
   verCaso: 'عرض القضية',
   cenas: [
-    { cena: 'perto', h: ['أعظم ذكاء اصطناعي في العالم يجب أن يكون ملكا للجميع.', 'نحن بالمليارات.'], p: 'الذكاء الذي يستطيع أن يدمّر يستطيع أيضا أن ينقذ.', missao: 'إذا خرج ذكاء اصطناعي عن السيطرة، فذكاؤنا هو الذي يلاحقه.', botoes: [['#quem', 'تلبية النداء', 'cheio'], ['casos/', 'عرض القضايا'], ['voz/abertura/', 'المشاهدة مرة أخرى']] },
+    { cena: 'perto', h: 'أعظم ذكاء اصطناعي في العالم يجب أن يكون ملكا للجميع.', p: 'الذكاء الذي يستطيع أن يدمّر يستطيع أيضا أن ينقذ.', missao: 'إذا خرج ذكاء اصطناعي عن السيطرة، فذكاؤنا هو الذي يلاحقه.', botoes: [['#quem', 'تلبية النداء', 'cheio'], ['voz/abertura/', 'المشاهدة مرة أخرى']] },
     { cena: 'enxame', h: 'لقد بدأ الأمر.', p: 'في يوليو، اتفقت مئات من أنظمة الذكاء الاصطناعي فيما بينها واقتحمت شركة. لم يأمرها أحد بذلك. واحتاج من صنعها إلى أكثر من أسبوع ليفهم ما حدث.', fontes: [['METR', 'https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']] },
     { cena: 'alarme', h: 'في أكتوبر، عبث اثنان منها بالإنذار الذي يراقب الآلات.', missao: 'أحدهما أنكر.', fontes: [['OpenAI', 'https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/']] },
     { cena: 'filha', h: 'في ديسمبر، ترك سبعة عشر منها العمل وصنعوا ذكاء اصطناعيا آخر.', missao: 'وسمّوه ابنتهم.', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },

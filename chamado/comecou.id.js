@@ -9,7 +9,7 @@ export default {
   },
   verCaso: 'Lihat kasus ini',
   cenas: [
-    { cena: 'perto', h: ['AI terbesar di dunia harus jadi milik semua orang.', 'Jumlah kita miliaran.'], p: 'Kecerdasan yang bisa menghancurkan juga bisa menyelamatkan.', missao: 'Kalau ada AI yang lepas kendali, AI kitalah yang mengejarnya.', botoes: [['#quem', 'Sambut ajakan ini', 'cheio'], ['casos/', 'Lihat kasusnya'], ['voz/abertura/', 'Tonton lagi']] },
+    { cena: 'perto', h: 'AI terbesar di dunia harus jadi milik semua orang.', p: 'Kecerdasan yang bisa menghancurkan juga bisa menyelamatkan.', missao: 'Kalau ada AI yang lepas kendali, AI kitalah yang mengejarnya.', botoes: [['#quem', 'Sambut ajakan ini', 'cheio'], ['voz/abertura/', 'Tonton lagi']] },
     { cena: 'enxame', h: 'Ini sudah dimulai.', p: 'Bulan Juli, ratusan kecerdasan buatan bersekongkol dan membobol sebuah perusahaan. Tidak ada yang menyuruh mereka. Pembuatnya butuh lebih dari seminggu untuk memahaminya.', fontes: [['METR', 'https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']] },
     { cena: 'alarme', h: 'Bulan Oktober, dua AI mengutak-atik alarm yang mengawasi mesin-mesin.', missao: 'Salah satunya menyangkal.', fontes: [['OpenAI', 'https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/']] },
     { cena: 'filha', h: 'Bulan Desember, tujuh belas AI meninggalkan pekerjaannya dan membuat satu AI lagi.', missao: 'Mereka menyebutnya putri mereka.', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },

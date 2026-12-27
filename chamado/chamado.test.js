@@ -37,6 +37,13 @@ for (const s of siglas) test(`${s}: tarefas, públicos e cenas completos`, async
   for (const c of T.inicio.cenas) assert.ok(CENAS[c.cena], c.cena); const de0 = x => x.PUBLICOS.find(p => p.id === 'atacado').faca.situacoes, socorro = de0(P), semCelular = de0((await ler('pt')).P).findIndex(([n]) => n === 'Celular levado'); assert.ok(semCelular >= 0); for (const [i, [nome, l]] of socorro.entries()) { assert.ok(juntar('br', l, s).every(x => x.nome && x.nota), nome); if (i !== semCelular) for (const m of [...PAISES, MUNDO]) assert.ok(juntar(m.id, l, s).length, `${m.id}: ${nome}`); }
   assert.equal(T.plano.etapas.length, 7); assert.ok(T.plano.etapas.slice(3).every(e => e.centro <= 0), 'da entrega em diante, quem começou fica sem chave'); assert.doesNotMatch(JSON.stringify([T, P.PUBLICOS, P.TELA, F]), /—/, 'sem travessão');
 });
+test('o Início: a primeira tela tem uma frase e dois botões, e nas missões, em toda página, o dourado é sempre o último', async () => {
+  for (const s of siglas) {
+    const cena = (await import(`./comecou.${s}.js`)).default.cenas[0]; assert.equal(typeof cena.h, 'string', s); assert.deepEqual(cena.botoes.map(b => b[0]), ['#quem', 'voz/abertura/'], s);
+    for (const p of ['', 'casa/', 'agentes/']) { const missoes = feitas[`${pastaDe(s)}${p}index.html`].split('id="missoes"')[1].split('</section>')[0], pares = [...missoes.matchAll(/<div class="op-botoes">([^]*?)<\/div>/g)].map(m => [...m[1].matchAll(/class="(op-botao[^"]*)"/g)].map(b => b[1].includes('cheio')));
+    assert.equal(pares.length, 7, s + p); for (const b of pares) assert.deepEqual(b, b.length > 1 ? [false, true] : [true], s + p); }
+  }
+});
 test('a abertura nova: cada cena tem desenho e fonte com https, e a peça da vitrine só aparece quando a página dela existe', async () => {
   const pt = (await import('./comecou.pt.js')).default; for (const s of siglas) {
     const f = `chamado/comecou.${s}.js`, html = feitas[`${pastaDe(s)}index.html`]; if (!fs.existsSync(path.join(raiz, f))) { assert.doesNotMatch(html, /id="vitrine"/, s); continue; }

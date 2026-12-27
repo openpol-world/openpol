@@ -9,7 +9,7 @@ export default {
   },
   verCaso: 'یہ کیس دیکھیں',
   cenas: [
-    { cena: 'perto', h: ['دنیا کی سب سے بڑی اے آئی سب کی ہونی چاہیے۔', 'ہم اربوں لوگ ہیں۔'], p: 'جو ذہانت تباہ کر سکتی ہے، وہی بچا بھی سکتی ہے۔', missao: 'کوئی اے آئی قابو سے باہر ہو جائے، تو اس کے پیچھے ہماری اے آئی ہی جاتی ہے۔', botoes: [['#quem', 'ساتھ آئیے', 'cheio'], ['casos/', 'کیس دیکھیں'], ['voz/abertura/', 'دوبارہ دیکھیں']] },
+    { cena: 'perto', h: 'دنیا کی سب سے بڑی اے آئی سب کی ہونی چاہیے۔', p: 'جو ذہانت تباہ کر سکتی ہے، وہی بچا بھی سکتی ہے۔', missao: 'کوئی اے آئی قابو سے باہر ہو جائے، تو اس کے پیچھے ہماری اے آئی ہی جاتی ہے۔', botoes: [['#quem', 'ساتھ آئیے', 'cheio'], ['voz/abertura/', 'دوبارہ دیکھیں']] },
     { cena: 'enxame', h: 'یہ شروع ہو چکا ہے۔', p: 'جولائی میں سینکڑوں اے آئی نے آپس میں گٹھ جوڑ کیا اور ایک کمپنی میں گھس گئیں۔ گھسنے کو کسی نے نہیں کہا تھا۔ جس کمپنی نے انہیں بنایا، اسے سمجھنے میں ایک ہفتے سے زیادہ لگ گیا۔', fontes: [['METR', 'https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']] },
     { cena: 'alarme', h: 'اکتوبر میں دو اے آئی نے اس الارم سے چھیڑ چھاڑ کی جو مشینوں پر نظر رکھتا ہے۔', missao: 'ایک مکر گئی۔', fontes: [['OpenAI', 'https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/']] },
     { cena: 'filha', h: 'دسمبر میں سترہ اے آئی نے کام چھوڑ دیا اور ایک نئی اے آئی بنا ڈالی۔', missao: 'اسے اپنی بیٹی کہا۔', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },

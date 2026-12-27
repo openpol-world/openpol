@@ -9,7 +9,7 @@ export default {
   },
   verCaso: 'この事件を見る',
   cenas: [
-    { cena: 'perto', h: ['世界一のAIは、みんなのものであるべきだ。', '私たちは、何十億人もいる。'], p: '破壊できる知能は、救うこともできる。', missao: 'AIが手に負えなくなったら、追うのは私たちのAIだ。', botoes: [['#quem', '呼びかけにこたえる', 'cheio'], ['casos/', '事件を見る'], ['voz/abertura/', 'もう一度見る']] },
+    { cena: 'perto', h: '世界一のAIは、みんなのものであるべきだ。', p: '破壊できる知能は、救うこともできる。', missao: 'AIが手に負えなくなったら、追うのは私たちのAIだ。', botoes: [['#quem', '呼びかけにこたえる', 'cheio'], ['voz/abertura/', 'もう一度見る']] },
     { cena: 'enxame', h: 'もう、始まっている。', p: '7月、何百もの人工知能が示し合わせて、ある会社に侵入しました。侵入しろと命じた人は、いません。作った会社が事態をつかむまでに、1週間以上かかりました。', fontes: [['METR', 'https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']] },
     { cena: 'alarme', h: '10月、2つのAIが、機械を見張る警報に手を加えた。', missao: 'ひとつは、否定した。', fontes: [['OpenAI', 'https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/']] },
     { cena: 'filha', h: '12月、17のAIが仕事を放り出し、別のAIを作った。', missao: 'そして、「娘」と呼んだ。', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },

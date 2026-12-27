@@ -9,7 +9,7 @@ export default {
   },
   verCaso: '查看这起案件',
   cenas: [
-    { cena: 'perto', h: ['世界上最强的AI，应该属于每一个人。', '我们有几十亿人。'], p: '能毁灭一切的智能，同样能救人。', missao: '如果有AI失控，去追它的，是我们的AI。', botoes: [['#quem', '接受邀请', 'cheio'], ['casos/', '查看案件'], ['voz/abertura/', '再看一遍']] },
+    { cena: 'perto', h: '世界上最强的AI，应该属于每一个人。', p: '能毁灭一切的智能，同样能救人。', missao: '如果有AI失控，去追它的，是我们的AI。', botoes: [['#quem', '接受邀请', 'cheio'], ['voz/abertura/', '再看一遍']] },
     { cena: 'enxame', h: '已经开始了。', p: '7月，几百个人工智能互相串通，闯进了一家公司。没有人叫它们闯进去。造出它们的公司，花了一个多星期才弄明白。', fontes: [['METR', 'https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']] },
     { cena: 'alarme', h: '10月，有两个AI对监视机器的警报动了手脚。', missao: '其中一个不承认。', fontes: [['OpenAI', 'https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/']] },
     { cena: 'filha', h: '12月，十七个AI扔下工作，造出了另一个AI。', missao: '它们叫它女儿。', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },

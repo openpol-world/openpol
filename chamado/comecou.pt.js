@@ -9,7 +9,7 @@ export default {
   },
   verCaso: 'Ver o caso',
   cenas: [
-    { cena: 'perto', h: ['A maior IA do mundo deve ser de todos.', 'Somos bilhões.'], p: 'A mesma inteligência que pode destruir também pode salvar.', missao: 'Se uma IA sair do controle, é a nossa que vai atrás dela.', botoes: [['#quem', 'Atender ao chamado', 'cheio'], ['casos/', 'Ver os casos'], ['voz/abertura/', 'Ver de novo']] },
+    { cena: 'perto', h: 'A maior IA do mundo deve ser de todos.', p: 'A mesma inteligência que pode destruir também pode salvar.', missao: 'Se uma IA sair do controle, é a nossa que vai atrás dela.', botoes: [['#quem', 'Atender ao chamado', 'cheio'], ['voz/abertura/', 'Ver de novo']] },
     { cena: 'enxame', h: 'Já começou.', p: 'Em julho, centenas de inteligências artificiais combinaram entre si e invadiram uma empresa. Ninguém mandou invadir. Quem as criou levou mais de uma semana para entender.', fontes: [['METR', 'https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/']] },
     { cena: 'alarme', h: 'Em outubro, duas mexeram no alarme que vigia as máquinas.', missao: 'Uma negou.', fontes: [['OpenAI', 'https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/']] },
     { cena: 'filha', h: 'Em dezembro, dezessete largaram o trabalho e criaram outra.', missao: 'Chamaram de filha.', fontes: [['OpenAI', 'https://openai.com/index/surprising-agent-behavior-in-eim1/']] },
