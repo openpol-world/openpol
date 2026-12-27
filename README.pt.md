@@ -30,15 +30,21 @@ Ela ainda não existe. A que conversa no site é emprestada. A nossa vai aprende
 
 **[Escreva a sua](https://github.com/openpol-world/openpol/issues/new?template=0-ensine-nossa-ia.yml)**. Duas caixinhas, sem código, em qualquer língua.
 
-## Você programa? Vença um destes
+## O placar
 
-| | Hoje | Onde |
-|---|---|---|
-| **A prova que a nossa IA terá de passar** | As nossas regras, sem nenhuma IA, acertam 29 de 31. Escrevemos as duas, então isso não prova nada. Nenhum modelo aberto tem nota publicada. **Traga a primeira.** | [`forja/exame.js`](forja/exame.js) |
-| **O filtro que protege a IA** | Ele barra 16 de 118 ordens escondidas, e nenhum texto honesto. **Barre mais uma.** | [`contrainteligencia/prova.js`](contrainteligencia/prova.js) |
-| **O Porteiro** | Nada sai sem prova e assinatura. **Faça ele liberar o que não devia.** | [`nucleo/porteiro.js`](nucleo/porteiro.js) |
+| | Hoje | Precisamos de | |
+|---|---|---|---|
+| **Pessoas construindo** | 1 a caminho | 50, de 10 países | [Pegue uma missão](TAREFAS.md) |
+| **Lições para a nossa IA** | 0 | Milhares. A primeira é sua | [Ensine](https://github.com/openpol-world/openpol/issues/new?template=0-ensine-nossa-ia.yml) |
+| **Modelos abertos na nossa prova** | 0 | O bastante para escolher o nosso, em público | [Traga um](https://github.com/openpol-world/openpol/issues/1) |
+| **Casos fechados** | 0 de 13 | 13 | [Feche uma tranca](casos/README.md) |
+| **Cadeiras do Conselho ocupadas** | 1 de 11 | 11 | [Como são ocupadas](GOVERNANCE.md) |
 
-Não é a sua área? Há [mais missões](TAREFAS.md), para quem desenha, traduz, conhece a lei, cuida de gente ou já passou por um ataque. Doze horas de trabalho aceito dão direito a um voto, por um ano.
+Com 50 pessoas, quem construiu elege quem comanda, e nós cinco entregamos as chaves. Doze horas de trabalho aceito dão direito a um voto, por um ano.
+
+Não precisa programar: tem lugar para quem desenha, traduz, conhece a lei, cuida de gente ou já passou por um ataque.
+
+<sub>Contado em 27 de dezembro de 2026.</sub>
 
 ## Como funciona
 
@@ -72,7 +78,7 @@ Acompanhamos [13 casos reais](https://openpol-world.github.io/openpol/pt/casos/)
 2. **Escolher.** Quem estiver aqui decide qual deles vira o nosso.
 3. **Ensinar.** Milhares de lições, escritas por gente do mundo todo, até ela superar o original na prova.
 4. **Trocar.** Ela entra no lugar da emprestada.
-5. **Entregar.** Com 50 pessoas de 10 países, quem construiu elege quem comanda, e nós cinco entregamos as chaves. [O plano inteiro](https://openpol-world.github.io/openpol/pt/plano/) · [Como funciona o voto](GOVERNANCE.md)
+5. **Entregar.** Quem construiu passa a comandar. [O plano inteiro](https://openpol-world.github.io/openpol/pt/plano/) · [Como funciona o voto](GOVERNANCE.md)
 
 ## O que já funciona e o que falta
 

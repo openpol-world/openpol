@@ -30,15 +30,21 @@ It does not exist yet. The one that talks on our site is borrowed. Ours will lea
 
 **[Write yours](https://github.com/openpol-world/openpol/issues/new?template=0-ensine-nossa-ia.yml)**. Two boxes, no code, any language.
 
-## Do you write code? Beat one of these
+## The scoreboard
 
-| | Today | Where |
-|---|---|---|
-| **The exam our AI will have to pass** | Our rules, with no AI at all, get 29 of 31. We wrote both, so it proves nothing. No open model has a published score. **Bring the first one.** | [`forja/exame.js`](forja/exame.js) |
-| **The filter that guards it** | It stops 16 of 118 hidden orders, and no honest text. **Stop one more.** | [`contrainteligencia/prova.js`](contrainteligencia/prova.js) |
-| **The Gatekeeper** | Nothing leaves without evidence and a signature. **Make it release what it should not.** | [`nucleo/porteiro.js`](nucleo/porteiro.js) |
+| | Today | We need | |
+|---|---|---|---|
+| **People who are building it** | 1 on the way | 50, from 10 countries | [Take a mission](TASKS.md) |
+| **Lessons for our AI** | 0 | Thousands. The first one is yours | [Teach it](https://github.com/openpol-world/openpol/issues/new?template=0-ensine-nossa-ia.yml) |
+| **Open models through our exam** | 0 | Enough to choose ours, in public | [Bring one](https://github.com/openpol-world/openpol/issues/1) |
+| **Cases closed** | 0 of 13 | 13 | [Close a lock](casos/README.md) |
+| **Council seats filled** | 1 of 11 | 11 | [How they are filled](GOVERNANCE.md) |
 
-Not your thing? There are [more missions](TASKS.md), for people who design, translate, know the law, take care of others or have been through an attack. Twelve hours of accepted work give you one vote, for a year.
+With 50 people, those who built it elect who is in command, and the five of us give up the keys. Twelve hours of accepted work give you one vote, for a year.
+
+You do not need to write code: there is room for people who design, translate, know the law, take care of others or have been through an attack.
+
+<sub>Counted on 27 December 2026.</sub>
 
 ## How it works
 
@@ -72,7 +78,7 @@ We follow [13 real cases](https://openpol-world.github.io/openpol/casos/) of AIs
 2. **Choose.** Whoever is here decides which one becomes ours.
 3. **Teach.** Thousands of lessons, written by people everywhere, until it beats the original on the exam.
 4. **Replace.** It takes the place of the borrowed one.
-5. **Hand over.** With 50 people from 10 countries, those who built it elect who is in command, and the five of us give up the keys. [The whole plan](https://openpol-world.github.io/openpol/plano/) · [How the vote works](GOVERNANCE.md)
+5. **Hand over.** The people who built it are in command. [The whole plan](https://openpol-world.github.io/openpol/plano/) · [How the vote works](GOVERNANCE.md)
 
 ## What works, and what is missing
 
