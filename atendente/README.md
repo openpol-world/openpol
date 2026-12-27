@@ -94,3 +94,5 @@ import { criarVoz } from '../atendente/voz.js';
 if (await estaAberta()) { /* show the button */ }
 ```
 `criarConversa` and `criarVoz` explain each notification in their own file. The screen gets the texts with `situacao(id).primeirosPassos[passo]` and `contatos(ids)`, from the Door. Also run `riscosEm(texto)` before sending: if it finds danger, show the contacts right away, without waiting for the AI.
+
+<sub>Folder checked on 27 December 2026.</sub>
