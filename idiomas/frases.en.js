@@ -1,5 +1,6 @@
 // The sentences that live inside the code: errors, examples, crimes and rooms. The key is the Portuguese sentence, exactly as in the code.
 export const FRASES = {
+  'Uma delas é nossa · OpenPOL': 'One of them is ours · OpenPOL', 'Esta sala é desenhada no seu aparelho e precisa de JavaScript.': 'This room is drawn on your device and needs JavaScript.',
   'sim': 'yes', 'não': 'no', 'Rastro': 'Trail', 'Farol': 'Lighthouse', 'Forja': 'Forge', 'Voz': 'Voice', 'Balança': 'Scales', 'Relógio': 'Clock',
   'conferido': 'checked', 'provável': 'likely', 'contestado': 'disputed', 'sob suspeita': 'under suspicion',
   'América Latina': 'Latin America', 'América do Norte': 'North America', 'Oriente Médio': 'Middle East', 'Leste da Ásia': 'East Asia', 'Ásia do Sul': 'South Asia', 'África': 'Africa', 'Europa': 'Europe', 'Oceania': 'Oceania',

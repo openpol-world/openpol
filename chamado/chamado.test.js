@@ -347,7 +347,7 @@ test('a entrada do jornalista: a terceira aba da Voz, as cinco missões, as duas
   const regras = fs.readFileSync(path.join(raiz, 'CONTRIBUTING.md'), 'utf8'); for (const s of /\(#em-portugu[^)]*\)/i.test(regras) ? ['pt', 'en'] : ['en']) { const [r1, , r3] = (await ler(s)).T.casa.imprensa.regras; for (const r of [r1, r3]) assert.ok(regras.includes(r), r); }
 });
 test('a faixa das salas mostra as irmãs do grupo, e quem pede ajuda não vê a casa por dentro', async () => {
-  const { irmas } = await import('./irmas.js'); assert.deepEqual(irmas('teia').abas.map(a => [a.href, a.aqui]), [['../teia/', true], ['../contrainteligencia/', false]]); assert.deepEqual(irmas('central').abas.map(a => a.href), ['../porta/', '../porta/#negocio', '../central/']);
+  const { irmas } = await import('./irmas.js'); assert.deepEqual(irmas('teia').abas.map(a => [a.href, a.aqui]), [['../escuta/', true], ['../escuta/#contra', false]]); assert.deepEqual(irmas('central').abas.map(a => a.href), ['../porta/', '../porta/#negocio', '../central/']);
   for (const id of ['delegacia', 'ponte', 'forja', 'voz', 'academia', 'conselho']) assert.equal(irmas(id), null, id);
 });
 test('a página da alma traz o mesmo texto que o NeoCOP lê, inteiro e na ordem, e o caminho até as regras', async () => {

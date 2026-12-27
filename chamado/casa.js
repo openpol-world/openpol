@@ -11,13 +11,14 @@ import { acender } from './seis.js';
 const fala = R.lang.slice(0, 2) === lingua ? {} : { lang: R.lang, dir: 'ltr' }, dia = q => new Date(`${q}T12:00Z`).toLocaleDateString(`${fala.lang ?? document.documentElement.lang}-u-nu-latn`, { dateStyle: 'long', timeZone: 'UTC' }), diz = x => x[R.lang.slice(0, 2)] ?? x.en;
 const gente = QUEM.length > 0 && el('section.op-bloco', { id: 'gente', tabindex: '-1', ...fala }, el('h2', R.quem.h), el('p.op-suave', R.quem.p), el('div.op-blocos', QUEM.map(q => el('div.op-bloco', { style: '--l:4' }, el('h3', q.apelido), el('p', diz(q.cuida)), q.recado && [el('p.op-suave', diz(q.recado)), el('p.op-nota', R.quem.recado(dia(q.quando)))]))));
 const aoRedor = [convidaPais(), gente || '']; // in the tab, after the fronts: there the chosen one comes right below the map
+const MAPA = { teia: 'teia', guarda: 'contrainteligencia' };
 const t = T.casa, I = PORTAS[lingua]?.ideia, nav = $('.op-seis') ?? el('nav.op-atalhos.ch-frentes', { 'aria-label': t.frentes, style: '--n:6' }, FRENTES.map(f => el('a', { href: `#${f.id}` }, icone(f.icone), el('span', f.nome))));
 const irmas = f => { const g = grupo(f.id, lingua, FRENTES); return g && g.abas.length > 1 ? g : null; }, irma = a => el('a', { href: `#${a.id}`, 'aria-current': a.aberta && 'page' }, a.nome);
 const abas = f => { const g = irmas(f); return g ? [el('p.ch-verbo', g.verbo), el(`nav.ch-abas`, { 'aria-label': g.nome, style: `--n:${g.abas.length}` }, g.abas.map(irma))] : ''; }, outras = f => { const g = irmas(f); return g ? el('p.ch-tambem', el('span', g.tambem), g.abas.filter(a => !a.aberta).map(irma)) : ''; };
 const seis = $('#missoes'); if (seis) asMissoes(); // the six up front are already written in the page, with their title
 $('#tela').append(seis ?? '', el('div.op-abre', el(seis ? 'h2' : 'h1', t.h), el('p', t.p), document.documentElement.dataset.salas && el('p.op-nota', T.comum.salas)), nav, ...(noPainel ? [] : aoRedor), ...FRENTES.map(f => el('section.op-bloco.ch-frente', { id: f.id, tabindex: '-1' }, abas(f),
   el('div.op-bloco-topo', icone(f.icone), el('h2', f.nome), !(f.id === 'imprensa' && temImprensa) && el('span.op-etiqueta', { 'data-tom': 'exemplo' }, t.selo), el('p', f.faz)),
-  el('div.op-blocos', el('div.op-bloco', { style: '--l:6' }, el('h3', t.roda), el('p', roda(f)), el('div.op-botoes', el('a.op-botao', { href: sala(f) }, f.id === 'imprensa' && temImprensa ? t.imprensa.escrever : T.comum.entrar))), el('div.op-bloco', { style: '--l:6' }, el('h3', t.falta), el('p', f.falta), f.id === 'imprensa' && el('div.op-botoes', el('a.op-botao', { href: '#sala-de-imprensa' }, t.imprensa.trabalhar)))),
+  cena(f), el('div.op-blocos', el('div.op-bloco', { style: '--l:6' }, el('h3', t.roda), el('p', roda(f)), el('div.op-botoes', el(`a.op-botao${f.porta ? '.cheio' : ''}`, { href: sala(f) }, f.id === 'imprensa' && temImprensa ? t.imprensa.escrever : f.porta ?? T.comum.entrar), MAPA[f.id] && el('a.op-botao', { href: sala({ ...f, pasta: MAPA[f.id] }) }, f.sala))), el('div.op-bloco', { style: '--l:6' }, el('h3', t.falta), el('p', f.falta), f.id === 'imprensa' && el('div.op-botoes', el('a.op-botao', { href: '#sala-de-imprensa' }, t.imprensa.trabalhar)))),
   f.id === 'imprensa' && salaDeImprensa(t.imprensa),
   el('h3', t.comece), el('ul.ch-tarefas', todas([f]).map(x => { const c = cartao(x); c.id = x.id; return c; })), outras(f))),
   I ? el('section.op-bloco.ch-frente', { id: 'ideia', tabindex: '-1' }, el('h2', I.h), el('p', I.p), el('div.op-botoes', contar())) : '', ...(noPainel ? aoRedor : []));
@@ -30,6 +31,8 @@ document.addEventListener('click', e => {
   const de = location.href; history.replaceState(history.state, '', a.hash); dispatchEvent(new PopStateEvent('popstate', { state: history.state })); dispatchEvent(new HashChangeEvent('hashchange', { oldURL: de, newURL: location.href }));
   const h = document.querySelector(`${a.hash} h2`); h.tabIndex = -1; h.focus({ preventScroll: true }); h.closest('.ch-frente').scrollIntoView({ block: 'start' });
 }, true);
+/** Intelligence and its opposite show the real scene here, small: it is only fetched when someone gets to it */
+function cena(f) { if (!f.porta) return ''; const c = el('canvas', { 'aria-hidden': 'true' }), a = el('a.ch-olho', { href: sala(f), tabindex: '-1', 'aria-hidden': 'true' }, c); new IntersectionObserver(async ([x], o) => { if (!x.isIntersecting) return; o.disconnect(); if (f.id === 'teia') (await import('../escuta/roda.js')).roda(c, {}); else (await import('../escuta/espelhos.js')).espelhos(c, {}); }).observe(a); return a; }
 const alvo = location.hash && document.getElementById(location.hash.slice(1));
 const frentes = [...document.querySelectorAll('.ch-frente')];
 function abrir(foco) {

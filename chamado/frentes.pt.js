@@ -29,15 +29,17 @@ export const FRENTES = [
     ['ce2', 'Semente pública para o sorteio do júri', 'dia', ['dev'], 'Qualquer pessoa refaz o sorteio e chega ao mesmo resultado.'],
     ['ce3', 'O Turno com duas pessoas de verdade', 'semana', ['dev'], 'Dois aparelhos veem as mesmas pessoas no mesmo caso.'],
     ['ce4', 'Colaborar com o aplicativo do agente', 'semana', ['dev', 'seguranca', 'design'], 'Com uma missão inventada, outra pessoa pega o celular e não descobre que ele é de um agente.']] },
-  { id: 'teia', icone: 'teia', nome: 'Inteligência', pasta: 'teia', faz: 'Liga um ataque ao outro e avisa antes do próximo.', roda: 'O mapa das ligações, com o caminho de cada conclusão.', falta: 'Ligar casos e relatos de verdade sem revelar o dado de ninguém.', tarefas: [
+  { id: 'teia', icone: 'teia', nome: 'Inteligência', pasta: 'escuta', faz: 'Cria espiãs para entender o que as IAs dizem entre si.', roda: 'A central, com a escola das espiãs e a língua das máquinas.', falta: 'Criar a primeira de verdade.', porta: 'Entrar na central', sala: 'Abrir o mapa dos casos', tarefas: [
     ['te1', 'Um sinal novo de um golpe que você conhece', 'hora', ['todos', 'atacado', 'seguranca'], 'O sinal aparece num caso inventado e não aparece num texto honesto.'],
     ['te2', 'Dez mil casos no mapa, sem travar', 'dia', ['dev', 'design'], 'O mapa continua leve num celular comum.'],
-    ['te3', 'Ligar dois casos sem mostrar o dado', 'semana', ['ia', 'seguranca', 'dev'], 'Dois lados descobrem a ligação sem revelar o valor um ao outro.']] },
-  { id: 'guarda', icone: 'guarda', nome: 'Contra\u00adinteligência', pasta: 'contrainteligencia', faz: 'Protege a própria casa de infiltrado, truque e impostor.', roda: 'Quatro ataques desenhados, camada por camada, e os limites da guarda.', falta: 'Fechar os truques que ainda passam. A lista está à vista.', tarefas: [
+    ['te3', 'Ligar dois casos sem mostrar o dado', 'semana', ['ia', 'seguranca', 'dev'], 'Dois lados descobrem a ligação sem revelar o valor um ao outro.'],
+    ['te4', 'Juntar conversas públicas entre IAs, para a espiã estudar', 'dia', ['todos', 'ia'], 'Cada conversa tem endereço, e nenhuma mostra dado de gente.']] },
+  { id: 'guarda', icone: 'guarda', nome: 'Contra\u00adinteligência', pasta: 'escuta/#contra', faz: 'Engana a IA que tentar nos invadir, e segue o rastro até quem a mandou.', roda: 'A casa de espelhos, e o teste para achar a traidora.', falta: 'Montar a primeira armadilha de verdade.', porta: 'Entrar na central', sala: 'Abrir o posto de guarda', tarefas: [
     ['gu1', 'Enganar a nossa IA, com um ataque de teste que passa', 'hora', ['seguranca', 'todos'], 'O texto entra na lista de testes, com o seu nome.'],
     ['gu2', 'Fechar um dos truques que ainda passam', 'dia', ['seguranca', 'dev'], 'O truque é barrado, e nenhum texto honesto passa a ser.'],
     ['gu3', 'Medir quantos textos honestos ela barra', 'dia', ['ia', 'seguranca'], 'Um número, e a lista de textos para qualquer um repetir.'],
-    ['gu4', 'Desenhar a cela segura da Carceragem', 'semana', ['seguranca', 'dev'], 'Só o desenho, sem nenhum arquivo suspeito. Respeita três limites: máquina própria e sem internet, aberta por duas pessoas; nunca entrar na máquina de ninguém; nunca guardar imagem de abuso de criança.']] },
+    ['gu4', 'Desenhar a cela segura da Carceragem', 'semana', ['seguranca', 'dev'], 'Só o desenho, sem nenhum arquivo suspeito. Respeita três limites: máquina própria e sem internet, aberta por duas pessoas; nunca entrar na máquina de ninguém; nunca guardar imagem de abuso de criança.'],
+    ['gu5', 'Inventar um segredo falso que só um invasor levaria', 'hora', ['todos', 'seguranca'], 'Parece verdadeiro, não aponta para ninguém real e dá para reconhecer se aparecer lá fora.']] },
   { id: 'academia', icone: 'academia', nome: 'Academia', pasta: 'academia', faz: 'Forma quem vai comandar a IA. Ninguém compra o lugar.', roda: 'Os seis passos, da escolha do ofício ao Juramento.', falta: 'Mestres de verdade e casos novos para a Prova.', tarefas: [
     ['ac1', 'Fazer a Prova e contar onde travou', 'hora', ['todos', 'cuidado'], 'Um relato honesto do que não ficou claro.'],
     ['ac3', 'Uma aula de uma hora sobre golpes', 'hora', ['cuidado', 'voz'], 'Outra pessoa consegue dar a mesma aula só com o seu roteiro.'],

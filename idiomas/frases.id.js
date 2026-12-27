@@ -1,5 +1,6 @@
 // Sentences inside the code, in Indonesian; the key is the Portuguese sentence, exactly as in the code.
 export const FRASES = {
+  'Uma delas é nossa · OpenPOL': 'Satu di antaranya milik kita · OpenPOL', 'Esta sala é desenhada no seu aparelho e precisa de JavaScript.': 'Ruang ini digambar di perangkatmu dan butuh JavaScript.',
   'Contrainteligência': 'Kontraintelijen',
   "Anotações": "Buku catatan",
   "Delegacia": "Kantor Polisi",

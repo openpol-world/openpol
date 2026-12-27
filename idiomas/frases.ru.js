@@ -1,5 +1,6 @@
 // Sentences inside the code, in Russian; the key is the Portuguese sentence, exactly as in the code.
 export const FRASES = {
+  'Uma delas é nossa · OpenPOL': 'Одна из них наша · OpenPOL', 'Esta sala é desenhada no seu aparelho e precisa de JavaScript.': 'Эта комната рисуется на вашем устройстве, и ей нужен JavaScript.',
   'Anotações': 'Заметки',
   'Delegacia': 'Отделение полиции',
   'Sair rápido': 'Быстрый выход',

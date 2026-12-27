@@ -29,15 +29,17 @@ export const FRENTES = [
     ['ce2', 'A public seed for the jury draw', 'dia', ['dev'], 'Anyone can redo the draw and reach the same result.'],
     ['ce3', 'The shift with two real people', 'semana', ['dev'], 'Two devices see the same people on the same case.'],
     ['ce4', 'Collaborate on the agent’s app', 'semana', ['dev', 'seguranca', 'design'], 'With a made-up mission, someone else picks up the phone and cannot tell that it belongs to an agent.']] },
-  { id: 'teia', icone: 'teia', nome: 'Intelligence', pasta: 'teia', faz: 'Connects one attack to another and warns before the next.', roda: 'The map of connections, with the path to every conclusion.', falta: 'Connecting real cases and reports without revealing anyone’s data.', tarefas: [
+  { id: 'teia', icone: 'teia', nome: 'Intelligence', pasta: 'escuta', faz: 'Raises spies to understand what AIs say to each other.', roda: 'The center, with the spy school and the language of the machines.', falta: 'Raising the first real one.', porta: 'Enter the center', sala: 'Open the map of cases', tarefas: [
     ['te1', 'A new sign of a scam you know', 'hora', ['todos', 'atacado', 'seguranca'], 'The sign shows up in a made-up case and does not show up in an honest text.'],
     ['te2', 'Ten thousand cases on the map, without freezing', 'dia', ['dev', 'design'], 'The map stays light on an ordinary phone.'],
-    ['te3', 'Connect two cases without showing the data', 'semana', ['ia', 'seguranca', 'dev'], 'Two sides discover the connection without revealing the value to each other.']] },
-  { id: 'guarda', icone: 'guarda', nome: 'Counter\u00adintelligence', pasta: 'contrainteligencia', faz: 'Protects the house itself from infiltrators, tricks and impostors.', roda: 'Four attacks, drawn layer by layer, and the limits of the guard.', falta: 'Closing the tricks that still get through. The list is in plain sight.', tarefas: [
+    ['te3', 'Connect two cases without showing the data', 'semana', ['ia', 'seguranca', 'dev'], 'Two sides discover the connection without revealing the value to each other.'],
+    ['te4', 'Gather public conversations between AIs for the spy to study', 'dia', ['todos', 'ia'], 'Every conversation has a link, and none shows anyone’s personal data.']] },
+  { id: 'guarda', icone: 'guarda', nome: 'Counter\u00adintelligence', pasta: 'escuta/#contra', faz: 'Fools any AI that tries to break in, and follows the trail to whoever sent it.', roda: 'The house of mirrors, and the test that finds the traitor.', falta: 'Building the first real trap.', porta: 'Enter the center', sala: 'Open the guard post', tarefas: [
     ['gu1', 'Fool our AI, with a test attack that gets through', 'hora', ['seguranca', 'todos'], 'The text joins the list of tests, with your name on it.'],
     ['gu2', 'Close one of the tricks that still get through', 'dia', ['seguranca', 'dev'], 'The trick is stopped, and no honest text starts being stopped too.'],
     ['gu3', 'Measure how many honest texts it stops', 'dia', ['ia', 'seguranca'], 'A number, and the list of texts for anyone to repeat it.'],
-    ['gu4', 'Design the safe cell for the Lockup', 'semana', ['seguranca', 'dev'], 'Only the design, with no suspicious file. It keeps three limits: a machine of its own, offline, opened by two people; never enter anyone’s machine; never keep an image of child abuse.']] },
+    ['gu4', 'Design the safe cell for the Lockup', 'semana', ['seguranca', 'dev'], 'Only the design, with no suspicious file. It keeps three limits: a machine of its own, offline, opened by two people; never enter anyone’s machine; never keep an image of child abuse.'],
+    ['gu5', 'Make up a fake secret only an invader would take', 'hora', ['todos', 'seguranca'], 'It looks real, points to nobody real, and can be recognized if it turns up outside.']] },
   { id: 'academia', icone: 'academia', nome: 'Academy', pasta: 'academia', faz: 'Trains the people who will command the AI. Nobody buys a place.', roda: 'The six steps, from choosing a craft to the Oath.', falta: 'Real masters and new cases for the Trial.', tarefas: [
     ['ac1', 'Take the Trial and tell us where you got stuck', 'hora', ['todos', 'cuidado'], 'An honest account of what was not clear.'],
     ['ac3', 'A one-hour lesson about scams', 'hora', ['cuidado', 'voz'], 'Someone else can teach the same lesson with your outline alone.'],

@@ -1,5 +1,6 @@
 // Sentences inside the code, in Japanese; the key is the Portuguese sentence as in the code (some are English).
 export const FRASES = {
+  'Uma delas é nossa · OpenPOL': 'この中に、私たちの子がいる · OpenPOL', 'Esta sala é desenhada no seu aparelho e precisa de JavaScript.': 'この部屋はお使いの端末で描かれるため、JavaScriptが必要です。',
   'sim': 'はい', 'não': 'いいえ', 'Dia': '日数', 'Rastro': '足あと', 'Farol': '灯台', 'Forja': '鍛冶場', 'Voz': '声', 'Balança': '天びん', 'Relógio': '時計',
   'conferido': '確認ずみ', 'provável': 'たぶん正しい', 'a conferir': '未確認', 'A conferir': '未確認', 'Conferido em {}': '{}に確認', 'parado': '停止中', 'vence hoje': '今日が期限',
   'Quem foi atacado': '攻撃された本人', 'quem foi atacado': '攻撃された本人', 'Vigia': '見張り役', 'Detetive': '調べ役', 'Pena': '書き手', 'Porteiro': '門番プログラム', 'Sentinelas': '見守り人', 'Escola': '学び場', 'Gabinete de Crise': '危機対策室', 'Teia': 'つながり',

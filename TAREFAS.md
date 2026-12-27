@@ -1,7 +1,7 @@
 <!-- Esta lista sai de chamado/frentes.pt.js. Mude lá e rode: node chamado/gerar.mjs -->
 # Missões
 
-São 56 missões que faltam de verdade. Escolha uma, diga que quer e comece. Pequena já serve.
+São 58 missões que faltam de verdade. Escolha uma, diga que quer e comece. Pequena já serve.
 
 Estas são sugestões. Você também pode propor o que sabe fazer: a equipe combina antes quantas horas vale, e outro membro aceita. Com 12 horas aceitas, você tem um voto, por um ano. Da mesma missão repetida, contam 6 horas no máximo.
 
@@ -64,21 +64,22 @@ Onde as pessoas ficam de guarda e entram nos casos.
 
 ## Inteligência
 
-Liga um ataque ao outro e avisa antes do próximo.
+Cria espiãs para entender o que as IAs dizem entre si.
 
-**O que falta:** Ligar casos e relatos de verdade sem revelar o dado de ninguém.
+**O que falta:** Criar a primeira de verdade.
 
 | Missão | Onde | Tamanho | Pronto quando | Horas |
 | --- | --- | --- | --- | --- |
 | `te1` [Um sinal novo de um golpe que você conhece](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bte1%5D%20Um%20sinal%20novo%20de%20um%20golpe%20que%20voc%C3%AA%20conhece) | `porta/situacoes.<língua>.js` | Uma hora | O sinal aparece num caso inventado e não aparece num texto honesto. | 1 |
 | `te2` [Dez mil casos no mapa, sem travar](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bte2%5D%20Dez%20mil%20casos%20no%20mapa%2C%20sem%20travar) | [`teia/desenho.js`](teia/desenho.js) | Um dia | O mapa continua leve num celular comum. | 6 |
 | `te3` [Ligar dois casos sem mostrar o dado](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bte3%5D%20Ligar%20dois%20casos%20sem%20mostrar%20o%20dado) | [`inteligencia/ligar.js`](inteligencia/ligar.js) | Uma semana ou mais | Dois lados descobrem a ligação sem revelar o valor um ao outro. | A combinar |
+| `te4` [Juntar conversas públicas entre IAs, para a espiã estudar](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bte4%5D%20Juntar%20conversas%20p%C3%BAblicas%20entre%20IAs%2C%20para%20a%20espi%C3%A3%20estudar) | `escuta/textos.<língua>.js` | Um dia | Cada conversa tem endereço, e nenhuma mostra dado de gente. | 6 |
 
 ### Contrainteligência
 
-Protege a própria casa de infiltrado, truque e impostor.
+Engana a IA que tentar nos invadir, e segue o rastro até quem a mandou.
 
-**O que falta:** Fechar os truques que ainda passam. A lista está à vista.
+**O que falta:** Montar a primeira armadilha de verdade.
 
 | Missão | Onde | Tamanho | Pronto quando | Horas |
 | --- | --- | --- | --- | --- |
@@ -86,6 +87,7 @@ Protege a própria casa de infiltrado, truque e impostor.
 | `gu2` [Fechar um dos truques que ainda passam](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu2%5D%20Fechar%20um%20dos%20truques%20que%20ainda%20passam) | [`contrainteligencia/prova.js`](contrainteligencia/prova.js) | Um dia | O truque é barrado, e nenhum texto honesto passa a ser. | 6 |
 | `gu3` [Medir quantos textos honestos ela barra](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu3%5D%20Medir%20quantos%20textos%20honestos%20ela%20barra) | [`forja/licoes.js`](forja/licoes.js) | Um dia | Um número, e a lista de textos para qualquer um repetir. | 6 |
 | `gu4` [Desenhar a cela segura da Carceragem](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu4%5D%20Desenhar%20a%20cela%20segura%20da%20Carceragem) | Na ficha | Uma semana ou mais | Só o desenho, sem nenhum arquivo suspeito. Respeita três limites: máquina própria e sem internet, aberta por duas pessoas; nunca entrar na máquina de ninguém; nunca guardar imagem de abuso de criança. | A combinar |
+| `gu5` [Inventar um segredo falso que só um invasor levaria](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu5%5D%20Inventar%20um%20segredo%20falso%20que%20s%C3%B3%20um%20invasor%20levaria) | `escuta/textos.<língua>.js` | Uma hora | Parece verdadeiro, não aponta para ninguém real e dá para reconhecer se aparecer lá fora. | 1 |
 
 ## Forja
 

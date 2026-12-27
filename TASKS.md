@@ -1,7 +1,7 @@
 <!-- This list comes from chamado/frentes.en.js. Change it there and run: node chamado/gerar.mjs -->
 # Missions
 
-These 56 missions are really missing. Choose one, say you want it and start. A small one counts.
+These 58 missions are really missing. Choose one, say you want it and start. A small one counts.
 
 These are suggestions. You can also propose what you know how to do: the team agrees beforehand how many hours it is worth, and another member accepts it. With 12 accepted hours, you have one vote, for a year. Repeating the same mission counts for 6 hours at most.
 
@@ -64,21 +64,22 @@ Where people stand guard and join the cases.
 
 ## Intelligence
 
-Connects one attack to another and warns before the next.
+Raises spies to understand what AIs say to each other.
 
-**What is missing:** Connecting real cases and reports without revealing anyone’s data.
+**What is missing:** Raising the first real one.
 
 | Mission | Where | Size | Done when | Hours |
 | --- | --- | --- | --- | --- |
 | `te1` [A new sign of a scam you know](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bte1%5D%20A%20new%20sign%20of%20a%20scam%20you%20know) | `porta/situacoes.<language>.js` | One hour | The sign shows up in a made-up case and does not show up in an honest text. | 1 |
 | `te2` [Ten thousand cases on the map, without freezing](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bte2%5D%20Ten%20thousand%20cases%20on%20the%20map%2C%20without%20freezing) | [`teia/desenho.js`](teia/desenho.js) | One day | The map stays light on an ordinary phone. | 6 |
 | `te3` [Connect two cases without showing the data](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bte3%5D%20Connect%20two%20cases%20without%20showing%20the%20data) | [`inteligencia/ligar.js`](inteligencia/ligar.js) | A week or more | Two sides discover the connection without revealing the value to each other. | To be agreed |
+| `te4` [Gather public conversations between AIs for the spy to study](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bte4%5D%20Gather%20public%20conversations%20between%20AIs%20for%20the%20spy%20to%20study) | `escuta/textos.<language>.js` | One day | Every conversation has a link, and none shows anyone’s personal data. | 6 |
 
 ### Counterintelligence
 
-Protects the house itself from infiltrators, tricks and impostors.
+Fools any AI that tries to break in, and follows the trail to whoever sent it.
 
-**What is missing:** Closing the tricks that still get through. The list is in plain sight.
+**What is missing:** Building the first real trap.
 
 | Mission | Where | Size | Done when | Hours |
 | --- | --- | --- | --- | --- |
@@ -86,6 +87,7 @@ Protects the house itself from infiltrators, tricks and impostors.
 | `gu2` [Close one of the tricks that still get through](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu2%5D%20Close%20one%20of%20the%20tricks%20that%20still%20get%20through) | [`contrainteligencia/prova.js`](contrainteligencia/prova.js) | One day | The trick is stopped, and no honest text starts being stopped too. | 6 |
 | `gu3` [Measure how many honest texts it stops](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu3%5D%20Measure%20how%20many%20honest%20texts%20it%20stops) | [`forja/licoes.js`](forja/licoes.js) | One day | A number, and the list of texts for anyone to repeat it. | 6 |
 | `gu4` [Design the safe cell for the Lockup](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu4%5D%20Design%20the%20safe%20cell%20for%20the%20Lockup) | In the form | A week or more | Only the design, with no suspicious file. It keeps three limits: a machine of its own, offline, opened by two people; never enter anyone’s machine; never keep an image of child abuse. | To be agreed |
+| `gu5` [Make up a fake secret only an invader would take](https://github.com/openpol-world/openpol/issues/new?template=1-quero-esta-tarefa.yml&title=%5Bgu5%5D%20Make%20up%20a%20fake%20secret%20only%20an%20invader%20would%20take) | `escuta/textos.<language>.js` | One hour | It looks real, points to nobody real, and can be recognized if it turns up outside. | 1 |
 
 ## Forge
 
