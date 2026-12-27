@@ -36,9 +36,10 @@ export const LUGARES = {
   'contatos': { vai: 'contatos/', tem: 'Os contatos oficiais, país por país, e como falar com a OpenPOL.', pagina: true },
   // The demonstration rooms. They replace the whole page, and the conversation on that page ends.
   'central': { vai: 'central/', tem: 'Sala de demonstração: a Central, o turno de quem atende.', pagina: true },
-  'academia': { vai: 'academia/', tem: 'Sala de demonstração: a Academia, onde a comunidade se forma.', pagina: true },
+  'academia': { vai: 'academia/', tem: 'Sala de demonstração: a Academia, onde se aprende.', pagina: true },
   'conselho': { vai: 'conselho/', tem: 'Sala de demonstração: o Conselho, onde se vota e se presta contas.', pagina: true },
-  'escuta': { vai: 'escuta/', tem: 'A central das IAs espiãs, e a armadilha para a invasora.', pagina: true },
+  'escuta': { vai: 'escuta/', tem: 'A central das IAs espiãs e a armadilha.', pagina: true },
+  'engane': { vai: 'engane/', tem: 'Desafio: engane a nossa guarda.', pagina: true },
   'teia': { vai: 'teia/', tem: 'A Teia, o mapa que liga os casos.', pagina: true },
   'contrainteligencia': { vai: 'contrainteligencia/', tem: 'O Posto de guarda, que protege a casa.', pagina: true },
   'forja': { vai: 'forja/', tem: 'Sala de demonstração: a Forja, onde a IA é construída.', pagina: true },
