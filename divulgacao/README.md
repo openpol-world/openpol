@@ -54,3 +54,5 @@ Copy `textos.pt.js` as `textos.<sigla>.js` and change only the sentences. The sa
 - The text to copy also says that the project does not take cases yet.
 
 To watch without recording: with `node servir.mjs`, open `/divulgacao/palco.html?video=video-30&lingua=pt&formato=em-pe`.
+
+<sub>Folder checked on 27 December 2026.</sub>
