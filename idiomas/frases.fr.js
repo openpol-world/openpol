@@ -1,6 +1,6 @@
 // Sentences inside the code, in French; the key is the Portuguese sentence, exactly as in the code.
 export const FRASES = {
-  'Engane a nossa guarda · OpenPOL': 'Trompez notre garde · OpenPOL', 'Uma delas é nossa · OpenPOL': 'L’une d’elles est à nous · OpenPOL', 'Esta sala é desenhada no seu aparelho e precisa de JavaScript.': 'Cette salle est dessinée sur votre appareil et a besoin de JavaScript.',
+  'Uma delas é nossa · OpenPOL': 'L’une d’elles est à nous · OpenPOL', 'Esta sala é desenhada no seu aparelho e precisa de JavaScript.': 'Cette salle est dessinée sur votre appareil et a besoin de JavaScript.',
   'Anotações': 'Notes',
   'Delegacia': 'Commissariat',
   'Sair rápido': 'Quitter vite',

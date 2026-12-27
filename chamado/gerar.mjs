@@ -62,7 +62,7 @@ const frasesDe = async (f, sigla) => { const qual = [sigla, 'en'].find(x => tem(
 /** The new opening of the home page, in a language that has it. The others keep the one in textos.*.js */
 const comecou = async (sigla, t0) => { if (!tem(`chamado/comecou.${sigla}.js`)) return { inicio: t0.inicio }; const n = (await import(`./comecou.${sigla}.js`)).default, d = n.descricoes;
   return { inicio: { ...t0.inicio, descricao: n.descricao, vitrine: n.vitrine, cenas: n.cenas, verCaso: n.verCaso }, casa: { ...t0.casa, descricao: d.casa }, descricoes: d, missoes: tem(`chamado/missoes.${sigla}.js`) ? (await import(`./missoes.${sigla}.js`)).default : null }; };
-export const SALAS = ['porta', 'ponte', 'central', 'academia', 'conselho', 'escuta', 'engane', 'teia', 'contrainteligencia', 'forja', ...(CONVERSA ? ['conversar'] : [])];
+export const SALAS = ['porta', 'ponte', 'central', 'academia', 'conselho', 'escuta', 'teia', 'contrainteligencia', 'forja', ...(CONVERSA ? ['conversar'] : [])];
 /** The list of pages for search engines: each language with the ones it has. It only exists once the site is published */
 export const mapaDoSite = site => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${LINGUAS.flatMap(l => [...enderecosDe(l), ...SALAS.map(s => `${s}/`)].map(p => `<url><loc>${e(new URL(l.pasta + p, site).href)}</loc></url>`)).join('\n')}\n</urlset>\n`;
 
@@ -323,8 +323,8 @@ function lista(t, frentes, voto) {
 }
 const INICIO = Object.fromEntries(Object.entries(DIZ).map(([l, d]) => [l, d.inicio])), SEPARADAS = ['porta', 'ponte', 'conversar'];
 const aoInicio = (s, l, base) => s.replace(/<(span|a) class="op-marca"[^>]*>(OpenPOL(?: <span[^>]*>[^<]*<\/span>)?)<\/\1>/, (_, q, dentro) => `<a class="op-marca" href="${base}">${dentro}</a>${INICIO[l.sigla] ? `<a class="op-botao ch-volta" href="${base}">${INICIO[l.sigla]}</a>` : ''}`);
-/** What the first two rooms say in the preview of the link; the others say only their name */
-const DIZEM = { escuta: T => T.i, engane: T => T };
+/** What the center says in the preview of the link; the other rooms say only their name */
+const DIZEM = { escuta: T => T.i };
 async function sala(nome, l) {
   const diz = DIZEM[nome]?.((await import(`../${nome}/textos.${l.sigla}.js`)).T);
   const s = (await fs.readFile(path.join(casa, nome, 'index.html'), 'utf8')).replace(/\r/g, ''), entradas = [...s.matchAll(/<script type="module" src="([^"]+)"/g)].map(x => path.posix.join(nome, x[1])), pede = (await modulos(...entradas)).filter(f => !entradas.includes(f));

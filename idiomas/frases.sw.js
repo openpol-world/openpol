@@ -1,6 +1,6 @@
 // Sentences inside the code, in Swahili; the key is the Portuguese sentence as in the code: do not change it.
 export const FRASES = {
-  'Engane a nossa guarda · OpenPOL': 'Mdanganye mlinzi wetu · OpenPOL', 'Uma delas é nossa · OpenPOL': 'Mmoja wao ni wetu · OpenPOL', 'Esta sala é desenhada no seu aparelho e precisa de JavaScript.': 'Chumba hiki huchorwa kwenye kifaa chako na kinahitaji JavaScript.',
+  'Uma delas é nossa · OpenPOL': 'Mmoja wao ni wetu · OpenPOL', 'Esta sala é desenhada no seu aparelho e precisa de JavaScript.': 'Chumba hiki huchorwa kwenye kifaa chako na kinahitaji JavaScript.',
   'Anotações': 'Kumbukumbu',
   'Delegacia': 'Kituo cha Polisi',
   'Sair rápido': 'Ondoka haraka',

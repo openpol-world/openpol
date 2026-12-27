@@ -39,7 +39,6 @@ export const LUGARES = {
   'academia': { vai: 'academia/', tem: 'Sala de demonstração: a Academia, onde se aprende.', pagina: true },
   'conselho': { vai: 'conselho/', tem: 'Sala de demonstração: o Conselho, onde se vota e se presta contas.', pagina: true },
   'escuta': { vai: 'escuta/', tem: 'A central das IAs espiãs e a armadilha.', pagina: true },
-  'engane': { vai: 'engane/', tem: 'Desafio: engane a nossa guarda.', pagina: true },
   'teia': { vai: 'teia/', tem: 'A Teia, o mapa que liga os casos.', pagina: true },
   'contrainteligencia': { vai: 'contrainteligencia/', tem: 'O Posto de guarda, que protege a casa.', pagina: true },
   'forja': { vai: 'forja/', tem: 'Sala de demonstração: a Forja, onde a IA é construída.', pagina: true },
