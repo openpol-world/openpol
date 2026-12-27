@@ -66,9 +66,8 @@ function filme() {
 
   const ONDE_CAIU = [[21, 52], [77, 24], [-99, 19], [36, -2]];
   function lugarDosSeis() {
-    const l = innerWidth, a = innerHeight, p = voz.firstElementChild, topo = p?.offsetTop ?? a * .21, base = topo + (p?.offsetHeight ?? a * .16), caixa = clipe.lugar(), deitado = l > a && l > 800;
+    const l = innerWidth, a = innerHeight, p = voz.firstElementChild, topo = p?.offsetTop ?? a * .21, deitado = l > a && l > 800;
     const fila = (x0, x1, y, r, curva) => [-1, -.6, -.2, .2, .6, 1].map(u => [(x0 + x1) / 2 + u * ((x1 - x0) / 2 - r * 1.3), y + curva * u * u, r]);
-    if (caixa) return deitado ? fila(0, caixa.left, a * .17, Math.min(a * .055, caixa.left / 15), a * .06) : fila(0, l, base + l * .13, l * .058, l * .03);
     if (!deitado) { const r = Math.min(l * .066, (topo - 22) / 2.9); return fila(0, l, topo - r * 1.9 - 10, r, r * .9); }
     const r = Math.min(a * .06, (topo - 28) / 2.1), cy = a * (1 - CHAO) / 2, longe = (cy - topo + r + 14) / Math.cos(.21), abre = Math.min(1.12, Math.asin(Math.min(1, (l / 2 - r * 1.2) / longe)));
     return [-1, -.64, -.21 / abre, .21 / abre, .64, 1].map(u => [l / 2 + Math.sin(u * abre) * longe, cy - Math.cos(u * abre) * longe, r]);
@@ -119,7 +118,7 @@ function filme() {
   const estado = (texto, tipo) => { $('#estado').textContent = texto; $('#caso').dataset.estado = tipo; };
 
   async function levante(quem) {
-    const { onde, dia } = CASOS[quem], c = T.casos[quem], x = T.caso, p = x.passos, largo = innerWidth > innerHeight && innerWidth > 800, alto = v => v - (clipe.aberto ? largo ? .16 : .2 : 0);
+    const { onde, dia } = CASOS[quem], c = T.casos[quem], x = T.caso, p = x.passos, largo = innerWidth > innerHeight && innerWidth > 800;
     corpo.dataset.cena = 'fala'; cala();
     Object.assign(E, { junta: 0, vacina: 0, fio: 0, branco: 0, centro: 0, planeta: 0, malha: 0, sua: 0, suaViagem: 0, domo: 1 });
     E.apagao[4] = 0; E.onde[4] = onde; painel.dia = 1; $('#passos').replaceChildren(); $('#numero').textContent = String(++numero).padStart(4, '0');
@@ -128,7 +127,7 @@ function filme() {
     leva(4, .34, 1.2, solta, E.apagao); leva('centro', .05, .5); leva('geral', .5, 1.5); gente(SOZINHA, 1.8); await cai; await diz(c.queda[1], 3); await espera(.7);
 
     leva('centro', .5, 1.4); gente({ acesas: .1, ouro: .25, frio: .5 }, 1.6); await diz(x.entro, 2.3, 'forte');
-    corpo.dataset.cena = 'caso'; estado(x.aberto, 'aberto'); leva('x', largo ? .3 : 0, 2.4); leva('y', alto(largo ? -.06 : .42), 2.4);
+    corpo.dataset.cena = 'caso'; estado(x.aberto, 'aberto'); leva('x', largo ? .3 : 0, 2.4); leva('y', largo ? -.06 : .42, 2.4);
     leva('geral', .85, 4); leva('junta', 1, 8.5, reta); leva('centro', 1, 6); gente({ acesas: .7, ouro: .6, frio: .35 }, 9);
     await espera(1.2); anota(p.boletim, x.boletim);
     await espera(3); anota(p.aberto, c.escudo);
@@ -144,7 +143,7 @@ function filme() {
     leva('geral', .3, 5); leva('fio', 0, 5); leva('domo', .9, 4); leva('y', largo ? -.42 : .1, 3);
     gente({ acesas: .2, ouro: .2, frio: .5 }, 3); await diz(x.tempo[0], 2.1); gente({ acesas: .04, ouro: .06, frio: .5 }, 2.4); await diz(x.tempo[1], 2.2); await espera(.3);
     gente({ acesas: .85, ouro: .7, frio: .25 }, 1.8); await diz(x.tempo[2], 2.6, 'forte'); await espera(.4);
-    corpo.dataset.cena = 'caso'; leva('dia', 0, 1.6); leva('fio', 1, 2.5); leva('geral', .9, 2); leva('y', alto(largo ? -.06 : .42), 2.4);
+    corpo.dataset.cena = 'caso'; leva('dia', 0, 1.6); leva('fio', 1, 2.5); leva('geral', .9, 2); leva('y', largo ? -.06 : .42, 2.4);
     anota(comNumero(x.dia, bonito(dia)), c.novo); await espera(5);
     leva('branco', 1, 1.4); leva('centro', 1.7, 1.2); leva('domo', 1.8, 1.2); E.vacina = 0; leva('vacina', 3.7, 3.4); gente({ acesas: 1, ouro: .78, frio: .32, brilho: 1.2 }, 1.8);
     estado(comNumero(x.solucionadoEm, bonito(dia)), 'solucionado'); anota(p.solucionado, c.fim); await espera(6.5);

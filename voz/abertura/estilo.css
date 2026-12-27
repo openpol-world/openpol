@@ -92,6 +92,8 @@ h1, h2 { font-weight: 700; letter-spacing: -.025em; line-height: 1; text-wrap: b
 
 footer { z-index: 3; text-shadow: 0 0 10px var(--noite), 0 0 4px var(--noite); position: fixed; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem clamp(1rem, 3vw, 2.5rem); color: var(--suave); font-size: .95rem; }
 footer::before { content: ''; position: absolute; z-index: -1; inset: -3.5rem 0 0; background: radial-gradient(34rem 7rem at 12rem 100%, rgb(4 7 15 / .85) 40%, transparent), radial-gradient(24rem 7rem at calc(100% - 7rem) 100%, rgb(4 7 15 / .85) 40%, transparent); pointer-events: none; }
+/* The foot goes across the whole screen: only its words take a touch, never the empty part between them */
+footer { pointer-events: none; } footer > * { pointer-events: auto; }
 footer div { display: flex; gap: .5rem; flex: none; white-space: nowrap; }
 footer :is(button, a) { display: inline-grid; align-items: center; min-height: 2.75rem; padding: .4rem .8rem; color: inherit; text-decoration: none; }
 footer :is(button, a):hover { color: var(--texto); text-decoration: underline; text-underline-offset: .3em; }
@@ -123,50 +125,39 @@ footer .ch-lingua { display: inline-flex; gap: .4rem; } .ch-lingua svg { flex: n
   #caso header { gap: .6rem; font-size: .9375rem; } #caso header h2 { font-size: 1rem; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } :is(#tocar, #canto) .eco { display: none; } }
-.com-telao { --larga: clamp(356px, min(30vw, 30vh * 16 / 9), 560px); --aro: 10px; --beira: clamp(.75rem, 1.6vw, 1.5rem); --alto: calc(var(--beira) + var(--larga) * 9 / 16 + var(--aro) + 5.2rem); }
+.com-telao { --larga: clamp(356px, min(30vw, 30vh * 16 / 9), 560px); --aro: 10px; --beira: clamp(.75rem, 1.6vw, 1.5rem); }
 #telao { position: fixed; z-index: 4; top: var(--beira); right: var(--beira); width: calc(var(--larga) + var(--aro) * 2); padding: var(--aro) var(--aro) 0; animation: telao .8s cubic-bezier(.16, 1, .3, 1); }
 @keyframes telao { from { translate: 0 -1.5rem; } }
-#telao::before { content: ''; position: absolute; z-index: -1; inset: 0; border: 2px solid; border-color: #e9cf72 #b8923f #9f7d38 #dcbf64; border-radius: 12px; background: linear-gradient(135deg, rgb(255 255 255 / .2), rgb(255 255 255 / .04) 45%), rgb(15 28 51 / .5); box-shadow: 0 1.2rem 3rem -1rem rgb(0 0 0 / .8), 0 0 7rem rgb(84 130 255 / .3); }
+#telao::before { content: ''; position: absolute; z-index: -1; inset: 0; border: 2px solid; border-color: #e9cf72 #b8923f #9f7d38 #dcbf64; border-radius: 12px; background: linear-gradient(135deg, rgb(255 255 255 / .12), rgb(255 255 255 / .02) 45%), #0a1226; box-shadow: 0 1.2rem 3rem -1rem rgb(0 0 0 / .8), 0 0 7rem rgb(84 130 255 / .3); }
 #telao iframe { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 0; background: #000; }
 #telao p { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.9rem; padding: .4rem .2rem; color: var(--texto); font-size: .9375rem; line-height: 1.3; text-shadow: 0 0 6px var(--noite); }
 #telao button { flex: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .3rem .9rem; border: 1px solid var(--ouro); border-radius: 8px; background: rgb(4 7 15 / .8); font-weight: 600; } #telao button::after { content: '×' / ''; font-size: 1.5rem; line-height: 1; }
-#telao.solto::before { background: #0a1226; }
 #telao #mover-clipe { justify-content: center; width: 2.75rem; padding: 0; cursor: grab; touch-action: none; } #telao #mover-clipe:active { cursor: grabbing; } #telao #mover-clipe::after { content: none; } #telao p span { flex: 1; min-width: 0; }
 #mover-clipe svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 #telao button:hover { border-color: transparent; background: var(--metal) border-box; color: #0b1222; text-shadow: none; }
-.com-telao[data-cena] :is(#entrada, #voz, #escolha, #pacto) { padding-top: var(--alto); } .com-telao :is(#tocar, #credito) { display: none; }
-.com-telao #entrada h1 { font-size: clamp(3rem, min(15vh, 19vw), 9rem); } .com-telao .lema { margin-top: .8rem; } .com-telao .portas { margin-top: 1.6rem; }
-.com-telao #fim { align-content: start; padding: var(--alto) 1.5rem 0; } .com-telao #fim h2 { font-size: clamp(3rem, min(12vh, 19vw), 7rem); } .com-telao #fim .poder { font-size: clamp(1.2rem, min(4vh, 6.2vw), 2.4rem); margin-top: .5rem; } .com-telao #construir { margin-top: 1.2rem; } .com-telao #cancao { display: none; }
-@media (max-width: 800px), (orientation: portrait) { .com-telao #passos li:nth-last-child(n+4) { display: none; } .com-telao #passos { height: 12.6rem; } }
-/* On a phone, upright or lying down, the clip is small and the frame is its size. YouTube asks for 200 by 200 or more. Close becomes just the ×: the name stays on the button, for those who hear the screen */
+.com-telao :is(#tocar, #credito) { display: none; }
+/* On every screen the clip opens in the upper right corner and the film goes on as if it were not there: it sits in front, and whoever watches moves it by its handle */
+/* On a phone the clip is small and the frame is its size. YouTube asks for 200 by 200 or more. Close becomes just the ×: the name stays on the button, for those who hear the screen */
 @media (max-width: 600px) and (orientation: portrait), (max-height: 560px) and (orientation: landscape) {
-  .com-telao { --larga: 230px; } #telao p { gap: .4rem; min-height: 3.2rem; padding: .2rem 0; font-size: .8125rem; line-height: 1.25; }
-  #telao #fechar-clipe { justify-content: center; gap: 0; width: 2.75rem; padding: 0; font-size: 0; } .com-telao .ch-inicio-filme { font-size: 0; /* beside the clip, only the symbol */ }
+  .com-telao { --larga: 230px; --aro: 5px; --beira: 5px; } #telao p { gap: .4rem; min-height: 3.2rem; padding: .2rem 0; font-size: .8125rem; line-height: 1.25; }
+  #telao #fechar-clipe { justify-content: center; gap: 0; width: 2.75rem; padding: 0; font-size: 0; }
 }
-/* Phone upright */
-@media (max-width: 600px) and (orientation: portrait) {
-  .com-telao { --aro: 5px; --beira: 5px; --alto: calc(200px + 5.2rem); }
-  /* Taken down: the clip lands above the buttons at the foot, and the words go back to the top */
-  .telao-baixo #telao { top: auto; bottom: 4.2rem; } .telao-baixo[data-cena] :is(#entrada, #voz, #escolha, #pacto, #fim) { padding-top: 4.6rem; } .telao-baixo #escolha div { margin-top: 1rem; }
-  .telao-baixo #caso { justify-content: flex-start; padding-top: 4.6rem; } .telao-baixo #caso::before { background: linear-gradient(rgb(4 7 15 / .92) 55%, transparent 75%); } .telao-baixo #passos { justify-content: flex-start; }
-  .com-telao[data-cena=tempo] #voz { place-items: center; padding: 0 1.25rem; top: auto; bottom: 4.5rem; height: 12.6rem; } .telao-baixo[data-cena=tempo] #voz { top: 12.5rem; bottom: auto; padding-top: 0; } .com-telao[data-cena=tempo] #voz p.forte { font-size: 3.2rem; }
-}
-@media (max-width: 600px) and (max-height: 700px) and (orientation: portrait) {
-  .com-telao #passos { height: 8.4rem; } .com-telao #passos li:nth-last-child(n+3) { display: none; } .com-telao #escolha div { margin-top: .9rem; } .com-telao #escolha button { min-height: 3.8rem; } .com-telao #escolha h2 { font-size: 2.2rem; } .com-telao #escolha p { margin-top: .4rem; } .com-telao #construir { margin-top: .7rem; } .com-telao #fim .outras > * { padding: .4rem .6rem; }
-  .telao-baixo .ch-inicio-filme { display: none; } .telao-baixo[data-cena] :is(#entrada, #voz, #escolha, #pacto, #fim), .telao-baixo #caso { padding-top: 1rem; } .telao-baixo #escolha button { min-height: 3.8rem; } .telao-baixo #escolha p { margin-top: .5rem; }
-  .com-telao[data-cena=tempo] #voz { height: 8.4rem; } .com-telao[data-cena=tempo] #voz p.forte { font-size: 2.6rem; }
-  .com-telao.telao-baixo[data-cena=tempo] #voz { top: 9rem; padding-top: 0; place-items: start center; }
-}
-@media (max-height: 560px) and (orientation: landscape) {
-  .com-telao { --aro: 5px; --beira: 6px; }
-  .com-telao[data-cena] .cena:is(#entrada, #voz, #escolha, #pacto, #fim) { right: calc(var(--larga) + 1.6rem); padding: 1.5rem .8rem 3.5rem; align-content: center; }
-  /* Taken to the left: the words move to the right */
-  .telao-esquerda #telao { right: auto; left: 4rem; } .telao-esquerda[data-cena] .cena:is(#entrada, #voz, #escolha, #pacto, #fim) { right: 0; left: calc(var(--larga) + 5rem); } .com-telao.telao-esquerda #caso { left: calc(var(--larga) + 5rem); width: auto; padding-right: 1rem; } .telao-esquerda #caso::before { inset: 0; }
-  .com-telao[data-cena] #voz p { font-size: 1.8rem; } .com-telao #escolha h2 { font-size: 1.6rem; } .com-telao #escolha div { grid-template-columns: 1fr 1fr; margin-top: .8rem; } .com-telao #escolha button { min-height: 3.2rem; padding: .4rem; font-size: 1rem; }
-  .com-telao #pacto h2 { font-size: 2.4rem; } .com-telao #caso { width: calc(100vw - var(--larga) - 2rem); padding: 0 0 3rem 1rem; } .com-telao #passos { height: 8.4rem; } .com-telao #passos li:nth-last-child(n+3) { display: none; }
-}
+/* Phone upright, the last screen: the words stay in the sky, above the crowd */
+@media (max-width: 600px) and (orientation: portrait) { #fim { align-content: start; padding: clamp(4.5rem, 12vh, 8rem) 1.25rem 0; } #fim h2 { font-size: min(17vw, 10vh); } #construir { margin-top: 1.2rem; } }
 /* The way in on a phone: upright, one button under the other in every language. On a short screen, upright or lying down, everything closer together, so the last line does not touch the foot */
 @media (max-width: 600px) and (orientation: portrait) { .portas { flex-direction: column; } }
-@media (max-width: 600px) and (max-height: 700px) and (orientation: portrait) { #entrada { padding-top: 5.5rem; } .portas { gap: .7rem; margin-top: 1.1rem; } #depois { margin-top: .5rem; } .com-telao .portas { gap: .5rem; margin-top: .7rem; } .com-telao .portas > * { min-height: 3rem; padding-block: .4rem; } }
-@media (max-height: 560px) and (orientation: landscape) { #entrada { padding-top: .8rem; } #entrada h1 { font-size: 3.2rem; } .lema, .com-telao .lema { margin-top: .5rem; } #tocar { width: 3rem; } #credito { margin-top: .3rem; } .portas, .com-telao .portas { gap: .6rem .8rem; margin-top: .8rem; } .portas > * { min-height: 3rem; padding-block: .4rem; } #depois { margin-top: .4rem; } }
+@media (max-width: 600px) and (max-height: 700px) and (orientation: portrait) { #entrada { padding-top: 5.5rem; } .portas { gap: .7rem; margin-top: 1.1rem; } #depois { margin-top: .5rem; } }
+@media (max-height: 560px) and (orientation: landscape) { #entrada { padding-top: .8rem; } #entrada h1 { font-size: 3.2rem; } .lema { margin-top: .5rem; } #tocar { width: 3rem; } #credito { margin-top: .3rem; } .portas { gap: .6rem .8rem; margin-top: .8rem; } .portas > * { min-height: 3rem; padding-block: .4rem; } #depois { margin-top: .4rem; } }
+/* The last screen: the words stay in the sky, above the crowd */
+@media (min-height: 561px) and (orientation: landscape) { #fim { padding-block: 0 24vh; } }
+/* A short window, the size of a small laptop with the browser's bars: smaller title and less air, so nothing reaches the crowd or the foot */
+@media (min-height: 561px) and (max-height: 740px) and (orientation: landscape) {
+  #entrada { padding-top: 13vh; } #entrada h1 { font-size: min(13vw, 21vh); }
+  #fim h2 { font-size: min(14vw, 16vh); } #fim .poder { margin-top: .6rem; font-size: clamp(1.4rem, 5vh, 2.2rem); } #construir { margin-top: 1.2rem; } #cancao { max-width: 62rem; margin-top: 1rem; padding-block: .4rem; font-size: .9375rem; }
+}
+/* A phone lying down: the choice and the last screen fit whole */
+@media (max-height: 560px) and (orientation: landscape) {
+  #escolha { padding-top: 3.2rem; } #escolha div { margin-top: .8rem; } #escolha button { min-height: 3.2rem; }
+  #fim { padding-block: 0 3.6rem; } #fim h2 { font-size: min(14vw, 13vh); } #fim .poder { margin-top: .3rem; font-size: 1.3rem; } :is(#construir, #levar, #de-novo) { min-height: 2.9rem; padding-block: .4rem; font-size: 1rem; } #construir { width: auto; margin-top: .7rem; } #fim .outras { margin-top: .5rem; } #cancao { max-width: 46rem; margin-top: .5rem; padding-block: .25rem; font-size: .875rem; line-height: 1.35; }
+}
 .so-leitor { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

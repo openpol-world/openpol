@@ -56,7 +56,7 @@ export function contribuir() {
   favo.addEventListener('toggle', e => { if (e.newState === 'open') favo.querySelector('.ct-casa').focus({ focusVisible: false }); });
   const caixa = el('aside.ct', { id: 'contribuir', lang: X.lang, 'aria-label': X.nome }, abre, favo); corpo.append(caixa);
 
-  const NAO_COBRE = 'a[href^="tel:"], textarea, input:not([type=hidden], [type=range], [type=checkbox], [type=radio]), .co-barra, .jn-pe, [data-cena] > footer, #telao, .cena :is(button, a), [data-nao-cobrir]'; let pedido = 0, nasce = false;
+  const NAO_COBRE = 'a[href^="tel:"], textarea, input:not([type=hidden], [type=range], [type=checkbox], [type=radio]), .co-barra, .jn-pe, [data-cena] > footer, #telao, .cena :is(button, a, h1, h2, p), [data-nao-cobrir]'; let pedido = 0, nasce = false;
   const olhar = () => {
     pedido = 0; const some = semHora();
     if (caixa.hidden !== some) { if (some) { try { favo.hidePopover(); } catch { /* already closed */ } document.querySelectorAll('.ct-janela, .ch-janela:has(.ch-cartaz)').forEach(d => d.close()); } caixa.hidden = some; nasce = !some; } if (some) return;
