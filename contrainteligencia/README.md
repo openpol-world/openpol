@@ -2,7 +2,7 @@
 
 Protects our own AI from whoever tries to deceive it, and attacks it all day with made-up cases to find the holes first.
 
-**Today:** The first filter only reads words. It stops 16 of 118 hidden orders, and none of the 136 honest texts.
+**Today:** The first filter only reads words, so it is still weak: it stops 16 of 118 hidden orders, and none of the 136 honest texts.
 
 - [`prova.js`](prova.js): the filter.
 - [`contrario.js`](contrario.js): the team that attacks it.
