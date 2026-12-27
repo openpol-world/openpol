@@ -35,3 +35,5 @@ The password has 20 characters or more. That is why there is no limit on attempt
 - The number is a good idea, not a proof: someone can send fake visits, and people who block counters do not show up.
 - Cloudflare's free plan accepts 100 thousand requests per day **for the whole account**, adding the conversation with the AI, if it is on the same account. Past that, the counter stops until midnight UTC, and the site does not notice.
 - The sums wait up to 10 seconds before going to the database. If Cloudflare shuts the program down during that time, those few are lost.
+
+<sub>Folder checked on 27 December 2026.</sub>
