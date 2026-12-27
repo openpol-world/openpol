@@ -59,3 +59,5 @@ Then a line goes into `comunidade.js`, with the nicknames of the two in `conferi
 **Child abuse:** never open, copy or keep it. Delete the conversation and use the official channel.
 
 **People without GitHub** post on their own social network with the sentence the page offers to copy. The sentence carries the brand, the authorship and the license. Someone who helps the project searches for the brand and opens the form on the person's behalf. We do not create a message box: someone would have to read everything, and real cases that we cannot yet handle would arrive in it.
+
+<sub>Folder checked on 27 December 2026.</sub>
