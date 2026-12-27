@@ -1,7 +1,7 @@
 // Sentences inside the program, in Arabic, used by all rooms; the key is the Portuguese text as in the code (some keys are in English).
 // \u200e is an invisible mark, put before a phone number written in parts: without it the parts flip inside Arabic text.
 export const FRASES = {
-  'Uma delas é nossa · OpenPOL': 'واحدة منها لنا · OpenPOL', 'Esta sala é desenhada no seu aparelho e precisa de JavaScript.': 'تُرسم هذه الغرفة على جهازك وتحتاج إلى JavaScript.',
+  'Engane a nossa guarda · OpenPOL': 'اخدع حارستنا · OpenPOL', 'Uma delas é nossa · OpenPOL': 'واحدة منها لنا · OpenPOL', 'Esta sala é desenhada no seu aparelho e precisa de JavaScript.': 'تُرسم هذه الغرفة على جهازك وتحتاج إلى JavaScript.',
   'sim': 'نعم', 'não': 'لا', 'Dia': 'اليوم', 'Rastro': 'الأثر', 'Farol': 'المنارة', 'Forja': 'ورشة الحدادة', 'Voz': 'الصوت', 'Balança': 'الميزان', 'Relógio': 'الساعة',
   'conferido': 'تم التحقق منه', 'provável': 'مرجّح', 'a conferir': 'لم يتم التحقق بعد', 'A conferir': 'لم يتم التحقق بعد', 'Conferido em {}': 'تم التحقق في {}', 'parado': 'متوقف', 'vence hoje': 'تنتهي المهلة اليوم',
   'Quem foi atacado': 'من تعرض للهجوم', 'quem foi atacado': 'من تعرض للهجوم', 'Vigia': 'الراصد', 'Detetive': 'المحقق', 'Pena': 'القلم', 'Porteiro': 'البواب', 'Sentinelas': 'الحراس', 'Escola': 'قاعة التعلم', 'Gabinete de Crise': 'غرفة الأزمات', 'Teia': 'ربط الأدلة',

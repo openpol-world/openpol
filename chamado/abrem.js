@@ -4,7 +4,7 @@ export const CASOS = 13;
 /** The pages that carry the panel: they can open sheets over themselves, and NeoCOP reads them. */
 export const ABREM = ['para', 'plano', 'doar', 'casa', 'anonimos', 'perguntas', 'oficial', 'cargos', 'privacidade', 'manifesto', 'videos', 'ia', 'alma', 'imprensa', 'imprensa/entrevista', 'casos', 'entregue', 'amanha', 'agentes', ...Array.from({ length: CASOS }, (_, i) => `casos/${String(i + 1).padStart(3, '0')}`)];
 /** These also open as a sheet in the stack, without knowing anything: the page beneath dresses them (painel.js). */
-export const TAMBEM = ['contatos', 'carceragem', 'carceragem/laboratorio', 'carceragem/cela-01', 'ponte', 'central', 'academia', 'conselho', 'escuta', 'teia', 'contrainteligencia', 'forja', 'design/guia.html', 'press'];
+export const TAMBEM = ['contatos', 'carceragem', 'carceragem/laboratorio', 'carceragem/cela-01', 'ponte', 'central', 'academia', 'conselho', 'escuta', 'engane', 'teia', 'contrainteligencia', 'forja', 'design/guia.html', 'press'];
 /** Pages that are only born in the languages that already have their text. In the others there is no half page: NeoCOP goes to the English one, and the language menu to the home page. Today every language has them all, and the list is empty. A new page born only in some: [/^page(\/|$)/, ['pt', 'en']], and the test checks it. */
 const SO_EM = [];
 export const existeEm = (pagina, lingua) => SO_EM.every(([quais, linguas]) => !quais.test(pagina) || linguas.includes(lingua));

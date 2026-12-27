@@ -1,6 +1,6 @@
 // Sentences inside the code, in Hindi; the key is the Portuguese sentence, exactly as in the code.
 export const FRASES = {
-  'Uma delas é nossa · OpenPOL': 'इनमें से एक हमारी है · OpenPOL', 'Esta sala é desenhada no seu aparelho e precisa de JavaScript.': 'यह कमरा तुम्हारे डिवाइस पर बनता है और इसे JavaScript चाहिए।',
+  'Engane a nossa guarda · OpenPOL': 'हमारे पहरे को चकमा दो · OpenPOL', 'Uma delas é nossa · OpenPOL': 'इनमें से एक हमारी है · OpenPOL', 'Esta sala é desenhada no seu aparelho e precisa de JavaScript.': 'यह कमरा तुम्हारे डिवाइस पर बनता है और इसे JavaScript चाहिए।',
   'Anotações': 'नोट्स',
   'Delegacia': 'थाना',
   'Sair rápido': 'फ़ौरन बाहर निकलें',

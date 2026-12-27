@@ -1,6 +1,6 @@
 // Sentences inside the code, in Bengali; the key is the Portuguese sentence, exactly as in the code.
 export const FRASES = {
-  'Uma delas é nossa · OpenPOL': 'এদের একজন আমাদের · OpenPOL', 'Esta sala é desenhada no seu aparelho e precisa de JavaScript.': 'এই ঘরটা তোমার ডিভাইসে আঁকা হয়, তাই JavaScript দরকার।',
+  'Engane a nossa guarda · OpenPOL': 'আমাদের পাহারাকে ফাঁকি দাও · OpenPOL', 'Uma delas é nossa · OpenPOL': 'এদের একজন আমাদের · OpenPOL', 'Esta sala é desenhada no seu aparelho e precisa de JavaScript.': 'এই ঘরটা তোমার ডিভাইসে আঁকা হয়, তাই JavaScript দরকার।',
   'Anotações': 'নোট',
   'Delegacia': 'থানা',
   'Sair rápido': 'দ্রুত বেরোন',

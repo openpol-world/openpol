@@ -1,6 +1,6 @@
 // Sentences inside the code, in Simplified Chinese; the key is the Portuguese sentence, exactly as in the code.
 export const FRASES = {
-  'Uma delas é nossa · OpenPOL': '其中有一个是我们的 · OpenPOL', 'Esta sala é desenhada no seu aparelho e precisa de JavaScript.': '这个房间在你的设备上绘制，需要JavaScript。',
+  'Engane a nossa guarda · OpenPOL': '骗过我们的守卫 · OpenPOL', 'Uma delas é nossa · OpenPOL': '其中有一个是我们的 · OpenPOL', 'Esta sala é desenhada no seu aparelho e precisa de JavaScript.': '这个房间在你的设备上绘制，需要JavaScript。',
   'Anotações': '笔记',
   'Delegacia': '派出所',
   'Sair rápido': '快速离开',

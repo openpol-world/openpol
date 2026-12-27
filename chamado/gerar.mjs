@@ -62,7 +62,7 @@ const frasesDe = async (f, sigla) => { const qual = [sigla, 'en'].find(x => tem(
 /** The new opening of the home page, in a language that has it. The others keep the one in textos.*.js */
 const comecou = async (sigla, t0) => { if (!tem(`chamado/comecou.${sigla}.js`)) return { inicio: t0.inicio }; const n = (await import(`./comecou.${sigla}.js`)).default, d = n.descricoes;
   return { inicio: { ...t0.inicio, descricao: n.descricao, vitrine: n.vitrine, cenas: n.cenas, verCaso: n.verCaso }, casa: { ...t0.casa, descricao: d.casa }, descricoes: d, missoes: tem(`chamado/missoes.${sigla}.js`) ? (await import(`./missoes.${sigla}.js`)).default : null }; };
-export const SALAS = ['porta', 'ponte', 'central', 'academia', 'conselho', 'escuta', 'teia', 'contrainteligencia', 'forja', ...(CONVERSA ? ['conversar'] : [])];
+export const SALAS = ['porta', 'ponte', 'central', 'academia', 'conselho', 'escuta', 'engane', 'teia', 'contrainteligencia', 'forja', ...(CONVERSA ? ['conversar'] : [])];
 /** The list of pages for search engines: each language with the ones it has. It only exists once the site is published */
 export const mapaDoSite = site => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${LINGUAS.flatMap(l => [...enderecosDe(l), ...SALAS.map(s => `${s}/`)].map(p => `<url><loc>${e(new URL(l.pasta + p, site).href)}</loc></url>`)).join('\n')}\n</urlset>\n`;
 

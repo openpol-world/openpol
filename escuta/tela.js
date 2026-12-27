@@ -3,6 +3,7 @@
 import { $, el, botao, moldura } from '../teia/pecas.js';
 import { irmas } from '../chamado/irmas.js';
 import { T } from './textos.pt.js';
+import { T as DESAFIO } from '../engane/textos.pt.js';
 import { COR } from './luz.js';
 import { roda } from './roda.js';
 import { lingua } from './lingua.js';
@@ -43,7 +44,7 @@ function contra(x) {
   const rola = () => { const r = quadros.map(q => q.getBoundingClientRect()); if (!r[0].height) return; const lado = Math.abs(r[0].top - r[2].top) < 9; r.forEach((q, i) => { if (!mao[i]) vira(i, (q.top + q.height / 2) / innerHeight < (lado ? .64 - i * .12 : .46)); }); }; let pede = 0; addEventListener('scroll', () => { cancelAnimationFrame(pede); pede = requestAnimationFrame(rola); }, { passive: true });
   return { peca: el('div.es-lado', el('section.es-cena.alta.es-espelhos', c, el('div.es-diz', h1, p, el('div.op-botoes', b), onde)),
     el('section', el('div.es-topo', el('h2', Q.h), el('p', hora(Q.p, '03:17'))), sete, veredito),
-    el('section', diz(x.mestres.h, x.mestres.p), tres), sala(x.sala, '../contrainteligencia/'), fecho(x.fim, 'guarda', '#')),
+    el('section', diz(x.mestres.h, x.mestres.p), tres), sala({ h: DESAFIO.h, p: DESAFIO.p, botao: DESAFIO.envia }, '../engane/'), sala(x.sala, '../contrainteligencia/'), fecho(x.fim, 'guarda', '#')),
   liga() { rostos = telas.map((q, i) => rosto(q, 1200 + i * 37)); D.forEach(([n], i) => mestres.push(mestre(quadros[i], n))); } };
 }
 
